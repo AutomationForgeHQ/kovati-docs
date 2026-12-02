@@ -1,6 +1,6 @@
 ---
 title: MeshForge
-description: Every released version of MeshForge, newest first. Latest 0.3.2.
+description: Every released version of MeshForge, newest first. Latest 0.3.4.
 plugins: [MeshForge]
 icon: ScrollText
 ---
@@ -11,15 +11,32 @@ icon: ScrollText
 |---|---|
 | **Set** | MeshForge |
 | **Role** | core |
-| **Latest** | `0.3.2` — 19 November 2026 |
-| **Versions here** | 7 |
+| **Latest** | `0.3.4` — 1 December 2026 |
+| **Versions here** | 8 |
 | **Source** | [github.com/AutomationForgeHQ/MeshForge](https://github.com/AutomationForgeHQ/MeshForge) |
 
 ## 0.3.x
 
+### 0.3.4
+
+*1 December 2026* · [Download (1.5 MB)](https://github.com/AutomationForgeHQ/releases/releases/download/meshforge-v0.3.4/MeshForge-0.3.4-UE5.8-Win64.zip) · [Release on GitHub](https://github.com/AutomationForgeHQ/releases/releases/tag/meshforge-v0.3.4)
+
+#### Added
+- **Post steps that file a result instead of importing it.** A step can now save what it made - an
+  assembled scene with several parts, for example - next to the take, without replacing the mesh
+  the definition imported. The Stages tab shows where the file is. MeshForgeCloud's Meshy Auto Split
+  is the first step that works this way.
+- **A post step knows what the take was made from.** Steps now receive the source take's model and
+  triangle count, so a step can refuse a take its vendor will not accept before anything is sent.
+
+#### Compatibility
+- Changes MeshForge's public headers. Add-ons built against MeshForge 0.3.3 or earlier must be
+  updated with it: MeshForgeCloud 0.5.0, MeshForgeGarment 0.3.1, MeshForgeGarmentMetaHuman 0.1.1,
+  MeshForgeTrellis and the MeshForge toolsets, all released together.
+
 ### 0.3.3
 
-*1 January 1970*
+*1 December 2026* · [Download (1.5 MB)](https://github.com/AutomationForgeHQ/releases/releases/download/meshforge-v0.3.3/MeshForge-0.3.3-UE5.8-Win64.zip) · [Release on GitHub](https://github.com/AutomationForgeHQ/releases/releases/tag/meshforge-v0.3.3)
 
 #### Fixed
 - A post step that turns one skeletal mesh into another (such as Parametric outfit) no longer hides the original static mesh from the steps after it, so a clothing item made later in the chain gets its pickup mesh and icon again.

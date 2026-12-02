@@ -1,6 +1,6 @@
 ---
 title: MotionForgeQuality
-description: Every released version of MotionForgeQuality, newest first. Latest 0.1.2.
+description: Every released version of MotionForgeQuality, newest first. Latest 0.2.0.
 plugins: [MotionForgeQuality]
 icon: ScrollText
 ---
@@ -11,15 +11,35 @@ icon: ScrollText
 |---|---|
 | **Set** | MotionForge |
 | **Role** | addon |
-| **Latest** | `0.1.2` — 22 September 2026 |
-| **Versions here** | 3 |
+| **Latest** | `0.2.0` — 1 December 2026 |
+| **Versions here** | 4 |
 | **Depends on** | `MotionForge` |
+
+## 0.2.x
+
+### 0.2.0
+
+*1 December 2026* · Installed through [the account app](https://app.kovati.dev)
+
+**MotionForge Quality becomes a paid add-on with this release**, bought once in your Kovati account with updates up to 2.0. Version 0.1.2 was free and stays yours. The Quality Toolset stays free.
+
+#### Added
+- Repair against the selected target body or retargeted visual mesh, with clearance checks for limbs, fitted clothing, gloves and fingers. Review a candidate before saving it as a separate animation.
+- Detect planted steps and sustained hand contacts. Edit contact windows and fades, position or rotate hand IK targets, and fine-tune finger curl and thumb pose independently.
+- Compare the original, repair and fine-tune versions. Save revisions under the existing take, and reopen the saved solve body and editable contact tracks.
+- Preview individual repair stages, with support for foot planting and motion-curve smoothing. The editor reports blocked repairs rather than silently saving a bad result.
+
+#### Compatibility
+- Use with MotionForge 0.4.2 and, for agent tools, MotionForge Quality Toolset 0.2.0. Unreal Engine 5.8 Windows editor is the release target.
+
+#### Known issues
+- Local benchmarks cover planted-foot drift and protected hand contacts on specific clips. They do not guarantee clipping-free output on every character or outfit. Inspect the result on the actual target body before use.
 
 ## 0.1.x
 
 ### 0.1.2
 
-*22 September 2026* · [Download (157 KB)](https://github.com/AutomationForgeHQ/releases/releases/download/motionforgequality-v0.1.2/MotionForgeQuality-0.1.2-UE5.8-Win64.zip) · [Release on GitHub](https://github.com/AutomationForgeHQ/releases/releases/tag/motionforgequality-v0.1.2)
+*22 September 2026* · Installed through [the account app](https://app.kovati.dev)
 
 #### Compatibility
 - Rebuilt against MotionForge 0.4.0, which it now needs. The 0.1.1 build was compiled against the
@@ -27,13 +47,13 @@ icon: ScrollText
 
 ### 0.1.1
 
-*8 September 2026* · [Download (155 KB)](https://github.com/AutomationForgeHQ/releases/releases/download/motionforgequality-v0.1.1/MotionForgeQuality-0.1.1-UE5.8-Win64.zip) · [Release on GitHub](https://github.com/AutomationForgeHQ/releases/releases/tag/motionforgequality-v0.1.1)
+*8 September 2026* · Installed through [the account app](https://app.kovati.dev)
 
 - Packaging fix: the release now carries everything the register allows. `BuildPlugin`'s filter excludes `Config/` and every `public_extra` path, so earlier zips shipped without them.
 
 ### 0.1.0
 
-*28 August 2026* · [Download (155 KB)](https://github.com/AutomationForgeHQ/releases/releases/download/motionforgequality-v0.1.0/MotionForgeQuality-0.1.0-UE5.8-Win64.zip) · [Release on GitHub](https://github.com/AutomationForgeHQ/releases/releases/tag/motionforgequality-v0.1.0)
+*28 August 2026* · Installed through [the account app](https://app.kovati.dev)
 
 - Quality becomes its own add-on, beside the providers rather than inside core
 - Contact is not penetration, and a good clip now reports zero

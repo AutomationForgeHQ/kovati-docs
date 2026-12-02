@@ -1,6 +1,6 @@
 ---
 title: MotionForge
-description: Every released version of MotionForge, newest first. Latest 0.4.1.
+description: Every released version of MotionForge, newest first. Latest 0.4.2.
 plugins: [MotionForge]
 icon: ScrollText
 ---
@@ -11,7 +11,7 @@ icon: ScrollText
 |---|---|
 | **Set** | MotionForge |
 | **Role** | core |
-| **Latest** | `0.4.1` — 4 October 2026 |
+| **Latest** | `0.4.2` — 1 December 2026 |
 | **Versions here** | 9 |
 | **Source** | [github.com/AutomationForgeHQ/MotionForge](https://github.com/AutomationForgeHQ/MotionForge) |
 
@@ -19,10 +19,20 @@ icon: ScrollText
 
 ### 0.4.2
 
-*1 January 1970*
+*1 December 2026* · [Download (1.9 MB)](https://github.com/AutomationForgeHQ/releases/releases/download/motionforge-v0.4.2/MotionForge-0.4.2-UE5.8-Win64.zip) · [Release on GitHub](https://github.com/AutomationForgeHQ/releases/releases/tag/motionforge-v0.4.2)
+
+#### Added
+- Works with the new optional MotionForge Meshy provider (0.1.0, experimental). Existing workflows do not need it.
+- Compare takes on the same playback clock, including clips from another shot. Hide comparison takes when you want to work on one character.
+- With MotionForge Quality 0.2.0, preview and save Repair and Fine Tuning versions beneath the original take. Reopen the selected version with its solve body and editable contacts, without replacing the original animation.
 
 #### Fixed
-- Previewing a take on a character whose provider mesh has no skeleton (for example a copied mesh whose skeleton was left behind) now stops with a message that names the mesh and says how to fix it, instead of crashing the editor.
+- A provider mesh with a missing skeleton now reports the affected mesh instead of crashing the editor.
+- Timeline scrubbing updates the pose while dragging. Returning from Repair restores the live Fine Tuning base; the viewport also supports middle-drag orbit panning.
+- Deleting take history now asks for confirmation before permanent removal.
+
+#### Compatibility
+- Unreal Engine 5.8, Windows editor. The provider interface and take history changed: update MotionForge Kimodo to 0.5.2, MotionForge Uthana to 0.2.2, MotionForge Toolset to 0.3.2 and MotionForge Quality to 0.2.0 together with this release.
 
 ### 0.4.1
 

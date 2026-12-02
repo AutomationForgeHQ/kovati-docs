@@ -1,6 +1,6 @@
 ---
 title: SurfaceForge
-description: Every released version of SurfaceForge, newest first. Latest 0.1.2.
+description: Every released version of SurfaceForge, newest first. Latest 0.2.0.
 plugins: [SurfaceForge]
 icon: ScrollText
 ---
@@ -11,9 +11,36 @@ icon: ScrollText
 |---|---|
 | **Set** | SurfaceForge |
 | **Role** | core |
-| **Latest** | `0.1.2` — 4 October 2026 |
-| **Versions here** | 3 |
+| **Latest** | `0.2.0` — 1 December 2026 |
+| **Versions here** | 4 |
 | **Source** | [github.com/AutomationForgeHQ/SurfaceForge](https://github.com/AutomationForgeHQ/SurfaceForge) |
+
+## 0.2.x
+
+### 0.2.0
+
+*1 December 2026* · [Download (644 KB)](https://github.com/AutomationForgeHQ/releases/releases/download/surfaceforge-v0.2.0/SurfaceForge-0.2.0-UE5.8-Win64.zip) · [Release on GitHub](https://github.com/AutomationForgeHQ/releases/releases/tag/surfaceforge-v0.2.0)
+
+#### Added
+- **From photo:** turn a photograph (PNG or JPEG, up to 4096 px a side) into a material. Its look is kept, the normals
+  come from its brightness, and roughness and metallic from the material kind you choose.
+- **From maps:** import an authored or scanned map set by its file names: base colour, normal and roughness, plus
+  metallic, ambient occlusion, height, specular, emissive or opacity where the material needs them.
+- **Use exact swatch:** freeze an approved candidate and make its maps locally, keeping its base colour exactly.
+- **Placement:** mesh UV with repeats and offsets, or a world projection with a physical width in centimetres.
+- **A packed master** that takes base colour, normal and one ORM texture (ambient occlusion, roughness, metallic) for
+  opaque surfaces, three texture samples in all.
+- **Reimport a finished take from its vault**, offline and with every provider off, as a separately named material.
+  The panel shows the finished material's thumbnail, and approved swatches stay with the project across restarts.
+
+#### Fixed
+- An import with unreadable, missing or incompatible maps is refused with the reason instead of reported as done, and
+  a failed check clears the previous result. Height keeps its higher bit depth; metallic and decal opacity are
+  handled separately.
+
+#### Compatibility
+- Unreal Engine 5.8, Windows editor. Update SurfaceForge Local, PATINA and the Toolset with it; the providers are
+  optional.
 
 ## 0.1.x
 

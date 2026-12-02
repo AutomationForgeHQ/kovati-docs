@@ -1,6 +1,6 @@
 ---
 title: MeshForgeCloud
-description: Every released version of MeshForgeCloud, newest first. Latest 0.4.0.
+description: Every released version of MeshForgeCloud, newest first. Latest 0.5.0.
 plugins: [MeshForgeCloud]
 icon: ScrollText
 ---
@@ -11,9 +11,103 @@ icon: ScrollText
 |---|---|
 | **Set** | MeshForge |
 | **Role** | provider |
-| **Latest** | `0.4.0` — 19 November 2026 |
-| **Versions here** | 5 |
+| **Latest** | `0.5.0` — 1 December 2026 |
+| **Versions here** | 6 |
 | **Depends on** | `MeshForge` |
+
+## 0.5.x
+
+### 0.5.0
+
+*1 December 2026* · [Download (685 KB)](https://github.com/AutomationForgeHQ/releases/releases/download/meshforgecloud-v0.5.0/MeshForgeCloud-0.5.0-UE5.8-Win64.zip) · [Release on GitHub](https://github.com/AutomationForgeHQ/releases/releases/tag/meshforgecloud-v0.5.0)
+
+#### Added
+- **Nine ready-made workflows.** `MeshForge.Cloud.CreateWorkflowTemplates` adds Mesh Workflow assets
+  for refining a reference, four-view props, fixing one view, optimising a take, repairing UVs,
+  fresh UVs then a repaint, a textured interactive prop, a playable creature and a dense hero
+  source. Applying one sets up a definition; it never generates, uploads or imports on its own.
+- **Meshy Auto Split.** Splits a Meshy take into named, textured parts and saves the assembled scene
+  next to the take, without replacing the imported mesh. Import the scene to get one mesh per part
+  in shared coordinates, ready for a hinge.
+- **Meshy creatures.** `MeshForge.Meshy.RiggingCheck` (1 credit) says whether a take can be rigged
+  and why not; `MeshForge.Meshy.Rig` (5 credits) rigs a biped or quadruped and returns walk and run
+  clips on the same skeleton.
+- **Tripo creature walk cycles.** `MeshForge.Tripo.CreatureLocomotion` applies Tripo's walk or march
+  preset to an existing quadruped, hexapod, octopod, serpentine or aquatic rig (10 credits).
+- **Tripo parts.** Segment a Tripo take into parts, complete or repaint chosen parts, and save the
+  result as a GLB in the project.
+- **Refine a reference picture with Meshy.** Edit the chosen picture from a prompt, keeping its
+  shape and angle, before building the mesh.
+- **Tripo multi-view.** Four views of one object from a single picture, and an edit of chosen views.
+- **Post steps: Meshy UV Unwrap, Tripo Retopology (with optional UV unwrap) and Tripo Smart UV.**
+  Each shows its cost and needs approval before uploading the mesh.
+- **Tripo H3.5 Preview**, off by default: choose it only if your Tripo account can use it.
+- **Tripo chat_image_2.5.** Two new picture models, `chat_image_2.5_flare` (faster) and
+  `chat_image_2.5_sunburst` (keeps the untouched parts of an edited picture closest to the
+  original), for drawing from words and from existing pictures.
+- **Tripo image `quality` and `background`.** `quality` on chat_image_2 (low, medium, high) and the
+  2.5 models (adding xhigh and max); `background` (auto, opaque, transparent) on the 2.5 models,
+  with transparent delivered as PNG. Both are left unsent unless you choose them, so existing
+  recipes draw exactly as before, and a combination Tripo would refuse or ignore is greyed out and
+  stopped before anything is sent. Tripo publishes no price for the 2.5 models or the higher
+  quality tiers, so the estimate says the cost is unknown and the task's real charge is recorded.
+- **Meshy `auto_polycount`.** On the Smart lowpoly pipeline with T2.5 and one picture, Meshy can
+  choose the triangle count itself. Off by default; while it is on, the polygon budget is not sent.
+  Other models and text-only requests are refused before submission. The price is unchanged.
+
+#### Changed
+- **Meshy 7.1 geometry.** High and Ultra now build on Meshy 7.1 when the geometry model is left
+  unpinned; Ultra adds 2K geometry on a single picture. The estimates follow Meshy's published rates
+  (8K texturing adds 15 credits, so Ultra is now 40). A saved Meshy 7 recipe keeps its pin.
+- **Smart Topology on T2.5.** A target up to 30,000 polygons for words and a single picture
+  (T2 stays at 15,000). Multi-picture requests are refused before anything is sent, and options
+  that only belong to standard generation are no longer sent with a Smart Topology request.
+- **Texture choices are independent.** The texture model and resolution are chosen apart from the
+  geometry, and combinations Meshy does not accept are refused before submission, not after paying.
+- **Tripo's Gemini picture models are gone from new recipes.** Tripo no longer lists
+  gemini-2.5-flash, gemini-3-pro or gemini-3.1-flash. A saved recipe that names one still opens,
+  but stops before sending with the model to choose instead (banana, banana_pro or banana2).
+- **Meshy Rig and Rig Check say what they accept.** The console help now states Meshy's limit of
+  380,000 triangles and that biped and quadruped rigs are both supported. A task ID carries no
+  triangle count, so remesh a standard take to 300,000 or fewer before rigging it.
+
+#### Fixed
+- **Tripo's retired models.** Tripo retired H2.5 geometry, texture v2.5 and the chat_image_1 and
+  1.5 reference presets on 1 December 2026. New recipes no longer offer them; a saved recipe that
+  pins one still opens, but stops with a message to choose a replacement instead of sending a job
+  Tripo will refuse.
+- **Tripo's new texture defaults are shown as they are.** An omitted texture version and the v3.0
+  alias now run Texture v3.5 with delight off at Tripo; the step's offer and estimate say so.
+- **A retexture is never paid for twice.** Tripo keeps a task's files for at most seven days.
+  Before retexturing an unchanged take, MeshForge checks the original task with a read-only lookup
+  and, if the task is confirmed gone, sends the local GLB instead. A denied or unclear lookup stops
+  without sending anything billable, and a timeout or unclear acceptance after a paid submission
+  never triggers a second one.
+- **A brief Meshy outage no longer fails a generation.** When Meshy answers a new task with 503
+  because it cannot load the account for a moment, MeshForge sends it again up to three times
+  (after 2, 4 and 8 seconds) without holding the editor. Meshy creates no task on a 503, so this
+  never pays twice; every other failure is still reported rather than resent.
+- **Tripo results from every Tripo host are saved.** Saving a creature animation or a part mesh
+  accepted only links on `cdn.tripo3d.ai`, so a finished result served from another Tripo host
+  (such as `openapi-dl.data.tripo3d.com`) was refused and not saved. Any `https` link on
+  `tripo3d.ai` or `tripo3d.com` is now accepted, judged by its host; anything else is still refused.
+- **Meshy rig files are saved into the project.** `MeshForge.Meshy.SaveRigArtifact` downloads the
+  rigged character or a walk/run clip to `Saved/MeshForge/MeshyRig/&lt;rig-task-id>/`, checks it is a
+  real FBX or GLB, prints the saved path and never overwrites an earlier download. It used to open
+  the link in your browser, so the file landed in the browser's Downloads folder. The old name,
+  `OpenRigArtifact`, still works and now saves the same way.
+- **Tripo edit multi-view keeps what it paid for.** The step read Tripo's answer in the wrong place
+  and wanted all four views back, so a successful edit was charged and then reported as failed. It
+  now takes only the views you edited and leaves the others exactly as they were.
+
+#### Compatibility
+- Needs MeshForge 0.3.4. Update the two together.
+
+#### Known issues
+- Tripo Retopology, Smart UV and retexturing a local mesh upload a GLB of at most 20 MiB. A take
+  with 4K textures is usually larger; those steps refuse it before anything is sent.
+- Tripo creature walk cycles start from a Tripo Auto Rig task made outside MeshForge. When Tripo's
+  task record leaves out the rig type, add `ATTEST_RIG` after checking your rig request.
 
 ## 0.4.x
 
