@@ -14,7 +14,7 @@ setup needs.
 Everything is computed by a native engine **inside the Unreal editor**. Nodes
 that have a GPU kernel run on the graphics card when one is available. No
 other program starts, nothing is sent to a service, and no third-party terrain
-tool or licence is needed.
+tool is needed. (The Hub build also needs a licence; the Fab edition does not.)
 
 <YouTube
   id="CfemxyIAgSA"
@@ -30,9 +30,33 @@ tool or licence is needed.
   keep backups.
 </Callout>
 
-## Two plugins
+## Installed from Fab
 
-| Plugin | Licence | What it is |
+The Fab edition of TerrainForge is one plugin, named **TerrainForge**, that
+contains everything this section describes: the node engine, the map and
+real-world data, the landscape importer, the landscape material tool and the
+agent tools. It is always fully featured.
+
+- **One plugin.** The material tool and the agent tools are inside it. There is
+  no separate TerrainForgeToolset or TerrainForgeMaterial to install or enable.
+- **No tiers and no licence.** The Lite and Full tiers, the Kovati Hub, sign-in
+  and licence keys belong to the Hub build and do not apply. Nothing is limited
+  and GPU compute is included. Fab licenses the plugin under the Fab End User
+  License Agreement; what TerrainForge produces for you is yours to use and
+  ship.
+- **Installed and updated through Fab.** Fab and the Epic Games Launcher put the
+  plugin into the engine, under `Engine/Plugins/Fab`. Enable **TerrainForge** in
+  **Edit → Plugins** and restart the editor.
+- **Agents** connect through Unreal's own **Model Context Protocol** plugin,
+  which you enable yourself. See [agents](/docs/automation-forge/terrainforge/agents).
+- **Support** is at [kovati.dev/plugins/terrainforge](https://kovati.dev/plugins/terrainforge/).
+
+The rest of this section applies to both editions. Where a page names the Hub,
+the tiers or a separate toolset plugin, it describes the Hub build.
+
+## Two plugins in the Hub build
+
+| Plugin | Licence (Hub build) | What it is |
 |---|---|---|
 | **TerrainForge** | Paid. Free while it is in preview. | The whole product: the node engine, the definition editor, GPU kernels, the map, real-world data and the landscape importer. |
 | **TerrainForgeToolset** | Open source, Apache-2.0 | The same operations as typed MCP tools, plus agent skills. It adds no capability of its own. See [agents](/docs/automation-forge/terrainforge/agents). |
@@ -170,7 +194,7 @@ preset took about 79 s with Auto and 233 s with CPU Only. Other cards differ.
 
 ## Requirements
 
-- **Windows, 64-bit, and Unreal Engine 5.8.** Both plugins are editor-only.
+- **Windows, 64-bit, and Unreal Engine 5.8.** The plugin is editor-only, and so is the toolset in the Hub build.
 - The engine's **Water** and **Procedural Mesh Component** plugins. TerrainForge
   enables them.
 - **A GPU is optional.** GPU compute uses a DirectX 12 card (Shader Model 5

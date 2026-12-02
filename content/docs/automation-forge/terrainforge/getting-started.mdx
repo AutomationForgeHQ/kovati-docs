@@ -8,13 +8,31 @@ icon: Rocket
 
 From nothing installed to a landscape in a new map. The [Automation Forge
 getting started](/docs/automation-forge/getting-started) covers the hub and the
-account; this page starts after that.
+account; this page starts after that. If you bought TerrainForge on Fab, see
+[Installed from Fab](#installed-from-fab) first.
+
+## Installed from Fab
+
+A Fab buyer skips the Hub step below. Fab and the Epic Games Launcher install
+TerrainForge into the engine (`Engine/Plugins/Fab`); the Hub, an account and a
+licence key are not involved, and there are no Lite limits.
+
+1. Enable **TerrainForge** in **Edit → Plugins** and restart the editor. It is
+   a single plugin: the landscape material tool and the agent tools are inside
+   it, so there is no toolset to tick separately.
+2. Continue from **Create a Terrain Definition from a preset**.
+3. To drive it from an agent, also enable Unreal's **Model Context Protocol**
+   plugin. See [agents](/docs/automation-forge/terrainforge/agents).
+
+Support: [kovati.dev/plugins/terrainforge](https://kovati.dev/plugins/terrainforge/).
+
+## Steps
 
 <Steps>
 
 <Step>
 
-### Install through the hub
+### Install through the hub (Hub build)
 
 In the hub's **Plugins** tab, pick **TerrainForge** and press **Add &
 install**. The open toolset installs in the same click. TerrainForge itself is
