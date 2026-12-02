@@ -1,0 +1,144 @@
+---
+title: Landscape Material
+description: Give any landscape a real material from your own surfaces. The tool reads the landscape's paint layers, takes a surface per layer, and generates a height-blended, anti-tiled landscape material with an optional steep-slope surface.
+status: shipped
+plugins: [TerrainForge]
+icon: Layers
+---
+
+The **Landscape Material** tool gives a landscape a real material made from
+surfaces you already own. You select the landscape, give each of its paint
+layers a material, a material instance or a few textures, read the report, and
+apply. The tool generates a thin landscape material for that layer set, with
+height blending between layers, anti-tiling and an optional steep-slope
+surface, and assigns it to the landscape and all of its loaded proxies.
+
+It works on any landscape, not only one TerrainForge made.
+
+<Callout type="info">
+  **Installed from Fab.** In the Fab edition this tool is part of the single
+  TerrainForge plugin; there is nothing else to install or enable. In the Hub
+  build it is the separate **TerrainForgeMaterial** plugin, with the agent tools
+  in **TerrainForgeMaterialToolset**. Everything below applies to both.
+</Callout>
+
+{/* SCREENSHOT PLACEHOLDER: one shot of the Landscape Material dialog on a
+    landscape with several paint layers (rows, Suggest, Apply and Revert
+    visible). Being captured by the engine lane. Add it as
+    <Shot src="/shots/terrainforge/landscape-material.png" width=".." height=".." alt=".." caption=".." />
+    with the real pixel size. */}
+
+## Requirements
+
+- Unreal Engine 5.8 on Windows. The tool is editor-only.
+- For displacement only: a Nanite landscape and Nanite tessellation in the
+  project.
+- For agent tools: Unreal's **Model Context Protocol** plugin, which you enable
+  yourself. In the Hub build, also the **TerrainForgeMaterialToolset** plugin.
+
+## Using it
+
+1. Open the level and select the landscape. Choose **Tools → Landscape
+   Material...**, or right-click the landscape and choose **Landscape
+   Material...**.
+2. Every paint layer of the landscape has a row, whatever the layer is called.
+   Each row guesses a surface type from the layer's name (grass, forest floor,
+   soil, sand, rock, gravel, snow, ice, mud, moss or custom). The type only
+   decides the flat colour of an empty slot and which surfaces **Suggest**
+   offers.
+3. Give a row a surface: pick a material or material instance in the picker,
+   choose one from **Suggest**, or select textures in the Content Browser and
+   press **Use selected textures**. The tool reads the textures out of what you
+   give it. It never uses or edits your material.
+4. Read the status line under each row. Only a missing base colour stops
+   **Apply**. Everything else falls back: no normal map is flat, no roughness
+   or ambient occlusion is a constant, no height map blends by paint weight
+   only, and an empty row shows a flat colour with a little variation.
+5. Press **Apply**. Press **Revert** to put back the material the landscape had
+   before the first Apply. Apply and Revert can be undone.
+6. Save the level to keep the assignment. Apply saves the generated assets
+   beside the level, in `<LevelPath>_Material/`.
+
+**Refresh layers** rereads the landscape's paint layers. **Edit all
+parameters** opens the landscape's setup asset, where every slot's tile size
+(metres on the ground), tint, roughness trim, height-blend sharpness and
+displacement, and the switches, can be changed. Apply again after changing
+them.
+
+## What a surface can be
+
+| Given | How the maps are found |
+|---|---|
+| A material or material instance | Its texture parameters by texture name and parameter name, then by tracing what feeds Base Color, Normal, Roughness, Ambient Occlusion and Displacement. |
+| A texture | The rest of its set from the same folder: same name, other suffix. |
+| A folder | The most complete texture set in it. |
+| Loose textures | By name, then by their flags: a normal-map compressed texture is the normal, an sRGB one the base colour. |
+
+Recognised names are Megascans and Fab sets (`_B`, `_N`, `_ORM`, `_ORD`, `_H`,
+`_MR`, with resolutions such as `_4K_`), long names (`_BaseColor`, `_Albedo`,
+`_Diffuse`, `_D`, `_Normal`, `_Roughness`, `_AO`, `_AmbientOcclusion`,
+`_Displacement`, `_Height`) and BH + NRA packs, which carry base colour with
+height in alpha and normal X and Y, roughness and ambient occlusion in the
+other texture. Translucency, cavity, gloss and specular maps are recognised and
+left out. When a 2K set has no height map and a 4K set of the same surface sits
+next to it, the height is taken from the 4K set. Ambient occlusion is never
+used as height.
+
+## Options
+
+| Option | Does |
+|---|---|
+| **Anti-tiling** | Hex-tiles every textured layer so the repeat does not show. It costs three fetches per map. |
+| **Steep slope surface** | Covers slopes steeper than the steep angle with the `(SteepSlope)` slot, whatever is painted there. **above** sets the angle in degrees; **deg, blend +/-** sets the half-width of the transition. |
+| **Displacement (experimental)** | Nanite tessellation displacement from the height maps, vertical only. |
+
+### Displacement
+
+Displacement is off by default. When on, the height maps displace the Nanite
+landscape vertically. Each layer is centred on its height map's mean, measured
+from the texture's pixels, so the displaced ground averages at the collision
+surface. The amount is set per layer in centimetres and converted for the
+landscape's Z scale, and it fades out with distance by on-screen size. Turning
+on Nanite for a large landscape builds every loaded proxy's mesh at once, which
+is heavy; do it on a small loaded region.
+
+## The report
+
+Each slot reports, as data and as one line, which maps were found and from
+which texture and channel, the packing (separate, ORM, ORD, MR, BH + NRA or
+mixed), the resolution, and these problems:
+
+- **missing base colour.** An error: Apply refuses.
+- **wrong sRGB.** A base colour with sRGB off, or a normal, roughness, ambient
+  occlusion, height or packed texture with sRGB on.
+- **not a normal map.** A normal map not compressed as one; it is decoded by
+  hand.
+- **flat: no displacement.** With displacement on, a slot without a height map.
+- With displacement on, a landscape without Nanite, or a project without Nanite
+  tessellation. The report names the setting to change.
+
+## What it generates
+
+| Asset | What it is |
+|---|---|
+| `TMS_<Landscape>` | The setup: slots, picks, parameters, switches, generated assets and the previous material. Reopen it to edit and reapply. |
+| `M_<Landscape>_Terrain` | The parent material for this layer set; layer names are baked into a landscape material. It is rebuilt only when the layers, the maps of a slot or the switches change. |
+| `MI_<Landscape>_Terrain` | The instance on the landscape, holding the textures and every per-layer value. |
+
+The parent is wired from material functions in the plugin's `Content/Functions`:
+hex anti-tiling, layer UVs in metres, height blend, steep-slope mask, triplanar
+projection, flat surface and displacement. They are generated from C++, and can
+be rebuilt with the `TerrainMaterialFunctions` commandlet.
+
+## What it does not do
+
+Far-distance textures and runtime virtual texturing, snow, shores, seasons, PCG
+and grass are not included. The tool is experimental: use it on a backed-up
+landscape and bring your own surfaces. No surfaces are bundled.
+
+## Agents
+
+An agent can do what a person does in the dialog: list a level's landscapes and
+their paint layers, find and inspect surfaces, fill slots, apply and revert, and
+read the report. See
+[agents](/docs/automation-forge/terrainforge/agents#landscape-material-tools).

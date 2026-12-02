@@ -73,6 +73,23 @@ default. `ListGISProfiles` lists the ids, their labels and requirement ids,
 and every profile file that failed to load with its error. See
 [level projects](/docs/automation-forge/terrainforge/levels#profiles).
 
+## Landscape material tools
+
+The [Landscape Material](/docs/automation-forge/terrainforge/landscape-material)
+tool has its own toolset, `TerrainForgeMaterialToolset.TerrainMaterialToolset`,
+and an agent skill, `TerrainMaterialSkill`. Every tool calls the same functions
+as the dialog. In the Fab edition it is inside the TerrainForge plugin; in the
+Hub build it is the separate TerrainForgeMaterialToolset plugin.
+
+| Area | Tools |
+|---|---|
+| **Discovery** | `ListLandscapes` (the landscapes in the open level with their layers, proxies, Nanite state, material and setup), `ListLayers` |
+| **Surfaces** | `FindSurfaces` (tileable surfaces in the project, ranked for a surface type), `InspectSurface` (the report of a surface without assigning it) |
+| **Setup** | `GetSetup`, `GetSlot`, `SetSlotSurface`, `ClearSlot`, `SetSlotParameters`, `GetOptions`, `SetOptions`, `ValidateSetup`, `OpenWizard`, `SaveSetup` |
+| **Apply** | `Apply`, `Revert` |
+
+There is deliberately no tool that deletes assets or edits your materials.
+
 ## What an agent cannot do
 
 - **Delete anything.** There is no tool that deletes a definition, a take, a
