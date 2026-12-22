@@ -25,7 +25,13 @@ forge enable MontageForge --project C:\Games\MyGame   # the .uproject edit
 forge channel [stable|nightly]    # the channel both surfaces follow
 forge claim <set|plugin>          # add free plugins to your account, without installing
 forge login / logout / whoami     # one account for the site, the hub and the CLI
+forge licence                     # the licence paid plugins read: what it covers, until when
+forge licence refresh             # fetch it now, for example right after buying
+forge licence path                # where licence.json is
+forge migrate                     # move an older hub's engine installs to the Marketplace folder
 ```
+
+`forge licence` and `forge licence refresh` take `--json` for scripts.
 
 ## Exit codes
 
@@ -40,7 +46,32 @@ Worth wiring into a script rather than parsing output:
 
 That last one is the important distinction: exit `5` is a *partial success*.
 A set install that hits a paid member does the free ones and tells you which
-it skipped, rather than refusing the lot.
+it skipped, rather than refusing the lot. TerrainForge and SkinForge are not
+skipped: without a licence they install as Lite, and that is exit `0`.
+
+`forge licence refresh` has codes of its own:
+
+| Code | Meaning |
+|---|---|
+| `0` | A current licence is on this computer |
+| `4` | Not signed in, or the sign-in was refused and the licence removed. Run `forge login` |
+| `5` | Not refreshed just now: offline, the service was busy, the file was in use, or the account still has to confirm its email. The licence you have is unchanged, and the message says which |
+| `7` | The answer did not check out. Nothing was stored |
+| `8` | Licences are switched off at Kovati |
+
+## Which engine it uses
+
+Without `--engine` or `--project`, `forge` uses the newest Unreal Engine on the
+machine. The plugins are built for Unreal Engine 5.8, so if you also have a newer
+engine, name the one you mean:
+
+```powershell
+forge install motionforge --engine 5.8
+```
+
+Without it, the free plugins are reported as *skipped*, with no release for that
+engine, and nothing is installed. The hub does not need this: it opens on the
+newest engine that has builds.
 
 ## Engine installs need elevation
 
@@ -56,13 +87,16 @@ Project installs need nothing — which is a good reason to prefer
 forge login --no-browser
 ```
 
-prints the link instead of opening one. Open it anywhere you are signed in,
-say yes, and the session lands on the machine that asked.
+prints the link instead of opening one. Open it within five minutes, in a
+browser **on the same computer**, and say yes. The page hands the session to
+`127.0.0.1`, so the link does not work from another machine by itself.
 
 <Callout type="info">
-  Useful over SSH or RDP, and the only sane route on a build machine. The
-  session is still kept under DPAPI for the Windows user that ran the command
-  — it is not transferable by copying the file.
+  Over SSH, forward the port first. The link contains `port=` and a number; from
+  your own computer run `ssh -L <port>:127.0.0.1:<port> <machine>`, then open the
+  link there. Over RDP, open it inside the remote session. The session is kept
+  under DPAPI for the Windows user that ran the command — it is not transferable
+  by copying the file.
 </Callout>
 
 ## What it does not do
@@ -78,9 +112,6 @@ executor needs the editor *UI*, so a commandlet of your own can advance a run.
 ## Release notes
 
 `forge` ships from the `automation-forge` repository rather than as a plugin,
-so it has no entry in the release manifest and no changelog page here. Its
-notes are on
-[its GitHub releases](https://github.com/AutomationForgeHQ/automation-forge/releases),
-and it shares a core with
-[the hub](/docs/releases/automationforgehub), whose changelog usually explains
-what changed underneath both.
+so it has no entry in the release manifest and no changelog page here. It is
+released together with the desktop hub, and one set of notes covers both, on
+[its GitHub releases](https://github.com/AutomationForgeHQ/automation-forge/releases).

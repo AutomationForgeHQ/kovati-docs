@@ -5,20 +5,23 @@ status: shipped
 icon: UserRound
 ---
 
-**Nothing installs without an account.** Every plugin — free or paid — is
-added to an account first; then the hub installs what the account holds.
+**Nothing installs without an account.** Sign in first; then the hub installs
+what the account holds.
 
 - A **free** plugin is added with one click, on the site or by the hub's
   *Install* itself, the first time.
-- A **paid** plugin is bought on the account site, or bought on Fab and linked.
+- A **paid** plugin is bought on the account site.
+- **TerrainForge** and **SkinForge** are paid plugins with a free tier. Any
+  signed-in account can install them as *Lite*, without buying and without
+  adding anything to the account.
 - Once a plugin is on the account it is *yours* everywhere: the site says so,
   the hub shows *Install*, `forge whoami` lists it.
 
 <Callout type="info">
   This is a deliberate design, not a licensing afterthought. An account is what
-  lets the hub know which build you are entitled to, what lets a paid plugin be
-  installed on your second machine without a licence file to lose, and what
-  makes "add all free" a single click rather than seven downloads.
+  lets the hub know which build you are entitled to, and what lets a paid plugin
+  work on your second machine: sign in there and the hub fetches the licence by
+  itself, so there is no key to type and no file to copy.
 </Callout>
 
 ## Creating one
@@ -27,9 +30,13 @@ Go to **[app.kovati.dev](https://app.kovati.dev)** and pick one:
 
 - **Continue with Google** or **Continue with GitHub** — a normal OAuth
   pop-up; nothing to type. The account takes the name and photo from there.
-- **Email and password** — type both, press *No account yet? Create one.*,
-  then *Create the account*. Eight characters at least. *Forgot the password?*
-  sends a reset link.
+- **Email and password** — press *Continue with email*, then *No account yet?
+  Create one.*, type both and press *Create the account*. Eight characters at
+  least. *Forgot the password?* sends a reset link. We mail a link to confirm
+  the address: open it. If the site or the hub asks you to confirm before you go
+  on, that link is what it is waiting for. Google and GitHub sign-ins are never
+  asked. If the hub's sign-in timed out meanwhile, press *Sign in* in the hub
+  again.
 
 Whichever you use first is your account. Signing in later with the same email
 through a different provider joins it to the same account.
@@ -38,14 +45,19 @@ through a different provider joins it to the same account.
 
 | Page | What is there |
 |---|---|
-| **Account** | Name, email, how you sign in, since when, the account id |
-| **Plugins** | Every set and plugin — *Add to account* on the free ones, *Buy* on the paid ones, *yours* on what you hold. *Add all free* per set |
-| **Hub** | The hub installer and the command line |
-| **Orders** | What was bought, and whether it is paid |
+| **Overview** | What you own, what is new, your last orders |
+| **Library** | Everything on the account, with its newest build |
+| **Store** | Every tool with its price — *Get it free* on the free ones, *Add to cart* or *Buy Full* on the paid ones, *In your library* on what you hold |
+| **Orders** | What was bought, with receipts |
+| **Settings** | Name, email, how you sign in, since when, the account id, and *Sign out* |
 
-Adding a toolset adds the plugins it depends on too.
+The hub installer and the command line are at
+[app.kovati.dev/downloads](https://app.kovati.dev/downloads/).
 
-Plugins are not downloaded from the site. The hub installs them.
+Adding a toolset adds the free plugins it depends on too.
+
+The hub installs and updates plugins. The library also has a *Download ZIP* for
+each one, if you would rather place it by hand.
 
 ## Signing the hub in
 
@@ -63,11 +75,14 @@ Signed in, each plugin row says one of:
 |---|---|
 | **Add & install** | Free, not on your account yet — one click adds it and installs it |
 | **Install** | On your account, not installed here |
-| **Buy** | Paid, not on your account — opens the account site at that plugin |
+| **Install Lite**, with **Buy Full** beside it | Paid, with a free tier, and you have not bought it. *Install Lite* installs it free; *Buy Full* opens the account site at that plugin |
+| **Buy** | Paid, no free tier, not on your account — opens the account site at that plugin |
 | **Update** / **Installed** | As you would expect |
+| **—**, with *available for UE 5.8* | There is no build for the engine picked at the top. Pick the engine it names |
 
-*Install set* installs every free member and every paid member the account
-holds, and **says which paid ones it left out** rather than failing silently.
+*Install set* installs every free member, every paid member the account holds,
+and TerrainForge or SkinForge as Lite when you have not bought them. It **says
+which paid ones it left out** rather than failing silently.
 
 ## From the command line
 
@@ -90,6 +105,26 @@ Exit codes worth knowing:
 | `5` | Something in the request is paid and not on the account. **The rest was installed** |
 
 The hub and the CLI share the sign-in: sign in with one and the other knows.
+
+## The licence on this computer
+
+TerrainForge and SkinForge are one download with two tiers. Without a licence
+they run as **Lite**, which is free. With one they run as **Full**. They read a
+signed licence file that the hub keeps for you, at
+`%LOCALAPPDATA%\AutomationForge\licence.json`. There is no key to type.
+
+- The hub fetches it when you sign in, about once a day while it runs, when you
+  press **Refresh**, and as soon as it sees a purchase on your account.
+- It stays valid for **30 days offline**. In the last week the plugin's row
+  counts down: *Offline, 5 days left*.
+- When you buy Full, the copy you already have becomes Full. Nothing is
+  reinstalled.
+
+A paid plugin's row says where its licence stands: *Licensed · bought 20 Nov
+2026*, or *Not licensed: this runs as Lite*. If you bought it and the row still
+says Lite, press **Restore licence** on that row.
+
+The other paid plugins have no free tier: buy them, then press *Install*.
 
 ## How it actually works
 
@@ -114,18 +149,12 @@ with a URL that lives for a few minutes.
   download URL: there is nothing there a client could use.
 </Callout>
 
-Signing out deletes the local file. The account site and your other machines
-are untouched.
+Signing out deletes the local file, and the licence with it: TerrainForge and
+SkinForge run as Lite on this computer until you sign in again. The account
+site and your other machines are untouched.
 
-## Fab purchases
+## Fab
 
-A plugin bought on Fab is linked from inside Unreal Editor — **Automation
-Forge → Link my Fab purchases** — through Epic's own ownership check, which
-asks the Epic Games Launcher.
-
-<Callout type="warn">
-  **That link is designed and not built yet.** Until it is, send the Fab order
-  id to `bojan@kovati.dev` and the plugin is added to your account by hand.
-  There is no seller-side Fab API, so the launcher, once, is the only route
-  Epic sanctions.
-</Callout>
+Nothing from Automation Forge is sold on Fab today, so there is no Fab purchase
+to link. Paid plugins are bought on the account site. See
+[open, free and paid](/docs/automation-forge/distribution#nothing-is-on-fab).

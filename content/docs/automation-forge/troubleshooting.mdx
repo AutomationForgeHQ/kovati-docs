@@ -65,14 +65,47 @@ The output names which ones. Buy them on
 
 </Accordion>
 
-<Accordion title="I bought a plugin on Fab and it is not on my account">
+<Accordion title="I bought TerrainForge or SkinForge and it still runs as Lite">
 
-**The Fab link is designed and not built yet.** There is no seller-side Fab
-API, so Epic's launcher check is the only sanctioned route and it has not been
-implemented.
+Check that the hub is signed in to the account you bought with. Then press
+**Refresh** in the hub, or **Restore licence** on the plugin's row, or run
+`forge licence refresh`. The plugin sees the new licence within a minute and
+runs as Full. There is nothing to reinstall.
 
-Until it is: send the Fab order id to `bojan@kovati.dev` and it is added by
-hand.
+The licence lasts 30 days offline. After that the plugin runs as Lite until the
+hub has been online once. See
+[the licence on this computer](/docs/automation-forge/accounts#the-licence-on-this-computer).
+
+</Accordion>
+
+<Accordion title="The hub says to confirm my email">
+
+The account was made with an email and a password, and its address is not
+confirmed yet. Open the link in the mail we sent, then press **I have
+confirmed** in the bar at the top of the hub. No mail? Sign in at
+[the account app](https://app.kovati.dev) and press *Send it again*. Google and
+GitHub sign-ins are never asked.
+
+</Accordion>
+
+<Accordion title="Every plugin says it is not for my engine">
+
+The plugins are built for Unreal Engine 5.8. Pick that engine at the top of the
+hub, or pass `--engine 5.8` to `forge`.
+
+</Accordion>
+
+<Accordion title="“Sign in to install”, and I am signed in">
+
+An older hub said this for every install into an engine under `Program Files`.
+Update the hub and install again.
+
+</Accordion>
+
+<Accordion title="Can I buy a plugin on Fab?">
+
+No. Nothing from Automation Forge is sold on Fab today. Paid plugins are bought
+on [the account app](https://app.kovati.dev), and the hub installs them.
 
 </Accordion>
 

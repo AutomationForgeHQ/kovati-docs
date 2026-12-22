@@ -4,8 +4,9 @@ The Kovati wiki — [docs.kovati.dev](https://docs.kovati.dev). Public
 documentation for Automation Forge, the tools around it, and the PlayableOps
 discipline behind them.
 
-**Not deployed yet.** The hosting target exists in `firebase.json` and the DNS
-does not. This is built and reviewed locally first.
+**Every push to `main` deploys the site** (`.github/workflows/deploy.yml`). A
+pull request only builds it and checks the links, so review a change there
+before merging.
 
 ## Running it
 
