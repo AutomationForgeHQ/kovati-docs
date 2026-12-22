@@ -1,0 +1,145 @@
+---
+title: Part Pivots
+description: Turn a split mesh into one static mesh per part, each with a pivot you can use. The lid turns on its hinge, the body stands on its base.
+status: overview
+plugins: [MeshForge, MeshForgeToolset]
+icon: Move3d
+---
+
+A mesh cut into parts is still not something you can open. Imported as it
+comes, every part has the file's origin as its pivot: rotate the lid and it
+swings around a point somewhere under the crate. **Part Pivots** imports each
+part as its own static mesh with **its pivot already where it belongs**: the
+lid's on its hinge, the body's on the floor.
+
+It is **free and runs in the editor.** No vendor is called. **Add a step…** lists
+it as *Part Pivots (split mesh)*.
+
+<Callout type="info">
+  **It needs MeshForge 0.3.5 or later.** Cutting the mesh first with
+  [Split into Parts](/docs/automation-forge/meshforge/split-into-parts) also
+  needs MeshForgeCloud 0.6.0 or later. A multi-part file you already have needs
+  neither MeshForgeCloud nor a key.
+</Callout>
+
+## What it reads
+
+An **assembled multi-part scene**. If **Scene File** names a multi-part `.glb` or
+`.gltf`, such as a Tripo segmentation or an export from a DCC, that file is read
+and nothing else is considered. If it is empty, **Input Source** decides:
+
+- *Step above, latest run*, the default: the GLB written by the step above, for
+  example [Split into Parts](/docs/automation-forge/meshforge/split-into-parts),
+  or the newest one on the definition when there is none.
+- *A step's output*: the scene written by the step, and the run, you choose.
+- *Mesh stage's selected take*: the take's own file, for a generator that
+  returned several parts.
+- *Selected mesh / saved output* is refused, because this step reads a scene file
+  and not an asset.
+
+A scene with fewer than two mesh parts is refused.
+
+## What it makes
+
+Each part imports into `<Definition>_Generated/Parts/<take>/`, with the
+materials and textures imported once for all of them.
+
+**The definition's finish applies to the whole assembly**, not to each part:
+one scale to the target size and one origin move, so the parts still fit
+together. Collision, lightmap UVs and LODs are applied to each part; Nanite is
+decided once for the whole object.
+
+Each part's pivot is then **baked into its mesh**, so the asset's origin *is*
+the pivot, and its position in the assembly is recorded. The step's output is
+the main part's mesh.
+
+<Callout type="info">
+  **The definition's own imported mesh is never replaced.** The parts are new
+  assets beside it, and the whole mesh you started from is still there.
+</Callout>
+
+## Three modes
+
+### Auto
+
+The largest part, by bounds volume, is the **main part** and pivots at its
+base centre.
+
+A part that touches it and sits mostly above it is a **lid**. It hinges on its
+bottom edge, where it meets the body, on the side set in **Auto Hinge Side**:
+*Back (-X)* by default, which the lid's row then shows as *Back edge (bottom)*.
+When the lid rests on the body the row's offset is zero, so the row says exactly
+where the hinge is.
+
+Everything else pivots at its centre. That includes a part touching the body
+from the side, and the log names it, because a side door is the case Auto
+does not guess.
+
+<Callout type="info">
+  **Back is −X.** MeshForge's forward is +X, so Back is −X and Left is −Y. If a
+  generated case faces the wrong way, change **Auto Hinge Side** rather than
+  rotating the mesh.
+</Callout>
+
+### Per part
+
+Each part's row in **Parts** decides: a preset plus an **Offset** in
+centimetres. The presets are the centre, the bottom, the top, the top or
+bottom edge of each side, the eight corners, the file's origin, and the main
+part's pivot. A part with no row, or a row set to Auto, gets the Auto answer.
+
+### Same as main part
+
+Every part gets the main part's pivot (its base centre, or its row if you set
+one), so **all parts share one origin.** This is the configurator case: a
+replacement part placed at the same transform lands exactly where the part it
+replaces was.
+
+## The Parts list shows what was actually used
+
+After every run **Parts** is refilled with one row per part showing what was
+used, with each part's mesh and its **Assembled Location**. Auto rows show the
+preset Auto chose.
+
+Switching to Per part therefore **starts from the Auto result**, and you
+change only the row that is wrong. Rows for parts the scene no longer has are
+kept and named in the log, not dropped.
+
+The log has one line per part: its name, its preset, and its pivot in
+centimetres.
+
+## Putting the object back together
+
+Place each part's mesh at its **Assembled Location**, unrotated. In Same as
+main part, place every part at one shared transform.
+
+**Place Assembled In Level** does that for you after a run: the parts are
+spawned in the current level, attached to the main part's actor, in an
+outliner folder `MeshForge/<definition>`. It is off by default.
+
+## What may come before it
+
+Part Pivots is the only step that may follow
+[Split into Parts](/docs/automation-forge/meshforge/split-into-parts), or the
+older Meshy Auto Split, in the same chain. Any other step after a split is
+refused with the reason.
+
+## For agents
+
+**List Part Pivots** reads a definition's rows: each part's preset, offset,
+mesh and assembled location. **Set Part Pivot** sets one part's pivot by name and
+switches the step to Per part. In Same as main part, setting the main part's row
+keeps that mode and moves the shared pivot. Nothing is imported again until the
+step next runs. Both are in
+[MeshForge Toolset](/docs/automation-forge/meshforge/toolset).
+
+## What it deliberately does not do
+
+- It does not animate anything. Moving a pivot by hand, hinging a lid in a
+  Blueprint and animating it are left to Unreal's own tools; this step only
+  makes sure the origin is already where it belongs.
+- It does not cut the mesh. That is
+  [Split into Parts](/docs/automation-forge/meshforge/split-into-parts), or a
+  multi-part file you already have.
+- It does not guess side hinges. A part touching from the side pivots at its
+  centre and is named in the log; set its row.

@@ -186,8 +186,8 @@ Both generators carry a **`type`** at the top of their settings:
 | `multiview_to_model` | Up to four views |
 | `text_to_model` | The prompt and no picture. **10 credits cheaper** on H-series and P1, and greys the picture-only options |
 
-Tripo's retexture works on any mesh, including ones Tripo did not make, by
-uploading it.
+Tripo's retexture works on any mesh up to 150 MB, including ones Tripo did not
+make, by uploading it.
 
 ## Aholo Lux3D — hosted
 
@@ -226,6 +226,20 @@ price. In short, Aholo's [Terms of Use](https://www.aholo.ai/agreement/termsofus
 - **Where it goes.** The privacy policy names AWS and transfers to the US or Singapore.
 
 This is a summary. Read Aholo's own pages before you send work you cannot share.
+
+## Splitting a mesh into parts
+
+Meshy, Tripo and Lux3D can each cut a mesh into its parts. They are the providers
+of one post step, [Split into Parts](/docs/automation-forge/meshforge/split-into-parts).
+Meshy splits only its own Meshy 6 and 7 takes and uploads nothing. Tripo and
+Lux3D take any mesh, Tripo up to 150 MB. Tripo uploads it unless it still holds
+the take; Lux3D always uploads it.
+
+A split costs about 10 credits on Meshy, 30 on Lux3D and 70 on Tripo. Tripo's
+price includes **Quick cap**, which closes the openings the cut leaves and is on
+by default. It is 40 with completion off and 90 with AI completion.
+
+The step needs MeshForge 0.3.5 or later with MeshForgeCloud 0.6.0 or later.
 
 ## Test Connection reports balance where it can
 

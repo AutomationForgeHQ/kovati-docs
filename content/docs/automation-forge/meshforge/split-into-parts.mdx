@@ -1,0 +1,182 @@
+---
+title: Split into Parts
+description: Cut a mesh into its parts, such as a crate and its lid, with Meshy, Tripo or Lux3D doing the cutting.
+status: overview
+plugins: [MeshForge, MeshForgeCloud, MeshForgeToolset]
+icon: Scissors
+---
+
+A generated mesh arrives as one piece. A crate whose lid should open, a door
+that should swing in its frame, a vehicle whose wheels should turn: each needs
+its parts as separate meshes. **Split into Parts** is the post step that cuts
+them apart.
+
+It **never replaces the mesh the definition imported.** MeshForge imports one
+static mesh per take, and importing a split that way would merge it straight
+back together. The result is instead filed next to the take as **one GLB whose
+nodes are the parts**. The Stages tab shows where the file is, and
+[Part Pivots](/docs/automation-forge/meshforge/part-pivots), the step that
+turns those parts into usable meshes, reads it from there.
+
+It runs on its own, or with
+[Part Pivots](/docs/automation-forge/meshforge/part-pivots) right after it. No
+other step may share the chain.
+
+<Callout type="info">
+  **It needs MeshForge 0.3.5 or later with MeshForgeCloud 0.6.0 or later**, and
+  a Meshy, Tripo or Lux3D key on the
+  [Keys page](/docs/automation-forge/keys). Update the two plugins together.
+</Callout>
+
+## Who does the cutting is a setting, not a step
+
+There is one step. The vendor that cuts is its **Provider**:
+
+| Provider | Takes | Uploads your mesh | Costs about |
+|---|---|---|---|
+| **Meshy** Auto Split | Only an original take that Meshy still holds, made with Meshy 6, 6-lite, 7, 7.1 or the `latest` model, up to 8 million faces. Never Smart Topology, never an uploaded or changed mesh | Never. Meshy is pointed at its own task | 10 Meshy credits |
+| **Tripo** Mesh Segmentation | Any mesh up to 150 MB | Only when Tripo does not already hold the take, which is checked first with a free task read | 70 Tripo credits: 40 for the cut and 30 for Quick cap, which is on by default. 40 with completion off, 90 with AI completion |
+| **Lux3D** part-split | Any GLB | Always, to Aholo's store | 30 Lux3D credits |
+
+The splitters come from MeshForgeCloud. MeshForge itself knows no vendor by
+name. With none installed, or none with a key on the Keys page, the step is
+not offered in **Add a step…**, and an existing one refuses to run with
+*"No part splitter is available: install MeshForgeCloud and add a Meshy, Tripo
+or Lux3D key on the Keys page."*
+
+- **Automatic** (Provider left empty) sends a Meshy 6 or 7 take that Meshy can
+  split to Meshy, which keeps the texture. Every other mesh, a Lux3D take
+  included, goes to Tripo, or to Lux3D when there is no Tripo key. Automatic
+  uses that provider's default settings; choose the provider by name to change
+  them.
+- **Automatic never moves on to a vendor the step did not show.** A mesh over
+  Tripo's 150 MB is not passed on to Lux3D: the step stops and nothing is sent.
+  Choose Lux3D as the provider if you want the mesh to go there.
+- **A splitter that cannot run stays in the list, greyed, with the reason:** no
+  key, or that it splits only its own takes when the input is a saved asset. It
+  is never swapped for another behind your back.
+- **A line under the list says what the step will do** with this input: which
+  splitter, what it costs, and whether the mesh leaves your machine.
+
+<Callout type="warn">
+  Lux3D always uploads, and Aholo's terms let it train on what you send. Read
+  [what Aholo's terms mean for your files](/docs/automation-forge/meshforge/providers#what-aholos-terms-mean-for-your-files)
+  before choosing it for anything you would not publish.
+</Callout>
+
+## Nothing is spent or sent until you tick it
+
+Two approvals, independent of each other:
+
+- ***Approve the credit spend per run.*** Without it, no vendor is called.
+- ***Allow uploading the mesh.*** Without it, no mesh leaves the machine, even
+  when the credit spend is approved.
+
+**Both are cleared when the step is saved into a workflow**, so an approval
+given for one definition never travels with the workflow to the next.
+
+## Each vendor's own settings, under its own names
+
+Once a provider is chosen, its settings appear under it:
+
+- **Meshy:** mode (`auto` by default, `by_parts`, `by_color`), the part names
+  the last two need, and keep texture, on by default. `by_color` works only on a
+  take made from a picture. The layout is always *assembled*, so every part
+  keeps its place on the whole object.
+- **Tripo:** granularity (`simple`, `balanced` by default, `detailed`), split by
+  connectivity, on by default, and **completion**, Quick cap by default.
+- **Lux3D:** none.
+
+### Tripo completion
+
+A cut part is open where it met its neighbour: lift the lid and you see a
+hollow. Tripo's completion closes those openings. It is a second paid task on
+Tripo's own copy of the segmentation, so nothing is uploaded again, and it is
+charged once per run rather than per part.
+
+| Completion | What it does | The whole split costs about |
+|---|---|---|
+| **Quick cap**, the default | Seals the openings flat | 70 Tripo credits: 40 for the cut, 30 for the cap |
+| **Off** | Leaves the openings | 40 Tripo credits |
+| **AI completion** | Rebuilds the hidden surfaces | 90 Tripo credits: 40 for the cut, 50 for the rebuild |
+
+The cost line shows the total before you approve it.
+
+<Callout type="warn">
+  **AI completion can invent geometry.** In testing it replaced two paper-thin
+  panels with large untextured placeholder spheres. Every completed result is
+  compared with the cut it came from. A part that grew by more than half its
+  longest side is named in the log and in the take's summary, but it is kept.
+  The console command `MeshForge.Tripo.SavePartMesh <segmentation id>` saves the
+  uncompleted cut to `Saved/MeshForge/TripoParts` while Tripo still holds it.
+</Callout>
+
+Tripo also re-bakes the texture when it splits, so a part can look blurrier than
+the take it came from.
+
+## A one-part result is not a result
+
+A vendor can return a single piece. The run then stops with
+*"Nothing to split"*, files nothing, and names the vendor's task. **That task
+may still have been charged**, so the task id is there to take up with the
+vendor.
+
+Whatever shape a vendor returns, the filed GLB has **two or more mesh nodes
+with unique names**. When the file has a single mesh node holding several
+primitives, each primitive becomes a child node of its own. Unnamed or repeated
+names are made unique in every file. Only the file's JSON is rewritten, and only
+when needed; the geometry is the vendor's, byte for byte.
+
+## What may share the chain
+
+In a chain, Split into Parts may be followed **only by
+[Part Pivots](/docs/automation-forge/meshforge/part-pivots)**, and nothing may
+come before it. The chain refuses any other order with the reason. Steps that are
+switched off do not count.
+
+To split a mesh an earlier step made, choose that step's output under
+**Input Source** and use *Run this step*.
+
+MeshForgeCloud's **Textured Interactive Prop** workflow sets the pair up after a
+Meshy Standard mesh: Meshy splits it into the parts you name, *case body and lid*
+to start with, then Part Pivots runs in Auto. The Post stage starts switched off,
+so the split spends nothing until you turn it on and approve it.
+
+The console command `MeshForge.Cloud.CreateWorkflowTemplates` writes this
+workflow and MeshForgeCloud's others to `/Game/MeshForge/WorkflowTemplates`. A
+copy already in your project is left as it is; delete it and run the command
+again to get this chain.
+
+## The older Meshy Auto Split step
+
+Definitions made before this step may carry **Meshy - Auto Split**. It still
+loads and runs, but it is no longer offered in the picker. Use Split into Parts
+with the Meshy provider instead: choose `by_parts` and name the parts to send
+the same request.
+
+The Tripo part console commands (`MeshForge.Tripo.SegmentParts`, `ListParts`,
+`CompleteParts`, `RepaintParts`, `SavePartMesh`) are unchanged. Completing or
+repainting chosen parts starts from a segmentation task id, which the take's
+summary names. With completion on, the take's own task id is the completion's,
+and those commands refuse it.
+
+## For agents
+
+**List Part Splitters** in MeshForge Toolset returns every splitter the step
+can use: its id, whether it is available and why not, what it accepts, what it
+costs, and its settings class. Set the step's `Provider` to one of the ids.
+See [the toolset](/docs/automation-forge/meshforge/toolset).
+
+## For plugin authors
+
+Another plugin can offer its own splitter by implementing `IMeshPartSplitter`
+(`MeshPartSplitter.h`) and registering it with `FMeshPartSplitters::Register`.
+It is listed beside the others, greyed with its own reason when it cannot run.
+
+## What it deliberately does not do
+
+- It does not import the parts. That is [Part Pivots](/docs/automation-forge/meshforge/part-pivots).
+- It does not split a mesh made of several static meshes; the input is one
+  mesh.
+- It does not send your mesh to another vendor than the one you chose or the
+  step showed, not even a cheaper one.

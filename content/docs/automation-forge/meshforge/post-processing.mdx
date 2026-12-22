@@ -45,6 +45,11 @@ The ordering rule: steps that make *assets* rather than geometry may follow
 one another, but **nothing that works on geometry may follow them.** A step's
 input may be a skeletal mesh where the step takes one.
 
+A step that saves a scene with several parts beside the take, such as
+[Split into Parts](/docs/automation-forge/meshforge/split-into-parts), runs on
+its own or with [Part Pivots](/docs/automation-forge/meshforge/part-pivots)
+right after it. No other step may share its chain.
+
 ## A retexture only points at a vendor's copy while that copy is still ours
 
 A step that moves vertices declares that it changes geometry. The chain
@@ -146,13 +151,21 @@ dropping it silently.
 | Step | From |
 |---|---|
 | Edit in Blender | MeshForge |
+| [Split into Parts](/docs/automation-forge/meshforge/split-into-parts) | MeshForge, with MeshForgeCloud for the cutting |
+| [Part Pivots](/docs/automation-forge/meshforge/part-pivots) | MeshForge |
 | Meshy retexture | MeshForgeCloud |
+| Meshy UV Unwrap | MeshForgeCloud |
 | Tripo retexture | MeshForgeCloud |
+| Tripo Retopology | MeshForgeCloud |
+| Tripo Smart UV | MeshForgeCloud |
 | Lux3D mesh-retopology | MeshForgeCloud |
 | Lux3D material-transfer | MeshForgeCloud |
 | Garment fit | MeshForgeGarment (paid) |
 | Wardrobe skinning | MeshForgeGarment (paid) |
 | Sculpt mesh | MeshForgeGarment (paid) |
+
+Split into Parts and Part Pivots need MeshForge 0.3.5 or later, and the cutting
+needs MeshForgeCloud 0.6.0 or later.
 
 ## Free re-finishing
 
