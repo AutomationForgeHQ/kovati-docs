@@ -44,11 +44,12 @@ not offered in **Add a step…**, and an existing one refuses to run with
 *"No part splitter is available: install MeshForgeCloud and add a Meshy, Tripo
 or Lux3D key on the Keys page."*
 
-- **Automatic** (Provider left empty) sends a Meshy 6 or 7 take that Meshy can
-  split to Meshy, which keeps the texture. Every other mesh, a Lux3D take
-  included, goes to Tripo, or to Lux3D when there is no Tripo key. Automatic
-  uses that provider's default settings; choose the provider by name to change
-  them.
+- **Automatic** (Provider left empty) uses only providers you have a key for. It
+  sends a Meshy 6 or 7 take that Meshy can split to Meshy, which keeps the
+  texture. Every other mesh, a Lux3D take included, goes to Tripo, or to Lux3D
+  when there is no Tripo key. With only a Meshy key, any other mesh is refused
+  with the reason. Automatic uses that provider's default settings; choose the
+  provider by name to change them.
 - **Automatic never moves on to a vendor the step did not show.** A mesh over
   Tripo's 150 MB is not passed on to Lux3D: the step stops and nothing is sent.
   Choose Lux3D as the provider if you want the mesh to go there.

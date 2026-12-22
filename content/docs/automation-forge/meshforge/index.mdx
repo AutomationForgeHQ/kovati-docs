@@ -64,9 +64,11 @@ get the reference right and the mesh follows it.
 Choose which pictures the generator sees — a main image plus up to three extra
 views.
 
-<Callout type="warn">
-  **Half built.** Choosing pictures works. *Making* more pictures — a Refine
-  pipeline for background removal or extra angles — does not exist.
+<Callout type="info">
+  **This stage chooses pictures; it does not make them.** It has no pipeline of
+  its own for that. To edit the chosen picture or draw extra angles, use the
+  Concept image stage: with MeshForgeCloud it can refine a picture with Meshy,
+  draw four views with Tripo or Lux3D, and edit single Tripo views.
 </Callout>
 </Step>
 
@@ -166,6 +168,12 @@ arrives with [MeshForgeGarment](/docs/automation-forge/meshforge/garment);
 *Narrative clothing item* comes from a plugin in the project that is not part
 of Automation Forge at all; `WF_Test_Clothing` is an asset somebody in the
 project made and never gave a display name.
+
+MeshForgeCloud adds nine more on request, such as *Tripo Four-View Prop*, *Fresh
+UVs, Then Repaint* and *Textured Interactive Prop*. Run the console command
+`MeshForge.Cloud.CreateWorkflowTemplates` and they are written to
+`/Game/MeshForge/WorkflowTemplates`. Applying one never generates or uploads
+anything by itself.
 
 <Callout type="info">
   Workflows are extensible the same way

@@ -111,19 +111,30 @@ Set `MESHFORGE_ATTENTION_KERNEL=off` to restore default dispatch.
 
 ## Meshy — hosted
 
-Four pipelines:
+Six pipelines:
 
-- **Standard (high quality)** — `meshy-7.1` by default, with `meshy-7` marked
-  superseded, plus older models. **`geometry_resolution`** (standard / 2k /
+- **Standard (high quality)** — `meshy-7.1` by default, plus `meshy-7`,
+  `meshy-6`, `meshy-6-lite` and `latest`. **`geometry_resolution`** (standard / 2k /
   4k) replaces the deprecated `ultra_mode`; a saved definition carrying
   `ultra_mode` is carried to 2k on load, and 4k is refused unless the model
   supports it with a single picture. Also image enhancement, auto-size, and a
   multi-image switch (main picture plus up to three views).
-- **Smart lowpoly (T2)** — target polycount 100–15,000.
-- **Image (nano-banana, GPT Image)** — four models at 3 to 9 credits, with
-  pose and aspect ratio.
+- **Smart lowpoly (T2 / T2.5)** — target polycount 100–15,000 on T2, up to
+  30,000 on T2.5. It takes text or one picture, not several.
+- **Image (nano-banana, GPT Image)** — Nano Banana and GPT Image models at 3 to 9
+  credits, with pose and aspect ratio.
+- **Image (refine selected reference)** — edits the chosen picture, together with
+  its extra views, from a prompt; 3 to 12 credits.
 - **Retexture** (a post step) — style from a description, one picture or
   several; 2K / 4K / 8K.
+- **UV Unwrap** (a post step) — new UVs for a mesh of up to 40,000 faces, about 5
+  credits. It uploads the mesh and returns a copy without its textures.
+
+<Callout type="warn">
+  **Meshy 7 geometry retires on 31 December 2026.** From that day a definition
+  that still names `meshy-7` stops with a message before anything is sent. Change
+  its model to `meshy-7.1`. Meshy 7 textures are not affected.
+</Callout>
 
 <Shot
   src="/shots/meshforge/meshy-standard.png"
@@ -155,7 +166,7 @@ the standard model.
 
 ## Tripo — hosted
 
-Five pipelines, on API v3:
+Eight pipelines, on API v3:
 
 <Shot
   src="/shots/meshforge/pistol-mesh-tab.png"
@@ -175,8 +186,12 @@ Five pipelines, on API v3:
 
 - **Photoreal (H3)** — geometry quality, smart low poly, face limit, quad
   (returns FBX), generate parts.
-- **Game ready (P2/P1)** — face limit up to 50,000, quad.
-- **Image**, **multi-view (4 angles)**, and **Retexture**.
+- **Game ready (P2/P1)** — face limit up to 50,000 on P2 (25,000 with quads) and
+  20,000 on P1; quad on P2 only.
+- **Image**, **multi-view (4 angles)**, and **edit multi-view**, which redraws the
+  views you choose.
+- **Retexture**, **Retopology** and **Smart UV**, all post steps. Retopology costs
+  35 credits and Smart UV 20. Both always upload the current mesh.
 
 Both generators carry a **`type`** at the top of their settings:
 

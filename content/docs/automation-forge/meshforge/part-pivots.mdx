@@ -124,6 +124,12 @@ Part Pivots is the only step that may follow
 older Meshy Auto Split, in the same chain. Any other step after a split is
 refused with the reason.
 
+Do not put it straight after a step that makes a single mesh, such as a
+retexture, and run the two as a chain. On *Step above* it then
+looks for a scene from that step, finds none and stops, and the step before it
+has already run and may have been charged. Name a **Scene File**, choose the
+split under **Input Source**, or use *Run this step*.
+
 ## For agents
 
 **List Part Pivots** reads a definition's rows: each part's preset, offset,
