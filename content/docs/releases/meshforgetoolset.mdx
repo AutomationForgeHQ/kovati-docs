@@ -1,6 +1,6 @@
 ---
 title: MeshForgeToolset
-description: Every released version of MeshForgeToolset, newest first. Latest 0.3.2.
+description: Every released version of MeshForgeToolset, newest first. Latest 0.3.3.
 plugins: [MeshForgeToolset]
 icon: ScrollText
 ---
@@ -11,12 +11,30 @@ icon: ScrollText
 |---|---|
 | **Set** | MeshForge |
 | **Role** | toolset |
-| **Latest** | `0.3.2` — 1 December 2026 |
-| **Versions here** | 7 |
+| **Latest** | `0.3.3` — 22 December 2026 |
+| **Versions here** | 8 |
 | **Depends on** | `MeshForge` |
 | **Source** | [github.com/AutomationForgeHQ/MeshForgeToolset](https://github.com/AutomationForgeHQ/MeshForgeToolset) |
 
 ## 0.3.x
+
+### 0.3.3
+
+*22 December 2026* · [Download (201 KB)](https://github.com/AutomationForgeHQ/releases/releases/download/meshforgetoolset-v0.3.3/MeshForgeToolset-0.3.3-UE5.8-Win64.zip) · [Release on GitHub](https://github.com/AutomationForgeHQ/releases/releases/tag/meshforgetoolset-v0.3.3)
+
+#### Added
+- **List Part Pivots** and **Set Part Pivot.** Read a definition's Part Pivots rows - each part's preset,
+  offset, mesh and assembled location - and set one part's pivot by name, which switches the step to Per
+  part so the next run uses it. Lid hinges use the bottom-edge presets (`BackEdgeBottom` and the like).
+- **List Part Splitters.** Tells an agent which providers MeshForge's Split into Parts step can use
+  right now, what each accepts and costs, and why one is unavailable.
+
+#### Fixed
+- A packaged game from a Blueprint-only project with this plugin enabled no longer stops at start with
+  "The missing dependency is ToolsetRegistry": the agent-tools dependency is now limited to the editor.
+
+#### Compatibility
+- Needs MeshForge 0.3.5 or newer. Update both together.
 
 ### 0.3.2
 

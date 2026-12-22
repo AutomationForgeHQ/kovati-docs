@@ -1,6 +1,6 @@
 ---
 title: MeshForgeCloud
-description: Every released version of MeshForgeCloud, newest first. Latest 0.5.0.
+description: Every released version of MeshForgeCloud, newest first. Latest 0.6.0.
 plugins: [MeshForgeCloud]
 icon: ScrollText
 ---
@@ -11,9 +11,58 @@ icon: ScrollText
 |---|---|
 | **Set** | MeshForge |
 | **Role** | provider |
-| **Latest** | `0.5.0` — 1 December 2026 |
-| **Versions here** | 6 |
+| **Latest** | `0.6.0` — 22 December 2026 |
+| **Versions here** | 7 |
 | **Depends on** | `MeshForge` |
+
+## 0.6.x
+
+### 0.6.0
+
+*22 December 2026* · [Download (735 KB)](https://github.com/AutomationForgeHQ/releases/releases/download/meshforgecloud-v0.6.0/MeshForgeCloud-0.6.0-UE5.8-Win64.zip) · [Release on GitHub](https://github.com/AutomationForgeHQ/releases/releases/tag/meshforgecloud-v0.6.0)
+
+#### Added
+- **Meshy, Tripo and Lux3D as providers for MeshForge's Split into Parts step.** Pick one, or leave the
+  step on Automatic: a Meshy 6/7 take goes to Meshy (10 credits, keeps the texture, nothing uploaded);
+  any other mesh goes to Tripo Mesh Segmentation (70 credits, Quick cap included), or to Lux3D
+  part-split (30 credits) when there is no Tripo key. A mesh over Tripo's 150 MB is not passed on to
+  Lux3D by itself: choose Lux3D to send it there. Each says why it cannot run - no key, or a mesh it does not accept - before anything is sent, and the result is saved
+  as one GLB with one node per part. Automatic uses each provider's default settings; pick the provider
+  by name to change them. Meshy's settings include `auto` and `by_color` modes besides named parts;
+  Tripo's include granularity, the connectivity split and part completion.
+- **Tripo part completion.** Tripo's split settings can close what each part was missing where it met
+  its neighbours, so a lid opens without showing a hollow. **Quick cap**, the default, seals the
+  openings flat for about 30 credits more. **AI completion** rebuilds the hidden surfaces for about 50
+  more. Choose **Off** to pay for the cut only. Nothing more is uploaded, and the cost line shows the
+  total before you approve.
+
+#### Changed
+- **Textured Interactive Prop now ends with Split into Parts and Part Pivots.** New copies of the
+  template split the case with Meshy (body and lid) and then run MeshForge's Part Pivots in Auto, so the
+  body and lid arrive as separate meshes with the lid hinged on its back edge. Templates already in your
+  project are left as they are; delete one and run `MeshForge.Cloud.CreateWorkflowTemplates` to get the
+  new chain.
+- **Meshy - Auto Split** is no longer offered when adding a step, and agents can no longer add it by
+  name. Definitions that already have it keep it and it still runs. For new ones use Split into Parts
+  with the Meshy provider; choose its `by_parts` mode and name the parts to send the same request.
+
+#### Fixed
+- **Tripo uploads up to 150 MB.** Retexturing a local mesh, Retopology and Smart UV used to refuse any
+  GLB over 20 MiB, which turned away most takes with 4K textures. Larger meshes now go through Tripo's
+  presigned storage upload, up to Tripo's 150 MB limit for models. Split into Parts uploads to Tripo
+  the same way.
+
+#### Compatibility
+- Needs MeshForge 0.3.5 or newer. Update both together.
+
+#### Known issues
+- Tripo's **AI completion** can invent geometry: a thin panel may come back as a solid blob. The step
+  warns in the log and in its summary when a part grows by more than half its longest side, but it
+  keeps the part. **Quick cap**, the default, did not do this in our test.
+- Tripo re-bakes the texture when it splits, so a split part can look blurrier than the original take.
+- Meshy retires Meshy 7 geometry on 31 December 2026. From that day a saved recipe pinned to meshy-7
+  stops with a message instead of sending a job. Change its geometry model to 7.1; Meshy 7 textures
+  are not affected.
 
 ## 0.5.x
 

@@ -1,6 +1,6 @@
 ---
 title: MeshForge
-description: Every released version of MeshForge, newest first. Latest 0.3.4.
+description: Every released version of MeshForge, newest first. Latest 0.3.5.
 plugins: [MeshForge]
 icon: ScrollText
 ---
@@ -11,11 +11,47 @@ icon: ScrollText
 |---|---|
 | **Set** | MeshForge |
 | **Role** | core |
-| **Latest** | `0.3.4` — 1 December 2026 |
-| **Versions here** | 8 |
+| **Latest** | `0.3.5` — 22 December 2026 |
+| **Versions here** | 9 |
 | **Source** | [github.com/AutomationForgeHQ/MeshForge](https://github.com/AutomationForgeHQ/MeshForge) |
 
 ## 0.3.x
+
+### 0.3.5
+
+*22 December 2026* · [Download (1.7 MB)](https://github.com/AutomationForgeHQ/releases/releases/download/meshforge-v0.3.5/MeshForge-0.3.5-UE5.8-Win64.zip) · [Release on GitHub](https://github.com/AutomationForgeHQ/releases/releases/tag/meshforge-v0.3.5)
+
+#### Added
+- **Split into Parts.** One post step that cuts a mesh into its parts and saves them as one GLB next to
+  the take, without replacing the imported mesh. It needs MeshForgeCloud 0.6.0 or newer and a Meshy,
+  Tripo or Lux3D key; without them the step is not offered. Choose who does the cutting, or leave it
+  on Automatic, which sends a Meshy 6 or 7 take to Meshy and any other mesh to Tripo, then Lux3D -
+  whichever has a key. Splitters that cannot run are shown greyed with the reason, the cost is shown
+  before you approve it, and nothing is uploaded or spent until you tick the approval boxes. A result
+  with only one part is reported as "Nothing to split" and not saved, and the vendor may still charge.
+- **Part Pivots, a post step for split meshes.** It reads an assembled multi-part scene - Split into
+  Parts' GLB, or any multi-part .glb/.gltf you name - and imports each part as its own static mesh with
+  its pivot baked in. In **Auto** the main part, the largest one, stands on its base centre and a lid
+  resting on it hinges on its bottom back edge, where it meets the body; **Auto Hinge Side** picks
+  another side. Every other part, a door for example, pivots at its centre. **Per part** lets you
+  choose each part's pivot (centre, base, the top or bottom edge of a side, a corner, the file's
+  origin) plus an offset; the Parts list is refilled after every run with what was used, so you change
+  only the wrong row. **Same as main part** gives every part the main part's pivot, so in a
+  configurator a swapped-in part placed
+  at the same transform lands in the right place. The definition's finish scales the whole assembly at
+  once, each part's assembled location is recorded, and the definition's own mesh is never replaced.
+  Optional: place the assembled parts in the level. Free and local.
+- **Part splitters for add-ons.** `MeshPartSplitter.h` lets a provider plugin offer its own way of
+  splitting a mesh; the step lists it beside the others.
+
+#### Changed
+- A step that files an assembled scene (Split into Parts, Meshy Auto Split) may now be followed in a
+  chain by Part Pivots. Any other step after it is still refused.
+
+#### Compatibility
+- Only new headers were added (`MeshPartSplitter.h`, `MeshSplitPartsPipeline.h`,
+  `MeshPartPivotsPipeline.h`); no existing public type changed. Add-ons built against 0.3.4 keep
+  working without a rebuild.
 
 ### 0.3.4
 
