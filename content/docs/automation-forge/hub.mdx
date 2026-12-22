@@ -33,9 +33,17 @@ once rather than per plugin.
   caption="One row per plugin, and the row states what it is before it offers an action. The paid core offers Buy; its open-source toolset offers Add & install — which is why 'Install set' can tell you exactly which member it left out."
 />
 
-The engine picker at the top is what an install targets. `Refresh`, `Keys` and
-`Settings` sit beside it, and the footer reports what the hub last checked
-against the releases repository.
+The engine picker at the top is what an install targets. The hub opens on the
+newest Unreal Engine that has plugin builds. If you pick another one, a plugin
+without a build for it says which engine it is available for. `Refresh`, `Keys`
+and `Settings` sit beside the picker, and the footer reports what the hub last
+checked against the releases repository.
+
+Two paid plugins, TerrainForge and SkinForge, have a free tier. Their rows offer
+**Install Lite**, with **Buy Full** beside it, and a line under the status says
+where the licence stands. `Refresh` also fetches the licence, so press it after
+buying. See [the licence on this
+computer](/docs/automation-forge/accounts#the-licence-on-this-computer).
 
 **What's new**, beside a plugin's Update button, lists **every release since
 the version you have** — skipped ones included, with each one's notes, paid
@@ -145,7 +153,10 @@ performs the operations itself, against the same vault entry.
 
 Three roots:
 
-1. **Every engine's** `Plugins/AutomationForge`.
+1. **Every engine's** `Engine/Plugins/Marketplace/AutomationForge`, and the
+   older `Engine/Plugins/AutomationForge` until its plugins are moved.
+   Installing, updating or removing a plugin moves them, and so does
+   `forge migrate`.
 2. **Everywhere the hub has installed** — from its own receipts, which covers
    project installs.
 3. **One folder named in Settings** — for whoever is writing a plugin, whose
@@ -175,12 +186,11 @@ forge channel nightly
 
 ## Release notes
 
-<ReleaseNotes plugin="AutomationForgeHub" />
+The hub's own notes are on
+[its GitHub releases](https://github.com/AutomationForgeHQ/automation-forge/releases),
+one page per version. The `forge` command line is released with it.
 
-[Every version of AutomationForgeHub](/docs/releases/automationforgehub).
+*What's new* inside the hub is about the plugins, not the hub itself.
 
-<Callout type="info">
-  **The hub shows its own *What's new* on update**, built from the same
-  `CHANGELOG.md` these pages are generated from. One history, three places it
-  can be read: in the hub, here, and on the GitHub release.
-</Callout>
+The Automation Forge menu inside Unreal Editor is a separate plugin with
+[its own changelog](/docs/releases/automationforgehub).

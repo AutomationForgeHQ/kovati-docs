@@ -16,10 +16,10 @@ account; this page starts after that.
 
 ### Install through the hub
 
-In the hub's **Plugins** tab, pick **TerrainForge** and press **Add &
-install**. The open toolset installs in the same click. TerrainForge itself is
-a paid plugin and is named until it is on your account; while it is in
-preview, its checkout costs nothing.
+In the hub's **Plugins** tab, pick **TerrainForge** and press **Install set**.
+The open toolset installs in the same click. TerrainForge itself installs as
+**Lite**, which is free. **Buy Full**, on its row, opens the account site; once
+you have bought it, the copy you have becomes Full with nothing to reinstall.
 
 ```powershell
 forge install terrainforge
@@ -47,9 +47,11 @@ Definition (from preset)**.
 />
 
 The picker lists every preset with a small hillshade of its output, drawn by
-the native engine in the background and cached. Choose **Alpine valleys
-(eroded)** for a 4 km eroded mountain range, or any of the classic ones, and
-press **Create**. The asset opens in the TerrainForge editor.
+the native engine in the background and cached. With Full, choose **Alpine
+valleys (eroded)** for a 4 km eroded mountain range. In Lite that preset is
+locked and marked *Full only*: choose any of the classic ones, which open as the
+same terrain in a 2 km world. Press **Create**. The asset opens in the
+TerrainForge editor.
 
 <Shot
   src="/shots/terrainforge/preset-picker.png"
@@ -118,8 +120,9 @@ before you start.
 />
 
 Press **Build terrain**. The resolution beside it is **World settings**,
-**Native 2K · 2017²** or **Native 4K · 4033²**. Start at 2017; 4033 is several
-minutes on the CPU.
+**Native 2K · 2017²** or **Native 4K · 4033²**. With Full, start at 2017; 4033
+is several minutes on the CPU. In Lite the two native sizes are locked: leave it
+on **World settings**, which builds up to 1009 × 1009 samples over 2 km.
 
 <Shot
   src="/shots/terrainforge/build-monitor.png"

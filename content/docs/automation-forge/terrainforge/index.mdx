@@ -34,14 +34,35 @@ tool or licence is needed.
 
 | Plugin | Licence | What it is |
 |---|---|---|
-| **TerrainForge** | Paid. Free while it is in preview. | The whole product: the node engine, the definition editor, GPU kernels, the map, real-world data and the landscape importer. |
+| **TerrainForge** | Lite is free; Full is paid. See [Lite and Full](#lite-and-full). | The whole product: the node engine, the definition editor, GPU kernels, the map, real-world data and the landscape importer. |
 | **TerrainForgeToolset** | Open source, Apache-2.0 | The same operations as typed MCP tools, plus agent skills. It adds no capability of its own. See [agents](/docs/automation-forge/terrainforge/agents). |
 
 What TerrainForge produces for you (heightmaps, masks, landscapes, levels) is
-yours to use and ship. The free preview licence lasts while TerrainForge is
-free. When the preview ends, using it needs a bought licence. Everything you
-made while it was free stays yours to use; work made after that without a
-licence is not licensed.
+yours to use and ship.
+
+## Lite and Full
+
+TerrainForge is one plugin with two tiers in the same download. Nothing is
+reinstalled to change tier.
+
+| | Lite (free) | Full (paid) |
+|---|---|---|
+| Output | Builds, landscape imports and asset exports of at most 1009 x 1009 samples over at most 2 km x 2 km. Previews above 1009 are computed at 1009. | No limit. |
+| Compute | Every node, erosion included, runs on the CPU. | GPU erosion and the other GPU kernels. |
+| Everything else | Not limited and not watermarked. | Same. |
+
+- A recipe over the Lite limits is refused with one sentence that says why. It
+  is never scaled down behind your back.
+- The classic presets open in Lite as the same terrain at the Lite size. The
+  larger presets are marked Full.
+- The tier comes from the licence the hub keeps on the computer. Signed in with
+  a licence that includes TerrainForge, it runs as Full. Signed out, or with a
+  licence that does not include it, it runs as Lite, and the **World & biomes**
+  panel says which tier is running and why.
+- A copy taken free during the preview runs as Lite from the version that
+  introduced the tiers. What you made while it was free stays yours to use.
+- To try Lite on a licensed copy, set the console variable
+  `TerrainForge.Tier.ForceLite 1`.
 
 A toolset stays open even when the plugin it drives is paid. The
 [distribution page](/docs/automation-forge/distribution#a-toolset-beside-a-paid-plugin-is-still-open)
