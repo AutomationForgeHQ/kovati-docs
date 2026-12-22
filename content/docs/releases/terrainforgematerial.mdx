@@ -1,6 +1,6 @@
 ---
 title: TerrainForgeMaterial
-description: Every released version of TerrainForgeMaterial, newest first. Latest 0.0.1.
+description: Every released version of TerrainForgeMaterial, newest first. Latest 0.1.0.
 plugins: [TerrainForgeMaterial]
 icon: ScrollText
 ---
@@ -11,8 +11,112 @@ icon: ScrollText
 |---|---|
 | **Set** | TerrainForge |
 | **Role** | addon |
-| **Latest** | `0.0.1` — 1 December 2026 |
-| **Versions here** | 1 |
+| **Latest** | `0.1.0` — 22 December 2026 |
+| **Versions here** | 2 |
+
+## 0.1.x
+
+### 0.1.0
+
+*22 December 2026* · [Download (1.0 MB)](https://github.com/AutomationForgeHQ/releases/releases/download/terrainforgematerial-v0.1.0/TerrainForgeMaterial-0.1.0-UE5.8-Win64.zip) · [Release on GitHub](https://github.com/AutomationForgeHQ/releases/releases/tag/terrainforgematerial-v0.1.0)
+
+**A redesigned window, wind drifts for snow, and material presets.** All layers are in one table with pictures of
+their surfaces, the Nanite checks sit beside them with the button that fixes each one, and the bar at the bottom says
+whether the landscape already has what you see. TerrainForge Material stays free, works on any landscape and needs no
+other plugin. Setups made with 0.0.1 open as they are.
+
+#### Added
+- **Nanite displacement panel in the wizard.** The project renderer (as configured on disk and as the running editor
+  uses it), a pending editor restart, the landscape's Nanite state and the setup's displacement switch with the slots
+  that have or lack a height map are shown separately, with the reason nothing displaces yet. The same status is one
+  shared query (`GetNaniteStatus`) that validation, the wizard and the agent tools all read. On Windows it checks
+  DirectX 12 and Shader Model 6 in the D3D12 targeted shader formats, the setting behind Unreal's "Missing Project
+  Settings!" message.
+- **Configure...** in the Nanite displacement group shows the exact lines it would write to the project's
+  `Config/DefaultEngine.ini` (DirectX 12, `+D3D12TargetedShaderFormats=PCD3D_SM6`, Nanite, `r.Nanite.Tessellation`)
+  before writing only those; every other line, including other targeted shader formats, is kept. It says that an
+  editor restart and a shader compile follow. Turning tessellation off keeps DirectX 12 and SM6. Writing an already
+  configured project changes nothing.
+- **Nanite on this landscape.** **Enable Nanite** turns it on for the selected landscape only, and **Change > Turn
+  Nanite off on this landscape...** turns it off. Unloaded World Partition proxies are loaded, changed, built when
+  Nanite is turned on, saved and unloaded one at a time, outside the undo. **Rebuild** rebuilds the Nanite meshes of
+  the loaded proxies only.
+- **Progress panel for Apply, Revert and the landscape Nanite action.** It opens on the click, before any work, with
+  two bars (the whole run, and the named current step), counts where they are known (landscape proxies updated of the
+  total), and a named wait with a moving bar for Unreal's own work without a total (static mesh and Nanite builds,
+  shader compiles). It stays responsive between batches, can cancel a step or stop waiting, and ends with the result
+  or the specific error.
+- **Wind drifts for snow (and sand).** A layer can carry drifts and small wind ridges made from world-space noise, its
+  paint weight and the slope, so snow has relief at any distance and on the skyline, where a texture's few centimetres
+  are smaller than a pixel. **Drift height** with the layer's values sets them (0 = none), **Drift spacing** is below
+  it and the wind direction is in **Material options**. They shade the surface on any landscape and move geometry with
+  displacement on. New snow layers start at 40 cm; every other layer, and every setup saved earlier, starts without.
+- **Material presets.** *Presets > Save preset* keeps a landscape's surfaces, every per-layer value and the material
+  options as an asset. Loading one onto another landscape (a new import of the same terrain, for example) matches the
+  layers by name and first shows what would change, layer by layer. Layers the preset does not have are listed on top:
+  leave them, or choose one of the preset's other layers. One undo step.
+- **Restart now / Later** after **Configure...** wrote settings the running editor does not use yet, with the editor's
+  own question about unsaved work. Put off, the pending restart stays visible in the window; it ends with the restart.
+- **River paint.** A new **River paint** button in the wizard moves paint weight on a landscape to follow a changed
+  river: paste the path of the previous take folder (leave it empty for a first paint) and of the new one. Each needs
+  `manifest.json`, `graph_RiverBanks.png` and `graph_RiverChannel.png`, which a TerrainForge graph writes when it has
+  outputs named RiverBanks and RiverChannel, as a Sketch graph does. The landscape must be centred on the world
+  origin. **Preview changes** shows meadow (green), bank (orange), channel (blue) and the paint it keeps because you
+  changed it by hand (pink), and **Apply river paint** writes it. Channel paint is filtered and the gravel shoulder
+  tapers in world space, so the edge of the water has no stair steps. It works on landscapes that already have the
+  weight-blended layers Meadow, RiverBanks and RiverChannel and exactly one edit layer, visible and unlocked, and it
+  never creates, renames or converts a layer. Where it cannot run, the button is greyed out and its tooltip says what
+  is missing and what to use instead (on a TerrainForge Import New Level landscape, whose river is painted into
+  RiverGravel: **Update masks** on the TerrainForge Export tab).
+- **Bridge scans are recognized.** Packed ORDp textures from Bridge, where the final p is displacement, are matched to
+  their base colour and normal maps of the same scan and resolution, also when Bridge removed the word separators from
+  the compact scan name.
+- Every look value of a layer is in the window (tint, roughness, macro variation, height-blend sharpness,
+  displacement, drifts), with a reset arrow. Before, only the tile size was.
+
+#### Changed
+- **The Landscape Material window is redesigned.** The level and landscape are chosen at the top; the layers are one
+  compact table with pictures of their surfaces; the selected layer's surface, type and values, the Nanite checks
+  (each with the button that fixes it) and the material options are beside it, or below it in a narrow window. The bar
+  at the bottom says whether the landscape has what you see (**applied**, **changed**, **not applied**) and names the
+  level Apply goes to. Results, errors and progress no longer push the layers away.
+- **One window.** Opening the tool again brings the open one to the front. It docks like any other panel and follows
+  the level you open. Choosing a level that is not open shows and edits its saved setup without opening it; Apply then
+  waits until you open that level.
+- **Apply and Restore previous now reach the whole landscape.** In 0.0.1 only loaded landscape proxies got the
+  material. In a World Partition level the proxies that are not loaded are now loaded, changed, saved and unloaded one
+  at a time. Those files are written at once and Undo does not bring them back; **Restore previous** does. Check the
+  files out first if you use source control. Loaded proxies are still saved with the level.
+- **Applying again is quick.** Proxies that already have the material are left alone, because a changed value (tiling,
+  tint, sharpness, a texture) reaches them through the material instance. A rebuilt material, another displacement
+  amount, changed landscape settings or a proxy with another material are still updated. The first Apply after this
+  update rebuilds the material of a 0.0.1 setup and visits every proxy once.
+- **Opening the window no longer leaves an unsaved asset** for a landscape without a setup; the first change makes it.
+- A surface without a height map is a fact, not a warning. Errors are named once, and Apply is off until they are
+  fixed.
+- *Revert* is called **Restore previous** and asks first.
+- With displacement on, a project without DirectX 12, Shader Model 6 or Nanite tessellation now gets a warning, and
+  the window says that nothing displaces yet and why. 0.0.1 did not check Shader Model 6. The warning does not stop
+  Apply: the material is applied and the ground stays flat.
+
+#### Fixed
+- **Displacement on landscapes whose X/Y scale is larger than their Z scale** was too strong on slopes and faded out
+  too late: Nanite moves vertices, and measures the fade, in the landscape's scaled space. Centimetres are now
+  centimetres there too. Landscapes with a Z scale as large as X/Y (the default, and TerrainForge imports of
+  mountains) are unchanged.
+- A paint layer that the landscape stops reporting keeps its surface and values in the setup, and gets them back when
+  the layer returns. They were dropped silently.
+- A level made by duplicating another one no longer edits the original's setup. It starts with a copy of it.
+
+#### Compatibility
+- Unreal Engine 5.8, editor only. The plugin is still marked experimental: keep backups.
+- **TerrainForge Material Toolset 0.0.2** pairs with this version. If you use the toolset, update both together:
+  toolset 0.0.1 cannot load beside this version.
+
+#### Known issues
+- While Unreal loads or rebuilds a Nanite landscape, it can show gaps for some seconds. Drifts can add a hairline seam
+  in that time; the higher they are, the more it shows. Both are gone once the landscape has loaded.
+- The known issues of 0.0.1 still apply, except that unloaded landscape proxies now get the material.
 
 ## 0.0.x
 
