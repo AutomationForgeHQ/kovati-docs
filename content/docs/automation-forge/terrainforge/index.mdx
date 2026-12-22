@@ -30,15 +30,28 @@ tool or licence is needed.
   keep backups.
 </Callout>
 
-## Two plugins
+## The plugins
 
 | Plugin | Licence | What it is |
 |---|---|---|
 | **TerrainForge** | Lite is free; Full is paid. See [Lite and Full](#lite-and-full). | The whole product: the node engine, the definition editor, GPU kernels, the map, real-world data and the landscape importer. |
 | **TerrainForgeToolset** | Open source, Apache-2.0 | The same operations as typed MCP tools, plus agent skills. It adds no capability of its own. See [agents](/docs/automation-forge/terrainforge/agents). |
+| **TerrainForgeMaterial** | Free, closed source | A landscape material made from your own surfaces, for any landscape. It needs neither TerrainForge nor a licence. See [TerrainForge Material](/docs/automation-forge/terrainforge/material). |
+| **TerrainForgeMaterialToolset** | Open source, Apache-2.0 | The operations of TerrainForge Material as typed MCP tools. See [agent tools](/docs/automation-forge/terrainforge/material#agent-tools). |
 
 What TerrainForge produces for you (heightmaps, masks, landscapes, levels) is
 yours to use and ship.
+
+TerrainForge itself has six editor modules:
+
+| Module | Does |
+|---|---|
+| `TerrainForgeCore` | The engine: fields, the node library, the scheduler, coarse-to-fine builds. Plain C++. |
+| `TerrainForgeNative` | Runs previews and builds off the game thread. |
+| `TerrainForge` | The Terrain Definition asset, its editor, takes, export and landscape import. |
+| `TerrainForgeShaders` | GPU compute kernels. Without a usable GPU, every kernel runs on the CPU. |
+| `TerrainForgeMap` | The map: place search, relief, source coverage, the square you import. |
+| `TerrainForgeGIS` | Real-world data: discovery, site check, import and level build. |
 
 ## Lite and Full
 
@@ -68,17 +81,6 @@ A toolset stays open even when the plugin it drives is paid. The
 [distribution page](/docs/automation-forge/distribution#a-toolset-beside-a-paid-plugin-is-still-open)
 says why.
 
-TerrainForge is one plugin with six editor modules:
-
-| Module | Does |
-|---|---|
-| `TerrainForgeCore` | The engine: fields, the node library, the scheduler, coarse-to-fine builds. Plain C++. |
-| `TerrainForgeNative` | Runs previews and builds off the game thread. |
-| `TerrainForge` | The Terrain Definition asset, its editor, takes, export and landscape import. |
-| `TerrainForgeShaders` | GPU compute kernels. Without a usable GPU, every kernel runs on the CPU. |
-| `TerrainForgeMap` | The map: place search, relief, source coverage, the square you import. |
-| `TerrainForgeGIS` | Real-world data: discovery, site check, import and level build. |
-
 ## What you get
 
 - **A Terrain Definition asset.** Its graph and world settings are the recipe.
@@ -93,9 +95,17 @@ TerrainForge is one plugin with six editor modules:
 - **Presets.** Sixteen classic graphs (ridges, canyons, islands, dunes, crater
   lakes, branching rivers) and two eroded alpine ones: *Alpine valleys
   (eroded)* at 4 km and 4033 samples, and an 8 km layout at 8129.
+- **A Sketch window.** Draw a ridge and a river on a map, preview the terrain,
+  and get it as ordinary nodes. See
+  [Sketch](/docs/automation-forge/terrainforge/sketch).
 - **Takes.** Every build writes a new folder of files and never overwrites an
   old one.
-- **A landscape importer** that makes a new World Partition map from a take.
+- **A landscape importer** that makes a new World Partition map from a take,
+  with a [water look](/docs/automation-forge/terrainforge/getting-started#choose-or-change-the-water-look)
+  you choose for its lakes and rivers.
+- **Paint mask updates.** Bring the paint layers of a newer take into a level
+  you imported earlier, without importing it again. See
+  [update masks](/docs/automation-forge/terrainforge/getting-started#update-the-paint-masks-of-an-existing-level).
 - **Real-world terrain.** Elevation from national and global services, land
   cover and OpenStreetMap masks, for any square from 500 m to 50 km. See
   [GIS](/docs/automation-forge/terrainforge/gis).
@@ -127,18 +137,24 @@ showcase definitions built from the same nodes.
 
 - **Overwrite a map.** Every landscape import creates a new map at an unused
   path. The importer refuses an existing path, an open map with unsaved
-  changes, and a running Play In Editor session.
+  changes, and a running Play In Editor session. **Update masks** is the one
+  action that writes into the landscape of a level you already have: only the
+  paint layers you tick, as one undo step, and not saved until you save.
+- **Move new ground into an existing level.** A newer take with other heights
+  needs a new import.
 - **Erode real elevation on import.** Imported elevation arrives as a source
   node. Whatever runs after it is up to your graph.
 - **Carve terrain from OpenStreetMap by itself.** OSM features become masks
   and vectors. They shape nothing unless your graph uses them.
 - **Survive the editor closing.** A build runs inside the editor process. If
   the editor closes, the build stops and cannot be reconnected; build again.
-- **Ship in your game.** Both plugins are editor-only. The landscape, the
-  water bodies and the textures they create are ordinary Unreal content.
+- **Ship in your game.** TerrainForge and its toolset are editor-only. The
+  landscape, the water bodies and the textures they create are ordinary Unreal
+  content.
 - **Give you a production material.** The landscape material the importer
-  creates paints each layer a flat colour, for inspection. Water uses the
-  engine's own defaults.
+  creates paints each layer a flat colour, for inspection.
+  [TerrainForge Material](/docs/automation-forge/terrainforge/material) makes
+  one from your own surfaces.
 - **Match another tool's feature list.** TerrainForge is not a clone of a
   standalone terrain application, and does not claim parity with one.
 
@@ -164,6 +180,68 @@ from the world settings. **A build fails rather than clip** a height outside
 that range, so leave room in it.
 
 Waterfalls in `water.json` are candidate locations, not simulated falls.
+
+## Lakes and rivers
+
+**Water** on the **World & biomes** tab says where lakes and rivers come from:
+
+| Water | Lakes and rivers |
+|---|---|
+| **Terrain drainage** | Routed from the shape of the ground. Hollows fill and become lakes. |
+| **River and lake nodes** | Only those you place as nodes, or draw in [Sketch](/docs/automation-forge/terrainforge/sketch). |
+| **No water** | None. |
+
+### Where a river leaves or enters a lake
+
+With **Terrain drainage**, the build shapes the ground and the water together
+at every lake a river touches:
+
+- **An ordinary outlet.** The arm the lake drains through is opened, so no dry
+  strip is left between the lake and the river. The mouth is up to twice as
+  wide as the channel, and the surface falls gradually over 20 to 60 m of
+  river.
+- **A steep outlet becomes a gorge.** Where the river right below the lake is
+  steeper than 1 in 4 on average over 20 m, it cuts down through the rock:
+  falls of different heights, plunge pools under them, steep chutes between,
+  and a low fan of boulders where the slope ends. A coarse grid gets a plain
+  chute. `water.json` lists the falls under the river's `lake_outlet`.
+- **A short river between two lakes**, under 50 m and not steep, falls evenly
+  from one to the other.
+- **A river that enters a lake** always holds water at its mouth.
+
+A reach where the take already marks a waterfall keeps its surface. So do the
+rivers you draw yourself.
+
+### The banks of a river you draw
+
+A drawn river is cut as one continuous profile: a flat bed, a ramp up to the
+water's edge, and a dry bank that blends into the ground over 6 m. It only
+lowers the terrain. Ground beside the river that is already lower stays as it
+is.
+
+[Rivers with reaches and riffles](/docs/automation-forge/terrainforge/sketch#rivers-with-reaches-and-riffles)
+shows how to shape one.
+
+## After an update
+
+An update of TerrainForge changes what the **next** build makes. It never
+changes a take or a level you already have. A take built before the update
+stays valid: you can import it, export it and use it for **Update masks**.
+
+If you use TerrainForgeToolset, update both together. A toolset built for an
+older TerrainForge can crash the editor.
+
+An older take keeps the ground it was built with. To get new ground around its
+lakes and rivers:
+
+1. Open the definition and press **Build terrain**. The first build after an
+   update can take longer, because it may have to compute every pass again.
+2. Look at the lakes and their outlets in the **Terrain viewer**.
+3. On the **Export** tab, import the new take as a new level.
+
+Water looks need no new build. You can
+[change them](/docs/automation-forge/terrainforge/getting-started#choose-or-change-the-water-look)
+in a level you imported earlier.
 
 ## GPU compute
 
@@ -191,7 +269,7 @@ preset took about 79 s with Auto and 233 s with CPU Only. Other cards differ.
 
 ## Requirements
 
-- **Windows, 64-bit, and Unreal Engine 5.8.** Both plugins are editor-only.
+- **Windows, 64-bit, and Unreal Engine 5.8.** All four plugins are editor-only.
 - The engine's **Water** and **Procedural Mesh Component** plugins. TerrainForge
   enables them.
 - **A GPU is optional.** GPU compute uses a DirectX 12 card (Shader Model 5
@@ -200,6 +278,9 @@ preset took about 79 s with Auto and 233 s with CPU Only. Other cards differ.
 - **Memory to match the grid.** The World & biomes tab shows an estimate of a
   build's peak memory before you start it; a 16321 build needs about 16 GB.
   A 4033 GIS import or level build needs about 1.2 GB free.
+- **DirectX 12 with Shader Model 6 for a Nanite landscape.** The importer checks
+  the project setting and offers to turn it on. See
+  [Nanite and Shader Model 6](/docs/automation-forge/terrainforge/getting-started#nanite-needs-shader-model-6).
 - **Internet access only for the map and real-world data.** Nothing else in
   TerrainForge opens a connection. See
   [internet access](/docs/automation-forge/terrainforge/gis#internet-access).
@@ -225,8 +306,7 @@ Under **Editor Preferences → Plugins**, all per user:
     the editor's next edit-layer merge. The engine blends them at runtime.
   - **Water saves are slow**: each water body takes 3 to 70 seconds to save
     during an import.
-  - **The first landscape material is plain**: flat layer colours, and the
-    engine's default water materials.
+  - **The first landscape material is plain**: one flat colour per layer.
   - **Biome edge streaks.** With the default moisture setting, Forest, Meadow
     and Soil can streak on smooth slopes near the map edges. The biome setting
     `moisture_wetness: mfd` removes them; the alpine presets use it.
@@ -242,9 +322,11 @@ Under **Editor Preferences → Plugins**, all per user:
 
 <Cards>
   <Card title="Getting started" href="/docs/automation-forge/terrainforge/getting-started" description="Install, start from a preset, preview, build, import a landscape." />
+  <Card title="Sketch" href="/docs/automation-forge/terrainforge/sketch" description="Draw a ridge and a river, and shape the river's reaches and riffles." />
   <Card title="Node reference" href="/docs/automation-forge/terrainforge/nodes" description="Every node, its ports and every parameter, generated from the source." />
   <Card title="Real-world terrain" href="/docs/automation-forge/terrainforge/gis" description="The map, Discover, elevation sources, land cover, OpenStreetMap and licences." />
   <Card title="Level projects" href="/docs/automation-forge/terrainforge/levels" description="Check a real place against a profile, then build a 1 m level from it." />
+  <Card title="TerrainForge Material" href="/docs/automation-forge/terrainforge/material" description="A separate, free plugin: a landscape material from your own surfaces." />
   <Card title="Agents" href="/docs/automation-forge/terrainforge/agents" description="The MCP tools and skills, with example requests." />
   <Card title="Troubleshooting" href="/docs/automation-forge/terrainforge/troubleshooting" description="The failure messages, quoted, and what each one means." />
 </Cards>

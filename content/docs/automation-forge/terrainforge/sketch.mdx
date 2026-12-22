@@ -1,0 +1,226 @@
+---
+title: Sketch
+description: Draw a ridge and a river on a map, preview the terrain, and apply it to the definition's graph as ordinary nodes.
+status: overview
+plugins: [TerrainForge]
+icon: PenLine
+---
+
+The **Sketch** window turns two lines into terrain: a ridge, and a river that
+runs past it. You draw on a square map 1008 m wide, see the result at
+1009 × 1009 samples, and apply it when you like it. Nothing in the definition
+changes before that.
+
+What you apply is an ordinary node graph. You can add nodes to it, change its
+parameters, build it and import it like any other terrain. The size is inside
+the [Lite limits](/docs/automation-forge/terrainforge#lite-and-full), so Sketch
+works in Lite and in Full.
+
+## Draw your first sketch
+
+<Steps>
+
+<Step>
+
+### Start from a new definition
+
+In the Content Browser, choose **Add → Automation Forge → TerrainForge →
+Terrain Definition**. Take the plain one, not *from preset*. Open it, change
+nothing, and press **Sketch** in the toolbar.
+
+A first sketch replaces the starter graph, so it is refused on a definition
+that was changed before: *"A sketch starts in a new Terrain Definition. This one
+has edits, or was made before the licence changed. Create a new one."* A preset,
+a real-world import and a graph of your own all count as changed. An untouched
+definition is refused too if you made it in Lite and have Full now, or the
+other way round, because the two start at different sizes.
+
+</Step>
+
+<Step>
+
+### Draw the ridge
+
+The gold **Ridge** tool is on when the window opens. Click along the crest of
+the ridge, point by point. Drag a handle to move it.
+
+Each line takes 2 to 64 points, at least 1 m apart. **Undo stroke** takes back
+the last change you made on the map or with the style and river buttons, as far
+as your last **Apply to graph**.
+
+</Step>
+
+<Step>
+
+### Draw the river, and end it on the edge of the map
+
+Press **Draw river** and click from the source **downstream**. The river runs
+downhill from your first point to your last one, and its bed is cut down
+wherever the ground stands in the way.
+
+**The last point has to lie exactly on the edge of the map.** Keep the mouse
+button down on that point, drag it out past the edge, and release: it stops on
+the edge. A river that ends inside the map is refused with:
+
+> extend the downstream endpoint to a world edge, lake shore or another river
+> centreline within Junction snap.
+
+</Step>
+
+<Step>
+
+### Choose a style and a river
+
+The preview runs again after every change. **Preview** runs it by hand.
+
+| Style | The ridge |
+|---|---|
+| **Realistic** | Raised as an uplifted range, then rained on from the windward side and eroded. |
+| **Semi-realistic** (selected in a new sketch) | A ridge with side spurs, lightly smoothed. |
+| **Stylized** | A plain ridge cut into steps of 18 m, then smoothed. |
+
+| River | The channel it starts with |
+|---|---|
+| **Stream** | A mountain stream 5.5 m wide and about 0.5 m deep, with riffles. |
+| **River** (selected in a new sketch) | A valley river 14 m wide and about 1 m deep, with riffles. |
+| **Graded** | An even channel 16 m wide and 1.1 m deep. No reaches and no riffles. |
+
+The widths and depths are where the node starts. Stream and River then vary
+along their course and widen downstream.
+
+Choose both before you edit the graph by hand. Afterwards they are
+[locked](#change-a-sketch-later).
+
+</Step>
+
+<Step>
+
+### Apply, build, import
+
+When the window says *"1009 x 1009 native preview ready"*, press **Apply to
+graph**. It is one undo step. Close the window; the nodes are in the **Flow
+graph**, with names such as *Alpine spine*, *Valley folds* and *Valley river*.
+
+Press **Build terrain** with the resolution on **World settings**, then import
+the take from the **Export** tab. See
+[getting started](/docs/automation-forge/terrainforge/getting-started).
+
+</Step>
+
+</Steps>
+
+## Change a sketch later
+
+Open the definition and press **Sketch** again. The lines, the style, the river
+and the protected circle come back as you applied them.
+
+- **Your own nodes are kept.** The sketch owns only the points of its ridge
+  node and its river node. Nodes you added, wires you changed and parameters
+  you set stay when you move a point and apply again.
+- **Style and river are locked once the graph is edited by hand**, because a
+  switch rebuilds the whole graph: *"Recipe change blocked by graph edits. Keep
+  this profile and edit River path in the graph."* Moving points still works.
+- **Move points in one place.** If you move a point of the ridge or river in
+  the graph, the sketch does not overwrite it, and refuses until you put it
+  back.
+- **Keep the grid.** A sketch needs a map size of 1008 m and both grids at
+  1009. Building with **Native 2K** or **Native 4K** writes that size into the
+  world settings, and the sketch then refuses. To go back to it, set **Output
+  grid** to 1009 × 1009 and then **Simulation grid** to 1009 × 1009 on the
+  **World & biomes** tab.
+
+The messages that stop a preview or an apply are explained in
+[troubleshooting](/docs/automation-forge/terrainforge/troubleshooting#sketch).
+
+## Protect a place while you reshape the rest
+
+A circle can hold the ground under a building site or a road while you move
+the ridge or the river.
+
+1. Apply the sketch first.
+2. Press **Protect** and click the map. A red circle with a radius of 40 m pins
+   the heights under it.
+3. Press **Apply to graph** again to keep the circle with the definition.
+4. Press **Ridge** or **Draw river**, then move a point of that line. If any
+   height inside the circle would change, the preview says *"Blocked: height
+   changes inside the protected circle. Undo or unlock."* and **Apply to graph**
+   stays off.
+
+**Unlock** removes the circle. There is one circle per sketch.
+
+**Delta** colours the difference from the terrain you applied: blue where the
+ground is cut, orange where it is filled, in full colour from 3 m. The line
+under the buttons counts the samples that changed by more than 1 cm.
+
+The circle guards only what you do in the Sketch window. Edits you make in the
+graph are not held back by it.
+
+## Rivers with reaches and riffles
+
+**Stream** and **River** make a *River path* node with its **Channel model** on
+`alluvial`: a channel that swings, widens and narrows, with pools, point bars
+and shallow stretches. The same settings work on any River path node set to
+`alluvial`, with or without a sketch. At their defaults they change nothing.
+
+Select the river node in the **Flow graph** and open the **Node** panel. The
+tables below hold the settings that shape reaches and riffles. The
+[node reference](/docs/automation-forge/terrainforge/nodes#river-path) has all
+of them, with their ranges.
+
+### Shape one reach
+
+A **reach** is a stretch of the river that you make wider or narrower, deeper
+or shallower. Each River path node has one.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Reach centre (fraction downstream)** | 0.5 | Where the reach is: 0 is the source, 1 is the end. |
+| **Reach influence radius (m)** | 60 | The effect is full at the centre and fades to nothing at this distance, both ways. |
+| **Reach width multiplier** | 1 | 0.4 to 2.5 times the width. |
+| **Reach depth multiplier** | 1 | 0.4 to 3 times the water depth. |
+
+### Shape the whole river
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Alluvial width and pool variation** | 0 | How much width and depth vary along the river. |
+| **Alluvial pattern seed** | 73 | Another number gives another pattern of bends and pools. |
+| **Guided meander corridor (m)** | 0 | How far the river may swing away from the line you drew. |
+| **Bend spacing (m)** | 90 | The distance from one bend to the next. |
+| **Valley side rise / run (0 keeps original cut)** | 0 | How steep the dry valley sides are. 0.5 rises 1 m in 2 m. |
+| **Alluvial bank slope width multiplier** | 1 | Wider or narrower banks. |
+| **Shallow standing relief (cm)** | 0 | The height of the riffles, up to 24 cm. |
+
+Stream and River in the Sketch window set most of these for you. Changing one
+in the graph is an edit by hand, so it locks the style and the river buttons.
+
+### Riffles
+
+A riffle is a low standing wave where shallow water runs over the bed. The
+take stores only the height you set. **Import as new level** builds the waves,
+as real relief on the surface of the water body, so you see them in the
+imported level and not in the Terrain viewer or the Sketch window.
+
+- They form where the water is between 0.2 and 1.7 m deep. Deeper water stays
+  flat.
+- They are a fixed shape in the water surface. They do not travel.
+- They fade out towards the two ends of the river.
+
+This is a model of the shape of a river, not a simulation of its flow. Cut-off
+bends and braided channels are not simulated.
+
+## What Sketch does not do
+
+- **More than one ridge and one river.** Add more with nodes in the graph.
+- **Another map size.** A sketch is 1008 m wide.
+- **Insert or delete a single point.** A click adds a point at the end of the
+  line. **Undo stroke** takes back your last change, until you apply. After
+  that, move the points you have. You can edit the points of the node in the
+  graph instead, but the sketch then refuses until you put them back.
+- **Lakes.** A sketched terrain takes its water from its river and lake nodes,
+  so hollows do not fill with water. Add a *Positioned lake* node for a lake.
+- **Drawing by an agent.** The [agent tools](/docs/automation-forge/terrainforge/agents)
+  have no tool for this window. An agent edits the nodes instead.
+- **A finished surface.** The imported level gets flat layer colours. For a
+  landscape material made from your own surfaces, see
+  [TerrainForge Material](/docs/automation-forge/terrainforge/material).

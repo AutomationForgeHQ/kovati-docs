@@ -7,9 +7,10 @@ icon: LandPlot
 ---
 
 A **level project** turns a real square into a terrain on a **1 m grid**:
-2017 or 4033 samples, so a square of 2016 or 4032 m. It is built from the best
-real data for the place, and where the data is missing, from a **generated
-fill** the check names in advance.
+1009, 2017 or 4033 samples, so a square of 1008, 2016 or 4032 m. Lite builds
+the 1009 grid; the larger two need Full. The level is built from the best real
+data for the place, and where the data is missing, from a **generated fill**
+the check names in advance.
 
 Two steps, both following a **requirement profile**:
 
@@ -24,6 +25,8 @@ Both live on the **World & biomes** tab, under **Real location (1 m level)**:
 > square on a 1 m grid: elevation, still water, rivers, glaciers, forest,
 > ground cover, paths, climate lines and licences. Missing layers get a
 > generated fill.
+
+The number in that sentence follows the **Level grid** you choose.
 
 <Shot
   src="/shots/terrainforge/real-location.png"
@@ -42,8 +45,9 @@ A profile says what a level needs from real data, and how the build turns that
 data into a project. One JSON file is one profile; **the file name is its id**.
 
 - **`game_level` ships with TerrainForge**: *"Game level: 1 m landscape grid,
-  eight paint layers, drainage water"*. It paints **Snow, Rocks, Scree,
-  Meadow, Wetland, Soil, Forest and Water**.
+  eight paint layers, drainage water"*. Its biome rules are **Snow, Rocks,
+  Scree, Meadow, Wetland, Soil, Forest and Water**. Each becomes a biome mask and
+  a PCG mask.
 - **Your own profiles go in `<Project>/Config/TerrainForge/GISProfiles/`.**
   They are project config, so they travel with the project in source control.
 - More folders can be added under **Additional profile folders** in **Editor
@@ -150,7 +154,7 @@ fill, the treeline and snowline, the licences, and **Full report (Markdown)**.
    and slope bands, exported as `G_Snow`, `G_Rocks`, `G_Meadow`, `G_Scree`,
    `G_Forest`, `G_Wetland` and `G_Soil`; and `LakeMask`, plus `RiverExclude`
    where there are glaciers.
-8. **Biome rules**, one per paint layer, each guided by its export. The
+8. **Biome rules**, one per biome mask, each guided by its export. The
    fallback for land nothing else claims is Scree.
 9. **World settings**: drainage water, rivers from 0.25 km², 3 m wide at 1
    km², lakes from 300 m², and a height range with 2 m to spare.
@@ -167,6 +171,15 @@ build replaces; it never merges.
 - A 4033 level build takes about five seconds once the data is downloaded,
   and about a minute in all with downloads. It needs about 1.2 GB of free
   memory.
+
+Build the take and [import it as a new
+level](/docs/automation-forge/terrainforge/getting-started#import-it-as-a-world-partition-landscape).
+**The profile's biome rules do not paint the landscape by default.** The
+landscape gets TerrainForge's standard paint layers: Meadow, ForestFloor, Rock,
+Scree, Snow, Wetland, RiverGravel and Soil. The biome rules are in the take as
+the masks `biome_<rule>.png` and `pcg_<rule>.png`. To paint with them, [bind them
+before you
+import](/docs/automation-forge/terrainforge/getting-started#paint-the-landscape-from-the-biomes).
 
 ## The profile file
 
@@ -238,7 +251,7 @@ or underscores.
 
 | Key | Meaning |
 |---|---|
-| `resolutions` | Which of 2017 and 4033 the profile allows |
+| `resolutions` | Which of 1009, 2017 and 4033 the profile allows. Every profile can build 1009, listed or not |
 | `osmExclude` | OSM datasets the build does not fetch |
 | `lakes` | `minAreaM2`; `depth` with `k`, `offset`, `areaFactor`, `min`, `max`; `maskDilate` |
 | `masks` | In order. Each has a `key` and `label` and exactly one source: a `requirement` (with `featherM`, `ragged`, `seed`, optional `worldcoverMinSlopeDegrees`), a `worldcover` class list (with `featherM`, `ragged`, `seed`), an `osmUnion` dataset list (with `gaussianSigmaPx`), or `"lakes": true` |
@@ -253,7 +266,7 @@ or underscores.
 
 ### `build.rules[]`
 
-A rule is one paint layer. Fields left out take these defaults:
+A rule is one biome. Fields left out take these defaults:
 
 | Field | Default | Range |
 |---|---|---|

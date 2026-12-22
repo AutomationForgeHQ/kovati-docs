@@ -4,9 +4,11 @@
   "icon": "Mountain",
   "pages": [
     "getting-started",
+    "sketch",
     "nodes",
     "gis",
     "levels",
+    "material",
     "agents",
     "troubleshooting"
   ]

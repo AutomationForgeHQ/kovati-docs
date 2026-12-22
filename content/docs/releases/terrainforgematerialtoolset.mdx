@@ -1,6 +1,6 @@
 ---
 title: TerrainForgeMaterialToolset
-description: Every released version of TerrainForgeMaterialToolset, newest first. Latest 0.0.1.
+description: Every released version of TerrainForgeMaterialToolset, newest first. Latest 0.0.2.
 plugins: [TerrainForgeMaterialToolset]
 icon: ScrollText
 ---
@@ -11,12 +11,44 @@ icon: ScrollText
 |---|---|
 | **Set** | TerrainForge |
 | **Role** | toolset |
-| **Latest** | `0.0.1` — 1 December 2026 |
-| **Versions here** | 1 |
+| **Latest** | `0.0.2` — 22 December 2026 |
+| **Versions here** | 2 |
 | **Depends on** | `TerrainForgeMaterial` |
 | **Source** | [github.com/AutomationForgeHQ/TerrainForgeMaterialToolset](https://github.com/AutomationForgeHQ/TerrainForgeMaterialToolset) |
 
 ## 0.0.x
+
+### 0.0.2
+
+*22 December 2026* · [Download (148 KB)](https://github.com/AutomationForgeHQ/releases/releases/download/terrainforgematerialtoolset-v0.0.2/TerrainForgeMaterialToolset-0.0.2-UE5.8-Win64.zip) · [Release on GitHub](https://github.com/AutomationForgeHQ/releases/releases/tag/terrainforgematerialtoolset-v0.0.2)
+
+**Agent tools for what is new in TerrainForge Material 0.1.0:** Nanite status and setup, wind drifts, and material
+presets. Requires TerrainForge Material 0.1.0.
+
+#### Added
+- `GetNaniteStatus` (read-only): the project, restart, landscape and material conditions of Nanite displacement, each
+  on its own, with `bWillDisplace`.
+- `PlanNaniteConfig` (read-only) and `ConfigureNanite`: preview, then write, only the project lines Nanite
+  tessellation needs; repeatable.
+- `SetSlotParameters` carries the wind drifts (`DriftHeightCm`, `DriftSpacingMeters`) and `SetOptions` their
+  `WindDirectionDegrees`.
+- `SetLandscapeNanite`: Nanite on or off for one landscape, or a rebuild of its loaded proxies.
+- `ListPresets`, `SavePreset`, `PlanPreset` (read-only) and `LoadPreset`: keep a landscape's material as a preset and
+  load it onto another landscape by layer name, with the layers that do not match listed before anything changes.
+- `ListTargets` (read-only): the landscapes of the open level and of other levels, with their setups, without opening a
+  level. One stored inside the file of a level that is not open is listed only when it has a setup.
+- `Apply` has `bForceAllProxies`, and its result says how many proxies were left as they were (`ProxiesUnchanged`) and
+  whether there was nothing to do (`bAlreadyApplied`).
+
+#### Changed
+- `Apply` and `Revert` now reach the whole landscape. In a World Partition level the proxies that are not loaded are
+  loaded, changed and saved one at a time. Undo does not cover those files; `Revert` puts the previous material back.
+- The tools that only read (`GetSetup`, `GetSlot`, `GetOptions`, `ValidateSetup`) no longer make a setup asset for a
+  landscape that has none; the first change does, or `GetSetup` when you give it an `OutputPath`.
+
+#### Fixed
+- A Blueprint-only game with this plugin enabled no longer aborts at start with "missing dependency ToolsetRegistry":
+  the agent-tools dependency is now limited to the editor.
 
 ### 0.0.1
 

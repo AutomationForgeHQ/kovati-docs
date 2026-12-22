@@ -12,7 +12,9 @@ It is open source (Apache-2.0) and adds nothing of its own: every tool calls
 the same editor subsystems the TerrainForge editor's buttons call, with the
 same checks and the same refusals.
 
-Enable Unreal's **Model Context Protocol** plugin to connect a client.
+Enable Unreal's **Model Context Protocol** plugin to connect a client. When you
+update TerrainForge, **update the toolset with it**: a toolset built for an
+older TerrainForge can crash the editor.
 
 Every recipe, graph and result is a typed, reflected struct. Read a tool's
 live schema before building a call; the installed build is the authority.
@@ -27,7 +29,9 @@ live schema before building a call; the installed build is the authority.
 | **Graph** | `GetGraph`, `ListNodeTypes`, `RefreshNodeCatalog`, `ValidateGraph`, `ReplaceGraph`, `AddNode`, `SetNode`, `RemoveNode`, `ConnectNodes`, `DisconnectNodes`, `SetGraphOutput`, `PreviewNode` |
 | **Sources** | `ListSources`, `ImportRaster`, `ImportProject`, `SaveProject` |
 | **Generation** | `GenerateTerrain`, `GetStatus`, `CancelGeneration`, `RecoverGeneration`, `ListTakes` |
-| **Landscape** | `ImportNewLevel` |
+| **Landscape** | `ImportNewLevel`, `ImportNewLevelWithWaterLook`, `EnableNaniteShaderModel` |
+| **Water looks** | `ListWaterLooks`, `ApplyWaterLook` |
+| **Masks of an imported level** | `PreviewLevelMasks`, `UpdateLevelMasks` |
 | **GIS** | `DiscoverGIS`, `ImportGIS`, `GetGISStatus`, `CancelGIS`, `AssessGIS`, `CreateLevelProject`, `ListGISProfiles` |
 | **Export** | `ListArtifacts`, `GetExportSettings`, `SetExportSettings`, `ValidateExport`, `ExportAssets` |
 
@@ -35,13 +39,14 @@ live schema before building a call; the installed build is the authority.
 
 ### Long operations return an async result
 
-`GenerateTerrain`, `ImportNewLevel`, `PreviewNode`, `RefreshNodeCatalog`,
+`GenerateTerrain`, `ImportNewLevel`, `ImportNewLevelWithWaterLook`,
+`PreviewLevelMasks`, `UpdateLevelMasks`, `PreviewNode`, `RefreshNodeCatalog`,
 `ImportRaster`, `ImportProject`, `DiscoverGIS`, `ImportGIS`, `AssessGIS` and
-`CreateLevelProject` return a typed asynchronous result. Each waits a bounded
-time for its answer: about three minutes for Discover and the site check, 25
-minutes for a GIS import or level build, and about four hours for a build
-("Generation wait expired. Call Get Status."). When a graph or GIS wait runs
-out:
+`CreateLevelProject` return a typed asynchronous result. The builds, previews
+and GIS tools wait a bounded time for their answer: about three minutes for
+Discover and the site check, 25 minutes for a GIS import or level build, and
+about four hours for a build ("Generation wait expired. Call Get Status.").
+When a graph or GIS wait runs out:
 
 > Operation wait expired. Inspect terrain/GIS status before retrying; an
 > accepted job may still finish.
@@ -65,14 +70,61 @@ default. `ListGISProfiles` lists the ids, their labels and requirement ids,
 and every profile file that failed to load with its error. See
 [level projects](/docs/automation-forge/terrainforge/levels#profiles).
 
+### Nanite needs Shader Model 6
+
+On Windows, both import tools refuse `bNanite` when the project does not target
+Shader Model 6, and say what to do. The agent can call
+`EnableNaniteShaderModel`, which adds the format to the project's
+`Config/DefaultEngine.ini` and keeps the others, or import with `bNanite`
+false. The tool does not restart the editor. A person does that, and Nanite
+shows after it. See
+[Nanite needs Shader Model 6](/docs/automation-forge/terrainforge/getting-started#nanite-needs-shader-model-6).
+
+### Water looks
+
+`ListWaterLooks` returns each look with a sentence about it.
+`ImportNewLevelWithWaterLook` imports with the one you name;
+`ImportNewLevel` uses the default, Alpine. `ApplyWaterLook` gives the lakes and
+rivers of the open level another look: the ones named by their actor labels, or
+all of them when the list is empty. It saves what it changes. See
+[water looks](/docs/automation-forge/terrainforge/getting-started#choose-or-change-the-water-look).
+
+### Masks of an imported level
+
+`PreviewLevelMasks` without a level lists the levels imported from a
+definition. With one, it opens that level and shows, per paint layer, the cover
+now and after and the layers painted by hand. It warns when the ground differs
+and when painting by hand cannot be recognised. The figures are for updating
+every layer that can be updated, not for a selection of them. It writes
+nothing, and it is refused while another open level has unsaved changes.
+
+`UpdateLevelMasks` replaces the layers the agent names. **A named layer that was
+painted by hand is refused unless `bOverwritePainted` is true.** So is a named
+layer where painting cannot be recognised, because the take the level was
+imported from is gone. The tool's own description tells the agent to ask you
+first.
+
+A painted layer that is not named can still give way to the named ones. The
+result lists it under `Adjusted`. The change is one undo step, unless it is
+larger than Unreal's undo buffer, and it is saved only with `bSave`. See
+[Update masks](/docs/automation-forge/terrainforge/getting-started#update-the-paint-masks-of-an-existing-level)
+for the same rules in the editor's window.
+
 ## What an agent cannot do
 
 - **Delete anything.** There is no tool that deletes a definition, a take, a
   map or a source. *"No tool deletes vault data."*
 - **Overwrite a map.** `ImportNewLevel` makes a new World Partition map at an
   unused path, and refuses an open map with unsaved changes or a running Play
-  In Editor session.
+  In Editor session. In a level that exists, the tools change only paint layers
+  (`UpdateLevelMasks`) and the look of lakes and rivers (`ApplyWaterLook`).
+- **Draw a sketch.** The [Sketch](/docs/automation-forge/terrainforge/sketch)
+  window has no tool. An agent edits the graph's nodes instead.
+- **Restart the editor.** Where a setting needs a restart, a person does it.
 - **Touch a credential.** The toolset has no credential tools. GIS needs none.
+
+TerrainForge Material has its own toolset, **TerrainForgeMaterialToolset**. See
+[TerrainForge Material](/docs/automation-forge/terrainforge/material#agent-tools).
 
 ## Skills
 
@@ -135,5 +187,18 @@ square, and the refusal says so.
 > Import the current take of TD_Alps into a new level at
 > /Game/Maps/L_AlpsTest with Nanite.
 
-`ImportNewLevel`. At 8129 Nanite comes off with a warning. A 16321 take is
-refused in the editor; it imports through the headless commandlet.
+`ImportNewLevel`. If the project does not target Shader Model 6, the agent gets
+the refusal above and asks how to go on. At 8129 Nanite comes off with a
+warning. A 16321 take is refused in the editor; it imports through the headless
+commandlet.
+
+> I lowered the snow line in TD_Alps. Build it again and bring only the Snow
+> layer into L_AlpsTest. Show me what would change first.
+
+`GenerateTerrain`, then `PreviewLevelMasks` with the level. It stops there. After
+your answer, `UpdateLevelMasks` with the layer `Snow`. Weight-blended layers that
+are not named give way where Snow grows, and the result lists them.
+
+> Make Lake_6 in the open level look like glacier water.
+
+`ListWaterLooks`, then `ApplyWaterLook` with `Glacial` and `Lake_6`.

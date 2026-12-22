@@ -1,6 +1,6 @@
 ---
 title: TerrainForge
-description: Every released version of TerrainForge, newest first. Latest 0.2.0.
+description: Every released version of TerrainForge, newest first. Latest 0.2.1.
 plugins: [TerrainForge]
 icon: ScrollText
 ---
@@ -11,10 +11,149 @@ icon: ScrollText
 |---|---|
 | **Set** | TerrainForge |
 | **Role** | core |
-| **Latest** | `0.2.0` — 20 November 2026 |
-| **Versions here** | 2 |
+| **Latest** | `0.2.1` — 22 December 2026 |
+| **Versions here** | 3 |
 
 ## 0.2.x
+
+### 0.2.1
+
+*22 December 2026* · Installed through [the account app](https://app.kovati.dev)
+
+**Draw a ridge and a river, and get terrain.** The new Sketch window turns strokes on a map into ordinary graph nodes,
+with a preview before anything changes. Lakes now open into their rivers, steep outlets cut a gorge, and the rivers
+you draw have smooth banks. Imported lakes and rivers get a water look you can choose, and a level you imported
+earlier can take new paint masks while its material stays set up.
+
+Terrains built with 0.2.0 stay valid: you can still import and export them as they are. Build a terrain again to get
+the new ground around its lakes and rivers; the first build computes every pass again. Levels already imported keep
+their ground.
+
+#### Added
+- **Sketch: draw a ridge and a river.** The new **Sketch** button on the definition editor's toolbar opens a map.
+  Click one ridge (gold), choose **Draw river**, click one river downstream (blue), and drag the handles to reshape
+  them. Each line takes 2 to 64 points. Every change is previewed at 1009 x 1009 before the graph is touched. Choose
+  **Realistic**, **Semi-realistic** or **Stylized** for the land and **Stream**, **River** or **Graded** for the
+  river. **Apply to graph** writes ordinary nodes. **Protect** pins the applied heights inside a circle of 40 m
+  radius, and a change that alters them is refused. **Delta** shows cuts in blue and fill in orange. A sketch starts
+  only in a new Terrain Definition with nothing edited, and sets it to 1008 m at 1009 samples, which fits Lite;
+  changing the world size or grid later stops the sketch. Nodes you add by hand are kept, but a graph you edited can
+  no longer switch style or river type. A saved sketch reopens from the definition.
+- **Update masks in an existing level.** After a new take builds, the Export tab brings its paint masks into a level
+  imported earlier, so the landscape material stays set up. **Update masks...** shows every paint layer with its
+  coverage now and after, marks layers painted by hand since the import (not ticked by default) and warns when the
+  ground differs. Ticked layers get the take's weights. Weight-blended layers always add up to 100 %, so the ones left
+  unticked give way where a ticked layer grows; the dialog shows, for the ticks as they are, what every layer ends at
+  and how much of it changes before you confirm. One undo step, unless the change is larger than the editor's undo
+  buffer; the message then says so. The masks go only to the Landscape edit layer the import filled, found by an
+  identity the import records, so reordering or renaming edit layers cannot send them into a hand-painted one. A level
+  imported before that identity was recorded is updated only when the layer can be told without doubt; otherwise
+  nothing is written and the message says how to point it out (lock the hand-painted edit layers). Levels imported by
+  any released version are found. The level must have the resolution and size of the take. Hand painting can only be
+  recognised while the take the level was imported from is still on this computer: without it the dialog says so and
+  ticks none of those layers. Scripts get `List Imported Levels`, `Preview Mask Update`, `Preview Mask Selection` and
+  `Update Level Masks`.
+- **Show build recipe** on the Export tab: the recipe a level's take was built from, read-only, with what changed in its world, biome and
+  layer settings since (changes to the node graph are not listed) and a shortcut to the biome settings.
+- **Shader Model 6 check before a Nanite import (Windows).** Import as new level now checks that the project targets
+  DirectX 12 Shader Model 6, which Nanite needs. When it does not, a dialog explains why and offers to enable it (adds
+  `PCD3D_SM6` to `D3D12TargetedShaderFormats` in `Config/DefaultEngine.ini`, keeps the formats already there, then
+  asks for an editor restart), to open Project Settings, or to import with Nanite off. Nothing is asked when SM6 is
+  already on. After an import that enabled it, **Restart now** or **Later** is offered, with the editor's own question
+  about unsaved work; put off, a line under **Import as new level** says that the restart is pending until it is done.
+  Scripts get `Check Nanite Shader Model` and `Enable Nanite Shader Model` on the TerrainForge subsystem, and a
+  warning in the log when they import with Nanite without it.
+- **Water looks.** Import New Level gives the lakes and rivers a water look: **Alpine** (default, clear green-blue
+  mountain water), **Glacial**, **Clear**, **Peat** or **Engine** (the Water plugin's own materials). Each look except
+  Engine is a set of ordinary material instances of the Water plugin's lake, river and transition materials, created
+  next to the level in `&lt;level>_Terrain/Water`, so you edit them like any material instance. Pick the look beside
+  **Import as new level**; change it later for one lake or river, or all of them, with **Apply Water Look**
+  (Blueprint, Python and the MCP toolset). The lakebed paint layer is not touched. Earlier versions used the Water
+  plugin's own materials; to keep that, choose **Engine**. This also applies to scripts: `Import New Level` now uses
+  Alpine. The command-line import takes `-WaterLook=&lt;name>`.
+- **More control over drawn rivers.** The **River path** node has eleven new settings for the channel model
+  **alluvial**: pattern seed, width and pool variation, meander corridor and bend spacing, valley side slope, bank
+  slope width, one reach with its own centre, length, width and depth, and **Shallow standing relief (cm)** for
+  riffles. At their defaults they change nothing. The Stream and River choices of the Sketch set
+  them for you, except the four reach settings. Import
+  New Level builds the riffles as relief on the water surface; `TerrainForge.Import.RiffleSimplifyCm` (default 0.5 cm,
+  0 keeps every point) sets how far that relief may be simplified.
+- **Imported water carries actor tags.** The lakes and rivers of Import New Level have the actor tag `Biome.Water`.
+  Rivers also have `Biome.WaterWidthCm=&lt;number>`, the widest water of the river in centimetres. Your own PCG graphs
+  and scripts can use them to find the water and keep plants off it. Levels imported earlier are not retagged.
+- **Softer, broken-up biome edges** (native backend). Biome settings `EdgeSoftnessM` blurs the land coverage weights
+  across their transitions (a Gaussian, in metres) and `EdgeBreakupM` / `EdgeBreakupScaleM` displace the transitions
+  by smooth world noise, so painted layers such as snow no longer end in pixel-hard fingers. Coverage stays where it
+  was; water and water rules are untouched; every pixel still sums to 255. Both default to 0, so existing graphs produce
+  the same masks until they are turned on. Paint layers follow only when the landscape is painted from the biome masks.
+
+#### Changed
+- **Drawn riverbanks are carved as one continuous profile.** The bank of a river you draw used to be a flat bed ending
+  in a one-cell riser, with a staircase waterline about 3.3 m outside the authored width and open water 0.4 m deep at
+  the edge of the water mesh. It is now a flat bed, a ramp that is 0.2 m under water at the authored half width and
+  meets the surface just outside it, and the same grade above water feathered into the ground over 6 m. On our 1 km
+  test terrain the shoreline beyond the authored half width went from 3.3 m to 0.9 m and the steepest rise at the
+  shoreline from 0.75 m to 0.35 m; the rock ribbon along both banks and the double wetland band are gone. Rivers only
+  lower terrain, and dry ground that is already lower is left alone. Takes built earlier do not change until they are
+  built again.
+- **Import New Level fits the river body to the bank.** The body now ends 2 m under the bank on both sides of every
+  metre of river, so the water mesh no longer shows a row of wedge-shaped ramps along the bank. A side with no bank in
+  range keeps the authored width, and only the body's width changes: depth, flow and the take's water data keep the
+  authored values. Console variables `TerrainForge.Import.RiverBankBuryCm` (negative keeps the authored width) and
+  `TerrainForge.Import.RiverBankSearchCm` tune it.
+
+#### Fixed
+- **The Export tab scrolls in a small editor window.** Its lower rows used to be laid over the bindings and could not
+  be clicked.
+- **No step along the middle of alluvial rivers.** Bed depth and bank width used to switch from the inner to the outer
+  side of a bend at the centre line. They now blend. **River path** nodes set to alluvial give slightly different
+  ground when built again.
+- **All recipe settings stays open while you edit.** Committing a field in World & biomes folded the section and lost
+  the keyboard focus; now it stays open and Tab goes on to the next field, also in the number fields of World & biomes
+  and the Node panel.
+- **Lakes and rivers render on the first import.** Imported lakes and rivers now also render through their water body
+  static mesh, so they show whole on a fresh import and on a reopened level, near and across the valley, with no
+  per-actor setup (before, only isolated patches showed until **Enable Water Body Static Mesh** was ticked on each
+  actor).
+- **Rivers join their lakes.** Both ends of a river that leaves or enters a lake now reach into the final lake outline
+  (after shoreline tracing and spline simplification), so no strip of dry ground separates them.
+- **Lake outlets taper into the channel.** A river leaving a lake now widens over the low ground of the outlet and
+  narrows continuously to its channel, and its surface eases from the lake level into the channel grade instead of
+  dropping within the first few metres; it never rises above its banks. Steep reaches and waterfalls the take marks
+  keep their surface. This shaping is for terrains built before 0.2.1; newer ones are shaped when they are built.
+  `TerrainForge.Import.ShapeLakeOutlets 0` turns it off.
+- **No dry strip where a river leaves a lake (new builds).** A lake that drains through a narrow arm now has that arm
+  opened when the terrain is built: the bed stays below the water without a gap from the open lake into the river, and
+  the lake's outline ends at the mouth instead of hanging over the channel. River mouths into lakes always hold water
+  too. Build a take again to get it; levels already imported keep their ground.
+- **Lake outlets are graded in the terrain (new builds).** The surface below a lake falls over 20 to 60 m of channel
+  in place of a step within the first six, with the ground cut to match and a mouth about twice the channel's width. A
+  short river between two lakes falls evenly from one to the other. Reaches with a waterfall in the take, and rivers
+  you draw yourself, keep their surface.
+- **Steep lake outlets run through a gorge (new builds).** Where the ground below a lake really drops, the stream now
+  cuts a natural bedrock gorge down to the foot of the slope instead of lying on one even ramp: a few falls of
+  different heights where the ground is steepest, plunge pools below them, steep chutes with small ledges between, a
+  winding line, broken walls that follow the rock, gentle banks on gentle ground, side gullies that join it, and a low
+  fan of boulders at the foot. Seeded like the rest of the terrain; a coarse grid gets a plain chute. Water, gravel,
+  flow and wetness maps follow the new line, and `water.json` lists the falls under the river's `lake_outlet`.
+- **No combs of ridges on lakebeds and beaches.** Lake shore took the shape of each spot from the single nearest piece
+  of shore, so small differences along the shore ran out into the lake as narrow ridges. It now follows the shore
+  smoothly, and beaches no longer bury or trench the streams that cross them. Terrains with a Lake shore node look
+  different around their lakes when built again.
+- **A build no longer fails when a lake drains back into itself.** A river that returned to its own lake through
+  another river ended the build with "Terrain validation failed ... water_junctions_match" (the Canyon preset at
+  simulation resolution 1009, for example). Such a loop is now part of the lake.
+- **A build after an update never reuses ground from an older version** of one of its nodes (the pass cache in
+  `Saved/TerrainForge/native-cache` did not know node versions).
+
+#### Compatibility
+- Unreal Engine 5.8, Windows, editor only, as before.
+- **TerrainForgeToolset 0.1.2** pairs with this version. If you use the toolset, update both together: 0.1.1 was built
+  against TerrainForge 0.2.0 and can crash the editor with this version.
+
+#### Known issues
+- The known issues of 0.1.0 below still apply, except that imported water no longer uses the engine's default
+  materials unless you choose the look Engine.
 
 ### 0.2.0
 

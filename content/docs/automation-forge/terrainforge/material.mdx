@@ -1,0 +1,683 @@
+---
+title: TerrainForge Material
+description: Give any landscape a material made from your own surfaces, one per paint layer, with height blending, wind drifts and optional Nanite displacement. Free, and needs no other plugin.
+status: overview
+plugins: [TerrainForgeMaterial, TerrainForgeMaterialToolset]
+icon: Layers
+---
+
+A landscape with painted layers still needs a material that says what each
+layer looks like. **TerrainForge Material** makes that material. It reads the
+landscape's paint layers, takes one of your surfaces for each, checks the
+textures, and generates a landscape material that blends them.
+
+- **It is free**, closed source, and asks for no licence.
+- **It works on any landscape** with 1 to 12 paint layers, not only on
+  landscapes made with TerrainForge.
+- **It needs no other plugin.** Neither TerrainForge Lite nor TerrainForge Full
+  has to be installed.
+- **It brings no surfaces.** You use materials and textures already in your
+  project. They are read, never changed.
+
+<Callout type="warn">
+  **In preview.** Unreal lists the plugin as experimental, and displacement is
+  marked experimental in the window too. Try it on a level that is backed up or
+  under source control.
+</Callout>
+
+## Install and open
+
+You need Windows, Unreal Engine 5.8 and a free Kovati account. [Getting
+started](/docs/automation-forge/getting-started) covers the hub and the account.
+
+<Steps>
+
+<Step>
+
+### Install the plugin
+
+In the hub's **Plugins** tab, open the **TerrainForge** set and press **Add &
+install** on **TerrainForgeMaterial**. You do not have to install the rest of
+the set.
+
+```powershell
+forge install TerrainForgeMaterial
+```
+
+If an agent will use it, install **TerrainForgeMaterialToolset** as well. See
+[agent tools](#agent-tools).
+
+</Step>
+
+<Step>
+
+### Turn it on in the project
+
+In Unreal, open the **Automation Forge** toolbar menu, tick
+**TerrainForgeMaterial** under **Installed** (and **TerrainForgeMaterialToolset**
+if an agent will use it), and restart the editor. **Edit → Plugins** works too.
+
+</Step>
+
+<Step>
+
+### Open the window
+
+Open your level and choose **Tools → Landscape Material...**, or right-click the
+landscape and choose **Landscape Material...**.
+
+There is one window. It docks like any other panel, and opening it again brings
+it to the front. It starts on the open level and follows the level you open.
+
+</Step>
+
+</Steps>
+
+## Your first material
+
+<Steps>
+
+<Step>
+
+### Give each layer a surface
+
+Every paint layer has a row in the **Layers** table, whatever the layer is
+called. In the **Surface** column, pick a material, a material instance or a
+texture. A layer you leave empty shows a flat colour, which is a good way to
+check the paint first.
+
+</Step>
+
+<Step>
+
+### Check the rows
+
+An icon marks a row with a problem. Select the row to read the reason under its
+values. Only errors stop **Apply**; the rest are warnings.
+
+</Step>
+
+<Step>
+
+### Apply, then save the level
+
+Press **Apply to**, followed by the level's name. **Apply saves the material but
+not the level**, so save the level to keep it on the landscape.
+
+</Step>
+
+</Steps>
+
+## Surfaces
+
+### What you can give a layer
+
+| You give | What is read |
+|---|---|
+| A material or material instance | The textures in its parameters, by texture name and then by parameter name. After that, the textures that feed Base Color, Normal, Roughness, Ambient Occlusion and Displacement. |
+| One texture | That texture and the rest of its set: textures in the same folder with the same name and another ending. |
+| Several textures | Select them in the Content Browser and press **Use selected textures**. Only the ones you selected are used, and they have to [belong to one set](#names-that-are-recognised). |
+
+**Suggest** lists up to 12 surfaces from your project that match the layer's
+type, with their resolution and whether they have a height map. It finds a
+surface by the words in its name and folder, and only when it has a base colour
+and a normal map.
+
+**Clear** removes the surface. Undo brings it back.
+
+### Names that are recognised
+
+The end of a texture's name says what it is. Upper and lower case do not matter. A
+resolution such as `4K` or `2048` may stand anywhere **before** the ending, as in
+`T_Rock_4K_N`. After the ending, as in `rock_diff_4k`, it hides the ending, and
+the texture counts as one whose name says nothing.
+
+| Map | Endings |
+|---|---|
+| Base colour | `_B`, `_D`, `_BC`, `_Col`, `_Color`, `_Colour`, `_Alb`, `_Albedo`, `_Diff`, `_Diffuse`, `_BaseColor`, `_BaseColour` |
+| Normal | `_N`, `_Nor`, `_Nrm`, `_Nrml`, `_Normal`, `_Normals`, `_NormalDX`, `_NDX`, `_NormalGL`, `_NGL` |
+| Roughness | `_R`, `_Rgh`, `_Rough`, `_Roughness` |
+| Ambient occlusion | `_AO`, `_Occ`, `_Occlusion`, `_AmbientOcclusion` |
+| Height | `_H`, `_Height`, `_Heightmap`, `_Disp`, `_Dsp`, `_Displacement`, `_Bump` |
+
+Packed textures are recognised as well:
+
+| Ending | Channels |
+|---|---|
+| `_ORM`, `_ARM`, `_OcclusionRoughnessMetallic` | Occlusion in red, roughness in green. Metallic is not used. |
+| `_ORD`, and `_ORDp` from Bridge | Occlusion in red, roughness in green, height in blue. |
+| `_MR`, `_MetallicRoughness` | Roughness in green. Metallic is not used. |
+| `_BH` with `_NRA` | Base colour with height in alpha; normal in red and green, roughness in blue, occlusion in alpha. |
+
+**Textures with these endings have to belong to one set**: the same name with
+different endings. When a material or your selection mixes sets, such as
+`T_Rock_BaseColor` and `T_Detail_Normal`, only the set with a base colour and the
+most maps is used. The other textures are left out without a message. The line
+under the layer's name says which maps are missing. To use such textures together,
+give them the same name before the ending.
+
+- A texture whose name says nothing is judged by its settings: one compressed as
+  a normal map is the normal map, and one with sRGB on is the base colour.
+- When a material or a texture set has no height map, the tool looks in the
+  folders around it for a separate height map of the same surface, at any
+  resolution.
+- Ambient occlusion is never used as height.
+- Metallic, translucency, opacity, cavity, gloss, specular and mask textures are
+  recognised and left out.
+
+### What a missing map does
+
+**Only the base colour is required.** Without a normal map the surface is flat.
+Without roughness or ambient occlusion a constant is used. Without a height map
+the layer blends by paint weight only.
+
+### The layer's type
+
+Each layer starts with a type guessed from its name: Grass, Forest Floor, Soil,
+Sand, Rock, Gravel, Snow, Ice, Mud, Moss, or Custom when no word matches. The
+type decides a new layer's starting values, the flat colour of an empty layer
+and what **Suggest** offers.
+
+Changing the type later changes the flat colour, the suggestions and the constant
+used without a roughness map. The other values stay as they are; their reset
+arrows then go to the new type's values.
+
+## The values of a layer
+
+Select a row to see its values. An arrow beside a changed value resets it.
+
+| Value | Range | What it does |
+|---|---|---|
+| **Tile size (m)** | 0.1 to 200 | Metres of ground that one repeat of the textures covers. Also in the table. |
+| **Tint** | colour | Multiplies the base colour. White leaves it unchanged. |
+| **Flat colour** | colour | In place of Tint while the layer has no surface. |
+| **Roughness scale**, **Roughness offset** | 0 to 4, -1 to 1 | Roughness is multiplied by the scale, then the offset is added. |
+| **Macro variation** | 0 to 1 | Large, soft changes in brightness and hue, so distant ground does not read as one repeat. New layers start at 0.15. |
+| **Height-blend sharpness** | 0 to 32 | How hard this layer's high points win where layers overlap. 0 is a plain blend, 4 is typical, 16 is a hard edge. Needs a height map. |
+| **Displacement (cm)** | 0 to 100 | How far the height map moves the ground, from its mean to its extremes. Needs a height map and [displacement](#nanite-displacement) on. |
+| **Drift height (cm)** | 0 to 200 | [Wind drifts](#wind-drifts), from hollow to crest. 0 means none. |
+| **Drift spacing (m)** | 2 to 200 | Distance from one drift to the next. |
+
+On an empty layer only the flat colour and the drifts have an effect.
+
+The **Height** column sums up what the height map and the drifts do, for example
+*Height blend*, *Displaces 6 cm*, *No height map* or *Drifts 40 cm*. A narrow
+window hides that column.
+
+### Steep slopes
+
+**Steep slopes**, the last row, is not a paint layer. Turn on **Cover steep
+slopes** and its surface covers cliffs by angle, *"whatever is painted there"*.
+It is off until you turn it on.
+
+**Starts at (°)** is the middle of the change and **Transition (± °)** is half its
+width. At the starting values of 50 and 5, the surface begins to show at 45° and
+covers everything from 55°. It is projected from three sides, so it does not
+stretch on a cliff.
+
+### Material options
+
+These apply to every layer. The group is folded until you open it.
+
+| Option | What it does |
+|---|---|
+| **Anti-tiling** | Breaks up the visible repeat of every textured layer. On by default. It costs three reads of each texture instead of one, and nine instead of three on the steep-slope surface. |
+| **Anti-tiling cell size** | The size of the pieces, in texture repeats. Smaller hides the repeat more; larger keeps more of the texture whole. |
+| **Macro variation size (m)** | The size of the main macro variation. A smaller and a larger one are added to it. |
+| **Wind direction (°)** | Where the wind of the drifts blows to. |
+| **Output folder** | Where the setup is saved. To save the generated material elsewhere, set **Output Path** in the setup asset. Give each level its own folder. |
+
+**Open setup asset** opens the asset that holds everything in the window.
+
+## Apply and restore
+
+The bar at the bottom says whether the landscape has what you see:
+
+| Label | Meaning |
+|---|---|
+| **NOT APPLIED** | The material is not on the landscape, or another material has replaced it. |
+| **CHANGED** | You changed something since the last Apply. |
+| **APPLIED** | The landscape uses this material as the window shows it. |
+
+**The Apply button names the level it changes**, and the landscape too when the
+level has several.
+
+A progress window shows the current step. **Cancel** stops at the next safe
+point. Press Apply again to finish the rest, even if the bar already says
+*APPLIED*. **Stop waiting** ends only the wait: Unreal finishes its shaders and
+meshes in the background.
+
+### What Apply makes
+
+Three assets, in a folder beside the level named after it, such as
+`L_Valley_Material`:
+
+| Asset | What it is |
+|---|---|
+| `TMS_<Landscape>` | The setup: every surface, value and option, and the material the landscape had before. |
+| `M_<Landscape>_Terrain` | The generated material. It is rebuilt when the layers change, when a surface brings other kinds of maps than before, when a layer gains or loses its drifts, when you switch anti-tiling, steep slopes or displacement on or off, and once after a plugin update that changes how it is made. |
+| `MI_<Landscape>_Terrain` | The instance on the landscape. It holds the textures and values. |
+
+A level that was never saved uses `/Game/TerrainMaterial/<Landscape>` instead.
+Save a new level first, so that it gets a folder of its own.
+
+<Callout type="info">
+  **Keep the plugin installed wherever the project is opened in the editor or
+  cooked.** The generated material uses material functions that are part of the
+  plugin.
+</Callout>
+
+### World Partition levels
+
+Parts of the landscape that are not loaded get the material too. Apply loads
+them one at a time, changes them, saves them and unloads them again, so memory
+use stays low on a large landscape. If you use source control, check the
+landscape's files out first.
+
+**Undo takes back an Apply only on the loaded parts.** The others are already
+saved. **Restore previous** reaches all of them.
+
+### Applying again
+
+A new tile size, tint, sharpness or similar value is quick to apply, and so is
+another texture of the same kind. Parts of the landscape that already have the
+material take the new values from the instance and are not loaded again.
+
+**Every part is updated again**, and the unloaded ones are loaded and saved, when:
+
+- the generated material has to be [rebuilt](#what-apply-makes);
+- displacement is on, and the largest displacement, the largest drift height or
+  the fade changes;
+- a setting of the landscape itself changes, such as its scale;
+- you apply for the first time on another computer or after an update of Unreal.
+
+### Restore previous
+
+**Restore previous** puts back the material the landscape had before the
+**first** Apply, however often you applied since. It asks for confirmation. Save
+the level afterwards. Your setup is kept, so you can apply it again.
+
+## Several levels
+
+**Level** and **Landscape** at the top choose what the window shows. Choosing a
+level that is not open shows its saved setup without opening the level. You can
+edit it there and save it as a preset. To apply it, press **Open** in the banner;
+the editor asks about unsaved work first.
+
+- Your changes go into the setup asset. *not saved* in the line under the
+  selectors, or an asterisk in the list, means the asset still has to be saved.
+- A duplicated level starts with a copy of the original's setup. Editing it does
+  not change the original.
+- If a paint layer disappears from the landscape, its surface and values are
+  kept, and return with the layer.
+- A level that is not open is listed when Unreal stores its landscape in its own
+  file, as World Partition does. Any other level is listed once its landscape has
+  a setup.
+
+## Presets
+
+A preset carries a material from one landscape to another, for example to a new
+import of the same terrain.
+
+**Presets → Save preset...** keeps the surfaces, every value and the material
+options as an asset in `/Game/TerrainMaterial/Presets`. It refers to your
+textures; it does not copy them.
+
+To load one, choose it in the **Presets** menu. Nothing changes before you have
+seen the list of what would:
+
+- Layers are matched **by name**. Layers the preset does not have come first.
+  Leave them as they are, or choose one of the preset's other layers.
+- A surface whose textures are not in this project is marked, and the layer
+  keeps the surface it has.
+- **Also load the material options** can be turned off. Here the options include
+  the displacement switch with its fade, and **Cover steep slopes** with its angle
+  and transition. The output folder is never loaded.
+
+Loading is one undo step. Press **Apply** to put the result on the landscape.
+
+## Wind drifts
+
+Scanned snow has only a few centimetres of relief, too little to see from a
+distance. **Drifts give a layer larger shapes**: drifts that lie across the wind
+with a steep side downwind, and small ridges that run along it. They are
+calculated, so they need no texture.
+
+1. Select the layer and set **Drift height (cm)**. 20 to 60 suits snow.
+2. Set **Drift spacing (m)**. It starts at 8.
+3. Set **Wind direction (°)** in **Material options**. It is the direction the
+   wind blows to, from the landscape's +X towards +Y.
+4. Press **Apply**.
+
+- **New snow layers start at 40 cm.** Other layers start without drifts, and so
+  does a setup made before the plugin had them.
+- Drifts follow the paint: thin paint gets lower drifts. They fade on steep
+  ground, and the steep-slope surface has none.
+- **Without displacement they are only shading.** With displacement on they also
+  move the ground.
+- **They only rise, and collision does not follow.** With displacement on, a
+  character stands in the snow, up to the drift height deep.
+
+## Nanite displacement
+
+Displacement moves the ground up and down by the height maps and the drifts. It
+is **experimental and off by default**.
+
+The **Nanite displacement** group is folded while displacement is off. Click its
+title to open it. It shows each condition on its own line, with the button that
+fixes it:
+
+| Line | What it needs | Button |
+|---|---|---|
+| **Project** | DirectX 12, Shader Model 6, Nanite and Nanite tessellation, in the project's settings and in the running editor | **Configure...**, or **Restart now** when only the restart is missing |
+| **Landscape** | Nanite on for this landscape, with its meshes up to date | **Enable Nanite** or **Rebuild**. When it is ready, **Change** rebuilds the meshes or turns Nanite off |
+| **Material** | At least one layer with a height map or drifts | none |
+
+In a World Partition level, the **Landscape** line and both rebuild actions cover
+only the loaded parts. **Enable Nanite** and turning Nanite off reach all parts.
+The unloaded ones are saved at once, and Undo does not reach them.
+
+To turn it on:
+
+1. Tick **Displace this material (experimental)**. This affects only this
+   landscape's material.
+2. On **Project**, press **Configure...** if it is not ready, then restart the
+   editor.
+3. On **Landscape**, press **Enable Nanite**. It changes this landscape only and
+   asks first. It builds the meshes of the whole landscape, which can take long
+   on a large one.
+4. Press **Apply**.
+
+The label in the group's title reads *READY* when every condition is met. It
+looks at the setup, so the ground moves only after you have applied it.
+
+Heights are centred on the mean of each height map, so the ground stays at the
+collision surface on average. **Fade starts at (px)** and **Fade ends at (px)**
+set how small a displaced feature gets on screen before displacement fades out.
+
+### What Configure writes to your project
+
+<Callout type="warn">
+  **This is project-wide.** It affects every level, not only this landscape. The
+  next editor start compiles shaders, which can take several minutes.
+</Callout>
+
+**Configure...** first lists the lines it would write, each with its current
+value. **Write these lines** writes them to `Config/DefaultEngine.ini`. It writes
+at most these four, and only the ones your project is missing:
+
+```ini
+[/Script/WindowsTargetPlatform.WindowsTargetSettings]
+DefaultGraphicsRHI=DefaultGraphicsRHI_DX12
++D3D12TargetedShaderFormats=PCD3D_SM6
+
+[/Script/Engine.RendererSettings]
+r.Nanite.ProjectEnabled=True
+r.Nanite.Tessellation=True
+```
+
+- Every other line stays, other shader formats included. The file is saved as
+  UTF-8.
+- If nothing is missing, nothing is written.
+- To turn tessellation off again, open **Configure...**, untick **Turn Nanite
+  tessellation on** and press **Write these lines**. That writes only
+  `r.Nanite.Tessellation=False`. DirectX 12 and Shader Model 6 stay, because other
+  assets may need them.
+- Afterwards choose **Restart now**, which asks about unsaved work first, or
+  **Later**. With *Later*, *RESTART PENDING* stays at the top of the window until
+  you restart.
+
+## River paint
+
+When a river in your terrain moves, the paint on the landscape still follows the
+old course. **River paint** moves the paint from the old river to the new one. It
+changes only paint, not the ground or the water.
+
+**It works only on landscapes prepared for it.** It needs:
+
+- three paint layers named **Meadow**, **RiverBanks** and **RiverChannel**, each
+  with **Blend Method** set to **Advanced Weight Blending** in its layer info
+  asset. *Weight Blending (Legacy)* does not work;
+- exactly one edit layer on the landscape, visible and unlocked;
+- a landscape centred on the world origin, with at most 17 million vertices
+  (4033 × 4033 fits, 8129 × 8129 does not);
+- the folder of a TerrainForge take that holds `manifest.json`,
+  `graph_RiverBanks.png` and `graph_RiverChannel.png`. To move an existing river
+  you need the old take's folder as well, with the same size and resolution.
+
+If a layer or the edit layer is not as it should be, the button is greyed out and
+its tooltip says why. It calls the blend method *weight-blended (premultiplied
+alpha)*. The size is checked when you press **Preview changes**. **The position is
+not checked**: on a landscape that is not centred on the world origin, the river is
+painted in the wrong place without a message. Look at the preview before you apply.
+
+[Takes](/docs/automation-forge/terrainforge#takes) are in your project, under
+`Forge/Library/TerrainForge/`. The window calls a take's folder a *Maps folder*.
+A take has the two river images when its definition exports named maps called
+`RiverBanks` and `RiverChannel`. Definitions drawn in TerrainForge's
+[Sketch](/docs/automation-forge/terrainforge/sketch) window export both.
+
+<Callout type="info">
+  **A level from TerrainForge's *Import as new level* is not prepared for this.**
+  Its river is painted into a layer called RiverGravel. To bring in the paint of a
+  newer take, use [Update
+  masks](/docs/automation-forge/terrainforge/getting-started#update-the-paint-masks-of-an-existing-level)
+  on TerrainForge's **Export** tab. That also changes only paint. If the river
+  itself moved, import the take as a new level.
+</Callout>
+
+1. Press **River paint** in the bottom bar.
+2. Paste the full path of the old take's folder in the first box and of the new
+   one in the second. Leave the first box empty if no river has been painted yet.
+3. Press **Preview changes**. Green is meadow, orange is bank and blue is channel.
+   Pink is paint that differs from the old take, for example because you painted
+   there by hand. Pink is kept.
+4. Press **Apply river paint**. It is one undo step. Save the level afterwards.
+
+River paint never creates, renames or converts a layer, and leaves all other
+layers alone. **It only shares out the weight that Meadow, RiverBanks and
+RiverChannel already have.** Where the new course crosses ground painted entirely
+with other layers, such as rock or forest, nothing is painted and no message says
+so. Paint Meadow there first.
+
+In a World Partition level it changes only the loaded parts, so load the area
+around the river first.
+
+## Agent tools
+
+**TerrainForgeMaterialToolset** gives an agent the same functions as the window,
+on the same setup asset. It is free and open source (Apache-2.0), and needs
+TerrainForgeMaterial. Enable Unreal's **Model Context Protocol** plugin to
+connect a client.
+
+```powershell
+forge install TerrainForgeMaterialToolset
+```
+
+**Update both plugins together.** The first version of the toolset does not load
+beside the current TerrainForge Material.
+
+The tools are in `TerrainForgeMaterialToolset.TerrainMaterialToolset`. The agent
+skill `TerrainMaterialSkill` tells an agent how to use them.
+
+| Group | Tools |
+|---|---|
+| **Find** | `ListLandscapes`, `ListLayers`, `ListTargets`, `FindSurfaces`, `InspectSurface` |
+| **Setup** | `GetSetup`, `GetSlot`, `SetSlotSurface`, `ClearSlot`, `SetSlotParameters`, `GetOptions`, `SetOptions`, `ValidateSetup`, `SaveSetup`, `OpenWizard` |
+| **Presets** | `ListPresets`, `PlanPreset`, `SavePreset`, `LoadPreset` |
+| **Apply** | `Apply`, `Revert` |
+| **Nanite** | `GetNaniteStatus`, `PlanNaniteConfig`, `ConfigureNanite`, `SetLandscapeNanite` |
+
+- **No tool deletes an asset or edits your materials.**
+- `Revert` is the window's **Restore previous**. Unlike the window, it does not
+  ask for confirmation.
+- `Apply` and `Revert` do not save the level. In a World Partition level they do
+  change and save the unloaded parts, and Undo does not reach those.
+- `ConfigureNanite` changes the whole project. `PlanNaniteConfig` shows the same
+  lines without writing them; ask the agent to show you that first.
+- `SetSlotSurface` also accepts a folder, and takes the most complete texture set
+  in it.
+- River paint has no agent tool.
+
+Requests that fit the tools:
+
+> List the paint layers of the landscape in this level and suggest a surface from
+> my project for each. Do not assign anything yet.
+
+> Save the landscape material of L_Valley as a preset called Alpine. Then show me
+> what loading it onto the landscape in the open level would change.
+
+> Tell me why nothing displaces on this landscape. Do not change any settings.
+
+## Known limits
+
+- **At most 12 paint layers.** With more, Apply is refused.
+- **Landscapes with the same name share one generated material when it is saved in
+  the same folder.** That is so for two in one level, for levels whose setups have
+  the same **Output Path**, and for levels that were never saved. The last Apply
+  wins for all of them. Give the landscapes different names in the Outliner before
+  you apply.
+- **Paint on a slope stretches.** Only the steep-slope surface is projected from
+  the sides. If cliffs look smeared, turn on **Cover steep slopes** or lower its
+  angle.
+- **Anti-tiling moves the texture but does not turn it.** A surface with one
+  striking feature can still show it repeating.
+- **OpenGL normal maps are not converted.** `_NormalGL` and `_NGL` are recognised
+  but read as they are, so their bumps can look inverted.
+- **No separate texture for far distance, and no runtime virtual texture.**
+- **No water surface, grass, plants or seasons.** A layer called Water starts as a
+  flat grey until you give it a surface or a colour.
+- **Displacement is vertical only**, and collision does not follow it.
+- **Gaps while Nanite builds.** After Apply, or when a level opens on a slow disk,
+  the landscape can show gaps for some seconds. High drifts can add a thin seam
+  during that time.
+
+## Troubleshooting
+
+Messages are quoted from the window. `<name>` stands for the part it fills in.
+
+<Accordions type="multiple">
+
+<Accordion title="The material is gone after reopening the level">
+
+The level was not saved. Apply saves the material, not the level. Press **Apply**
+again and then **Save level**, which appears beside the result.
+
+</Accordion>
+
+<Accordion title="“The landscape has no paint layers. Add at least one in Landscape mode > Paint (Target Layers).”">
+
+The window makes one row per paint layer, so it needs at least one. Add it in
+Landscape mode, then press the refresh button at the top right of the window.
+
+</Accordion>
+
+<Accordion title="“<name> holds no textures. Assign its textures directly instead.”">
+
+The material has no textures the tool can find. Three causes are common: it is
+fully procedural, its textures sit inside a material function without being
+parameters, or their names contain *Default*, which is treated as a placeholder.
+Select the textures in the Content Browser and press **Use selected textures**.
+
+</Accordion>
+
+<Accordion title="“The surface has no base colour texture. Assign one (_B, _BaseColor, _Albedo, _D) or clear the slot for a flat colour.”">
+
+This stops Apply. The surface has other maps, but none was recognised as the base
+colour. Give the texture the same name as the others, with one of the [recognised
+endings](#names-that-are-recognised) for a base colour. Then pick the surface again.
+
+</Accordion>
+
+<Accordion title="A surface looks too dark, washed out or too shiny">
+
+Look for a warning about sRGB on the row. A base colour needs sRGB **on**. Normal,
+roughness, occlusion and height textures need it **off**. Change it in the texture
+asset. The tool does not change your textures.
+
+</Accordion>
+
+<Accordion title="Suggest does not list a surface I have">
+
+Suggest reads names and folders, not pictures. Check these:
+
+- **Maps.** The surface needs a base colour and a normal map with [recognised
+  endings](#names-that-are-recognised).
+- **A word that fits the layer's type**, such as *snow* or *gravel*, standing on
+  its own: `Fresh_Snow_BaseColor` is found, `FreshSnow_BaseColor` is not.
+- **Words that are always left out**, such as *brick*, *concrete* or *wood*.
+- **The folder.** Suggest looks only in your project's Content folder. It skips
+  folders named *3D*, *Plants*, *Decals*, *Atlases*, *Characters* and
+  *Imperfections*, and folders whose names start with *MetaHuman*.
+
+Set the type to **Custom** to search without the type's words, or pick the surface
+in the **Surface** column.
+
+</Accordion>
+
+<Accordion title="Bare ground shows the first layer">
+
+Where nothing is painted, the material shows the first layer in the list instead
+of black. Paint the area, or fill the landscape with a base layer.
+
+</Accordion>
+
+<Accordion title="“Nothing displaces yet: …”">
+
+The rest of the sentence names the first condition that is missing:
+
+| Text | What to do |
+|---|---|
+| *DirectX 12 is not the project's renderer.* | **Configure...**, then restart |
+| *Shader Model 6 is not targeted.* | **Configure...**, then restart |
+| *Nanite is off in the project.* | **Configure...**, then restart |
+| *Nanite tessellation is off in the project.* | **Configure...**, then restart |
+| *Set. Waits for an editor restart.* | **Restart now**. If the text is still there after the restart, check that the editor was not started with `-dx11` or `-sm5`, and that the graphics card and driver support Shader Model 6. |
+| *Nanite tessellation is not available with this renderer.* | The project is set up, but the running editor cannot do it. Check the graphics card and driver. |
+| *Nanite is off on this landscape.* | **Enable Nanite** |
+| *`<n>` of `<n>` loaded proxies need a rebuild.* | **Rebuild** |
+| *No layer has a height map or drifts.* | Give a layer a surface with a height map, or a drift height |
+
+</Accordion>
+
+<Accordion title="“ENDS AT RESTART”">
+
+The ground displaces now, but the project's saved settings are not the ones the
+editor is running with. After the next start it would stop. Press
+**Configure...** to write the missing lines.
+
+</Accordion>
+
+<Accordion title="“Nothing written: <name> is read-only (checked in to source control?). Check it out and try again.”">
+
+Configure could not write `Config/DefaultEngine.ini`. Check the file out in your
+source control, or clear its read-only flag, and try again.
+
+If the lines were written but the window still says the project is not set up, a
+`Config/Windows/WindowsEngine.ini` in your project may override them.
+
+</Accordion>
+
+<Accordion title="River paint: “Choose Maps folders containing both 16-bit river masks.”">
+
+One of the folders is not a take's folder, or the take lacks one of the two river
+images. The definition has to export named maps called `RiverBanks` and
+`RiverChannel`, and the take has to be built after that.
+
+</Accordion>
+
+<Accordion title="River paint: “Requires a single unlocked base edit layer and Meadow, RiverBanks and RiverChannel paint.”">
+
+If the landscape has all of that, the two takes do not match. The old and the new
+take need the same size and the same resolution. The message also appears for a
+landscape with more than 17 million vertices.
+
+</Accordion>
+
+</Accordions>
+
+## Release notes
+
+<ReleaseNotes plugin="TerrainForgeMaterial" />
+
+The toolset has [its own list](/docs/releases/terrainforgematerialtoolset).

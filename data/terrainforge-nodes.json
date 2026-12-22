@@ -1,6 +1,6 @@
 {
  "source": "TerrainForge/Source/TerrainForgeCore/Private/tfnodes",
- "count": 94,
+ "count": 95,
  "nodes": [
   {
    "type": "HeightfieldFile",
@@ -715,6 +715,14 @@
      "type": "select",
      "createDefault": "parallel"
     },
+    "batchLimit": {
+     "label": "Parallel: largest batch of droplets (0 = grows with the grid)",
+     "default": 32768,
+     "min": 0,
+     "max": 2097152,
+     "step": 1024,
+     "type": "integer"
+    },
     "density": {
      "label": "Droplets per cell",
      "default": 0,
@@ -1094,6 +1102,16 @@
      "max": 5,
      "step": 0.1,
      "type": "number"
+    },
+    "outline": {
+     "label": "Outline",
+     "default": "lobed",
+     "createDefault": "natural",
+     "options": [
+      "lobed",
+      "natural"
+     ],
+     "type": "select"
     }
    },
    "outputs": {
@@ -2168,6 +2186,16 @@
      "max": 500,
      "step": 1,
      "type": "number"
+    },
+    "outline": {
+     "label": "Outline",
+     "default": "lobed",
+     "createDefault": "natural",
+     "options": [
+      "lobed",
+      "natural"
+     ],
+     "type": "select"
     }
    },
    "outputs": {
@@ -2261,6 +2289,16 @@
      "max": 1,
      "step": 0.05,
      "type": "number"
+    },
+    "outline": {
+     "label": "Outline",
+     "default": "lobed",
+     "createDefault": "natural",
+     "options": [
+      "lobed",
+      "natural"
+     ],
+     "type": "select"
     }
    },
    "outputs": {
@@ -2614,6 +2652,16 @@
      "max": 12,
      "step": 1,
      "type": "integer"
+    },
+    "outline": {
+     "label": "Outline",
+     "default": "lobed",
+     "createDefault": "natural",
+     "options": [
+      "lobed",
+      "natural"
+     ],
+     "type": "select"
     }
    },
    "outputs": {
@@ -2729,6 +2777,94 @@
       "alluvial"
      ],
      "type": "select"
+    },
+    "reachSeed": {
+     "label": "Alluvial pattern seed",
+     "default": 73,
+     "min": 0,
+     "max": 999999,
+     "step": 1,
+     "type": "integer"
+    },
+    "reachVariation": {
+     "label": "Alluvial width and pool variation",
+     "default": 0,
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "type": "number"
+    },
+    "meanderTravel": {
+     "label": "Guided meander corridor (m)",
+     "default": 0,
+     "min": 0,
+     "max": 500,
+     "step": 1,
+     "type": "number"
+    },
+    "meanderScale": {
+     "label": "Bend spacing (m)",
+     "default": 90,
+     "min": 10,
+     "max": 2000,
+     "step": 5,
+     "type": "number"
+    },
+    "valleySlope": {
+     "label": "Valley side rise / run (0 keeps original cut)",
+     "default": 0,
+     "min": 0,
+     "max": 3,
+     "step": 0.05,
+     "type": "number"
+    },
+    "bankSpread": {
+     "label": "Alluvial bank slope width multiplier",
+     "default": 1,
+     "min": 0.4,
+     "max": 4,
+     "step": 0.1,
+     "type": "number"
+    },
+    "reachCentre": {
+     "label": "Reach centre (fraction downstream)",
+     "default": 0.5,
+     "min": 0,
+     "max": 1,
+     "step": 0.01,
+     "type": "number"
+    },
+    "reachLength": {
+     "label": "Reach influence radius (m)",
+     "default": 60,
+     "min": 1,
+     "max": 4000,
+     "step": 5,
+     "type": "number"
+    },
+    "reachWidth": {
+     "label": "Reach width multiplier",
+     "default": 1,
+     "min": 0.4,
+     "max": 2.5,
+     "step": 0.1,
+     "type": "number"
+    },
+    "reachDepth": {
+     "label": "Reach depth multiplier",
+     "default": 1,
+     "min": 0.4,
+     "max": 3,
+     "step": 0.1,
+     "type": "number"
+    },
+    "riffleHeight": {
+     "label": "Shallow standing relief (cm)",
+     "default": 0,
+     "min": 0,
+     "max": 24,
+     "step": 1,
+     "type": "number"
     },
     "migration": {
      "label": "Migration travel budget (m)",
@@ -5568,6 +5704,38 @@
      "type": "number",
      "createDefault": 0.5
     },
+    "dropFalloff": {
+     "label": "Drops kept per finer level (1 = same on every level)",
+     "default": 1,
+     "min": 0.05,
+     "max": 1,
+     "step": 0.05,
+     "type": "number"
+    },
+    "detailDrape": {
+     "label": "Sediment that buries input detail (m, 0 = detail shows through)",
+     "default": 0,
+     "min": 0,
+     "max": 50,
+     "step": 0.1,
+     "type": "number"
+    },
+    "steerRise": {
+     "label": "Flow inertia after a rise (0 = same as inertia; CPU only)",
+     "default": 0,
+     "min": 0,
+     "max": 0.95,
+     "step": 0.01,
+     "type": "number"
+    },
+    "steerJitter": {
+     "label": "Random wander per step (0 = off; CPU only)",
+     "default": 0,
+     "min": 0,
+     "max": 1,
+     "step": 0.01,
+     "type": "number"
+    },
     "depthRange": {
      "label": "Wear and deposits white at (m)",
      "default": 10,
@@ -7318,6 +7486,69 @@
    },
    "outputs": {
     "mask": "mask"
+   }
+  },
+  {
+   "type": "RainShadow",
+   "label": "Rain shadow",
+   "category": "Water",
+   "description": "Rain from a prevailing wind: wet on the slopes the wind climbs, dry in the lee of every range, recovering with distance. Connect rainfall to the rainfall input of Erode or Hydraulic. Humidity is 1 where the air is saturated and falls in the lee, for biomes and vegetation.",
+   "inputs": {
+    "terrain": "terrain"
+   },
+   "outputs": {
+    "rainfall": "mask",
+    "humidity": "mask"
+   },
+   "params": {
+    "direction": {
+     "label": "Wind blows towards (°)",
+     "default": 0,
+     "min": 0,
+     "max": 360,
+     "step": 1,
+     "type": "number"
+    },
+    "dryHeight": {
+     "label": "Drying height (m)",
+     "default": 800,
+     "min": 50,
+     "max": 5000,
+     "step": 50,
+     "type": "number"
+    },
+    "recovery": {
+     "label": "Recovery distance (m)",
+     "default": 6000,
+     "min": 100,
+     "max": 100000,
+     "step": 100,
+     "type": "number"
+    },
+    "windward": {
+     "label": "Windward boost",
+     "default": 0.4,
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "type": "number"
+    },
+    "floor": {
+     "label": "Driest rainfall",
+     "default": 0.15,
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "type": "number"
+    },
+    "airSpacing": {
+     "label": "Air grid spacing (m)",
+     "default": 128,
+     "min": 16,
+     "max": 1024,
+     "step": 16,
+     "type": "number"
+    }
    }
   },
   {

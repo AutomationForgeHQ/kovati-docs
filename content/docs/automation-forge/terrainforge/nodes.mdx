@@ -57,7 +57,7 @@ second writes this page from that file.
 | [Layer](#layer) | 3 | Ways to combine two or more heightfields. |
 | [Shape](#shape) | 21 | Filters and deformations of one heightfield. Most take an optional mask that limits where they apply. |
 | [Simulate](#simulate) | 18 | Erosion, weathering, glaciers, geology and snow. These are the expensive nodes, and the ones the GPU speeds up. |
-| [Water](#water) | 11 | Rivers, lakes, drainage, floodplains and coast. |
+| [Water](#water) | 12 | Rivers, lakes, drainage, floodplains and coast. |
 | [Select](#select) | 17 | Nodes that turn a heightfield into a mask, or combine masks. Several of these feed biome rules and paint layers. |
 | [Color](#color) | 7 | Colour and packed-data outputs for materials. They do not change the terrain. |
 | [Export](#export) | 1 | The node whose terrain becomes the build output. |
@@ -172,6 +172,7 @@ Place a mountain with a compact footprint. Natural starts with broad divides, ro
 | Profile `style`<br />New nodes start at `radial`; saved graphs keep the default. | `natural` | `natural`, `alpine`, `rounded`, `stratified`, `massif`, `radial` |
 | Bulk `bulk` | 1.1 | 0.3 to 3, step 0.1 |
 | Aspect ratio `aspect` | 1 | 0.2 to 5, step 0.1 |
+| Outline `outline`<br />New nodes start at `natural`; saved graphs keep the default. | `lobed` | `lobed`, `natural` |
 
 ### Mountain range
 
@@ -338,6 +339,7 @@ A placed volcanic cone with a caldera, radial ridges and an irregular rim.
 | Hillslope diffusion (m²/yr) `diffusion` | 0.005 | 0 to 1, step 0.001 |
 | Ring fault step (m) `ringFault` | 0 | 0 to 2000, step 10 |
 | Erosion spacing (m, 0 = auto) `erosionSpacing` | 0 | 0 to 500, step 1 |
+| Outline `outline`<br />New nodes start at `natural`; saved graphs keep the default. | `lobed` | `lobed`, `natural` |
 
 ### Impact crater
 
@@ -360,6 +362,7 @@ An impact bowl with a raised rim, rough ejecta apron and optional central reboun
 | Bowl depth (m) `depth` | 260 | 0 to 5000, step 25 |
 | Rim relief (m) `rim` | 180 | 0 to 3000, step 10 |
 | Central rebound `rebound` | 0.2 | 0 to 1, step 0.05 |
+| Outline `outline`<br />New nodes start at `natural`; saved graphs keep the default. | `lobed` | `lobed`, `natural` |
 
 ### Island
 
@@ -432,6 +435,7 @@ A positioned mesa with a broad top, broken escarpment and adjustable wall slope.
 | Steepest wall (°) `wallSlope` | 80 | 20 to 89, step 1 |
 | Canyon floor half width (m) `floorWidth` | 40 | 0 to 2000, step 5 |
 | Drainage iterations `iterations` | 3 | whole numbers 1 to 12 |
+| Outline `outline`<br />New nodes start at `natural`; saved graphs keep the default. | `lobed` | `lobed`, `natural` |
 
 ### Lava flows
 
@@ -947,6 +951,7 @@ Continuous droplet paths erode and transport sediment. Closed boundaries return 
 | Sediment boundary `boundary` | `closed` | `closed`, `open` |
 | Rain seed offset `seed` | 0 | whole numbers 0 to 1000000 |
 | Execution `execution`<br />New nodes start at `parallel`; saved graphs keep the default. | `serial` | `serial`, `parallel` |
+| Parallel: largest batch of droplets (0 = grows with the grid) `batchLimit` | 32768 | whole numbers 0 to 2097152 |
 | Droplets per cell `density`<br />New nodes start at `0.5`; saved graphs keep the default. | 0 | 0 to 8, step 0.05 |
 | Channel memory `momentum`<br />New nodes start at `0.4`; saved graphs keep the default. | 0 | 0 to 1, step 0.05 |
 | Minimum slope (m/m) `minSlope` | 0.0001 | 0 to 0.5, step 0.0001 |
@@ -1112,6 +1117,10 @@ Rain drops run down the terrain, erode where they carry less than they could and
 | Sediment settling angle (°, 0 = off) `repose` | 15 | 0 to 60, step 1 |
 | Settling passes per pass `settle` | 1 | whole numbers 0 to 8 |
 | Floor grading of fresh sediment (0 = off) `grade`<br />New nodes start at `0.5`; saved graphs keep the default. | 0 | 0 to 1, step 0.05 |
+| Drops kept per finer level (1 = same on every level) `dropFalloff` | 1 | 0.05 to 1, step 0.05 |
+| Sediment that buries input detail (m, 0 = detail shows through) `detailDrape` | 0 | 0 to 50, step 0.1 |
+| Flow inertia after a rise (0 = same as inertia; CPU only) `steerRise` | 0 | 0 to 0.95, step 0.01 |
+| Random wander per step (0 = off; CPU only) `steerJitter` | 0 | 0 to 1, step 0.01 |
 | Wear and deposits white at (m) `depthRange` | 10 | 0.01 to 1000, step 0.5 |
 | Sediment white at (m) `sedimentRange` | 5 | 0.01 to 1000, step 0.5 |
 | Seed `seed` | 0 | whole numbers 0 to 1000000 |
@@ -1425,6 +1434,17 @@ Graded preserves the original spline trench. Alluvial adds bounded bend migratio
 | Parameter | Default | Allowed |
 |---|---|---|
 | Channel model `channelModel` | `graded` | `graded`, `alluvial` |
+| Alluvial pattern seed `reachSeed` | 73 | whole numbers 0 to 999999 |
+| Alluvial width and pool variation `reachVariation` | 0 | 0 to 1, step 0.05 |
+| Guided meander corridor (m) `meanderTravel` | 0 | 0 to 500, step 1 |
+| Bend spacing (m) `meanderScale` | 90 | 10 to 2000, step 5 |
+| Valley side rise / run (0 keeps original cut) `valleySlope` | 0 | 0 to 3, step 0.05 |
+| Alluvial bank slope width multiplier `bankSpread` | 1 | 0.4 to 4, step 0.1 |
+| Reach centre (fraction downstream) `reachCentre` | 0.5 | 0 to 1, step 0.01 |
+| Reach influence radius (m) `reachLength` | 60 | 1 to 4000, step 5 |
+| Reach width multiplier `reachWidth` | 1 | 0.4 to 2.5, step 0.1 |
+| Reach depth multiplier `reachDepth` | 1 | 0.4 to 3, step 0.1 |
+| Shallow standing relief (cm) `riffleHeight` | 0 | 0 to 24, step 1 |
 | Migration travel budget (m) `migration` | 120 | 0 to 2000, step 10 |
 | Migration steps `migrationSteps` | 40 | whole numbers 1 to 160 |
 | Upstream influence (channel widths) `bendMemory` | 3 | 0.5 to 12, step 0.5 |
@@ -1633,6 +1653,24 @@ Shape lake shores without changing lake levels: sandy beaches with a Dean equili
 | Minimum lake area (m²) `minLakeArea` | 20000 | 0 to 1000000000, step 1000 |
 | Minimum lake depth (m) `minLakeDepth` | 1 | 0 to 1000, step 0.1 |
 | Shore distance white at (m) `shoreRange` | 100 | 1 to 5000, step 10 |
+
+### Rain shadow
+
+Type `RainShadow`.
+
+Rain from a prevailing wind: wet on the slopes the wind climbs, dry in the lee of every range, recovering with distance. Connect rainfall to the rainfall input of Erode or Hydraulic. Humidity is 1 where the air is saturated and falls in the lee, for biomes and vegetation.
+
+- **Inputs:** `terrain` (elevation)
+- **Outputs:** `rainfall` (mask), `humidity` (mask)
+
+| Parameter | Default | Allowed |
+|---|---|---|
+| Wind blows towards (°) `direction` | 0 | 0 to 360, step 1 |
+| Drying height (m) `dryHeight` | 800 | 50 to 5000, step 50 |
+| Recovery distance (m) `recovery` | 6000 | 100 to 100000, step 100 |
+| Windward boost `windward` | 0.4 | 0 to 1, step 0.05 |
+| Driest rainfall `floor` | 0.15 | 0 to 1, step 0.05 |
+| Air grid spacing (m) `airSpacing` | 128 | 16 to 1024, step 16 |
 
 ### Sea and coast
 
