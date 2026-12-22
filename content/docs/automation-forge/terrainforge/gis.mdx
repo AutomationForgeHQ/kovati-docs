@@ -35,9 +35,14 @@ and nothing else: no account, no key, no other program.
 - **Grid.** The samples per side the sources are read at: 257, 513, 1025,
   2017, 2049 or 4033. *"A finer grid does not improve the source's own
   resolution."*
-- **1 m level size** snaps the square to 2016 or 4032 m on a 2017 or 4033
-  grid, the shape a [level project](/docs/automation-forge/terrainforge/levels)
-  uses.
+- **1 m level size** snaps the square to 1008, 2016 or 4032 m on a 1009, 2017
+  or 4033 grid, the shape a
+  [level project](/docs/automation-forge/terrainforge/levels) uses.
+- **In Lite**, the square is at most 2 km wide, the grid is 257 or 513, and the
+  1 m level size is 1008 m. The larger grids stay in the list, marked *Full*.
+- **A 1009 grid is for a level project only.** Build it with **Real location
+  (1 m level)** on the **World & biomes** tab. Before **Import ticked**, clear
+  **1 m level size** and choose one of the grids above.
 - **Overlays** draw a 1 km grid, the landscape components and streaming
   proxies the import will create, the open level's World Partition cells
   (approximate), and the area each elevation source covers.

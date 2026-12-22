@@ -51,9 +51,89 @@ in the toolbar does the same conversion on purpose.
 
 </Accordions>
 
+## Sketch
+
+The line under the buttons of the
+[Sketch](/docs/automation-forge/terrainforge/sketch) window says why a preview
+or an apply did not happen.
+
+<Accordions type="multiple">
+
+<Accordion title="“… extend the downstream endpoint to a world edge, lake shore or another river centreline within Junction snap.”">
+
+The river ends inside the map. Drag its last point out past the edge of the
+map and release: it stops exactly on the edge.
+
+The same message appears for a *River path* node in any graph that takes its
+water from river and lake nodes. There the river can also end on a lake shore
+or on another river. **Junction snap** on the node says how near is near
+enough.
+
+</Accordion>
+
+<Accordion title="“A sketch starts in a new Terrain Definition. This one has edits, or was made before the licence changed. Create a new one.”">
+
+A first sketch replaces the starter graph, so it needs a definition that nobody
+has changed. Make a new one with **Add → Automation Forge → TerrainForge →
+Terrain Definition** and press **Sketch** before anything else.
+
+You also see this on an untouched definition that you made in Lite before you
+got Full, or the other way round. The two start at different sizes.
+
+</Accordion>
+
+<Accordion title="“Recipe change blocked by graph edits. Keep this profile and edit River path in the graph.”">
+
+You pressed another style or another river after the graph was edited by hand.
+A switch rebuilds the whole graph and would delete that work. Press **Undo
+stroke** to return to the applied style, and shape the ridge and the river in
+the graph. Moving points in the sketch still works.
+
+</Accordion>
+
+<Accordion title="“World or grid changed. Restore the sketch grid before applying.”">
+
+The map size is no longer 1008 m, or one of the grids is no longer 1009.
+Building with **Native 2K** or **Native 4K** changes the grids. On the **World &
+biomes** tab, set the map size to 1008, then **Output grid** to 1009 × 1009,
+then **Simulation grid** to 1009 × 1009.
+
+</Accordion>
+
+<Accordion title="Other messages of the Sketch window">
+
+| Message | What to do |
+|---|---|
+| *"Place 2 to 64 points on both lines."* | Draw both the ridge and the river. |
+| *"Separate adjacent points by at least 1 m."* | Two neighbouring points are too close. Drag one away. |
+| *"Points edited in graph (River path). …"* or *"… (the ridge node). …"* | A point was moved in the graph. Put it back there, or go on shaping that line in the graph. |
+| *"A sketch source was removed, bypassed or replaced."* | The ridge or river node of the sketch is gone or bypassed. Undo that in the graph. |
+| *"Reset node transforms before editing the sketch."* | Set the X, Y and rotation of the ridge and river nodes back to 0. |
+| *"Blocked: height changes inside the protected circle. Undo or unlock."* | The change reaches the protected ground. Press **Undo stroke** or **Unlock**. |
+| *"Apply first. Unlock to move a protection circle."* | Apply the sketch before you protect a place. To move a circle, press **Unlock**, then **Protect**. |
+| *"Definition changed. Reopen Sketch."* | The sketch was changed elsewhere, by an undo for example. Close the window and press **Sketch** again. |
+| *"Graph changed. Preview again before applying."* | Press **Preview**, then **Apply to graph**. |
+| *"Wait for the build to finish."* | Apply again when the build has ended. |
+
+</Accordion>
+
+</Accordions>
+
 ## Building
 
 <Accordions type="multiple">
+
+<Accordion title="A dry strip, a step or a bare ramp where a river leaves a lake">
+
+The take was built by an earlier version of TerrainForge. It is still valid,
+but it keeps its ground. To get the new ground, build the terrain again and
+import the new take as a new level. See
+[lakes and rivers](/docs/automation-forge/terrainforge#where-a-river-leaves-or-enters-a-lake).
+
+Ridges like the teeth of a comb on a lakebed or a beach, in a terrain with a
+*Lake shore* node, go away the same way.
+
+</Accordion>
 
 <Accordion title="“Not enough memory to evaluate <node> at <N>x<N>. Lower the resolution or close other applications.”">
 
@@ -156,6 +236,145 @@ Each refusal names what to fix:
 - *"Paint weights do not sum to 255. Call Generate Terrain through Maps."*
 - *"Water editor actor factories are unavailable. Enable Water and restart
   before Import New Level."*
+
+</Accordion>
+
+<Accordion title="“Shader Model 6 needed for Nanite terrain”, or Nanite terrain does not show">
+
+The project does not target DirectX 12 with Shader Model 6, which Unreal needs
+for Nanite on Windows. The choices are explained in
+[Nanite needs Shader Model 6](/docs/automation-forge/terrainforge/getting-started#nanite-needs-shader-model-6).
+
+If the **Export** tab says *"Shader Model 6 is on in the D3D12 targeted shader
+formats; the editor started without it. Nanite terrain shows after a
+restart."*, restart the editor.
+
+- *"… is read-only (checked in to source control?). …"* Check
+  `DefaultEngine.ini` out and try again.
+- *"… but a later config file removes it again (Config/Windows/WindowsEngine.ini?).
+  …"* Another config file of the project removes the format. Set it under
+  **Project Settings → Platforms → Windows**.
+
+A take over 4033 samples imports with Nanite off, whatever this setting says.
+
+</Accordion>
+
+<Accordion title="Lakes and rivers show only in patches">
+
+The level was imported by an earlier version of TerrainForge. Select the lake or
+river and tick **Enable Water Body Static Mesh** in its details, or import the
+terrain again as a new level. New imports turn it on by themselves.
+
+</Accordion>
+
+<Accordion title="Apply Water Look changes nothing">
+
+- *"No Terrain Forge lake or river is labelled `<name>` in the open level.
+  Nothing was changed."* One name in your list is wrong, so none was changed.
+  Copy the names from the Outliner.
+- *"The open level has no Terrain Forge lakes or rivers. Open a level made by
+  Import New Level."* Bodies you placed by hand are left alone.
+- *"Unknown water look '`<name>`'. Looks: Alpine, Glacial, Clear, Peat,
+  Engine."*
+- *"Editor is unavailable or playing. Stop PIE before Apply Water Look."*
+
+</Accordion>
+
+</Accordions>
+
+## Updating masks
+
+Nothing is written to the level in any of these cases, except where it says so.
+
+<Accordions type="multiple">
+
+<Accordion title="“The definition has no current take. Build terrain first, then update the level's masks.”">
+
+The graph or a world setting changed since the last build, or the last build did
+not finish. Press **Build terrain**, then **Update masks...** again.
+
+</Accordion>
+
+<Accordion title="“No level imported from this definition yet”">
+
+The list shows only levels made with **Import as new level** from this
+definition. A level made from another definition, or a landscape you made
+yourself, cannot take its masks.
+
+</Accordion>
+
+<Accordion title="“… so its masks do not fit; import the take as a new level instead.”">
+
+> The level's Landscape is `<N>` x `<N>` samples over `<size>` m and the take is
+> `<N>` x `<N>` over `<size>` m, so its masks do not fit; import the take as a new
+> level instead.
+
+The masks go in only when the level and the take have the same grid and the same
+size. Build the take at the size of the level, or import it as a new level.
+
+</Accordion>
+
+<Accordion title="“This level was imported before TerrainForge kept track of which Landscape edit layer holds its masks, …”">
+
+The level comes from an earlier version, and more than one of its landscape edit
+layers could be the one the import filled. TerrainForge does not guess, because
+a wrong guess would write over your painting.
+
+In Landscape mode, **lock the edit layers you painted by hand** and leave only
+the imported one unlocked. Then press **Update masks...** again. The choice is
+remembered with the level.
+
+</Accordion>
+
+<Accordion title='“The Landscape edit layer "…" holds the masks and is locked. Unlock it in Landscape mode.”'>
+
+The edit layer that the import filled is locked. Unlock it in Landscape mode and
+try again.
+
+If that edit layer was deleted, the message starts *"The Landscape edit layer
+that Import New Level filled is gone or can no longer be painted"*. Then only a
+new import helps.
+
+</Accordion>
+
+<Accordion title="“The ground differs: … % of the level lies more than 10 cm off the take's heights, …”">
+
+A warning. The definition changed the terrain itself since the import, the level
+was sculpted, or the new take was built after an update of TerrainForge that
+[shapes lakes and rivers differently](/docs/automation-forge/terrainforge#after-an-update).
+You can still update: the level keeps its ground, and the masks do not fit
+exactly where it differs. To get the new ground, import the take as a new level.
+
+</Accordion>
+
+<Accordion title="“The change is larger than the undo buffer, so it cannot be undone. …”">
+
+The masks were written, but **Undo** cannot take them back. To get the old
+weights, reopen the level without saving.
+
+</Accordion>
+
+<Accordion title="“Painted by hand since the import: …”">
+
+A script or an agent named a layer that somebody painted after the import. The
+window in the editor shows such layers unticked. A script has to allow it with
+`bOverwritePainted`, and that painting is then lost.
+
+</Accordion>
+
+<Accordion title="“The take this level was imported from is gone, …”">
+
+TerrainForge finds painting by comparing the level with the take it was imported
+from. That take was deleted, or it is on another computer.
+
+- **In the window**, the line reads *"… so painting by hand cannot be told from
+  its masks. Those layers are not ticked: tick the ones to replace."* If somebody
+  painted in a layer you tick, that painting is lost.
+- **A script or an agent** is refused: *"… Nothing was changed; allow overwriting
+  to replace it."* It has to pass `bOverwritePainted`.
+
+To get the check back, put the take's folder back in its place under
+`Forge/Library/TerrainForge/<definition>/`.
 
 </Accordion>
 
@@ -265,10 +484,10 @@ terrain sits on the Earth.
 
 </Accordion>
 
-<Accordion title="“A 1 m level is a 1 m grid: set the GIS grid to 2017 or 4033 samples, then retry.”">
+<Accordion title="“A 1 m level is a 1 m grid: set the GIS grid to 1009, 2017 or 4033 samples, then retry.”">
 
-A level project is 2017 or 4033 samples at 1 m. Set the grid to one of them;
-the map's **1 m level size** box does it with the square.
+A level project is 1009, 2017 or 4033 samples at 1 m, and 1009 in Lite. Set the
+grid to one of them; the map's **1 m level size** box does it with the square.
 
 </Accordion>
 

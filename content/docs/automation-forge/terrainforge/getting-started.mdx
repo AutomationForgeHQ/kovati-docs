@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Install TerrainForge, start a Terrain Definition from a preset, preview it, build a take and import it as a World Partition landscape.
+description: Install TerrainForge, start a Terrain Definition from a preset, preview it, build a take, import it as a World Partition landscape, and update that level later.
 status: shipped
 plugins: [TerrainForge]
 icon: Rocket
@@ -17,9 +17,11 @@ account; this page starts after that.
 ### Install through the hub
 
 In the hub's **Plugins** tab, pick **TerrainForge** and press **Install set**.
-The open toolset installs in the same click. TerrainForge itself installs as
-**Lite**, which is free. **Buy Full**, on its row, opens the account site; once
-you have bought it, the copy you have becomes Full with nothing to reinstall.
+TerrainForge installs as **Lite**, which is free. **Buy Full**, on its row,
+opens the account site; once you have bought it, the copy you have becomes Full
+with nothing to reinstall. The free members of the set install in the same
+click: TerrainForgeToolset, TerrainForgeMaterial and
+TerrainForgeMaterialToolset.
 
 ```powershell
 forge install terrainforge
@@ -62,7 +64,9 @@ TerrainForge editor.
 />
 
 **Terrain Definition**, without "from preset", opens with a starter mountain
-graph instead.
+graph instead. It is also where a
+[sketch](/docs/automation-forge/terrainforge/sketch) starts: a ridge and a
+river you draw on a map.
 
 On a definition you already have, **Start from preset** in the toolbar
 replaces the graph and world settings in one undoable step. It keeps the
@@ -138,7 +142,8 @@ that finished are kept.
 
 The result is a new [take](/docs/automation-forge/terrainforge#takes). A
 changed graph or world setting marks the last take out of date; the take
-itself stays.
+itself stays. Updating TerrainForge does not make a take out of date. See
+[after an update](/docs/automation-forge/terrainforge#after-an-update).
 
 </Step>
 
@@ -146,35 +151,290 @@ itself stays.
 
 ### Import it as a World Partition landscape
 
-On the **Export** tab, under **New level**, give a content path that does not
-exist yet (it starts as `/Game/TerrainForge/L_Terrain`) and press **Import as
-new level**.
+On the **Export** tab, find the **Level** group.
+
+1. Give a content path that does not exist yet. It starts as
+   `/Game/TerrainForge/L_Terrain`.
+2. Choose the look of the lakes and rivers in the list beside it. It starts on
+   **Water: Alpine**. See [water looks](#choose-or-change-the-water-look).
+3. Press **Import as new level**. If the project does not target Shader Model 6
+   yet, a window asks about it first. See
+   [Nanite needs Shader Model 6](#nanite-needs-shader-model-6).
 
 <Shot
   src="/shots/terrainforge/export-tab.png"
   width={1470}
   height={775}
   alt="The Export tab of the TerrainForge editor. Under 'Export to Unreal assets', a line explains that the take's files bind to Landscape layers, PCG masks, textures and water geometry, followed by the full list of files in the current take: biome masks, data maps such as data_slope.png and data_flow.png, height.png and height.r16, pcg masks per biome, preview.png, recipe.json, validation.json, water geometry and waterlines. Below are a search box, collapsed Export Settings and Last Export sections, and the buttons Suggest bindings, Validate and Export assets. At the bottom, the New level section reads 'Import the current take as a new World Partition level with its landscape, layers and water', with the path /Game/TerrainForge/L_Terrain and the button Import as new level."
-  caption="The file list at the top is the current take as it sits on disk, so you can see what the import will use before pressing anything. New level is at the bottom; the export above it is the other route, binding the same files into an existing landscape or PCG setup instead of a new map."
+  caption="The file list at the top is the current take as it sits on disk, so you can see what the import will use before pressing anything. The export above the level row is the other route, binding the same files into an existing landscape or PCG setup instead of a new map. The group called New level in this picture is now called Level, and also holds the water look, the levels you imported earlier, Show build recipe and Update masks."
 />
 
 The importer creates a new World Partition map with:
 
-- the landscape, at the take's resolution, with one paint layer per layer of
-  the take, their weights summing to 255;
+- the landscape, at the take's resolution, with the paint layers of the recipe:
+  Meadow, ForestFloor, Rock, Scree, Snow, Wetland, RiverGravel and Soil, unless
+  you changed them. Their weights sum to 255 everywhere. To paint from the
+  biome rules instead, see
+  [paint the landscape from the biomes](#paint-the-landscape-from-the-biomes);
 - a landscape material that paints each layer a flat colour, for inspection;
-- the take's lakes and rivers as engine water bodies, their beds already
-  carved;
-- a directional light, sky light, sky atmosphere and height fog;
+- the take's lakes and rivers as engine water bodies in the look you chose,
+  their beds already carved. Both ends of a river reach into the lakes it
+  joins, and the river body ends under its banks. They carry the actor tag
+  `Biome.Water`, and rivers also `Biome.WaterWidthCm=<number>`, their widest
+  water in centimetres, so your own PCG graphs and scripts can find them;
+- a directional light, a sky light and a sky atmosphere;
 - a provenance record on the landscape, tagged `TerrainForge`.
 
 It refuses, before it creates anything, when there is no current completed
 take, the path exists, the open map has unsaved changes, or Play In Editor is
 running.
 
+The layers are flat colours at this point. To give the landscape a material
+made from your own surfaces, use
+[TerrainForge Material](/docs/automation-forge/terrainforge/material), a
+separate, free plugin.
+
 </Step>
 
 </Steps>
+
+## Nanite needs Shader Model 6
+
+On Windows, Unreal draws Nanite only when the project targets DirectX 12 with
+Shader Model 6. Without that setting, the landscape draws its non-Nanite mesh
+and Unreal reports *Missing Project Settings*. **Import as new level**
+therefore checks the setting first. If it is on, nothing is asked. If not, a
+window titled *"Shader Model 6 needed for Nanite terrain"* offers four choices:
+
+| Button | What happens |
+|---|---|
+| **Enable SM6 and import** | Adds `PCD3D_SM6` to `D3D12TargetedShaderFormats` in the project's `Config/DefaultEngine.ini`, keeps the formats already there, and imports with Nanite. |
+| **Open Project Settings** | Opens **Project Settings → Platforms → Windows**. Nothing is imported. Add SM6 to the D3D12 targeted shader formats, restart the editor, then import again. |
+| **Import without Nanite** | Imports with Nanite off. You can enable Nanite on the landscape later, after SM6 is on. |
+| **Cancel** | Nothing is changed and nothing is imported. |
+
+**The setting takes effect after an editor restart.** When the import is done,
+**Restart now** or **Later** is offered. Restart now asks about unsaved work,
+then reopens the project. The first start compiles shaders, which can take
+several minutes. With Later, a line under **Import as new level** says that the
+restart is pending, with a **Restart editor...** button, until you have
+restarted.
+
+If `DefaultEngine.ini` is read-only, because it is checked in to source control
+for example, TerrainForge says so and imports nothing. Check the file out and
+try again.
+
+## Choose or change the water look
+
+A water look sets the materials of the lakes and rivers in one level. Every look
+except **Engine** is a set of material instances you can edit.
+
+| Look | What it is like |
+|---|---|
+| **Alpine** (default) | Clear green-blue mountain water. |
+| **Glacial** | Milky turquoise meltwater. The bed fades within a few metres. |
+| **Clear** | Very clear water. The bed and the stones stay visible through several metres. |
+| **Peat** | Dark tea-brown moorland water. Deep water reads almost black. |
+| **Engine** | The Water plugin's own lake and river materials, unchanged. |
+
+**For a new level**, choose the look beside **Import as new level**.
+
+**To adjust a look**, open the folder `<level>_Terrain/Water` beside the level.
+It holds the look's material instances, with names such as
+`MI_TF_Alpine_Lake` and `MI_TF_Alpine_River`. Edit them like any material
+instance. Every lake and river of that level with the same look follows.
+
+**To give a level another look later**, there is no button. Use the function
+**Apply Water Look** of the TerrainForge subsystem, from Blueprint, from Python
+or through an [agent](/docs/automation-forge/terrainforge/agents). Python needs
+Unreal's **Python Editor Script Plugin**. With the level open and Play In Editor
+stopped:
+
+```python
+import unreal
+
+terrain = unreal.get_editor_subsystem(unreal.TerrainForgeSubsystem)
+
+# The names you can use.
+print(terrain.list_water_looks())
+
+# One lake and one river, by their names in the Outliner.
+terrain.apply_water_look("Glacial", ["Lake_6", "River_11"])
+
+# Every TerrainForge lake and river in the open level.
+terrain.apply_water_look("Peat", [])
+```
+
+It returns how many lakes and rivers changed, and saves them and the new
+material instances at once. It adds no undo step: to go back, apply the earlier
+look. If one of the names does not exist, nothing is changed. It works on
+levels you imported with an earlier version too, and it never touches the paint
+layer of the lakebed.
+
+## Update the paint masks of an existing level
+
+When you change only the paint, such as the snow line, you do not have to
+import the level again. **Update masks** brings the paint layers of a newer
+take into a level you imported earlier. The heights, the actors, the water and
+the material of the level stay as they are. It never adds a paint layer.
+
+<Steps>
+
+<Step>
+
+### Build the new take
+
+Change the definition and press **Build terrain**. Keep the map size and the
+output grid of the level, or the masks do not fit.
+
+</Step>
+
+<Step>
+
+### Pick the level
+
+On the **Export** tab, under **Level**, the second row lists the levels made
+from this definition, each with the take it was *"imported from"*. Pick one and
+press **Update masks...**.
+
+TerrainForge opens that level if another one is open, and asks about unsaved
+changes first. Then it compares the level with the take. Nothing is written
+yet.
+
+</Step>
+
+<Step>
+
+### Choose the layers
+
+The window *"Update paint masks of `<level>`"* has one row per paint layer.
+**Now** and **New** are the layer's average weight over the level. **Result**
+says what happens to it, with the ticks as they are:
+
+| Result | Means |
+|---|---|
+| *"Replaced by the take's mask: `<x>` % of the level changes"* | The layer is ticked. |
+| *"Not ticked, but it changes: `<x>` % of the level gives way to the ticked layers so every vertex still adds up to 100 %"* | Weight-blended layers share one total, so this one moves with the ticked ones. |
+| *"Kept: the take differs on `<x>` % of the level"* | Not ticked, and not changed. |
+| *"Same in the take"* | Nothing to bring over. |
+| *"Only in the level: kept"* | The take has no such layer. |
+| *"Only in the take: not brought over"* | The level's landscape has no such layer, and none is added. |
+| *"Painted by hand on `<x>` % of the level: lost when ticked"* | Somebody painted this layer after the import. |
+
+Layers that differ are ticked when the window opens. A layer painted by hand is
+not.
+
+**Leaving a painted layer unticked does not always keep the painting.** The
+layers share one total, so where a ticked layer grows, the painted one gives
+way. Its **Result** then starts with *"Not ticked, but it changes"*. To keep the
+painting, untick other layers until that line is gone, or cancel. Painting on
+another landscape edit layer is not touched.
+
+**TerrainForge finds painting by comparing the level with the take it was
+imported from.** If that take was deleted, or is on another computer, it cannot
+tell your painting from its own masks. A line under the table says so, and
+those layers are not ticked. Tick the ones you want to replace.
+
+Read the lines under the table as well. One of them warns when the ground of
+the level is not the ground of the take: *"The level keeps its heights, so the
+new masks do not fit the ground exactly there."* Expect it when you built the
+new take after an update of TerrainForge, which can
+[shape lakes and rivers differently](/docs/automation-forge/terrainforge#after-an-update).
+If the ground differs in many places, import the take as a new level instead.
+
+</Step>
+
+<Step>
+
+### Update, look, save
+
+Press **Update `<n>` layers**. The weights go into the landscape edit layer that
+the import filled. Your other edit layers are not touched.
+
+It is **one undo step, and it is not saved**. Look at the landscape, then save
+the level or undo. If the change is larger than Unreal's undo buffer, the
+**Export** tab says so. In that case, reopen the level without saving to get the
+old weights back.
+
+</Step>
+
+</Steps>
+
+The Lite limits apply here too. A level or a take that Update masks refuses is
+explained in
+[troubleshooting](/docs/automation-forge/terrainforge/troubleshooting#updating-masks).
+
+## See what a level was built from
+
+**Show build recipe**, in the same row, opens *"Build recipe of take `<id>`
+(read-only)"* for the level you picked. If no level was imported yet, it shows
+the last take.
+
+- The recipe is the world settings, the biome rules and the paint layers as
+  they were when the take was built. It is a record and cannot be edited.
+- Above it, *"Changed in the definition since (then -> now)"* lists what is
+  different in the definition today, up to twelve entries, then how many more.
+- It is always the take the level was imported from. If you ran **Update masks**
+  since, the paint is from a newer take, and changes you already brought over
+  are still listed.
+- **Edit biome settings** closes the window and opens the biome settings of the
+  definition.
+
+It compares settings only. **Changes to the node graph are not listed.** The
+recipe is read from the take's folder, so it is gone when that folder is
+deleted.
+
+## Soften the edges between biomes
+
+Where one biome ends and the next begins, the biome masks can stop from one
+sample to the next, in hard, pixel-shaped fingers. Three biome settings soften
+that. They are **off by default**, so a graph gives the same masks until you
+use them.
+
+On the **World & biomes** tab, open **All recipe settings** at the bottom, then
+**Recipe → Biomes**. **Edit biome settings** in the
+[build recipe](#see-what-a-level-was-built-from) window goes to the same place.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Edge Softness M** | 0 (off), up to 500 | Blurs the transitions by this many metres. A biome keeps its place and its cover; only its edge widens. |
+| **Edge Breakup M** | 0 (off), up to 500 | Pushes the transitions around by up to this many metres of smooth noise, so they do not follow the sample grid. |
+| **Edge Breakup Scale M** | 40, from 2 to 5000 | The size of that noise in metres. It does nothing while **Edge Breakup M** is 0. |
+
+Press **Build terrain** to get the new masks.
+
+- They change the biome masks (`biome_<rule>.png`). Every pixel still adds up
+  to 255. They change the paint on the landscape only when it is
+  [painted from the biomes](#paint-the-landscape-from-the-biomes).
+- Water and water rules stay sharp.
+- The PCG masks (`pcg_<rule>.png`) do not change.
+- A softness much smaller than the distance between two samples has no visible
+  effect. On a 4 km map at 1009 samples, that distance is about 4 m.
+
+## Paint the landscape from the biomes
+
+**By default, the biome rules do not paint the landscape.** Its eight paint
+layers follow their own height and slope rules. A change to a biome rule or to
+the edge settings changes the masks in the take, but not the paint in the level.
+
+To paint from the biome masks:
+
+1. Build the terrain. On the **Export** tab, press **Suggest bindings**. It adds
+   a binding with the role *Landscape Layer* for each biome mask.
+2. Under **Export Settings → Bindings**, tick **Weight Blended** on every one of
+   those bindings. Together, the biome masks add up to 255, which weight
+   blending needs.
+3. Press **Import as new level**. The landscape has one paint layer per biome
+   rule. In the inspection material, layers named otherwise than the eight
+   standard ones all get the same brown.
+
+**Import as new level** and **Update masks** use these bindings while they are
+enabled. Delete them, or clear **Enabled**, to go back to the eight layers.
+
+There is a second way, and the only one for the
+[headless import](#bigger-takes), which does not read bindings. Under **All
+recipe settings → Recipe → Layers**, give the layers exactly the names of the
+biome rules, capitals included, one layer for each rule. Then build again.
 
 ## Bigger takes
 
@@ -199,6 +459,9 @@ whole import would need:
   -unattended -nop4 -AllowCommandletRendering
 ```
 
+- Add `-WaterLook=<name>` to choose the
+  [water look](#choose-or-change-the-water-look). Without it, the lakes and
+  rivers get Alpine.
 - Add `-VerifyLevel=/Game/<map>` with the same `-TakeDir` to check a saved map
   against its take at every vertex. It writes `<map>-verify.json` and exits 0
   only when heights, paint weights and bounds all match.
@@ -206,6 +469,9 @@ whole import would need:
   `-run=WorldPartitionBuilderCommandlet -Builder=TerrainForgeLandscapeBuilder -FirstProxy=0 -ProxyCount=16`,
   then the next 16, until the reported total.
 - `-NoMemoryGuard` turns the guard off for the commandlet.
+- The commandlet always imports with Nanite off, so it does not ask about
+  Shader Model 6. Nanite built afterwards still needs
+  [the setting](#nanite-needs-shader-model-6).
 
 ## Export without a level
 
@@ -215,10 +481,17 @@ a level. **Suggest bindings** binds biome layers, PCG masks and water files by
 name; **Validate** checks them; **Export assets** creates a new Terrain Export
 Bundle with the textures and layer infos it names. No level is switched.
 
+The bindings for Landscape layers also decide the paint layers of the next
+import. See [paint the landscape from the
+biomes](#paint-the-landscape-from-the-biomes).
+
 Biome masks add up; PCG masks overlap. Weight-blend only a complete,
 normalised group of layers.
 
 ## Next
 
+- Draw a ridge and a river: [Sketch](/docs/automation-forge/terrainforge/sketch).
 - Start from a real place instead: [GIS](/docs/automation-forge/terrainforge/gis).
+- Give the landscape a real material:
+  [TerrainForge Material](/docs/automation-forge/terrainforge/material).
 - Learn what each node does: [node reference](/docs/automation-forge/terrainforge/nodes).
