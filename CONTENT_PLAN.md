@@ -13,7 +13,7 @@ released and used to finish real work in Colony Origins:
 | Set | Depth | Pages |
 |---|---|---|
 | MotionForge | Deep | index, concepts, providers, quality, retargeting, toolset, troubleshooting |
-| MeshForge | Deep | index, concepts, providers, garment, post-processing, toolset |
+| MeshForge | Deep | index, concepts, providers, garment, post-processing, split into parts, part pivots, toolset |
 | SpeechForge | Deep | index, concepts, providers, casting, localisation, toolset |
 | FaceForge | Deep | index, concepts, providers, metahuman, correction, toolset |
 | PerformanceForge | Deep | index, sessions and takes, toolset |

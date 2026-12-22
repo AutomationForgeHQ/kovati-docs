@@ -6,6 +6,8 @@
     "concepts",
     "providers",
     "post-processing",
+    "split-into-parts",
+    "part-pivots",
     "garment",
     "toolset"
   ]

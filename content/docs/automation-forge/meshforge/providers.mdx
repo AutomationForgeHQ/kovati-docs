@@ -111,19 +111,30 @@ Set `MESHFORGE_ATTENTION_KERNEL=off` to restore default dispatch.
 
 ## Meshy — hosted
 
-Four pipelines:
+Six pipelines:
 
-- **Standard (high quality)** — `meshy-7.1` by default, with `meshy-7` marked
-  superseded, plus older models. **`geometry_resolution`** (standard / 2k /
+- **Standard (high quality)** — `meshy-7.1` by default, plus `meshy-7`,
+  `meshy-6`, `meshy-6-lite` and `latest`. **`geometry_resolution`** (standard / 2k /
   4k) replaces the deprecated `ultra_mode`; a saved definition carrying
   `ultra_mode` is carried to 2k on load, and 4k is refused unless the model
   supports it with a single picture. Also image enhancement, auto-size, and a
   multi-image switch (main picture plus up to three views).
-- **Smart lowpoly (T2)** — target polycount 100–15,000.
-- **Image (nano-banana, GPT Image)** — four models at 3 to 9 credits, with
-  pose and aspect ratio.
+- **Smart lowpoly (T2 / T2.5)** — target polycount 100–15,000 on T2, up to
+  30,000 on T2.5. It takes text or one picture, not several.
+- **Image (nano-banana, GPT Image)** — Nano Banana and GPT Image models at 3 to 9
+  credits, with pose and aspect ratio.
+- **Image (refine selected reference)** — edits the chosen picture, together with
+  its extra views, from a prompt; 3 to 12 credits.
 - **Retexture** (a post step) — style from a description, one picture or
   several; 2K / 4K / 8K.
+- **UV Unwrap** (a post step) — new UVs for a mesh of up to 40,000 faces, about 5
+  credits. It uploads the mesh and returns a copy without its textures.
+
+<Callout type="warn">
+  **Meshy 7 geometry retires on 31 December 2026.** From that day a definition
+  that still names `meshy-7` stops with a message before anything is sent. Change
+  its model to `meshy-7.1`. Meshy 7 textures are not affected.
+</Callout>
 
 <Shot
   src="/shots/meshforge/meshy-standard.png"
@@ -155,7 +166,7 @@ the standard model.
 
 ## Tripo — hosted
 
-Five pipelines, on API v3:
+Eight pipelines, on API v3:
 
 <Shot
   src="/shots/meshforge/pistol-mesh-tab.png"
@@ -175,8 +186,12 @@ Five pipelines, on API v3:
 
 - **Photoreal (H3)** — geometry quality, smart low poly, face limit, quad
   (returns FBX), generate parts.
-- **Game ready (P2/P1)** — face limit up to 50,000, quad.
-- **Image**, **multi-view (4 angles)**, and **Retexture**.
+- **Game ready (P2/P1)** — face limit up to 50,000 on P2 (25,000 with quads) and
+  20,000 on P1; quad on P2 only.
+- **Image**, **multi-view (4 angles)**, and **edit multi-view**, which redraws the
+  views you choose.
+- **Retexture**, **Retopology** and **Smart UV**, all post steps. Retopology costs
+  35 credits and Smart UV 20. Both always upload the current mesh.
 
 Both generators carry a **`type`** at the top of their settings:
 
@@ -186,8 +201,8 @@ Both generators carry a **`type`** at the top of their settings:
 | `multiview_to_model` | Up to four views |
 | `text_to_model` | The prompt and no picture. **10 credits cheaper** on H-series and P1, and greys the picture-only options |
 
-Tripo's retexture works on any mesh, including ones Tripo did not make, by
-uploading it.
+Tripo's retexture works on any mesh up to 150 MB, including ones Tripo did not
+make, by uploading it.
 
 ## Aholo Lux3D — hosted
 
@@ -226,6 +241,20 @@ price. In short, Aholo's [Terms of Use](https://www.aholo.ai/agreement/termsofus
 - **Where it goes.** The privacy policy names AWS and transfers to the US or Singapore.
 
 This is a summary. Read Aholo's own pages before you send work you cannot share.
+
+## Splitting a mesh into parts
+
+Meshy, Tripo and Lux3D can each cut a mesh into its parts. They are the providers
+of one post step, [Split into Parts](/docs/automation-forge/meshforge/split-into-parts).
+Meshy splits only its own Meshy 6 and 7 takes and uploads nothing. Tripo and
+Lux3D take any mesh, Tripo up to 150 MB. Tripo uploads it unless it still holds
+the take; Lux3D always uploads it.
+
+A split costs about 10 credits on Meshy, 30 on Lux3D and 70 on Tripo. Tripo's
+price includes **Quick cap**, which closes the openings the cut leaves and is on
+by default. It is 40 with completion off and 90 with AI completion.
+
+The step needs MeshForge 0.3.5 or later with MeshForgeCloud 0.6.0 or later.
 
 ## Test Connection reports balance where it can
 
