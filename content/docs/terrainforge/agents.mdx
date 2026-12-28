@@ -1,26 +1,27 @@
 ---
 title: Work with an AI agent
-description: What an AI agent can do with TerrainForge and TerrainForge Material, how to connect one, requests that work, and what it cannot do. Biomes has no agent tools.
+description: What an AI agent can do with TerrainForge, TerrainForge Material and TerrainForge Biomes, how to connect one, requests that work, and what it cannot do.
 status: shipped
-plugins: [TerrainForgeToolset, TerrainForgeMaterialToolset]
+plugins: [TerrainForgeToolset, TerrainForgeMaterialToolset, TerrainForgeBiomesToolset]
 icon: Bot
 ---
 
-You can do everything on these pages by hand. For **TerrainForge** and
-**TerrainForge Material** you can also ask an AI agent, such as Claude, in your own
-words. **TerrainForge Biomes has no agent tools.**
+You can do everything on these pages by hand. For **TerrainForge**, **TerrainForge
+Material** and **TerrainForge Biomes** you can also ask an AI agent, such as Claude, in
+your own words.
 
 The agent uses the same functions as the buttons in the editor. You see every
 change in the window, and you can go on by hand at any time.
 
 ## Connect an agent
 
-1. Install the two toolsets, the small plugins that give an agent its tools:
-   **TerrainForgeToolset** for the land and **TerrainForgeMaterialToolset** for the
-   ground. Both are free. **Install set** brings them with TerrainForge.
+1. Install the toolsets, the small plugins that give an agent its tools:
+   **TerrainForgeToolset** for the land, **TerrainForgeMaterialToolset** for the
+   ground and **TerrainForgeBiomesToolset** for the plants. All three are free. The one
+   for the plants needs the paid plugin **TerrainForge Biomes**.
 2. [Connect your AI program to Unreal](/docs/automation-forge/agents#connect-an-agent).
    The steps are the same for every family. Where they say to turn on the toolset, turn
-   on these two.
+   on the ones you installed.
 3. Try it with a harmless question:
 
 <AskAgent howTo={false}>
@@ -57,6 +58,18 @@ change anything yet."*
   would change on the landscape in L_Valley."*
 - *"Tell me why there are no real bumps on this landscape. Do not change any settings."*
 
+### The plants
+
+- *"Measure this landscape and suggest three places for a forest. Do not make anything
+  yet."*
+- *"Make a forest of 150 m around the pond. Mark the pond as water first, so that no tree
+  stands in it. Then plant it and tell me how many of each plant grew."*
+- *"The flowers in this biome are missing. Find out why, and tell me before you change
+  something."*
+- *"Fewer trees, more grass, and keep a square of 20 m free for a camp."*
+- *"Which of the meshes in /Game/Fab/Pines fit the layers of this biome? Show me the
+  matches before you use them."*
+
 Most task pages have a box **With an AI agent**, with a sentence that fits the task.
 
 ## What an agent cannot do [#what-an-agent-cannot-do]
@@ -72,12 +85,19 @@ Most task pages have a box **With an AI agent**, with a sentence that fits the t
   no tool, and **Show build recipe** has none either.
 - **Paint river banks.** [River paint](/docs/terrainforge/material/river-paint)
   is only in the window.
-- **Plant a biome.**
+- **Delete a biome,** save one as a template, or start one without a template. You do
+  that in the [Biome panel](/docs/terrainforge/biomes/panel) and the
+  [Workshop](/docs/terrainforge/biomes/workshop).
+- **Change a recipe that other biomes use** without asking. The tool names them and refuses
+  until the agent says that you agreed. A biome above 250 x 250 m needs your word too,
+  because planting it takes a lot of memory.
 - **Restart the editor.** When a setting needs it, you do it.
 - **Enter a key.** Map keys are yours to type in Editor Preferences.
 
 ## Good to know
 
+- **The agent counts what really grew.** After a planting it gets the number of plants of
+  each layer, and the reason for each layer without any. Ask for these numbers.
 - **You and the agent can work on the same terrain.** If you change the nodes, the
   agent has to read them again before it can go on. It never writes over your change.
 - **Some changes cannot be undone.** **Apply** and **Restore previous** of TerrainForge
