@@ -73,7 +73,7 @@ for (const file of pages) {
   for (const m of html.matchAll(HREF)) {
     let target = m[1] ?? routeOf(file)
     // Assets are files, not routes.
-    if (/\.(js|css|png|jpg|svg|ico|woff2?|txt|json|xml)$/.test(target)) continue
+    if (/\.(js|css|png|jpg|svg|ico|woff2?|txt|md|json|xml)$/.test(target)) continue
     if (target.startsWith('/_next/')) continue
     if (!target.endsWith('/')) target += '/'
     checked++

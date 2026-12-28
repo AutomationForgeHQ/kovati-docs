@@ -1,5 +1,5 @@
-import { source } from '@/lib/source'
-import { site, counts } from '@/lib/site'
+import { pagesInOrder } from '@/lib/source'
+import { address, site, counts } from '@/lib/site'
 import { manifest } from '@/lib/manifest'
 import { allLines, families, groups, top, type Line } from '@/lib/lines'
 
@@ -25,22 +25,13 @@ export const dynamic = 'force-static'
  */
 
 export function GET() {
-  const pages = source.getPages()
   const { plugins, versions, sets } = counts()
 
-  const byRoot = new Map<string, typeof pages>()
-  for (const page of pages) {
-    const root = page.slugs[0] ?? ''
-    const list = byRoot.get(root)
-    if (list) list.push(page)
-    else byRoot.set(root, [page])
-  }
-
   const section = (l: Line, title = l.name) => {
-    const list = (byRoot.get(l.id) ?? []).slice().sort((a, b) => a.url.localeCompare(b.url))
+    const list = pagesInOrder(l.id)
     const lines = list.map((p) => {
       const desc = p.data.description ? `: ${p.data.description}` : ''
-      return `- [${p.data.title}](${site.url}${p.url})${desc}`
+      return `- [${p.data.title}](${address(p.url)})${desc}`
     })
     const whole = families.some((f) => f.id === l.id)
       ? `- [All of ${l.name} as text](${site.url}/llms/${l.id}.txt)\n`
@@ -66,7 +57,13 @@ Scope today: ${sets} sets, ${plugins} plugins, ${versions} released versions.
 The software documented here is a set of plugins for the Unreal **editor**, in
 families. A family is one tool with its add-ons, and has its own section below.
 ${top.name} is the line that connects them: the hub that installs them, the
-account, the keys and the agents. Nothing from it ships inside a packaged game.
+account, the keys and the agents. The plugins work in the editor and do not go into a
+packaged game. The one exception is TerrainForge Biomes, which puts two small parts
+into it: ${address('/docs/terrainforge/biomes/save-and-ship')}
+
+Every page is also Markdown, at its address with .md at the end instead of the slash:
+${site.url}/docs/terrainforge/install.md. The text of a whole family is one file,
+named in its section.
 
 ${groups.map((g) => `- ${g.title}: ${families.filter((f) => f.group === g.id).map((f) => f.name).join(', ')}`).join('\n')}
 

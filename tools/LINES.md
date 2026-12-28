@@ -82,6 +82,18 @@ TerrainForge is three tools in one family, and is the example to copy:
 4. Write `install.mdx` and at least one page that gets somebody to a first result.
 5. Add its folder to `content/docs/meta.json`.
 
+## What an agent reads
+
+`/llms.txt` is the index, `/llms/<family>.txt` a family with the shared pages it needs, and
+`/docs/<page>.md` one page. All of it is made in `lib/llms-text.ts` from the same files. **A
+new component needs a rule there**, or its content is missing from the text without a warning.
+
+## When a plugin goes on sale on Fab
+
+Three pages of Automation Forge say that nothing is on Fab, and are wrong from that day on:
+`distribution.mdx` ("Nothing is on Fab"), `accounts.mdx` ("Fab") and `troubleshooting.mdx`
+("Can I buy a plugin on Fab?"). Change them in the same step as the listing.
+
 ## Look at it
 
 ```bash

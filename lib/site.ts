@@ -51,6 +51,16 @@ export const site = {
   consentKey: 'af.consent.v1',
 } as const
 
+/**
+ * The full address of a page, as the host answers it: with a slash at the end, before
+ * any `#section`. Without the slash it answers with a redirect. Files stay as they are.
+ */
+export function address(href: string): string {
+  if (!href.startsWith('/')) return href
+  const [, path, rest] = /^([^?#]*)(.*)$/.exec(href)!
+  return site.url + (path.endsWith('/') || /\.\w+$/.test(path) ? path : `${path}/`) + rest
+}
+
 /** Counts for the share card, derived rather than typed. */
 export function counts() {
   const plugins = manifest.plugins.length
