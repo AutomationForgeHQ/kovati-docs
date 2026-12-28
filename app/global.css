@@ -1049,6 +1049,35 @@
     }
   }
 
+  /* The list of words. On a phone every word is a block: the word, what it means, the link. */
+  .kv-words {
+    @media (width < 640px) {
+      thead {
+        display: none;
+      }
+      table,
+      tbody,
+      tr,
+      td {
+        display: block;
+      }
+      tr {
+        padding: 12px;
+      }
+      td {
+        padding: 0 !important;
+        border: 0 !important;
+      }
+      td:nth-child(3) {
+        margin-top: 4px;
+        font-size: 0.875rem;
+      }
+      td:empty {
+        display: none;
+      }
+    }
+  }
+
   .kv-code {
     overflow-x: auto;
   }

@@ -13,11 +13,11 @@ import { latest, membersOf, set as setOf, type ManifestPlugin } from '@/lib/mani
  */
 
 const ROLE_NOTE: Record<ManifestPlugin['role'], string> = {
-  core: 'The subsystem. Install this one.',
+  core: 'The tool itself. Install this one.',
   provider: 'A route to a generator — a vendor API, or a container on your own GPU.',
-  addon: 'Optional capability on top of the core.',
+  addon: 'An add-on.',
   adapter: 'Bridges the core into a framework you already build on.',
-  toolset: 'The same subsystem as typed MCP tools, for an agent. Adds nothing of its own.',
+  toolset: 'The same tools for an AI agent.',
   post: 'Runs after generation, on the result.',
   app: 'A standalone application rather than an engine plugin.',
 }

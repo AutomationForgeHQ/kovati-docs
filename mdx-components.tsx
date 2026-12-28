@@ -8,7 +8,7 @@ import { File, Folder, Files } from 'fumadocs-ui/components/files'
 import { TypeTable } from 'fumadocs-ui/components/type-table'
 import type { MDXComponents } from 'mdx/types'
 import { LineStart } from '@/components/LineStart'
-import { EngineVersions, InstallLine, LineNews, LinePlugins, UnrealVersions } from '@/components/LinePlugins'
+import { EngineVersions, InstallLine, LineNews, LinePlugins, PluginsNote, UnrealVersions } from '@/components/LinePlugins'
 import { SetMembers } from '@/components/SetMembers'
 import { PluginVersion } from '@/components/PluginVersion'
 import { ReleaseNotes } from '@/components/ReleaseNotes'
@@ -53,6 +53,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     InstallLine,
     LinePlugins,
     LineNews,
+    PluginsNote,
     EngineVersions,
     UnrealVersions,
     SetMembers,

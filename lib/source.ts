@@ -85,6 +85,38 @@ export const source = loader({
 
 export type Page = ReturnType<typeof source.getPage>
 
+/** The pages of one line, in the order of its sidebar. */
+export function pagesInOrder(id: string) {
+  const own = `/docs/${id}`
+  const pages = source.getPages().filter((p) => p.slugs[0] === id)
+  const urls: string[] = []
+  const add = (nodes: PageTree.Node[]) => {
+    for (const n of nodes) {
+      if (n.type === 'folder') add(n.index ? [n.index, ...n.children] : n.children)
+      else if (n.type === 'page' && (n.url === own || n.url.startsWith(`${own}/`))) urls.push(n.url)
+    }
+  }
+  add(source.pageTree.children.filter((n) => n.type === 'folder'))
+  // A page that is in no sidebar comes last, it is not lost.
+  const at = (url: string) => (urls.includes(url) ? urls.indexOf(url) : urls.length)
+  return pages.sort((a, b) => at(a.url) - at(b.url) || a.url.localeCompare(b.url))
+}
+
+/**
+ * The steps on the start page of a family with several tools lead from one tool to the next.
+ * So does the Next button on the page of such a step: from the finished level to its ground,
+ * and not to the reference page that follows in the sidebar.
+ */
+function stepAfter(url: string): PageTree.Item | undefined {
+  const family = familyOf(url.split('/')[2])
+  if (!family?.tools) return
+  const at = family.steps.findIndex((s) => s.href === url)
+  const next = at < 0 ? undefined : family.steps[at + 1]
+  if (!next || next.plugin === family.steps[at].plugin) return
+  const page = source.getPages().find((p) => p.url === next.href)
+  return page && { type: 'page', name: page.data.title, description: page.data.description, url: page.url }
+}
+
 /**
  * The pages before and after this one, in its own line.
  *
@@ -117,5 +149,5 @@ export function near(page: { url: string; slugs: string[] }) {
   } else if (folder) add([folder])
   const at = list.findIndex((n) => n.url === page.url)
   const item = (n: PageTree.Item | undefined) => n && { name: n.name, description: n.description, url: n.url }
-  return at < 0 ? {} : { previous: item(list[at - 1]), next: item(list[at + 1]) }
+  return at < 0 ? {} : { previous: item(list[at - 1]), next: item(stepAfter(page.url) ?? list[at + 1]) }
 }

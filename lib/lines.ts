@@ -225,14 +225,72 @@ export function startText(id: string, link: (href: string) => string): string {
   )
 }
 
+/** What is special about installing a family. The page and the text for agents both read it. */
+export function installFacts(id: string) {
+  const family = familyOf(id)
+  if (!family) throw new Error(`"${id}" is not a family`)
+  const plugins = pluginsOf(family)
+  const core = plugins.find((p) => p.set === family.sets[0] && p.role === 'core')
+  // The menu is a plugin of its own, and may not be built for every version a family runs in.
+  const menu = engineList('AutomationForgeHub')
+  return {
+    family,
+    buyFirst: core?.distribution === 'paid' && !family.lite,
+    /** Paid plugins beside the main one. "Install set" leaves them out. */
+    paid: plugins.filter((p) => p.distribution === 'paid' && p !== core),
+    /** Unreal versions without the Automation Forge menu. */
+    without: core ? engineList(core.id).filter((e) => !menu.includes(e)) : [],
+    setName: manifestSet(family.sets[0])?.name ?? family.name,
+    otherSets: family.sets.slice(1).map((s) => manifestSet(s)?.name ?? s),
+  }
+}
+
+/** Where a page about one plugin sends somebody who has not installed it. */
+export function installOf(id: string): string {
+  const f = families.find((x) => pluginsOf(x).some((p) => p.id === id))
+  if (!f) throw new Error(`No family has the plugin "${id}"`)
+  return f.tools?.find((t) => t.plugin === id)?.install ?? f.install
+}
+
 /** `<InstallLine>` as text. */
 export function installText(id: string, link: (href: string) => string): string {
-  const f = line(id) as Family
+  const { family: f, buyFirst, paid, without, setName, otherSets } = installFacts(id)
+  const account = 'https://app.kovati.dev'
+  const names = paid.map((p) => pluginName(p.id)).join(' and ')
+  const them = paid.length > 1 ? 'them' : 'it'
+  const install = [
+    `Install ${f.name}. Close Unreal first.`,
+    buyFirst ? `${f.name} is a paid plugin: buy it once at ${account}, then install it here.` : '',
+    `In the hub, open Plugins, pick ${setName} and press Install set.`,
+    f.lite ? 'It installs as Lite, which is free. When you buy Full, the same copy becomes Full.' : '',
+    otherSets.length ? `${otherSets.join(' and ')} is a set of its own: install it the same way if you want it.` : '',
+    paid.length
+      ? `${names} ${paid.length > 1 ? 'are' : 'is'} paid, so Install set leaves ${them} out. Buy ${them} at ${account}, press Refresh in the hub, and press Install beside ${them}.`
+      : '',
+    f.pluginsNote?.title ?? '',
+    `From the command line: ${f.sets.map((s) => `\`forge install ${s}\``).join(', ')}.`,
+  ]
+  const turnOn = [
+    `Turn it on. Open your project in Unreal, open Automation Forge in the toolbar, tick ${f.name} and every add-on or engine you want under Installed, and restart the editor.`,
+    without.length
+      ? `Unreal Engine ${without.join(' and ')} does not have the Automation Forge menu. There, open Edit > Plugins and tick them in that window.`
+      : '',
+  ]
   return [
-    `1. Get the hub and sign in: ${link('/docs/automation-forge/getting-started')}`,
-    `2. Install ${f.name}: in the hub, open Plugins, pick ${manifestSet(f.sets[0])?.name} and press Install set. From the command line: ${f.sets.map((s) => `\`forge install ${s}\``).join(', ')}`,
-    `3. Turn it on: open your project in Unreal, open Automation Forge in the toolbar, tick ${f.name} under Installed, and restart the editor.`,
+    `1. Get the hub, a small Windows app, and sign in with a free account: ${link('/docs/automation-forge/getting-started')}`,
+    `2. ${install.filter(Boolean).join(' ')}`,
+    `3. ${turnOn.filter(Boolean).join(' ')}`,
   ].join('\n')
+}
+
+/** The title of a page in a browser tab, a search result and a shared link: it says whose page it is. */
+export function fullTitle(slugs: string[], title: string): string {
+  const l = lineOf(slugs[0])
+  if (slugs[0] === 'releases' && slugs.length > 1) return `${title} changelog`
+  if (!l || (l.id !== top.id && !familyOf(l.id))) return title
+  if (slugs.length === 1) return `${l.name}: ${l.short.charAt(0).toLowerCase()}${l.short.slice(1)}`
+  const owner = toolOf(slugs)?.name ?? l.name
+  return title.toLowerCase().includes(owner.toLowerCase()) ? title : `${title} · ${owner}`
 }
 
 /* ------------------------------------------------------------------ checks */

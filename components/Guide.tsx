@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { installOf, pluginName } from '@/lib/lines'
 
 /**
  * The small pieces the TerrainForge section is built from. Documented with
@@ -49,19 +50,38 @@ export function StartRow({
 
 /** The two lines at the top of a task page: what you need, what you get. */
 export function TaskInfo({
+  plugin,
   need,
   get,
   lite,
 }: {
+  /** A plugin id, on the first page somebody opens: it has to be turned on, and this says where. */
+  plugin?: string
   need: string
   get: string
   /** Only on TerrainForge pages, when Lite and Full differ for this task. */
   lite?: string
 }) {
-  const rows = [
-    ['You need', need],
+  const rows: Array<[string, ReactNode]> = [
+    [
+      'You need',
+      plugin ? (
+        <>
+          {pluginName(plugin)},{' '}
+          <Link
+            href={installOf(plugin)}
+            className="underline decoration-dotted underline-offset-4 hover:text-fd-primary"
+          >
+            turned on in your project
+          </Link>
+          . {need}
+        </>
+      ) : (
+        need
+      ),
+    ],
     ['You get', get],
-    ...(lite ? [['In Lite', lite]] : []),
+    ...(lite ? [['In Lite', lite] as [string, ReactNode]] : []),
   ]
   return (
     <dl className="not-prose my-6 grid gap-x-4 gap-y-2 rounded-lg border border-fd-border bg-fd-card p-4 text-sm sm:grid-cols-[6rem_1fr]">

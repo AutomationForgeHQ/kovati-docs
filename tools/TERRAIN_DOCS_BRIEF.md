@@ -89,6 +89,8 @@ All of these are registered. No imports.
 | `<Video id="t2" />` | One tutorial, by id in `data/videos.json`. Optional `caption="..."`. Shows **nothing** on the live site until the video has an address, so never write "see the video above". |
 | `<VideoCourse group="workflow" heading={false} />` | One group of videos, under a heading of the page. `videos.mdx` has one heading per group, the landing page shows `workflow` by itself. |
 | `<TaskInfo need="..." get="..." lite="..." />` | The box at the top of a task page. `lite` only when Lite and Full differ for this task. |
+| `<TaskInfo plugin="TerrainForgeBiomes" need="..." get="..." />` | The same on a first page that somebody opens without the install page: it adds that the plugin has to be turned on, with the link. |
+| `<PluginsNote line="terrainforge" />` | The sentence about the Unreal update that Biomes needs. It is written once, in `data/lines.json`. |
 | `<AskAgent>Make me a ...</AskAgent>` | The same task as a sentence to an agent. Not on Biomes pages: there are no agent tools for Biomes. |
 | `<StartHere>` with `<StartRow have="..." href="..." go="..." />` | "I have this: go there" rows. The overview and the start pages of Material and Biomes. |
 | `<Shot src width height alt caption />` | A picture. `width` and `height` are the file's real pixels. |

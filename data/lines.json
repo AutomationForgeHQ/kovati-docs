@@ -245,7 +245,7 @@
       "agents": "/docs/terrainforge/agents",
       "lite": true,
       "pluginsNote": {
-        "title": "TerrainForge Biomes does not run in every update of these versions.",
+        "title": "In Unreal Engine 5.8, TerrainForge Biomes needs the update 5.8.4 or a later one.",
         "go": "See what it needs",
         "href": "/docs/terrainforge/biomes#install-and-open"
       },
@@ -269,7 +269,7 @@
           "image": "/shots/terrainforge/material/index-ground.jpg",
           "imageAlt": "A hillside of cracked rock with grass and moss between the stones, above a lake with snowy mountains behind it.",
           "action": {
-            "title": "Make your first ground",
+            "title": "Your first ground material",
             "href": "/docs/terrainforge/material/first-material"
           },
           "install": "/docs/terrainforge/install#one-tool",
@@ -473,8 +473,13 @@
         {
           "title": "Known limits",
           "href": "/docs/surfaceforge/make-a-material#known-limits"
+        },
+        {
+          "title": "Tools for AI agents",
+          "href": "/docs/surfaceforge/agent-tools"
         }
-      ]
+      ],
+      "agents": "/docs/surfaceforge/agent-tools"
     },
     {
       "id": "skinforge",

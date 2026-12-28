@@ -10,11 +10,19 @@ Your grey landscape gets grass everywhere, and rock where you paint it. You do n
 need TerrainForge for this.
 
 <TaskInfo
+  plugin="TerrainForgeMaterial"
   need="A landscape made with Unreal's own tools, and a grass and a rock surface in the project"
   get="Two paint layers with real ground, ready to paint"
 />
 
 <Video id="m1" />
+
+**A surface is a set of textures for one kind of ground,** such as grass. If your project
+has none yet, [get Megascans surfaces](/docs/terrainforge/material/megascans) or
+[use your own textures](/docs/terrainforge/material/own-textures).
+
+**Your landscape has a material already?** Apply puts the new one in its place. **Restore
+previous** [brings the old one back](/docs/terrainforge/material/apply-and-restore).
 
 <Steps>
 
@@ -98,6 +106,8 @@ takes the change back.
 
 ## If it does not work
 
+- **Suggest finds nothing:** the project has no surface with a fitting name. Get one, or
+  choose a surface yourself in the **Surface** column.
 - **Two grounds are still mixed:** that paint is from before you pressed the button.
   Paint there again.
 - **You added a layer and it has no surface:** new paint on an old layer needs no
@@ -111,6 +121,13 @@ takes the change back.
   alt="The same landscape twice: grey with Unreal's checker pattern on the left, green with painted patches of rock on the right."
   caption="Before the first layer, and after filling with grass and painting rock."
 />
+
+<AskAgent>
+  My landscape has the paint layers Grass and Rock. Give each a fitting surface from
+  this project, tell me what you chose, then apply it.
+</AskAgent>
+
+An agent can choose surfaces and apply them. Adding paint layers and painting is your part.
 
 Next: [Soft or hard edges between
 layers](/docs/terrainforge/material/edges).

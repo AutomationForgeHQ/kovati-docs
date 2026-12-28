@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Step, Steps } from 'fumadocs-ui/components/steps'
-import { formatDate, latest, set as setOf, type ManifestPlugin } from '@/lib/manifest'
-import { costOf, engineList, familyOf, line, pluginName, pluginsOf, unrealVersions } from '@/lib/lines'
+import { formatDate, latest, type ManifestPlugin } from '@/lib/manifest'
+import { costOf, engineList, familyOf, installFacts, line, pluginName, pluginsOf, unrealVersions } from '@/lib/lines'
 import { WhatChanged } from '@/components/WhatChanged'
 
 /**
@@ -31,15 +31,7 @@ const engines = (p: ManifestPlugin) => engineList(p.id).join(' and ')
 const link = 'underline decoration-dotted underline-offset-4 hover:text-fd-primary'
 
 export function InstallLine({ line: id }: { line: string }) {
-  const family = familyOf(id)
-  if (!family) throw new Error(`<InstallLine line="${id}">: not a family`)
-  const plugins = pluginsOf(family)
-  const core = plugins.find((p) => p.set === family.sets[0] && p.role === 'core')
-  const buyFirst = core?.distribution === 'paid' && !family.lite
-  // The menu is a plugin of its own, and may not be built for every version a family runs in.
-  const menu = engineList('AutomationForgeHub')
-  const without = core ? engineList(core.id).filter((e) => !menu.includes(e)) : []
-  const paid = plugins.filter((p) => p.distribution === 'paid' && p !== core)
+  const { family, buyFirst, paid, without, setName, otherSets } = installFacts(id)
 
   return (
     <Steps>
@@ -59,13 +51,10 @@ export function InstallLine({ line: id }: { line: string }) {
           </p>
         ) : null}
         <p>
-          In the hub, open <b>Plugins</b>, pick <b>{setOf(family.sets[0])?.name}</b> and press <b>Install set</b>.
+          Close Unreal. In the hub, open <b>Plugins</b>, pick <b>{setName}</b> and press <b>Install set</b>.
           {family.lite ? ` It installs as Lite, which is free. When you buy Full, the same copy becomes Full.` : ''}
-          {family.sets.length > 1
-            ? ` ${family.sets
-                .slice(1)
-                .map((s) => setOf(s)?.name)
-                .join(' and ')} is a set of its own: install it the same way if you want it.`
+          {otherSets.length
+            ? ` ${otherSets.join(' and ')} is a set of its own: install it the same way if you want it.`
             : ''}
         </p>
         {paid.length ? (
@@ -74,7 +63,7 @@ export function InstallLine({ line: id }: { line: string }) {
             leaves {paid.length > 1 ? 'them' : 'it'} out. Buy {paid.length > 1 ? 'them' : 'it'} on{' '}
             <a href="https://app.kovati.dev">your account page</a>. Then press <b>Refresh</b> in the hub, press{' '}
             <b>Install</b> beside {paid.length > 1 ? 'them' : 'it'}, and tick {paid.length > 1 ? 'them' : 'it'} in the next
-            step.
+            step. <PluginsNote line={id} />
           </p>
         ) : null}
         <p>Or from the command line:</p>
@@ -153,6 +142,11 @@ export function LinePlugins({ line: id }: { line: string }) {
       ) : null}
     </div>
   )
+}
+
+/** What the manifest cannot say about a family's plugins, as a sentence. Written once, in `data/lines.json`. */
+export function PluginsNote({ line: id }: { line: string }) {
+  return <>{familyOf(id)?.pluginsNote?.title}</>
 }
 
 /** Which Unreal versions the plugins run in, for the pages every family shares. */
