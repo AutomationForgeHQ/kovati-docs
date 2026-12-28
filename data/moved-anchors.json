@@ -21,7 +21,7 @@
     "settings": "/docs/terrainforge/settings#settings",
     "known-limits": "/docs/terrainforge/overview#known-limits",
     "release-notes": "/docs/terrainforge/overview#release-notes",
-    "where-to-go-next": "/docs/terrainforge#where-do-you-start"
+    "where-to-go-next": "/docs/terrainforge#tasks"
   },
   "/docs/terrainforge/getting-started": {
     "install-through-the-hub": "/docs/terrainforge/install#install-through-the-hub",
@@ -92,8 +92,8 @@
     "river-paint": "/docs/terrainforge/material/river-paint#river-paint",
     "agent-tools": "/docs/terrainforge/agent-tools#agent-tools",
     "troubleshooting": "/docs/terrainforge/material/troubleshooting#troubleshooting",
-    "install-the-plugin": "/docs/terrainforge/install#install-the-plugins",
-    "turn-it-on-in-the-project": "/docs/terrainforge/install#turn-them-on",
+    "install-the-plugin": "/docs/terrainforge/install#one-tool",
+    "turn-it-on-in-the-project": "/docs/terrainforge/install#turn-on",
     "open-the-window": "/docs/terrainforge/material/window"
   },
   "/docs/terrainforge/biomes": {
@@ -103,8 +103,8 @@
     "use-your-own-meshes": "/docs/terrainforge/biomes/own-plants#use-your-own-meshes",
     "rivers-lakes-and-roads": "/docs/terrainforge/biomes/water-and-roads#rivers-lakes-and-roads",
     "shipping-a-game": "/docs/terrainforge/biomes/save-and-ship#shipping-a-game",
-    "install-the-plugin": "/docs/terrainforge/install#install-the-plugins",
-    "turn-it-on-in-the-project": "/docs/terrainforge/install#turn-them-on",
+    "install-the-plugin": "/docs/terrainforge/install#one-tool",
+    "turn-it-on-in-the-project": "/docs/terrainforge/install#turn-on",
     "open-the-panel": "/docs/terrainforge/biomes/panel"
   },
   "/docs/terrainforge/agents": {

@@ -133,21 +133,59 @@
       "install": "/docs/terrainforge/install",
       "steps": [
         {
-          "title": "Build a terrain",
-          "text": "Start from a preset, change a few numbers and build.",
-          "href": "/docs/terrainforge/getting-started#create-a-terrain-definition-from-a-preset"
+          "title": "Make the land",
+          "text": "Start from a preset, change a few numbers and build it, with rivers and lakes.",
+          "href": "/docs/terrainforge/getting-started",
+          "plugin": "TerrainForge",
+          "image": "/shots/terrainforge/terrain/index-land.jpg"
         },
         {
           "title": "Turn it into a level",
-          "text": "The import makes a level with a landscape, water and paint layers.",
-          "href": "/docs/terrainforge/import-level#import-it-as-a-world-partition-landscape"
+          "text": "One button makes a new level with a landscape, water and paint layers. The colours are still flat.",
+          "href": "/docs/terrainforge/import-level",
+          "plugin": "TerrainForge",
+          "image": "/shots/terrainforge/terrain/import-level-result.jpg"
+        },
+        {
+          "title": "Give it real ground",
+          "text": "Every paint layer gets a surface from your project: grass, rock, soil, snow.",
+          "href": "/docs/terrainforge/material/first-material",
+          "plugin": "TerrainForgeMaterial",
+          "image": "/shots/terrainforge/material/index-ground.jpg"
+        },
+        {
+          "title": "Plant it",
+          "text": "Forest grows where forest is painted and stays out of the river.",
+          "href": "/docs/terrainforge/biomes/first-biome",
+          "plugin": "TerrainForgeBiomes",
+          "image": "/shots/terrainforge/biomes/index-planted-level.jpg"
         }
       ],
       "tasks": [
         {
+          "want": "I have no landscape yet",
+          "go": "Make your first terrain",
+          "href": "/docs/terrainforge/getting-started"
+        },
+        {
+          "want": "I have a landscape and want better ground",
+          "go": "Use Material on your landscape",
+          "href": "/docs/terrainforge/material/hand-made-landscape"
+        },
+        {
+          "want": "I have a landscape and want plants",
+          "go": "Plant your first biome",
+          "href": "/docs/terrainforge/biomes/first-biome"
+        },
+        {
           "want": "I want a real place",
           "go": "Make a level from a real place",
           "href": "/docs/terrainforge/levels"
+        },
+        {
+          "want": "I have a heightmap from another program",
+          "go": "Use your own heightmap",
+          "href": "/docs/terrainforge/heightmap"
         },
         {
           "want": "I want to draw the ridges and rivers myself",
@@ -155,38 +193,28 @@
           "href": "/docs/terrainforge/sketch"
         },
         {
-          "want": "I have a landscape and want better ground",
-          "go": "Use Material on your landscape",
-          "href": "/docs/terrainforge/material"
-        },
-        {
-          "want": "I have a landscape and want plants",
-          "go": "Plant it with Biomes",
-          "href": "/docs/terrainforge/biomes"
+          "want": "I want a river or a lake in one exact place",
+          "go": "Put water where you want it",
+          "href": "/docs/terrainforge/place-water"
         },
         {
           "want": "I changed the terrain and want to update my level",
-          "go": "Update the paint masks",
-          "href": "/docs/terrainforge/update-level#update-the-paint-masks-of-an-existing-level"
-        }
-      ],
-      "addons": [
-        {
-          "name": "TerrainForge Material",
-          "text": "Gives any landscape real ground from your own surfaces. Works without TerrainForge.",
-          "href": "/docs/terrainforge/material",
-          "image": "/shots/families/addon-material.jpg"
+          "go": "Update the paint",
+          "href": "/docs/terrainforge/update-level"
         },
         {
-          "name": "TerrainForge Biomes",
-          "text": "Plants any landscape with trees, rocks and ground cover. Works without TerrainForge.",
-          "href": "/docs/terrainforge/biomes",
-          "image": "/shots/families/addon-biomes.jpg"
+          "want": "I want an AI agent to do it",
+          "go": "Work with an AI agent",
+          "href": "/docs/terrainforge/agents"
         }
       ],
       "reference": [
         {
-          "title": "Overview, Lite and Full",
+          "title": "Words you will meet",
+          "href": "/docs/terrainforge/words"
+        },
+        {
+          "title": "What TerrainForge makes, and its limits",
           "href": "/docs/terrainforge/overview"
         },
         {
@@ -195,15 +223,23 @@
         },
         {
           "title": "Map data and its sources",
-          "href": "/docs/terrainforge/gis"
+          "href": "/docs/terrainforge/gis-sources"
         },
         {
           "title": "Tools for AI agents",
-          "href": "/docs/terrainforge/agents"
+          "href": "/docs/terrainforge/agent-tools"
         },
         {
-          "title": "Problems and fixes",
+          "title": "Problems with the land or the import",
           "href": "/docs/terrainforge/troubleshooting"
+        },
+        {
+          "title": "My ground looks wrong",
+          "href": "/docs/terrainforge/material/troubleshooting"
+        },
+        {
+          "title": "Nothing grows",
+          "href": "/docs/terrainforge/biomes/troubleshooting"
         }
       ],
       "agents": "/docs/terrainforge/agents",
@@ -213,7 +249,49 @@
         "go": "See what it needs",
         "href": "/docs/terrainforge/biomes#install-and-open"
       },
-      "videosPage": "/docs/terrainforge/videos"
+      "videosPage": "/docs/terrainforge/videos",
+      "tools": [
+        {
+          "id": "overview",
+          "plugin": "TerrainForge",
+          "name": "TerrainForge",
+          "text": "Makes the land: mountains, valleys, rivers and lakes, and a new level with a landscape in it.",
+          "href": "/docs/terrainforge/overview",
+          "image": "/shots/terrainforge/terrain/import-level-result.jpg"
+        },
+        {
+          "id": "material",
+          "plugin": "TerrainForgeMaterial",
+          "name": "TerrainForge Material",
+          "text": "Gives a landscape real ground, from surfaces that are already in your project.",
+          "alone": "It works alone, on any Unreal landscape. You do not need TerrainForge.",
+          "href": "/docs/terrainforge/material",
+          "image": "/shots/terrainforge/material/index-ground.jpg",
+          "imageAlt": "A hillside of cracked rock with grass and moss between the stones, above a lake with snowy mountains behind it.",
+          "action": {
+            "title": "Make your first ground",
+            "href": "/docs/terrainforge/material/first-material"
+          },
+          "install": "/docs/terrainforge/install#one-tool",
+          "videos": "/docs/terrainforge/videos#material-start"
+        },
+        {
+          "id": "biomes",
+          "plugin": "TerrainForgeBiomes",
+          "name": "TerrainForge Biomes",
+          "text": "Plants a landscape: trees, bushes, rocks and grass that follow the ground.",
+          "alone": "It works alone, on any Unreal landscape. You do not need TerrainForge.",
+          "href": "/docs/terrainforge/biomes",
+          "image": "/shots/terrainforge/videos/part6.jpg",
+          "imageAlt": "A sunny forest floor with ferns and white flowers between tall spruces and pines.",
+          "action": {
+            "title": "Plant your first biome",
+            "href": "/docs/terrainforge/biomes/first-biome"
+          },
+          "install": "/docs/terrainforge/install#one-tool",
+          "videos": "/docs/terrainforge/videos#biomes-start"
+        }
+      ]
     },
     {
       "id": "meshforge",

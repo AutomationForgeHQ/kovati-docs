@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { families, familyOf, line, news, stageOf, top, type Family, type Go, type Part as LinePart } from '@/lib/lines'
+import { Download } from 'lucide-react'
+import { costOf, families, familyOf, line, news, pluginName, stageOf, top, type Family, type Part as LinePart, type StepGo, type Tool } from '@/lib/lines'
 import { FamilyTile } from '@/components/LineHome'
+import { VideoCourse, VideoShelf } from '@/components/Video'
 import { YouTube } from '@/components/YouTube'
 
 /**
@@ -13,7 +15,8 @@ import { YouTube } from '@/components/YouTube'
  * contains. A family that has more to say writes its own `index.mdx` instead
  * and keeps the hero.
  *
- * A part without data draws nothing.
+ * A part without data draws nothing. What stands between the tags of
+ * `<LineStart>` is ordinary page text and comes before "Look something up".
  */
 export function LineHero({ id }: { id: string }) {
   const family = familyOf(id)
@@ -30,53 +33,125 @@ export function LineHero({ id }: { id: string }) {
   }
   const video = family.videosPage ?? (family.videos?.length ? '#videos' : undefined)
   return (
+    <Hero
+      name={family.name}
+      chips={[stageOf(family)]}
+      text={[family.line]}
+      action={family.action}
+      links={[
+        { title: 'Install it', href: family.install },
+        ...(video ? [{ title: family.videosPage ? 'All videos' : 'Watch the video', href: video }] : []),
+      ]}
+      image={family.image}
+      imageAlt={family.imageAlt}
+    />
+  )
+}
+
+/** The same top for one tool of a family, such as TerrainForge Material. */
+export function ToolHero({ tool }: { tool: Tool }) {
+  return (
+    <Hero
+      name={tool.name}
+      chips={[costOf(tool.plugin)]}
+      text={[tool.text, ...(tool.alone ? [tool.alone] : [])]}
+      action={tool.action!}
+      links={[
+        ...(tool.install ? [{ title: 'Install it', href: tool.install }] : []),
+        ...(tool.videos ? [{ title: 'Its videos', href: tool.videos }] : []),
+      ]}
+      image={tool.image!}
+      imageAlt={tool.imageAlt ?? ''}
+    />
+  )
+}
+
+function Hero({
+  name,
+  chips,
+  text,
+  action,
+  links,
+  image,
+  imageAlt,
+}: {
+  name: string
+  chips: string[]
+  text: string[]
+  action: StepGo
+  links: StepGo[]
+  image: string
+  imageAlt: string
+}) {
+  return (
     <header className="kv-hero not-prose">
       <div className="kv-hero-in">
         <div>
-          <h1 className="kv-wide">{family.name}</h1>
-          <span className="kv-stage">{stageOf(family)}</span>
-          <p>{family.line}</p>
+          <h1 className="kv-wide">{name}</h1>
+          {chips.map((c) => (
+            <span key={c} className="kv-stage">
+              {c}
+            </span>
+          ))}
+          {text.map((t) => (
+            <p key={t}>{t}</p>
+          ))}
           <div className="kv-hero-go">
-            <Link href={family.action.href} className="kv-button">
-              {family.action.title}
+            <Link href={action.href} className="kv-button">
+              {action.title}
             </Link>
-            <Link href={family.install} className="kv-link">
-              Install it
-            </Link>
-            {video ? (
-              <Link href={video} className="kv-link">
-                {family.videosPage ? 'All videos' : 'Watch the video'}
+            {links.map((l) => (
+              <Link key={l.href} href={l.href} className="kv-link">
+                {l.title}
               </Link>
-            ) : null}
+            ))}
           </div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={family.image} alt={family.imageAlt} width={1120} height={700} />
+        <img src={image} alt={imageAlt} width={1120} height={700} />
       </div>
     </header>
   )
 }
 
-export function LineStart({ line: id }: { line: string }) {
+export function LineStart({ line: id, children }: { line: string; children?: ReactNode }) {
   const l = line(id) as Family
   const isTop = id === top.id
-  const steps: Go[] = [
+  const steps: StepGo[] = [
     ...(isTop
       ? []
       : [{ title: 'Install it', text: `Add ${l.name} in the hub, then turn it on in your project.`, href: l.install }]),
     ...(l.steps ?? []),
   ]
 
+  const pictures = steps.some((s) => s.image)
+
   return (
+    <>
     <div className="kv-start not-prose">
       <Part title="Start here" id="start-here">
-        <ol className="kv-steps">
+        <ol className="kv-steps" data-pictures={pictures ? '' : undefined}>
           {steps.map((s, i) => (
             <li key={s.href + s.title}>
               <Link href={s.href}>
+                {pictures ? (
+                  <i>
+                    {s.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={s.image} alt="" width={560} height={350} />
+                    ) : (
+                      <Download aria-hidden="true" />
+                    )}
+                  </i>
+                ) : null}
                 <b>
                   {i + 1}. {s.title}
                 </b>
+                {s.plugin ? (
+                  <small>
+                    {pluginName(s.plugin)}. {costOf(s.plugin)}.
+                  </small>
+                ) : null}
                 <span>{s.text}</span>
               </Link>
             </li>
@@ -115,6 +190,33 @@ export function LineStart({ line: id }: { line: string }) {
         </Part>
       ) : null}
 
+      {l.tools ? (
+        <Part title={`${NUMBER[l.tools.length] ?? 'Its'} tools`} id="tools">
+          <ul className="kv-tools">
+            {l.tools.map((t) => (
+              <li key={t.id}>
+                <Link href={t.href}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={t.image} alt="" width={560} height={350} loading="lazy" />
+                  <b>{t.name}</b>
+                  <small>{costOf(t.plugin)}</small>
+                  <span>
+                    {t.text} {t.alone}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Part>
+      ) : null}
+
+      {l.videosPage ? (
+        <Part title="Videos" id="videos">
+          <VideoCourse group="workflow" wide />
+          <VideoShelf page={l.videosPage} />
+        </Part>
+      ) : null}
+
       {l.engines ? (
         <Part title={l.engines.length > 1 ? 'Engines you can choose' : 'The engine behind it'} id="engines">
           <ul className="kv-tasks kv-engines">
@@ -146,6 +248,11 @@ export function LineStart({ line: id }: { line: string }) {
         </Part>
       ) : null}
 
+    </div>
+
+    {children ? <div className="kv-start-text">{children}</div> : null}
+
+    <div className="kv-start not-prose">
       <div className="kv-two">
         <Part title="Look something up" id="look-up">
           <ul className="kv-list">
@@ -172,8 +279,11 @@ export function LineStart({ line: id }: { line: string }) {
         </Part>
       </div>
     </div>
+    </>
   )
 }
+
+const NUMBER: Record<number, string> = { 2: 'Two', 3: 'Three', 4: 'Four' }
 
 function Part({ title, id, children }: { title: string; id: string; children: ReactNode }) {
   return (

@@ -9,64 +9,6 @@ import type { ReactNode } from 'react'
  * stopping at, and a step number is neither.
  */
 
-const card =
-  'group block overflow-hidden rounded-xl border border-fd-border bg-fd-card transition-colors hover:border-fd-primary/50 hover:bg-fd-accent'
-
-/** The steps from an empty project to a planted level, as picture cards. */
-export function Pipeline({ children }: { children: ReactNode }) {
-  return <div className="not-prose my-6 grid gap-4 sm:grid-cols-2">{children}</div>
-}
-
-export function PipelineStep({
-  step,
-  title,
-  tool,
-  tag,
-  href,
-  image,
-  children,
-}: {
-  step: number
-  title: string
-  /** The plugin that does this step. */
-  tool: string
-  /** A few words on what it needs, e.g. "Free" or "Lite is free". */
-  tag?: string
-  href: string
-  /** 16:9, decorative: the title says what it is. */
-  image: string
-  children: ReactNode
-}) {
-  return (
-    <Link href={href} className={card}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={image}
-        alt=""
-        width={1280}
-        height={720}
-        loading="lazy"
-        className="aspect-video w-full border-b border-fd-border object-cover"
-      />
-      <span className="block p-4">
-        <span className="flex items-baseline gap-2">
-          <span className="font-mono text-sm text-fd-muted-foreground">{step}</span>
-          <span className="text-base font-semibold tracking-tight group-hover:text-fd-primary">
-            {title}
-          </span>
-        </span>
-        <span className="mt-1 block text-xs font-medium text-fd-muted-foreground">
-          {tool}
-          {tag ? ` · ${tag}` : ''}
-        </span>
-        <span className="mt-2 block text-sm leading-relaxed text-fd-muted-foreground">
-          {children}
-        </span>
-      </span>
-    </Link>
-  )
-}
-
 /** "What do you have already?" One row per answer, each with one place to go. */
 export function StartHere({ children }: { children: ReactNode }) {
   return (

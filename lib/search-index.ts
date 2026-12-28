@@ -1,5 +1,5 @@
 import { source } from '@/lib/source'
-import { families, familyOf, lineOf, top } from '@/lib/lines'
+import { families, familyOf, lineOf, toolOf, top } from '@/lib/lines'
 
 /**
  * Two search indexes, because one of them grows without limit.
@@ -44,10 +44,11 @@ function tagsOf(slugs: string[]): string[] {
 
 /**
  * "MotionForge › What is new". Eight families have a page with that title, so a
- * result has to say whose it is, and "motionforge new" has to find it.
+ * result has to say whose it is, and "motionforge new" has to find it. In a
+ * family with several tools it says which one: "TerrainForge Biomes › ...".
  */
 function titleOf(slugs: string[], title: string): string {
-  const name = slugs[0] === CHANGELOG_PREFIX ? undefined : lineOf(slugs[0])?.name
+  const name = slugs[0] === CHANGELOG_PREFIX ? undefined : (toolOf(slugs)?.name ?? lineOf(slugs[0])?.name)
   return !name || title.toLowerCase().includes(name.toLowerCase()) ? title : `${name} › ${title}`
 }
 

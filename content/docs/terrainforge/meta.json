@@ -6,7 +6,6 @@
   "pages": [
     "index",
     "install",
-    "words",
     "videos",
     "---The three tools---",
     "(terrain)",
@@ -16,6 +15,7 @@
     "agents",
     "agent-tools",
     "---Look something up---",
+    "words",
     "whats-new",
     "---Automation Forge---",
     "[The hub](/docs/automation-forge/hub)",

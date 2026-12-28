@@ -8,6 +8,7 @@ import { VideoPlayer } from '@/components/VideoPlayer'
  *   <Video id="t2" />                    one video, above the steps it shows
  *   <VideoCourse />                      every video, grouped, in order
  *   <VideoCourse group="workflow" />     one group
+ *   <VideoShelf page="..." />            how many each tool has, and where they are
  *
  * A video without an address yet renders nothing in a production build and a
  * marked placeholder in `next dev`. So a page can carry its `<Video>` from the
@@ -35,6 +36,7 @@ export function Video({ id, caption }: { id: string; caption?: string }) {
 export function VideoCourse({
   group,
   heading = true,
+  wide = false,
 }: {
   /** A group id from data/videos.json. Leave it out for all of them. */
   group?: string
@@ -43,6 +45,8 @@ export function VideoCourse({
    * is in "On this page", one drawn here is not.
    */
   heading?: boolean
+  /** On a start page: three in a row, two on a phone, under a small heading. */
+  wide?: boolean
 }) {
   const groups = videoGroups
     .filter((g) => !group || g.id === group)
@@ -61,14 +65,16 @@ export function VideoCourse({
   return (
     <>
       {groups.map((g) => (
-        <section key={g.id} className={heading ? 'not-prose my-10 first:mt-6' : 'not-prose mb-10'}>
-          {heading ? (
+        <section key={g.id} className={wide ? undefined : heading ? 'not-prose my-10 first:mt-6' : 'not-prose mb-10'}>
+          {wide && heading ? (
+            <h3 className="kv-shelf-title">{g.title}</h3>
+          ) : heading ? (
             <h2 id={g.id} className="scroll-mt-24 text-xl font-semibold tracking-tight">
               {g.title}
             </h2>
           ) : null}
           <p className="mt-1 text-sm text-fd-muted-foreground">{g.intro}</p>
-          <ol className="mt-4 grid list-none gap-x-4 gap-y-6 p-0 sm:grid-cols-2">
+          <ol className={wide ? 'kv-course' : 'mt-4 grid list-none gap-x-4 gap-y-6 p-0 sm:grid-cols-2'}>
             {g.list.map((v) => (
               <li key={v.id}>
                 <VideoPlayer
@@ -80,7 +86,7 @@ export function VideoCourse({
                 />
                 <p className="mt-2 text-sm font-semibold leading-snug">{v.title}</p>
                 <p className="mt-1 text-sm text-fd-muted-foreground">
-                  {v.summary}{' '}
+                  <span>{v.summary}</span>{' '}
                   <Link
                     href={v.page}
                     className="underline decoration-dotted underline-offset-4 hover:text-fd-primary"
@@ -93,6 +99,54 @@ export function VideoCourse({
           </ol>
         </section>
       ))}
+    </>
+  )
+}
+
+const TOOLS = [
+  { tool: 'terrainforge', name: 'TerrainForge' },
+  { tool: 'material', name: 'TerrainForge Material' },
+  { tool: 'biomes', name: 'TerrainForge Biomes' },
+] as const
+
+/**
+ * The way from a start page to the short videos: one row per tool, with the
+ * first few titles. Everything is counted from the registry.
+ */
+export function VideoShelf({ page }: { page: string }) {
+  const rows = TOOLS.map((t) => {
+    const first = videoGroups.find((g) => g.tool === t.tool)
+    const list = videoGroups
+      .filter((g) => g.tool === t.tool)
+      .flatMap((g) => videosIn(g.id))
+      .filter(visible)
+    return { ...t, href: `${page}#${first?.id}`, list }
+  }).filter((r) => r.list.length)
+
+  return (
+    <>
+      <h3 className="kv-shelf-title">Short videos, one question each</h3>
+      <ul className="kv-tasks kv-shelf">
+        {rows.map((r) => (
+          <li key={r.tool}>
+            <Link href={r.href}>
+              <b>
+                {r.name}: {r.list.length} videos
+              </b>
+              <span>
+                {r.list
+                  .slice(0, 3)
+                  .map((v) => v.title)
+                  .join('. ')}
+                , and more.
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <Link href={page} className="kv-link mt-4 inline-block">
+        All videos on one page
+      </Link>
     </>
   )
 }

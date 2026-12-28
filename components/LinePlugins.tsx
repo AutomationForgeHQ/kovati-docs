@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Step, Steps } from 'fumadocs-ui/components/steps'
 import { formatDate, latest, set as setOf, type ManifestPlugin } from '@/lib/manifest'
-import { engineList, familyOf, line, pluginName, pluginsOf, unrealVersions } from '@/lib/lines'
+import { costOf, engineList, familyOf, line, pluginName, pluginsOf, unrealVersions } from '@/lib/lines'
 import { WhatChanged } from '@/components/WhatChanged'
 
 /**
@@ -12,8 +12,6 @@ import { WhatChanged } from '@/components/WhatChanged'
  * the steps are here, and every name, licence and engine version is read from
  * the release manifest.
  */
-
-const COST = { open: 'Free, open source', fab: 'Free', paid: 'Paid' } as const
 
 const KIND: Record<ManifestPlugin['role'], string> = {
   core: 'The tool itself',
@@ -119,14 +117,13 @@ export function LinePlugins({ line: id }: { line: string }) {
         <tbody>
           {rows.map((p) => {
             const v = latest(p.id)
-            const lite = p.role === 'core' && familyOf(id)?.lite
             return (
               <tr key={p.id} className="border-t border-fd-border align-top">
                 <td className="px-3 py-2">
                   <span className="font-medium">{pluginName(p.id)}</span>
                   <span className="block text-xs text-fd-muted-foreground">{kind(p)}</span>
                 </td>
-                <td className="px-3 py-2">{lite ? 'Lite is free, Full is paid' : COST[p.distribution]}</td>
+                <td className="px-3 py-2">{costOf(p.id)}</td>
                 <td className="px-3 py-2" data-unreal="">
                   {engines(p)}
                 </td>
@@ -160,6 +157,13 @@ export function LinePlugins({ line: id }: { line: string }) {
 
 /** Which Unreal versions the plugins run in, for the pages every family shares. */
 export const UnrealVersions = () => <p>{unrealVersions()}</p>
+
+/** "5.8 or 5.9": the Unreal versions one plugin runs in, for a sentence. */
+export function EngineVersions({ plugin }: { plugin: string }) {
+  const list = engineList(plugin)
+  if (!list.length) throw new Error(`<EngineVersions plugin="${plugin}">: not released`)
+  return <>{list.join(' or ')}</>
+}
 
 /** The "What is new" page of a line: what changed first, the versions after it. */
 export function LineNews({ line: id }: { line: string }) {

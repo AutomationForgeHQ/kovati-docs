@@ -17,8 +17,25 @@ import { compareVersions, formatDate, latest, manifest, membersOf, plugin as man
  * shown on the start page with its changelog (`unplacedSets`).
  */
 export type Go = { title: string; text?: string; href: string }
+/** A step may show its result, and the plugin that does it. */
+export type StepGo = Go & { image?: string; plugin?: string }
 export type Task = { want: string; go: string; href: string }
 export type Part = { name: string; text: string; href: string; image?: string }
+/**
+ * One tool of a family that has several. `id` is its page or folder in the
+ * family. With an `action` that page opens with a picture and buttons, like a
+ * family's own start page.
+ */
+export type Tool = Part & {
+  id: string
+  plugin: string
+  /** That it needs no other plugin, when that is so. */
+  alone?: string
+  imageAlt?: string
+  action?: Go
+  install?: string
+  videos?: string
+}
 export type Engine = { name: string; runs: string; href: string }
 export type LineVideo = { youtube: string; title: string }
 
@@ -33,7 +50,7 @@ export type Line = {
   /** The sets in the release manifest that belong to the line. */
   sets: string[]
   href: string
-  steps?: Go[]
+  steps?: StepGo[]
   tasks?: Task[]
   reference?: Go[]
 }
@@ -47,9 +64,11 @@ export type Family = Line & {
   /** The page behind step 1. */
   install: string
   lite?: boolean
-  steps: Go[]
+  steps: StepGo[]
   tasks: Task[]
   addons?: Part[]
+  /** Instead of `addons`, when each of its tools can be used alone. */
+  tools?: Tool[]
   engines?: Engine[]
   works?: Part[]
   videos?: LineVideo[]
@@ -87,6 +106,9 @@ export function line(id: string): Line {
   return l
 }
 
+/** The tool a page belongs to: `/docs/<family>/<tool>/...`. */
+export const toolOf = (slugs: string[]): Tool | undefined => familyOf(slugs[0])?.tools?.find((t) => t.id === slugs[1])
+
 /** Every plugin of a line, the toolsets last. */
 export function pluginsOf(l: Line): ManifestPlugin[] {
   const all = l.sets.flatMap(membersOf)
@@ -103,6 +125,16 @@ export function pluginName(id: string): string {
     .replace('GarmentMetaHuman', 'Garment MetaHuman')
     .replace(/^AutomationForge/, 'Automation Forge')
     .replace(/ {2,}/g, ' ')
+}
+
+const COST = { open: 'Free, open source', fab: 'Free', paid: 'Paid' } as const
+
+/** What a plugin costs, in words, from the release manifest. */
+export function costOf(id: string): string {
+  const p = manifestPlugin(id)
+  if (!p) throw new Error(`No plugin "${id}" in the release manifest`)
+  const lite = p.role === 'core' && families.find((f) => f.sets.includes(p.set))?.lite
+  return lite ? 'Lite is free, Full is paid' : COST[p.distribution]
 }
 
 /**
@@ -169,7 +201,8 @@ export function startText(id: string, link: (href: string) => string): string {
   const l = line(id) as Family
   const list = (title: string, rows: string[] | undefined) =>
     rows?.length ? `\n## ${title}\n\n${rows.map((r) => `- ${r}`).join('\n')}\n` : ''
-  const go = (g: Go) => `[${g.title}](${link(g.href)})${g.text ? `: ${g.text}` : ''}`
+  const go = (g: StepGo) =>
+    `[${g.title}](${link(g.href)})${g.plugin ? ` (${pluginName(g.plugin)}, ${costOf(g.plugin)})` : ''}${g.text ? `: ${g.text}` : ''}`
   const part = (p: Part) => `[${p.name}](${link(p.href)}): ${p.text}`
   const first: Go[] = l.install
     ? [{ title: 'Install it', text: `Add ${l.name} in the hub, then turn it on in your project.`, href: l.install }]
@@ -179,8 +212,10 @@ export function startText(id: string, link: (href: string) => string): string {
     list('Start here', [...first, ...(l.steps ?? [])].map(go)) +
     list('What do you want to do?', l.tasks?.map((t) => `${t.want}: [${t.go}](${link(t.href)})`)) +
     list('Add-ons', l.addons?.map(part)) +
+    list('Its tools', l.tools?.map((t) => `${part(t)} ${t.alone ?? ''} ${costOf(t.plugin)}.`.replace(/ {2,}/g, ' '))) +
     list('Engines you can choose', l.engines?.map((e) => `[${e.name}](${link(e.href)}): ${e.runs}`)) +
     list('Works with', l.works?.map(part)) +
+    (l.videosPage ? list('Videos', [`[All videos](${link(l.videosPage)})`]) : '') +
     list('Look something up', l.reference?.map(go))
   )
 }
@@ -208,6 +243,9 @@ for (const l of allLines) {
 }
 for (const f of families) {
   if (!f.sets.flatMap(membersOf).some((p) => latest(p.id))) problems.push(`${f.id} has no released plugin, so it cannot be shown`)
+  for (const p of [...(f.steps ?? []), ...(f.tools ?? [])].flatMap((x) => x.plugin ?? [])) {
+    if (!pluginsOf(f).some((x) => x.id === p)) problems.push(`${f.id} names the plugin "${p}", which is not one of its plugins`)
+  }
   if (!groups.some((g) => g.id === f.group)) problems.push(`${f.id} is in an unknown group "${f.group}"`)
 }
 

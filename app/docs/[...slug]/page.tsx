@@ -10,8 +10,8 @@ import { notFound } from 'next/navigation'
 import { getMDXComponents } from '@/mdx-components'
 import { Status, type StatusKind } from '@/components/Status'
 import { MovedAnchors } from '@/components/MovedAnchors'
-import { LineHero } from '@/components/LineStart'
-import { familyOf, top } from '@/lib/lines'
+import { LineHero, ToolHero } from '@/components/LineStart'
+import { familyOf, toolOf, top } from '@/lib/lines'
 import movedAnchors from '@/data/moved-anchors.json'
 import type { Metadata } from 'next'
 
@@ -38,6 +38,8 @@ export default async function Page(props: {
 
   const MDX = page.data.body
   const start = startOf(page.slugs)
+  // `/docs/terrainforge/material`: the start page of one tool of a family.
+  const tool = page.slugs.length === 2 ? toolOf(page.slugs) : undefined
   const moved = {
     ...(start ? sectionsOf(start) : {}),
     ...(movedAnchors as Record<string, Record<string, string>>)[page.url],
@@ -63,6 +65,8 @@ export default async function Page(props: {
     >
       {start ? (
         <LineHero id={start} />
+      ) : tool?.action ? (
+        <ToolHero tool={tool} />
       ) : (
         <>
           <DocsTitle>{page.data.title}</DocsTitle>

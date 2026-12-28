@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { source } from '@/lib/source'
 import { site } from '@/lib/site'
-import { installText, line, pluginsOf, pluginName, startText, unrealVersions } from '@/lib/lines'
+import { engineList, installText, line, pluginsOf, pluginName, startText, unrealVersions } from '@/lib/lines'
 import { latest } from '@/lib/manifest'
 import { video, videosIn, videoGroups, watchUrl } from '@/lib/videos'
 
@@ -70,8 +70,6 @@ function clean(mdx: string): string {
   })
 
   // The guide components: keep what they say, drop the boxes.
-  out = out.replace(/<PipelineStep\b([\s\S]*?)>([\s\S]*?)<\/PipelineStep>/g, (_m, a, body) =>
-    `- [${attr(a, 'title')}](${site.url}${attr(a, 'href')}) (${attr(a, 'tool')}): ${flat(body)}\n`)
   out = out.replace(/<StartRow\b([^>]*?)\/>/g, (_m, a) =>
     `- ${attr(a, 'have')}: [${attr(a, 'go')}](${site.url}${attr(a, 'href')})\n`)
   out = out.replace(/<StartRow\b([^>]*?)>([\s\S]*?)<\/StartRow>/g, (_m, a, body) =>
@@ -83,7 +81,7 @@ function clean(mdx: string): string {
       .join('\n') + '\n')
   out = out.replace(/<AskAgent[^>]*>([\s\S]*?)<\/AskAgent>/g, (_m, body) =>
     `\nWith an AI agent, ask:\n\n> ${flat(body)}\n`)
-  out = out.replace(/<\/?(Pipeline|StartHere)>/g, '')
+  out = out.replace(/<\/?StartHere>/g, '')
 
   // Callouts are prose with an emphasis. Keep the prose, mark the emphasis.
   out = out.replace(/<Callout\s+type="warn"[^>]*>/g, '\n**Warning:**\n')
@@ -108,9 +106,11 @@ function clean(mdx: string): string {
 
   // A line's own components, from the same data the page draws them from.
   const link = (href: string) => (href.startsWith('/') ? site.url + href : href)
-  out = out.replace(/<LineStart\s+line="([^"]*)"\s*\/>/g, (_m, id) => startText(id, link))
+  out = out.replace(/<LineStart\s+line="([^"]*)"\s*\/?>/g, (_m, id) => startText(id, link))
+  out = out.replace(/<\/LineStart>/g, '')
   out = out.replace(/<InstallLine\s+line="([^"]*)"\s*\/>/g, (_m, id) => installText(id, link))
   out = out.replace(/<UnrealVersions\s*\/>/g, unrealVersions)
+  out = out.replace(/<EngineVersions\s+plugin="([^"]*)"\s*\/>/g, (_m, id) => engineList(id).join(' or '))
   out = out.replace(/<(?:LinePlugins|LineNews)\s+line="([^"]*)"\s*\/>/g, (_m, id) =>
     pluginsOf(line(id))
       .map((p) => `- ${pluginName(p.id)} ${latest(p.id)?.version ?? ''}: ${site.url}/docs/releases/${p.id.toLowerCase()}`)
