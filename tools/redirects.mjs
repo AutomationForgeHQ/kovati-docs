@@ -71,7 +71,7 @@ if (mode === '--stubs') {
 <meta ${MARK} content="${to}/">
 <meta name="viewport" content="width=device-width">
 <title>This page has moved</title>
-<link rel="canonical" href="${SITE}${to}">
+<link rel="canonical" href="${SITE}${to}/">
 <script>location.replace(${JSON.stringify(`${to}/`)} + location.search + location.hash)</script>
 <noscript><meta http-equiv="refresh" content="0; url=${to}/"></noscript>
 <style>:root{color-scheme:light dark}body{font:16px/1.5 system-ui,sans-serif;margin:3rem 1.5rem}</style>

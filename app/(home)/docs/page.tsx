@@ -13,7 +13,7 @@ import { source } from '@/lib/source'
  * sidebar beside it could only repeat the list of lines the page itself is.
  */
 export const metadata: Metadata = {
-  title: { absolute: 'Kovati Docs' },
+  title: { absolute: 'Kovati Docs: plugins for Unreal Engine' },
   description: site.description,
   alternates: { canonical: '/' },
 }

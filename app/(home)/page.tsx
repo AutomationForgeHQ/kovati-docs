@@ -10,7 +10,7 @@ export const metadata = {
    * Absolute, or the root layout's `%s · Kovati Docs` template renders this
    * page as "Kovati Docs · Kovati Docs".
    */
-  title: { absolute: 'Kovati Docs' },
+  title: { absolute: 'Kovati Docs: plugins for Unreal Engine' },
   description: site.description,
 }
 

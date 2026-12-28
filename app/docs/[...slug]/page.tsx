@@ -11,7 +11,8 @@ import { getMDXComponents } from '@/mdx-components'
 import { Status, type StatusKind } from '@/components/Status'
 import { MovedAnchors } from '@/components/MovedAnchors'
 import { LineHero, ToolHero } from '@/components/LineStart'
-import { familyOf, toolOf, top } from '@/lib/lines'
+import { familyOf, fullTitle, lineOf, toolOf, top } from '@/lib/lines'
+import { address, site } from '@/lib/site'
 import movedAnchors from '@/data/moved-anchors.json'
 import type { Metadata } from 'next'
 
@@ -50,6 +51,15 @@ export default async function Page(props: {
     tagline?: string
   }
 
+  // Where the page is, for a search engine: the docs, the family, the tool, the page.
+  const trail = [
+    { name: site.name, url: address('/') },
+    ...[lineOf(page.slugs[0]), toolOf(page.slugs)].flatMap((x) =>
+      x && x.href !== page.url ? [{ name: x.name, url: address(x.href) }] : [],
+    ),
+    { name: page.data.title, url: address(page.url) },
+  ]
+
   return (
     <DocsPage
       toc={start ? [] : page.data.toc}
@@ -63,6 +73,16 @@ export default async function Page(props: {
         path: `content/docs/${page.path}`,
       }}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: trail.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: x.url })),
+          }).replaceAll('<', '\\u003c'),
+        }}
+      />
       {start ? (
         <LineHero id={start} />
       ) : tool?.action ? (
@@ -100,13 +120,14 @@ export async function generateMetadata(props: {
   // here is what makes a shared link show this page's title rather than the
   // site's, or - before any of this existed - nothing at all.
   const card = `/og/${page.slugs.join('/')}.png`
+  const title = fullTitle(page.slugs, page.data.title)
 
   return {
-    title: page.data.title,
+    title,
     description: page.data.description,
-    alternates: { canonical: page.url },
+    alternates: { canonical: page.url, types: { 'text/markdown': `${page.url}.md` } },
     openGraph: {
-      title: page.data.title,
+      title,
       description: page.data.description,
       url: page.url,
       type: 'article',
@@ -114,7 +135,7 @@ export async function generateMetadata(props: {
     },
     twitter: {
       card: 'summary_large_image',
-      title: page.data.title,
+      title,
       description: page.data.description,
       images: [card],
     },

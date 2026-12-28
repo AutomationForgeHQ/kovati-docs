@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { source } from '@/lib/source'
-import { site } from '@/lib/site'
+import { address } from '@/lib/site'
 
 export const dynamic = 'force-static'
 
@@ -18,12 +18,12 @@ export const dynamic = 'force-static'
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = source.getPages().filter((page) => page.slugs.length > 0).map((page) => ({
-    url: `${site.url}${page.url}`,
+    url: address(page.url),
     changeFrequency: 'weekly' as const,
     // A changelog page moves when its plugin releases; a prose page when it is
     // rewritten. Neither is worth a fake `lastModified` we cannot substantiate.
     priority: page.slugs[0] === 'releases' ? 0.5 : 0.8,
   }))
 
-  return [{ url: site.url, changeFrequency: 'weekly', priority: 1 }, ...pages]
+  return [{ url: address('/'), changeFrequency: 'weekly', priority: 1 }, ...pages]
 }

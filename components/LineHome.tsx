@@ -33,7 +33,7 @@ export function FamilyTile({ family, small = false }: { family: Family; small?: 
 export function LineHome() {
   return (
     <>
-      <div className="kv-top">
+      <div className="kv-top" id="start-here">
         <div>
           <h1 className="kv-wide">What do you want to make?</h1>
           <p>Plugins for Unreal Engine, in {familyCount} families. Choose yours.</p>
