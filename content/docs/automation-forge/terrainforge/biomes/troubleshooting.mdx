@@ -1,19 +1,116 @@
 ---
 title: Nothing grows, and other problems
 description: Why a layer is empty, what the messages mean, and which button fixes them.
-status: overview
+status: shipped
 plugins: [TerrainForgeBiomes]
 icon: LifeBuoy
 ---
 
-{/* BRIEF for writer C. Delete this comment when the page is written.
-  - Top: the checklist. Is the land loaded? Is the paint there? Is the layer hidden or off? Did you press Build & Generate? Is everything inside water or a free area?
-  - Show me, the fix buttons, Show all layers.
-  - Then the messages, quoted from the source (STFBBiomePanel.cpp, TFBMessageCollector.cpp, TFBSiteCheck.cpp), each with what to do.
-  - Memory and large biomes. Grey plants. Unreal 5.8 cannot open what 5.9 saved.
-  - Video still to come: B19, B20. No <Video> until it is in data/videos.json.
-*/}
+Start with the panel. Select the biome and read the lines under **Build & Generate**. **Show me** takes you to the place, and many messages have a button that fixes the problem.
 
-{/* STUB */}
+<Shot src="/shots/terrainforge/biomes/troubleshooting-show-me.png" width={485} height={180} alt="The Biome panel with a yellow warning: 2 of 16 layers cannot grow here, the ground paint Scree is missing. Below it is the button Show me." caption="The first problem stands right under the button." />
 
-This page is being written.
+## Nothing grows
+
+Go through this list from the top.
+
+1. **Did it plant at all?** Press **Build & Generate** and wait for **Done**.
+2. **Is the land loaded?** In a World Partition level, only the loaded part is planted.
+3. **Is there a landscape?** "There is no landscape under this biome" means that you have to move the box over one.
+4. **Is the paint there?** Look under **Ground and water**. See [Follow your ground paint](/docs/automation-forge/terrainforge/biomes/ground-paint).
+5. **Are the layers visible?** Press **Show all layers** when the panel offers it.
+6. **Is it all inside water or a free area?** An actor with the tag `Biome.Exclude` clears its whole box. Look for one that is larger than you thought.
+
+## One layer shows 0
+
+Click the **0**. The panel takes you to the reason: a missing paint, a layer it depends on, or its rules in the Workshop. Hold the mouse over the yellow sign to read it.
+
+## One layer shows "hidden" or "off"
+
+**hidden**: click its eye. **off**: open the menu with three dots and choose **Turn on**. This changes every biome with the recipe.
+
+## "2 of 16 layers cannot grow here: the ground paint Scree is missing."
+
+The other layers are fine. If you want these too, click **Show me** and then **Create Scree**, paint it, and press **Build & Generate**. Or choose **Use another paint**.
+
+## "There is no landscape where you look"
+
+Turn the view to the landscape, or load that part of the level. Biomes plant on Unreal landscapes only.
+
+## The trees float, or stand under the ground
+
+The landscape changed after planting. Press **Build & Generate**. If only one kind of plant is too high or too low, its pivot is not at its base. Move the pivot, or set **Sunk into the ground** on the **Plants** tab of the Workshop.
+
+## Trees stand in the river
+
+The water has no tag, or some layers have no water rule. Click **Keep plants out of rivers...**. In a lake only the shore stays free. See [water and buildings](/docs/automation-forge/terrainforge/biomes/water-and-roads).
+
+## My plants are grey
+
+Their material needs an Unreal plugin that is off. Open **Use my own meshes...** again. The row of the plant names the plugin. Turn it on under **Edit → Plugins** and restart Unreal.
+
+## The plants touch, or there are gaps
+
+Your meshes are wider or narrower than the placeholders. Open **Tune** and tick **Space for my meshes**.
+
+## "... the mesh ... was moved or deleted"
+
+Nothing is placed for it. Click **Choose the meshes again...** and choose it once more.
+
+## "... has no saved plants, so it would be empty in the game"
+
+Select that biome, press **Build & Generate**, and save the level.
+
+## "It grows on ..., which has to be planted first"
+
+One layer grows on another, for example moss on logs. Open **Author** and move the other one up with the arrows, or turn it on.
+
+## "... no sun light was found"
+
+A layer has a rule for sun or shade. Add a **Directional Light** to the level and build again.
+
+## Other messages
+
+| The panel says | What to do |
+| --- | --- |
+| "no plants are chosen for this layer" | Choose meshes for it with **Use my own meshes...** or in the Workshop. |
+| "The biome cannot be built until you choose some." | The palette has no plants for a layer. Choose some. |
+| "a mesh changed since you chose it" | Choose it again, so that its size is right. |
+| "the mesh ... is wider than the one this layer was spaced for" | Tick **Space for my meshes** in Tune. |
+| "nothing is planted, because it grows only near ..." | The other layer is missing here. Give it more amount, or change the rule. |
+| "it looks for ..., which is switched off in this recipe" | Turn that layer on, or remove the rule. |
+| "only the first two of its ... ground paints count" | A layer reads two paints at most. Remove the others. |
+| "... marked as a road but ... no spline, so the plants do not see it" | Mark an actor with a spline along the road, or cover it with a box that has the tag `Biome.Exclude`. |
+| "No water was found over this biome" | Mark your water, or set the water height by hand. |
+| "The box around ... covers this whole biome" | Mark something smaller, or put a Trigger Volume over the area. |
+| "This recipe belongs to the plugin, so it cannot be planted itself." | Start a new biome from the template, or copy the recipe into your project. |
+| "This recipe was built with another version of the plugin." | Press **Build now**. |
+| "The biome's PCG graph was changed by hand" | The build put it back. Change the recipe instead. |
+| "A part of the plugin is missing" | Install the plugin again. |
+
+## It is slow, or Unreal uses a lot of memory
+
+- Make the biome smaller. Up to about 150 m a side is comfortable. Split a larger one into biomes that touch.
+- Lower the amount of the grass layers. They have the most plants.
+- Turn **Live** off while you change several things.
+- See the memory entries in the [project settings](/docs/automation-forge/terrainforge/biomes/settings#project-settings).
+
+## A layer looks wrong after many changes
+
+Rarely, the plants of one layer stand where another layer should be, or the layer is almost empty. This can happen after planting many times in a row, for example when you drag a slider for long. Two steps got the same number in Unreal's PCG cache by chance. Wait a few seconds and press **Build & Generate** again.
+
+## The button is grey
+
+A biome is being planted, or it has no recipe yet. Wait, or choose a recipe or a template.
+
+## My change in the PCG graph is gone
+
+The next build resets the nodes the plugin made. Make the change in the panel or the Workshop.
+
+## Unreal 5.8 cannot open my biome
+
+It was saved with Unreal 5.9. Open it with 5.9.
+
+## Still stuck?
+
+Open **Tune**, go to **Messages** and click **Copy**. Bring the text to [Discord](https://kovati.dev/discord) or to the [contact page](https://kovati.dev/contact/).

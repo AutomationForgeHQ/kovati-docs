@@ -1,21 +1,67 @@
 ---
 title: The Biome panel and its words
 description: What biome, recipe, plant palette, layer and ground paint mean, and where to find every button.
-status: overview
+status: shipped
 plugins: [TerrainForgeBiomes]
 icon: PanelRight
 ---
 
-{/* BRIEF for writer C. Delete this comment when the page is written.
-  - Follow b4: the list of biomes, recipe, plant palette, layers, Ground and water, Overview / Tune / Author.
-  - A table: which buttons appear in Overview, Tune and Author (STFBBiomePanel.cpp).
-  - A layer here is one kind of plant, not a paint layer.
-  - One picture of the whole panel from the b4 takes.
-  - Video on this page: b4. It is placed below; keep it above the steps.
-*/}
+After this page you know the five words the plugin uses, and in which part of the panel you find a button. Open the panel with **Window → Biome**.
 
 <Video id="b4" />
 
-{/* STUB */}
+## The words
 
-This page is being written.
+| Word | What it means |
+| --- | --- |
+| **Biome** | A box in your level that is filled with plants. You select, move and copy it like any other actor. |
+| **Recipe** | What grows where: the layers and their rules. Several biomes can share one recipe. |
+| **Plant palette** | The meshes for the layers. Another palette gives another look with the same rules. |
+| **Layer** | One kind of plant, rock or log, for example Spruce. This is not a paint layer. |
+| **Ground paint** | A paint layer of your landscape, for example Forest or Meadow. Plants follow it. |
+
+Other words are in the [word list](/docs/automation-forge/terrainforge/words).
+
+## With no biome selected
+
+The panel shows three groups.
+
+- **Biomes in this level**: click one to select it and move the view to it. The list also shows its recipe, and says **not planted yet** when that is so.
+- **New biome**: click the template to [plant a new one](/docs/automation-forge/terrainforge/biomes/first-biome).
+- **Try a recipe first**: choose a **Recipe** and press **Preview here**. It plants a patch of 100 x 100 m where you look. The patch is never saved. **Move preview here** brings it along, **Remove preview** takes it away. **Open Workshop** opens the [Workshop](/docs/automation-forge/terrainforge/biomes/workshop).
+
+## With a biome selected
+
+<Shot src="/shots/terrainforge/biomes/panel-top.png" width={490} height={430} alt="The top of the Biome panel for a biome named LakeForest: the views Overview, Tune and Author, the recipe, the plant palette, the buttons Edit in Workshop and Use my own meshes, and Build and Generate with the Live tick." caption="The line under the name tells you how many biomes share this recipe." />
+
+From top to bottom:
+
+1. The name, and **All biomes** to go back to the list.
+2. The three views **Overview**, **Tune** and **Author**.
+3. **Recipe** and **Plant palette**, with **Edit in Workshop** and **Use my own meshes...**.
+4. **Build & Generate** and the **Live** tick. [When do I press it?](/docs/automation-forge/terrainforge/biomes/build-and-generate)
+5. **Amount and variation**: Amount, Edge, Clearings and Reroll for the whole biome.
+6. **Layers**: every plant with its picture, its amount, how many are placed, an eye and a menu.
+7. **Ground and water**: which ground paint was found, and the buttons for paint, rivers and free areas.
+8. **Messages**: what the plugin wants to tell you.
+
+<Shot src="/shots/terrainforge/biomes/panel-layers.png" width={500} height={775} alt="The Layers section with groups such as Canopy, Shrubs and Small plants. Each row has a picture, a name, an amount of 1.00x, the number of placed plants, an eye and a menu with three dots." caption="One row for each kind of plant. The number in Placed is what stands in your level now." />
+
+## Overview, Tune and Author
+
+Each view shows everything of the one before it, and more.
+
+| View | For | It adds |
+| --- | --- | --- |
+| **Overview** | Everyday work | The parts listed above |
+| **Tune** | Finer control | **Show all settings**, **Space for my meshes**, **Also when a layer is turned on or off**, **Reroll the recipe...**, the distance to water and roads, notes and technical messages |
+| **Author** | Changing the recipe itself | The layers in planting order, arrows to move them, **Add ready-made layers...**, **Save as ready-made layer...**, **Delete...**, and what each layer depends on |
+
+## This biome, or every biome with the recipe?
+
+- **Amount**, **Edge**, **Clearings**, **Reroll** and the eyes change only the selected biome.
+- Turning a layer off, rerolling the recipe and everything in **Author** change the recipe. Every biome that uses it follows. The menu of a row says so: **Recipe: changes every biome that uses it**.
+
+When other biomes do not show such a change yet, the panel offers **Update them**.
+
+Next: [use your own plants](/docs/automation-forge/terrainforge/biomes/own-plants). Every control stands in [Panel and project settings](/docs/automation-forge/terrainforge/biomes/settings).

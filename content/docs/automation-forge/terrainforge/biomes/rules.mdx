@@ -1,19 +1,89 @@
 ---
 title: Choose where a plant grows
 description: Rules for slope, height, sun, water, paint and other plants, and how to see them on the ground.
-status: overview
+status: shipped
 plugins: [TerrainForgeBiomes]
 icon: Funnel
 ---
 
-{/* BRIEF for writer C. Delete this comment when the page is written.
-  - Follow the script b15: + Add a rule > Slope, Show on the ground, drag the bar, Plant in level. Then Height in the level.
-  - A table of all rules with one line each (TFBWorkshopRules.cpp).
-  - Water rules work in the level only with marked water: link to water-and-roads#actor-tags.
-  - Click the ground to read why a plant grows there or not.
-  - Video still to come: b15 (script exists: vo/b15.txt), B16, B22. No <Video> until it is in data/videos.json.
-*/}
+You will keep a plant on steep ground, below a height, away from water, or close to another plant.
 
-{/* STUB */}
+<TaskInfo need="A biome, open in the Workshop." get="A rule on one layer, tested on the sample and planted in your level." />
 
-This page is being written.
+<Steps>
+
+<Step>
+
+### Choose the layer
+
+In the Workshop, click a layer in the list, for example **Boulders**, and open the **Growth** tab.
+
+</Step>
+
+<Step>
+
+### Add the rule
+
+Click **+ Add a rule** and choose **Slope**. The test ground changes to a hillside, so that you can see the rule work.
+
+</Step>
+
+<Step>
+
+### Drag the bar
+
+The green shape shows where the plant grows. Its upper corners mark where it grows fully, its lower corners where it stops. You can also type the numbers. Clear a field for no limit.
+
+</Step>
+
+<Step>
+
+### See it on the ground
+
+Click **Show on the ground**. The preview shows what this one rule does. Click **Back to the plants** when you are done.
+
+</Step>
+
+<Step>
+
+### Plant it
+
+Click **Plant in level**, and then **Plant it**.
+
+</Step>
+
+</Steps>
+
+<Shot src="/shots/terrainforge/biomes/rules-slope.png" width={700} height={470} alt="The rules of a layer. The Slope rule is open: a green bar that is full from flat ground up to 4 degrees and ends at 14 degrees, two number fields, and the button Show on the ground." caption="This plant grows fully up to 4 degrees and not at all beyond 14 degrees." />
+
+## All rules
+
+| Rule | What it does |
+| --- | --- |
+| **Ground paint** | Grows only where this paint is on the landscape. A layer reads at most two. |
+| **Slope** | Only on flat ground, only on steep ground, or anything between. |
+| **Height in the level** | Between two heights, for example below the tree line. |
+| **Sunny side** | More on slopes that face the sun. It needs a Directional Light in the level. |
+| **Shady side** | More on slopes that face away from the sun. |
+| **Stay away from water** | Starts a few metres from the water's edge. |
+| **Grow at the water** | Only along the water's edge. |
+| **Stay away from roads** | Starts a few metres from the road's edge. |
+| **Close to ...** | Only near another layer, for example ferns near spruces. |
+| **Away from ...** | Keeps a distance from another layer. |
+| **Not under ...** | Nothing under the crowns of a tree layer. |
+
+Rules for water and roads work in your level only with marked actors. See the [actor tags](/docs/automation-forge/terrainforge/biomes/water-and-roads#actor-tags).
+
+## Why does it grow here, or not?
+
+Click the ground in the preview. A box tells you how well each rule suits that spot, and offers a button that changes it. **Where it can grow** shows the same as a map.
+
+<Shot src="/shots/terrainforge/biomes/rules-where.jpg" width={1169} height={1215} alt="The view Where it can grow for Spruce. The sample is dark blue where spruce never grows and bright green where it grows fully. A box lists ground paint, slope, patches, other layers and water with a percentage each." caption="Bright green: as dense as the amount allows. Dark blue: never." />
+
+## If it does not work
+
+- **The rule cannot be chosen**: hold the mouse over it, and the reason appears. Often the layer has this rule already.
+- **A height rule shows no difference**: the test ground lies at one height. Open the **Ground** tab and move **Height of this ground in the level**.
+- **Nothing grows any more**: two rules exclude each other. Click the ground to see which one says 0 %.
+
+Next: [start an empty biome](/docs/automation-forge/terrainforge/biomes/empty-biome).

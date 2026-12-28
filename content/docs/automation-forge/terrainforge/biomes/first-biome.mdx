@@ -1,36 +1,81 @@
 ---
 title: Plant your first biome
 description: From an empty hill to a forest with one window, on any landscape.
-status: overview
+status: shipped
 plugins: [TerrainForgeBiomes]
 icon: Rocket
 ---
 
-{/* BRIEF for writer C. Delete this comment when the page is written.
-  - Follow b1 and part4: turn the view, Window > Biome, click the template, Style, Place, Name, Create, Save All.
-  - Without paint layers: Grow everywhere as Forest is chosen. With paint layers: Follow the ground paint on my landscape.
-  - How large: the panel and the window give advice about size (TFBSiteCheck.cpp, STFBNewBiomeWizard.cpp). Quote what they say, not the video.
-  - It plants on the loaded part of the level: load the region first.
-  - The plants are placeholders: link to own-plants.
-  - Video on this page: b1. It is placed below; keep it above the steps.
-*/}
+You will have a small forest on your landscape, saved with your level.
+
+<TaskInfo need="A level with a landscape. Paint layers help, but are not needed." get="A biome with trees, shrubs, grass and rocks as placeholder plants." />
 
 <Video id="b1" />
 
-{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
-
 ## Plant your first biome
 
-1. Open a level with a landscape. In a World Partition level, load the land you
-   want to plant first: open **Window → World Partition → World Partition
-   Editor**, select the area, right-click and choose **Load Region From
-   Selection**. Turn the view to the place.
-2. In the Biome panel, click **New biome from template...**.
-3. Choose the template and a style.
-4. On the **Place** page keep **An area where the camera looks**. 150 m is a good
-   start.
-5. Choose **Follow the ground paint on my landscape**, or let the biome grow
-   everywhere. The page names the layers that will not grow because their paint
-   is missing.
-6. Give it a name and click **Create**.
-7. Save the level. The plants are saved with it.
+<Steps>
+
+<Step>
+
+### Load the land and look at it
+
+In a World Partition level, load the land first: open **Window → World Partition → World Partition Editor**, select the area, right-click and choose **Load Region From Selection**. Then turn the view to the place where the forest should stand.
+
+</Step>
+
+<Step>
+
+### Open the panel
+
+Choose **Window → Biome**. Under **New biome**, click the picture of the template, or **New biome from template...**. The **New Biome** window opens.
+
+</Step>
+
+<Step>
+
+### Style
+
+Choose **Realistic** or **Stylized** and click **Next**. The plants stand in the same places in both. Only the meshes look different.
+
+</Step>
+
+<Step>
+
+### Place
+
+Keep **An area where the camera looks** and type a width. 150 m is a good start. Under **The ground**, choose one:
+
+- **Follow the ground paint on my landscape**, when your landscape has painted layers. The table names the layers that will not grow because their paint is missing.
+- **Natural mix of Forest and Meadow**, or **Grow everywhere as Forest**, when there is no paint.
+
+</Step>
+
+<Step>
+
+### Name and create
+
+Type a name with letters, numbers, `-` or `_`, without spaces. The last page lists what will happen. Click **Create**. The panel says **Planting...** and then how many plants are placed.
+
+</Step>
+
+<Step>
+
+### Save
+
+Choose **File → Save All**. Nothing is saved before that, not even the new recipe.
+
+</Step>
+
+</Steps>
+
+<Shot src="/shots/terrainforge/biomes/first-biome-planted.jpg" width={1600} height={898} alt="A forest of simple green low-poly conifers on a grassy hill, with small shrubs in a gap between the trees and mountains behind." caption="The first result. The simple trees are placeholders at real size." />
+
+## If it does not work
+
+- **There is no landscape where you look**: turn the view to the landscape, or load that part of the level.
+- **The trees do not look like trees**: they are placeholders. [Put your own plants in their place](/docs/automation-forge/terrainforge/biomes/own-plants).
+- **Some layers show 0**: their ground paint is missing. See [Follow your ground paint](/docs/automation-forge/terrainforge/biomes/ground-paint).
+- **You do not like it**: Ctrl+Z takes back the biome in the level. The new recipe stays in your project until you delete it.
+
+Next: [the Biome panel and its words](/docs/automation-forge/terrainforge/biomes/panel).

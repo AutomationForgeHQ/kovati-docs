@@ -1,18 +1,197 @@
 ---
 title: Panel and project settings
 description: Every control of the Biome panel, the New Biome window and the project settings.
-status: overview
+status: shipped
 plugins: [TerrainForgeBiomes]
 icon: Settings
 ---
 
-{/* BRIEF for writer C. Delete this comment when the page is written.
-  - Reference: one table per group of the panel (Amount and variation, Layers, Ground and water), with the view that shows it (Overview, Tune, Author).
-  - The pages of the New Biome window.
-  - Project Settings > Plugins > TerrainForge Biomes: every entry with its default (the settings class in Source).
-  - Ranges and defaults from the source.
-*/}
+Every control of the Biome panel, the **New Biome** window, the **Use My Own Meshes** window and the settings of Unreal. For the ideas behind them, read [The Biome panel and its words](/docs/automation-forge/terrainforge/biomes/panel).
 
-{/* STUB */}
+**View** says where a control appears: O is Overview, T is Tune, A is Author. Tune shows everything of Overview, and Author shows everything of Tune.
 
-This page is being written.
+## The panel with no biome selected
+
+| Control | What it does |
+| --- | --- |
+| **Biomes in this level** | The list of biomes, with recipe and place. Click one to select it and go there. |
+| The picture of a template, **New biome from template...** | Opens the **New Biome** window. |
+| **Recipe** | The recipe to try. |
+| **Preview here** | Plants a patch of 100 x 100 m where you look. It is never saved. |
+| **Open Workshop** | Opens the Workshop with this recipe. |
+| **Move preview here**, **Remove preview** | Brings the patch to where you look now, or takes it away. |
+| **Keep preview in this panel** | The panel stays on the patch when you select something else. |
+
+## Top of the panel
+
+| Control | View | What it does |
+| --- | --- | --- |
+| **All biomes** | O | Back to the list. |
+| **Overview**, **Tune**, **Author** | O | How much the panel shows. |
+| **Recipe** | O | What grows where. Choose another recipe for this biome. |
+| **Plant palette** | O | The meshes for the layers. Choose another look. |
+| **Choose a template...** | O | Only when the biome has no recipe. |
+| **Edit in Workshop** | O | Opens a copy of the recipe on the test ground. |
+| **Use my own meshes...** | O | Puts your meshes in place of the placeholders. |
+| **Show all settings** | T | Opens the recipe as a plain list of every value. |
+| **Space for my meshes** | T | The plants keep the distance that your meshes need. Off: they stand where the recipe's own plants would. It needs a palette. |
+
+## Planting
+
+| Control | View | What it does |
+| --- | --- | --- |
+| **Build & Generate** | O | Builds the recipe if needed and plants the biome. |
+| **Live: plant changes at once** | O | On by default. Changes in the panel are planted by themselves. The eyes always work at once. |
+| **Also when a layer is turned on or off** | T | On by default. Off: such changes wait for **Apply**. |
+| **Apply** | O | Appears while a big change waits. |
+| **Cancel** | O | Stops the planting. |
+| **Show all** | O | Lists every problem, when there is more than one. |
+| **Use ... for ...**, **Use the paints that fit** | O | Appears when your landscape has a paint that fits under another name. |
+| **Show me** | O | Goes to the section with the reason. |
+| **Show all layers** | O | Opens every closed eye. |
+| **Update them** | O | Plants the other biomes that use the same recipe, or that a marked actor touched. |
+| **Stop** | O | Finishes the current biome and leaves the waiting ones. |
+
+## Amount and variation
+
+| Control | View | Range | Start | What it does |
+| --- | --- | --- | --- | --- |
+| **Amount** | O | 0 to 4x | 1x | How much grows, all layers together. Above 1x the plants also stand closer. |
+| **Edge** | O | 0 to 100 m, typed up to 200 m | A quarter of the shorter side | Breaks up the sides. 0 is a straight side. The arrow sets the value a new biome of this size gets. |
+| **Clearings** | O | 0 to 60 % | 5 % from 100 m on, else 0 | Opens the inside. Trees and shrubs stay away, grass, flowers and stones stay. |
+| **Reroll** | O | | | Another arrangement of plants, edge and clearings, in this biome only. |
+| **Seed** | O | | | The number of the arrangement. |
+| **Reroll the recipe...** | T | | | Another arrangement for every biome with this recipe. It asks first. |
+
+## Layers
+
+| Control | View | What it does |
+| --- | --- | --- |
+| The yellow sign | O | Something keeps this layer from growing. Hold the mouse over it. |
+| **Amount** of a row | O | 0 to 4x for this layer in this biome. The arrow goes back to the recipe. |
+| **Placed** | O | How many stand in the level, or **hidden**, **off**, or 0. Click a 0 to see why. |
+| The eye | O | Shows or hides the layer in this biome. It works after the first **Build & Generate**. |
+| The arrows | A | Plant this layer earlier or later. |
+| **Add ready-made layers...** | A | Opens the list of ready-made layers, with search, families, the position, and a text that says what will happen. |
+| A click on a row | A | Shows how this layer and the others depend on each other. **All links** shows every link, **Copy** copies the text. |
+
+### The menu of a row
+
+| Entry | View | What it does |
+| --- | --- | --- |
+| **Thicker in one area...** | O | Opens the Workshop and makes a denser layer on a paint. |
+| **Change its plants and their mix...** | O | Opens the Workshop on the **Plants** tab. |
+| **Edit in Workshop...** | O | Opens the Workshop on this layer. |
+| **Show only this layer**, **Show the other layers again** | O | Hides the rest, and brings it back. Layers this one depends on stay visible. |
+| **Show it without the layers it needs** | T | Shows this layer entirely alone. It can then grow in other places than in the full biome. |
+| **Reset the amount** | O | Back to the amount of the recipe. |
+| **Turn off**, **Turn on** | O | Changes the recipe, for every biome that uses it. Layers that grow on a layer that is off are not planted either. |
+| **Save this amount in the recipe...** | T | Gives the amount of this biome to the recipe. |
+| **Reroll...** | O | Other places for this layer, for every biome with the recipe. |
+| **Undo the rerolls...** | A | Back to the first arrangement of the layer. |
+| **Plant earlier**, **Plant later** | A | The same as the arrows. |
+| **Match to its ready-made layer again...** | A | Reads again, from the ready-made layer, which layers this one depends on. Your own values stay, and you see the changes first. |
+| **Save as ready-made layer...** | A | Saves it, with name and folder, for other recipes. |
+| **Delete...** | A | Takes the layer out of the recipe. It asks first, and offers to turn off layers that grow only on it. |
+
+## Ground and water
+
+| Control | View | What it does |
+| --- | --- | --- |
+| The lines at the top | O | Size, ground paint found, water found, and what is missing. |
+| **Use ...**, **Use another paint** | O | Lets the layers grow on another paint. |
+| **Create ...** | O | Adds a missing paint to the landscape. It is empty until you paint it. |
+| **Landscape material...** | O | Opens the TerrainForge Material window, when that plugin is on. |
+| **Fix the tags** | O | Adds the new spelling to actors with an old biome tag. The old tag stays. |
+| **Build now** | O | Builds a recipe that is not built with this palette yet. |
+| **Use my own meshes...**, **Choose the meshes again...** | O | For placeholders, and for meshes that were moved or deleted. |
+| **Water height**, **Set by hand** | O | The height of the water in metres. Appears when the recipe uses it. |
+| **Distance to water**, **Distance to road** | T | Measures to each line, such as a river, road or shore, or to the box around each object. |
+| **Paint the ground...** | O | Opens Landscape mode on Paint. The panel stays on this biome. |
+| **Keep plants out of rivers...** | O | Finds the water and offers rules for it. |
+| **Mark the selected actors as water** | O | Appears after it, when no water was found. |
+| **Keep an area free of plants...** | O | Starts marking a house or a volume. |
+| **Mark the selected actors as an area without plants** | O | Appears after it. |
+
+## Messages
+
+| Control | View | What it does |
+| --- | --- | --- |
+| The list | O | Problems and warnings. Tune adds notes. |
+| **Show me** | O | Goes to **Ground and water**. |
+| **Copy** | O | Copies the messages, for a question to support. |
+| **Technical messages from Unreal** | T | What PCG said, word for word. |
+
+## The New Biome window
+
+| Page | Control | What it does |
+| --- | --- | --- |
+| Template | The pictures | The template. One comes with the plugin. |
+| Style | **Realistic**, **Stylized** | The look. The places stay the same. |
+| Style | **Plants**, **Use my own meshes...** | The placeholders, or a palette of your own. |
+| Place | **An area where the camera looks** | A square, 10 to 10,000 m wide. It starts at 150 m. |
+| Place | **The whole landscape** | One biome over all of the loaded landscape. |
+| Place | **Replace the selected biome ...** | Uses the box of a biome that is there already. |
+| Place | **Natural mix of ...**, **Grow everywhere as ...** | Grows without ground paint. |
+| Place | **Follow the ground paint on my landscape** | Follows your paint. The table connects the names, and **Create** adds a missing one. |
+| Place | **All layers together** | The amount, 0 to 4x. |
+| Place | **Water**: **Off**, **From my water**, **One level** | Ignore water, use the marked water, or use one height in metres. |
+| Place | **Create a biome this large** | A tick you need above 500 x 500 m. |
+| Name | **Name** | Letters, numbers, `-` and `_`. No spaces. |
+| Name | **Where it is saved, and the pattern** | The folder, the name of the recipe and the seed. **From the name** makes the seed from the name. |
+| Create | **Create** | Lists what will happen, then does it. Nothing is saved yet. |
+
+You can also open it in the Content Browser: **Add → TerrainForge Biomes → Biome from Template**.
+
+## The Use My Own Meshes window
+
+| Page | Control | What it does |
+| --- | --- | --- |
+| Your meshes | **Browse...**, **Add folder**, **Include subfolders** | Adds the meshes of a folder. |
+| Your meshes | **Add the Content Browser selection** | Adds the meshes you selected. |
+| Your meshes | Quality | For Megascans that exist more than once: Raw, High, Medium or Low. |
+| Biome style | The styles, **No template: I choose the layers myself** | Which rows the next pages have. |
+| Biome style | **Name**, **Folder** | The new plant palette. |
+| Groups | The ticks, **Split off**, **Merge into...** | Which meshes belong together. |
+| Groups | **Measure**, **Measure all** | Loads meshes that were not measured yet, to know their size. |
+| Layers | **Accept all suggestions**, **Keep placeholders for the rest** | Answers all rows at once. |
+| Layers | The list of a row, **Use ... instead** | Chooses other meshes. |
+| Layers | **Make them as wide as the placeholder** | Shows them in the size of the placeholder. The meshes are not changed. |
+| Layers | **Add a layer...** | One more row. |
+| Create | **Make a new biome with it**, **Use it on ... and build it again now**, **Only create the palette** | What happens with the palette. |
+
+## The menus of the Content Browser
+
+| Right-click on | Entry |
+| --- | --- |
+| A folder or meshes | **Use these meshes in a biome...** |
+| A plant palette | **Use my own meshes...** |
+| A recipe | **Add ready-made layers...**, **Show all settings** |
+| A ready-made layer | **Add to the selected biome...** |
+
+Double-click a recipe or a palette to open the Workshop.
+
+## The Details panel of a biome
+
+The biome is a normal actor, so its values are also in Unreal's **Details** panel, in the category **Biome**: recipe, palette, **Edge** and **Clearings**, and the water height. The buttons **Build And Generate** and **New Biome From Template** are there too. Two groups are only there:
+
+| Setting | Start | What it does |
+| --- | --- | --- |
+| **Grass Handoff Material** | None | Makes the change between near and far grass smooth. Without it the change is a step. |
+| **Grass Ground Tone** | A dark green | The colour that the grass gives to the ground. |
+
+Leave **Place again when the level opens** off. It is not available in this version, and the saved plants are used.
+
+## Project settings
+
+**Edit → Project Settings → Plugins → TerrainForge Biomes**, under **PCG Cache**:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Raise PCG Cache Budget** | On | At start, raises the limit of Unreal's PCG editor cache to a third of your memory. It never lowers it, and it leaves a limit alone that your project sets. Needs a restart. |
+| **PCG Cache Budget Cap** | 12288 MB | The most the setting above goes up to. Needs a restart. |
+| **Free memory after a volume generates** | On | Frees the PCG cache a moment after planting. Planting the same biome again then takes a little longer. Turn it off when your level has other large PCG graphs that run often. |
+
+## Editor preferences
+
+**Edit → Editor Preferences → Plugins → TerrainForge Biomes** keeps your own choices: the view of the panel, **Live**, and whether turning a layer on or off is planted at once. They are the same as the ticks in the panel.

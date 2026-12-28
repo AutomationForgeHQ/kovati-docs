@@ -1,19 +1,196 @@
 ---
 title: Workshop reference
 description: Every control of the Growth, Plants and Ground tabs, and the views above the preview.
-status: overview
+status: shipped
 plugins: [TerrainForgeBiomes]
 icon: ListTree
 ---
 
-{/* BRIEF for writer C. Delete this comment when the page is written.
-  - Reference: Growth (Amount, Patchiness, Size of the patches, Plant size, Fine tuning, rules), Plants (share, sizes, sunk into the ground, space), Ground (shapes, paint, height in the level).
-  - The views: All plants, Only this layer, Where it can grow, Before; Shuffle, Frame.
-  - The menus Save, Panels and Plant in level.
-  - Names and ranges from TFBWorkshop*.cpp.
-  - Video still to come: B24, B25, B28. No <Video> until it is in data/videos.json.
-*/}
+Every control of the Biome Workshop. To learn it step by step, start with [Change a biome in the Workshop](/docs/automation-forge/terrainforge/biomes/workshop).
 
-{/* STUB */}
+Open it with **Window → Biome Workshop**, with **Edit in Workshop** in the Biome panel, or with a double-click on a recipe or a palette.
 
-This page is being written.
+## The start page
+
+| Control | What it does |
+| --- | --- |
+| **+ Start empty** | A new recipe without layers. |
+| The search, **All**, **In this project**, **Included** | Finds a recipe. Included are those of the plugin. |
+| **Open** | Opens one of your own recipes. |
+| **Open as a new version**, **Open a copy** | Opens a recipe that stays as it is. |
+| **Open the selected biome: ...** | Opens the recipe of the biome you selected in the level. |
+| **Refresh**, **Previous**, **Next** | Reads the list again, and turns its pages. |
+| **Back to my draft** | Returns to what you were doing. |
+
+## The top bar
+
+| Control | What it does |
+| --- | --- |
+| **Recipes** | Back to the start page. Your draft stays open. |
+| **Undo**, **Redo** | Every step of this window. Ctrl+Z works too. |
+| **Start over** | Back to how you opened or last saved it. |
+| **Panels** | Shows a panel you closed: Layers, Preview, Ground, Growth, Plants, Far grass. **Restore the layout** puts everything back. **Show the first steps again** shows the hints. |
+| **Save** | Writes the draft to `/Game/Biomes/Workshop`. **Save** changes your own recipe, **Save as new** makes another one. Ctrl+S saves again. |
+| **Plant in level** | Plants the draft, see below. |
+
+### Plant in level
+
+| Control | What it does |
+| --- | --- |
+| **Plant it** | Saves the draft and plants the selected biome with it. |
+| **Place a new biome here** | A new biome, 100 m wide, where the camera of the level looks. |
+| **Put the old one back** | The recipe and palette the biome had before. |
+| **Change ...**, **Save as a new recipe** | Whether the draft changes your recipe or becomes a new one. The menu says which other biomes change too. |
+| **Create ...**, **Use another paint** | For ground paint your landscape does not have. |
+| **Natural mix of ...**, or the name of a paint under **Grow everywhere as** | Grows without paint. It changes your draft. |
+| **Mark the selected actors as ...** | Marks a river or a road when the recipe needs one. |
+| **Keep the whole biome dry** | Gives every layer that needs it a rule against water. |
+
+**Plant it anyway** means that something is missing. The menu says what.
+
+## Layers
+
+| Control | What it does |
+| --- | --- |
+| **+ Add layer** | A ready-made layer, or an empty one in a group. **Your own group** makes a new group. |
+| **The whole biome** | Shows the controls for all layers together. |
+| The tick | Part of the biome or not. Without the tick it is not planted at all. |
+| The eye | Shows or hides it in this preview only. Alt + click shows this layer alone. |
+| **Show all** | Opens every closed eye. |
+| Double-click on a name | Renames the layer. |
+
+Groups only sort the list. They change nothing on the ground.
+
+## The preview
+
+| Control | What it does |
+| --- | --- |
+| **All plants** | Everything on the sample. |
+| **Only this layer** | The selected layer alone. |
+| **Where it can grow** | A map of the rules of this layer. Bright green is dense, dark blue is never. |
+| **Before** | The biome as you opened or last saved it. |
+| **Shuffle**, **Back**, **No.** | Another arrangement, the one before, and its number. |
+| **Frame** | Shows the whole sample again. |
+
+Turn the view with Alt + drag. The mouse wheel goes to the spot under the cursor. Hold the right mouse button and use W, A, S and D to fly.
+
+The sample stops after 45 seconds when it is too much for the small ground. Lower an amount or switch a layer off.
+
+### The box "at this spot"
+
+Click the ground to open it. It shows one bar for each rule, and the buttons that help.
+
+<Shot src="/shots/terrainforge/biomes/workshop-reference-why.png" width={346} height={394} alt="A box titled Spruce at this spot. It says that spruce cannot grow here because there is no Forest paint. Ground paint shows 0 percent, the other rules between 48 and 100 percent. Below are the buttons Paint it here, Use another paint and Show this rule." caption="The rule in bold is the one that stops the plant." />
+
+| Button | What it does |
+| --- | --- |
+| **Switch it on**, **Choose plants** | The layer is off, or has no mesh. |
+| **Set the amount to 1x** | The amount is too low. |
+| **Ignore blocked areas** | Lets this layer grow in blocked areas. |
+| **Paint it here** | Takes the brush for this paint, on the test ground. |
+| **Use another paint**, **Grow fully on ...** | Changes the paint rule. |
+| **Spread it evenly** | Sets Patchiness to 0. |
+| **Allow it here** | Widens the range of a rule enough for this spot. |
+| **Show this rule** | Opens the rule on the right. |
+
+## Growth: the whole biome
+
+| Control | Range | What it does |
+| --- | --- | --- |
+| **Everything** | 0 to 4x, typed up to 10x | How dense the whole biome is. |
+| **Patchiness** | 0 to 100 % | From an even spread to clumps with gaps. |
+| **Plant size** | 0.25 to 3x, typed up to 10x | Every plant larger or smaller. |
+| **Sparse**, **As opened**, **Lush**, **Wild** | | Half of it, the start, clearly more, clumps with open ground. |
+| **Mix of the groups** | 0 to 4x | More or less of trees, shrubs, grass and the other groups. |
+| **Keep the whole biome dry** | | Adds water rules where they are missing. |
+| **Which rules count** | | Switches a kind of rule off for all layers, for example in a level without water. |
+
+## Growth: one layer
+
+| Control | Range | What it does |
+| --- | --- | --- |
+| **Amount** | 0 to 4x | How much of this plant grows. |
+| **Allow more plants** | | Appears when most spots are used. Makes twice as many possible spots. |
+| **Patchiness** | 0 to 100 % | Even, or in clumps. |
+| **Size of the patches** | 2 to 100 m | From one clump to the next. |
+| **Plant size** | 0.25 to 3x | Every plant of this layer larger or smaller. |
+| **Possible spots** | Under **Fine tuning** | How many places are tried on each square metre. More take longer. |
+| **Plants keep their distance from each other** | Under **Fine tuning** | Off: they may stand inside one another, as grass does. |
+| **Thicker in one area...** | | Makes a second, denser layer that grows where you paint. **New paint** is recommended. |
+| **Duplicate**, **Reset layer**, **Remove** | | A copy, back to the start, or takes a new layer out. |
+| The button with the group name | | Moves the layer to another group. |
+
+### Where it grows
+
+| Control | What it does |
+| --- | --- |
+| **+ Add a rule** | [All rules](/docs/automation-forge/terrainforge/biomes/rules#all-rules) in a list. |
+| The bar | Upper corners: grows fully. Lower corners: stops. Drag the middle to move all of it, an end to the edge for no limit. |
+| **Full from ... to ...** | The same as numbers. Clear a field for no limit. |
+| **Outside this range** | How much still grows outside. 0 % is a hard limit. |
+| **Show on the ground**, **Back to the plants** | The effect of this one rule, as colours. |
+| **Measure from the trunk** | Counts the distance from the trunk of the other plant. |
+| **How well it grows there** | For a paint: thinner on this ground than on another one. |
+| **Edge of the paint** | Spills over a half-painted edge, or keeps to the middle. |
+| **Use another paint**, **Show the paint**, **Show the mask** | Changes the paint, or shows where the paint or mask lies on the sample. |
+| The bin | Removes the rule. |
+| **Switched off in this recipe** | Rules that do not count now. **Switch on** is for every layer. |
+| **Stays out of blocked areas** | Keeps this layer out of actors with the tag `Biome.Exclude`. |
+| **Connected layers** | Which layers this one looks at, and which look at it. |
+
+## Plants: one layer
+
+| Control | What it does |
+| --- | --- |
+| **Share of this layer** | How many of the plants are this mesh. The others share the rest. |
+| **Smallest**, **Largest** | The sizes, compared with the mesh itself. |
+| **Sunk into the ground** | Hides the base of a mesh on slopes. |
+| **Space it needs** | The radius other plants of this layer keep from it. |
+| **Replace it with** | Another mesh in the same place. |
+| **Look closer**, **Remove** | One plant close up, or out of the mix. |
+| **Far away, use this lighter mesh** | For grass, optional. See Far grass. |
+| **Add another plant to the mix** | Pick a mesh, drop meshes from the Content Browser, or use the plants of another layer. |
+| **Use the mix, sizes and space set here** | On: the layer grows with these values. Off: only the meshes are yours. |
+
+## Plants: the whole biome
+
+| Control | What it does |
+| --- | --- |
+| **Palette** | Another palette for all layers. The rules stay the same. |
+| **Space for my meshes (the whole biome)** | Every layer uses the mix, sizes and space of the plants it shows. |
+| **Open the balance** | Goes to **Mix of the groups**. |
+
+## Ground
+
+Nothing here is saved or changes your level.
+
+| Control | What it does |
+| --- | --- |
+| **Rolling**, **Hillside**, **River**, **Flat**, **Stripes** | The shape. Stripes shows one strip for each paint. |
+| **Height of this ground in the level** | Moves the sample up and down, for rules about height. |
+| **Width of the river** | Only for this sample. |
+| **Paint across the river too** | Puts the paint under the water, to test the water rules. |
+| **Another layout** | The same paints in other places. |
+| **Paint**, **Erase**, **Show** | A brush for one paint, and a view of it. |
+| **Only this paint** | The whole sample is this ground. |
+| **Dry land**, **Banks**, **River bed**, **Also in the water** | Where a paint lies on the river ground. |
+| **Brush size (radius)**, **Brush strength** | 0.5 to 15 m, and 5 to 100 %. |
+| **Undo stroke** | Takes back the last stroke. Escape ends the painting. |
+
+## Far grass
+
+Open it under **Panels**. It works on one planted biome that you select in the level. Near the camera stand the real blades, further away a lighter mesh. Choose that mesh on the **Plants** tab first. It must be a static mesh.
+
+| Control | Range | What it does |
+| --- | --- | --- |
+| **Look again** | | Reads the selection of the level. |
+| **Real blades up to** | 5 to 300 m, starts at 55 m | Further is nicer and slower. |
+| **Soft change over** | 0 to 100 m, starts at 24 m | The width of the change. |
+| **Apply to the grass** | | Splits the grass by distance. Press it again after you change the biome. |
+| **Check only** | | Says what it would do. |
+| **Put the grass back** | | The plain grass again. |
+| **Write the colour** | | Saves the colour of the grass as a texture that a landscape material can use. Load every biome of the level first. |
+
+The change between the two meshes is a step. For a smooth one, set **Grass Handoff Material** in the Details panel of the biome.
+
+You save the texture yourself. The plugin does not change your landscape material. Planting from the Workshop puts the plain grass back, so do this step last.

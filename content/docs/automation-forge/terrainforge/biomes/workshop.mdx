@@ -1,36 +1,94 @@
 ---
 title: Change a biome in the Workshop
 description: Work on a safe draft on a test ground, plant it in your level, and go back if you want.
-status: overview
+status: shipped
 plugins: [TerrainForgeBiomes]
 icon: FlaskConical
 ---
 
-{/* BRIEF for writer C. Delete this comment when the page is written.
-  - Follow b13 and part5: Edit in Workshop, The whole biome, Sparse / Lush / Wild / As opened, Before, Plant in level, Plant it, Put the old one back.
-  - What a draft, a recipe and a palette are, and where they are saved.
-  - The three tabs Growth, Plants and Ground in one line each, link to workshop-reference.
-  - The test ground is 50 x 50 m and lies at one height.
-  - Video on this page: b13. It is placed below; keep it above the steps.
-*/}
+You will change what grows on a small test ground, look at it, and then plant it in your level. Until you press **Plant in level**, your level stays as it is.
+
+<TaskInfo need="A planted biome. Or a recipe, if you have no biome yet." get="Your own version of the recipe, planted in the level." />
 
 <Video id="b13" />
 
-{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+## The Biome Workshop [#the-biome-workshop]
 
-## The Biome Workshop
+<Steps>
 
-**Edit in Workshop** opens the biome on a test ground of 50 x 50 m, with a live
-preview. Your level is not touched while you work there.
+<Step>
 
-- The layers are on the left. **+ Add layer** shows the ready-made layers with
-  pictures.
-- **Growth** has one bar for each rule: paint, slope, height, sun, water, roads
-  and other layers. Click the ground to read why a plant grows there or not.
-- **Plants** sets the share, the size and the spacing of each mesh.
-- **Ground** changes the test ground: rolling, hillside, river, flat, or one
-  stripe for each ground paint.
-- **Before** compares with the start, and every step can be undone.
+### Open it
 
-**Save** writes your own recipe and palette to `/Game/Biomes/Workshop`. **Plant
-in level** puts them on the selected biome or on a new one.
+Select your biome and click **Edit in Workshop** in the Biome panel. The window shows a sample of 50 x 50 m with the layers on the left and the sliders on the right.
+
+</Step>
+
+<Step>
+
+### Try the variations
+
+Keep **The whole biome** selected in the list. On the **Growth** tab, click **Sparse**, **Lush** or **Wild**. **As opened** brings back the start.
+
+</Step>
+
+<Step>
+
+### Change one group or one plant
+
+Under **Mix of the groups**, drag **Canopy** down for fewer trees. For a single plant, click its layer in the list and drag **Amount**.
+
+</Step>
+
+<Step>
+
+### Compare
+
+Click **Before** above the preview to see the biome as you opened it. Click **All plants** to return. **Shuffle** shows the same rules in another arrangement.
+
+</Step>
+
+<Step>
+
+### Plant it in your level
+
+Click **Plant in level**. Type a name for your version and click **Plant it**. The biome in your level is planted again.
+
+</Step>
+
+<Step>
+
+### Save, or go back
+
+Like it? Choose **File → Save All**. If not, open **Plant in level** again and click **Put the old one back**.
+
+</Step>
+
+</Steps>
+
+<Shot src="/shots/terrainforge/biomes/workshop-window.jpg" width={1920} height={1092} alt="The Biome Workshop. Layers in groups on the left, a square sample of land with conifers in the middle, and the Growth tab with sliders for the whole biome on the right." caption="Layers on the left, the test ground in the middle, the sliders on the right." />
+
+## Draft, recipe and palette
+
+- **Draft**: what you change in the window. You always work on a copy. It is gone if you close the window and choose **Discard my changes**.
+- **Recipe and palette**: what **Save** and **Plant in level** write, to `/Game/Biomes/Workshop`. The recipe you started from stays as it is.
+
+<Shot src="/shots/terrainforge/biomes/workshop-plant-menu.png" width={506} height={330} alt="The menu Plant in level. It names the recipe the biome uses now, has a field for the name of the new recipe, and the buttons Plant it and Place a new biome here." caption="Plant it changes the selected biome. Place a new biome here makes another one, 100 m wide, where the camera of the level looks." />
+
+## The three tabs
+
+- **Growth**: how much grows, and where. One bar for each rule.
+- **Plants**: which meshes a layer uses, their share, size and spacing.
+- **Ground**: the shape and the paint of the test ground.
+
+Every control is in the [Workshop reference](/docs/automation-forge/terrainforge/biomes/workshop-reference).
+
+## Good to know
+
+- Click the ground to read why a plant grows there or not.
+- Ctrl+Z takes back every step in the window.
+- The test ground lies at one height. Rules about height show their effect when you move **Height of this ground in the level** on the **Ground** tab.
+- The sample is small. Look at the result in your level before you decide.
+- **Put the old one back** leads to the recipe the biome had before you planted from the Workshop for the first time.
+
+Next: [add a ready-made layer](/docs/automation-forge/terrainforge/biomes/ready-made-layers).

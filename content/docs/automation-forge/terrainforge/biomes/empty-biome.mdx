@@ -1,18 +1,81 @@
 ---
 title: Start an empty biome
 description: "One layer, one mesh, one rule: the first step to a marsh, a desert or anything else."
-status: overview
+status: shipped
 plugins: [TerrainForgeBiomes]
 icon: FilePlus
 ---
 
-{/* BRIEF for writer C. Delete this comment when the page is written.
-  - Follow the script b17: Window > Biome Workshop, Start empty, + Add layer > Canopy, choose a mesh, + Add a rule > Slope, Plant in level, name, Place a new biome here.
-  - What to add next: a second layer, ground cover, rocks.
-  - One template comes with the plugin; every other landscape is built like this.
-  - Video still to come: b17 (script exists: vo/b17.txt). No <Video> until it is in data/videos.json.
-*/}
+You will have a biome with one layer of your own. A marsh, a desert or a palm beach starts the same way.
 
-{/* STUB */}
+<TaskInfo need="A level with a landscape, and at least one plant mesh in your project." get="A new recipe with your plant, planted 100 m wide in your level." />
 
-This page is being written.
+<Steps>
+
+<Step>
+
+### Start empty
+
+Choose **Window → Biome Workshop** and click **+ Start empty**. If you see an older draft, click **Recipes** first.
+
+</Step>
+
+<Step>
+
+### Add a layer
+
+Click **+ Add layer**. Under **Or start with an empty layer**, choose the group, for example **Canopy** for trees.
+
+</Step>
+
+<Step>
+
+### Choose the plant
+
+On the **Plants** tab, pick a mesh, or drop one from the Content Browser. Add two or three variants for a natural look.
+
+</Step>
+
+<Step>
+
+### Give it a rule
+
+On the **Growth** tab, click **+ Add a rule** and choose **Slope**. Drag the end of the bar to about 10 degrees, and the plant stays on flat ground.
+
+</Step>
+
+<Step>
+
+### Plant it
+
+Turn the camera of the level to the place. In the Workshop, click **Plant in level**, type a name, and click **Place a new biome here**.
+
+</Step>
+
+<Step>
+
+### Save
+
+Choose **File → Save All**.
+
+</Step>
+
+</Steps>
+
+<Shot src="/shots/terrainforge/biomes/empty-biome-groups.png" width={700} height={235} alt="The lower part of the + Add layer menu with the groups Canopy, Understory, Shrubs, Small plants, Grass and reeds, Ground cover, Aquatic plants, Rocks, Deadwood, Scatter and Other, and a field for your own group." caption="The group decides where the layer stands in the list and which plants keep clear of it." />
+
+## What to add next
+
+1. A second layer of smaller plants, with the rule **Close to ...** or **Away from ...** the first one.
+2. Ground cover or grass between them.
+3. Rocks. The ready-made **Boulders** and **Stones** work in an empty biome too.
+4. A rule **Ground paint**, when some plants belong on one paint only.
+
+## If it does not work
+
+- **"... has no plants yet"**: choose a mesh on the **Plants** tab.
+- **The plants stand too close**: raise **Space it needs** on the **Plants** tab.
+- **Water plants do not grow**: the group **Aquatic plants** grows in water only. Your level needs [marked water](/docs/automation-forge/terrainforge/biomes/water-and-roads).
+- **The new biome is too small**: scale its box in the level and press **Build & Generate**.
+
+Next: [Workshop reference](/docs/automation-forge/terrainforge/biomes/workshop-reference).

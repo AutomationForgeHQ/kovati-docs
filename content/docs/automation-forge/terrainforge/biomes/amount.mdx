@@ -1,35 +1,80 @@
 ---
 title: More plants, fewer plants, another arrangement
 description: Change the whole biome or one plant, hide a plant, and reroll.
-status: overview
+status: shipped
 plugins: [TerrainForgeBiomes]
 icon: SlidersHorizontal
 ---
 
-{/* BRIEF for writer C. Delete this comment when the page is written.
-  - Follow b11: Amount (Sparse to Dense), the amount of one row, the eye, Reroll, Ctrl+Z, Save All.
-  - These changes belong to this one biome. Save this amount in the recipe... changes all biomes with that recipe.
-  - Edge and Clearings: one line and a link to area.
-  - Why a row shows 0 or 'off': link to troubleshooting.
-  - Video on this page: b11. It is placed below; keep it above the steps.
-*/}
+You will have a thicker or thinner biome, without the plants you do not want.
+
+<TaskInfo need="A planted biome." get="Another density, another mix and another arrangement, in this biome only." />
 
 <Video id="b11" />
 
-{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
-
 ## Change what grows
 
-Select the biome in the panel. It shows its layers with pictures, amounts and
-the number of plants in the level. **Overview**, **Tune** and **Author** show
-more step by step.
+<Steps>
 
-- **Amount** gives a layer more or fewer plants.
-- **Edge** breaks up the sides of the biome into groups, gaps and single trees.
-  At 0 the biome is planted right up to its straight sides.
-- **Clearings** opens a part of the inside for grass and flowers.
-- **Reroll** gives another arrangement with the same rules.
-- **Paint the ground...** opens Landscape mode. The panel stays on your biome
-  while you paint.
+<Step>
 
-A layer that grew nothing says why, often with a button that fixes it.
+### Change the whole biome
+
+Select the biome. Under **Amount and variation**, drag **Amount** between **Sparse** and **Dense**. The biome is planted again when you let go. 1x is the amount of the recipe, 4x is the most.
+
+</Step>
+
+<Step>
+
+### Change one plant
+
+Under **Layers**, type another number in the **Amount** of one row. For half as many spruces, type `0.5` next to **Spruce**. The arrow beside the number goes back to the recipe.
+
+</Step>
+
+<Step>
+
+### Hide a plant
+
+Click the eye of a row. The row shows **hidden** and the plant is gone from this biome. Click the eye again to bring it back.
+
+</Step>
+
+<Step>
+
+### Try another arrangement
+
+Press **Reroll**. The rules stay the same, and the plants stand in other places. Press it as often as you like.
+
+</Step>
+
+<Step>
+
+### Save
+
+Choose **File → Save All**. Ctrl+Z takes back any of these steps.
+
+</Step>
+
+</Steps>
+
+<Shot src="/shots/terrainforge/biomes/amount-hidden.png" width={495} height={636} alt="The Layers section with Spruce hidden. Stone pine shows 85, Larch 97 and Young conifers 483 placed plants. Mountain pine and the flowers are off." caption="Spruce is hidden by its eye. Mountain pine and the flowers are turned off in the recipe." />
+
+## Hidden, off, or 0?
+
+| The row shows | What it means |
+| --- | --- |
+| **hidden** | You closed the eye. Only this biome is changed. |
+| **off** | The layer is turned off in the recipe, for every biome that uses it. |
+| **0** | It could not grow here. Click the number to see why. More in [Nothing grows](/docs/automation-forge/terrainforge/biomes/troubleshooting). |
+
+## Good to know
+
+- When you hide a tree, other plants may change too. They kept clear of its trunk and its shade.
+- Above 1x the plants also stand closer together.
+- **Edge** and **Clearings** shape the outside and open the inside. See [Choose the area](/docs/automation-forge/terrainforge/biomes/area).
+- The menu with three dots has **Show only this layer**, **Reset the amount** and **Thicker in one area...**.
+- These changes belong to this one biome. To give an amount to every biome with the recipe, open **Tune** and choose **Save this amount in the recipe...** in the menu of the row.
+- **Paint the ground...** opens Landscape mode. The panel stays on your biome while you paint.
+
+Next: [when do I press Build & Generate?](/docs/automation-forge/terrainforge/biomes/build-and-generate)

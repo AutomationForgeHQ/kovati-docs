@@ -1,19 +1,84 @@
 ---
 title: Follow your ground paint
 description: Connect the paint layers of your landscape, or create the paint that is missing.
-status: overview
+status: shipped
 plugins: [TerrainForgeBiomes]
 icon: Paintbrush
 ---
 
-{/* BRIEF for writer C. Delete this comment when the page is written.
-  - Follow the ground paint on my landscape: how names are matched and how to choose another layer.
-  - A paint is missing: Create ..., then Paint the ground..., paint, Build & Generate. What the panel says when layers cannot grow.
-  - Landscapes from TerrainForge: press Suggest bindings before the import, so the paint layers have the names of the biomes (part2).
-  - The colour of the ground comes from the material, not from Biomes: link to material.
-  - Video still to come: B6. No <Video> until it is in data/videos.json.
-*/}
+You will have trees where you painted forest, and grass where you painted meadow.
 
-{/* STUB */}
+<TaskInfo need="A landscape. Its material needs layers to show the paint." get="A biome that follows your paint, and a way to add paint that is missing." />
 
-This page is being written.
+<Steps>
+
+<Step>
+
+### Choose to follow the paint
+
+In the **New Biome** window, on the page **Place**, choose **Follow the ground paint on my landscape**.
+
+</Step>
+
+<Step>
+
+### Check the table
+
+Each row is one paint the biome reads. **Your landscape layer** shows the layer that was found, and **Here** tells you if it is painted in this area. If your layer has another name, choose it in the list.
+
+</Step>
+
+<Step>
+
+### Create what is missing
+
+Tick **Create** in the row of a missing paint. For a biome that is there already, open **Ground and water** in the panel and click **Create ...**, or **Use another paint**.
+
+</Step>
+
+<Step>
+
+### Paint
+
+Click **Paint the ground...** in the panel. Unreal's Landscape mode opens on Paint, and the panel stays on your biome. Choose the layer and brush it on the ground.
+
+</Step>
+
+<Step>
+
+### Plant it
+
+Press **Build & Generate**. Painting does not plant by itself. The panel tells you: "The landscape changed since this biome was planted."
+
+</Step>
+
+</Steps>
+
+<Shot src="/shots/terrainforge/biomes/ground-paint-table.png" width={1120} height={278} alt="The option Follow the ground paint on my landscape with a table. Forest, Meadow and Soil are painted. Scree is not on the landscape, and a note says that Scree and Mountain pine will not grow. A Create tick stands beside it." caption="The table says which plants stay away because their paint is missing." />
+
+## The paint names of the template
+
+| Ground paint | Also found as | What grows there |
+| --- | --- | --- |
+| **Forest** | ForestFloor | Spruce, stone pine, ferns, berry shrubs, logs |
+| **Meadow** | Grass, Grassland | Meadow grass, tall grass, flowers, some larch |
+| **Scree** | Gravel, Talus | Mountain pine, stones, boulders, scree |
+| **Soil** | Dirt, Earth | Some meadow grass |
+
+The names Rock and Snow are known too, but no plant of the template grows on them.
+
+## Good to know
+
+- **A landscape from TerrainForge**: press **Suggest bindings** before you [bring it into the level](/docs/automation-forge/terrainforge/import-level). Then the paint layers get names that biomes know.
+- **No paint at all**: let the biome grow everywhere as Forest, Meadow or Scree, or as a natural mix.
+- A new paint is empty until you brush it. You see it once your landscape material uses its name.
+- The colour of the ground comes from the material, not from Biomes. See [Make your first material](/docs/automation-forge/terrainforge/material/first-material).
+- A layer reads at most two paints.
+
+## If it does not work
+
+- **"No Scree paint on this landscape"**: click **Create Scree**, or **Use another paint**.
+- **"Scree is not painted here yet"**: the paint is there but empty. Click **Paint the ground...**.
+- **"Scree is not set up on this landscape"**: the layer has no Layer Info. Click **Create Scree**.
+
+Next: [keep plants out of water, roads and buildings](/docs/automation-forge/terrainforge/biomes/water-and-roads).
