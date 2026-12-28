@@ -17,9 +17,9 @@
  */
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, join, relative, resolve } from 'node:path'
+import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { pageUrl } from './lib/pages.mjs'
+import { exportDir, pageUrl } from './lib/pages.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const at = (...p) => join(root, ...p)
@@ -42,16 +42,6 @@ const rows = Object.entries(redirects).map(([from, to]) => ({
   type: 301,
 }))
 
-function exportDir() {
-  const dirs = value ? [resolve(value)] : [at('out'), at('.next-verify')]
-  const dir = dirs.find((d) => existsSync(join(d, 'index.html')))
-  if (!dir) {
-    console.error(`No exported site in ${dirs.join(' or ')}. Run \`npm run build\` or \`npm run verify\` first.`)
-    process.exit(1)
-  }
-  return dir
-}
-
 const fileOf = (dir, address) => join(dir, ...address.split('/').filter(Boolean), 'index.html')
 
 if (mode === '--rows') {
@@ -64,7 +54,7 @@ if (mode === '--rows') {
 }
 
 if (mode === '--stubs') {
-  const dir = exportDir()
+  const dir = exportDir(root, value)
   let written = 0
   for (const [from, to] of Object.entries(redirects)) {
     const file = fileOf(dir, from)
@@ -108,7 +98,7 @@ if (mode === '--record') {
 }
 
 if (mode === '--check') {
-  const dir = exportDir()
+  const dir = exportDir(root, value)
   const problems = []
   const read = (address) => {
     const file = fileOf(dir, address)

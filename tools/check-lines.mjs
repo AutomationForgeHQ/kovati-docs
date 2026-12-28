@@ -17,15 +17,10 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { exportDir } from './lib/pages.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const out = (process.argv[2] ? [resolve(process.argv[2])] : [join(root, 'out'), join(root, '.next-verify')]).find((d) =>
-  existsSync(join(d, 'index.html')),
-)
-if (!out) {
-  console.error('No exported site found. Run `npm run build` (or `npm run verify`) first.')
-  process.exit(1)
-}
+const out = exportDir(root, process.argv[2])
 
 const data = JSON.parse(readFileSync(join(root, 'data', 'lines.json'), 'utf8'))
 const lines = new Map([data.top, ...data.families, ...data.more].map((l) => [l.id, l.name]))

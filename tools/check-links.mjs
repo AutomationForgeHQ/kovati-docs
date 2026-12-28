@@ -19,20 +19,9 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { join, relative, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { exportDir } from './lib/pages.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-
-/**
- * Where the export landed.
- *
- * A default `next build` writes the exported site to `out/`. A verification
- * build sets NEXT_DIST_DIR, and Next 16 then writes the export inside that
- * scratch directory instead — so check both rather than making the caller
- * remember which build they last ran.
- */
-const candidates = process.argv[2]
-  ? [resolve(process.argv[2])]
-  : [join(root, 'out'), join(root, '.next-verify')]
 
 async function walk(dir) {
   const found = []
@@ -44,25 +33,9 @@ async function walk(dir) {
   return found
 }
 
-let files
-let out
-for (const dir of candidates) {
-  try {
-    files = await walk(dir)
-    out = dir
-    break
-  } catch {
-    // try the next one
-  }
-}
-
-if (!out) {
-  console.error(
-    `No exported site found. Looked in:\n  ${candidates.join('\n  ')}\n` +
-      'Run `npm run build` (or `npm run verify`) first.',
-  )
-  process.exit(1)
-}
+/** A build writes `out/`, a verification build `.next-verify/`. The newest one counts. */
+const out = exportDir(root, process.argv[2])
+const files = await walk(out)
 
 console.log(`Reading ${relative(root, out) || '.'}`)
 
