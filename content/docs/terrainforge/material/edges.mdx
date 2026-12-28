@@ -1,0 +1,88 @@
+---
+title: Soft or hard edges between layers
+description: Let stones stick out of the grass with Edge hardness.
+status: shipped
+plugins: [TerrainForgeMaterial]
+icon: Blend
+---
+
+Where two layers meet, they can fade into each other like fog, or stones can stick out of the
+grass. You choose with one value.
+
+<TaskInfo
+  need="Two painted layers that touch, and a surface with a height map on the one you change"
+  get="An edge as soft or as hard as you want"
+/>
+
+<Video id="m8" />
+
+<Steps>
+
+<Step>
+
+### Click the layer
+
+In the Landscape Material window, click the layer whose stones should stick out, for example
+Rocks. The **Height** column must say *Height blend*.
+
+</Step>
+
+<Step>
+
+### Find Edge hardness
+
+It is in the values of the layer, under **Large colour variation**.
+
+</Step>
+
+<Step>
+
+### Type a number
+
+0 is a plain fade. 16 is a hard edge: the high points of the texture win, and the grass stays
+in the cracks. Press Enter.
+
+</Step>
+
+<Step>
+
+### Apply and look closely
+
+Press **Apply to** your level. Go near the ground at the edge; from far away you hardly see
+the difference. Then press **Save level**.
+
+</Step>
+
+</Steps>
+
+<Shot
+  src="/shots/terrainforge/material/edges-0-4-16.jpg"
+  width={1920}
+  height={632}
+  alt="The same slope three times, where rock meets grass. On the left both fade into each other, in the middle some stones show, on the right whole stones lie in the grass."
+  caption="Edge hardness 0, 4 and 16, from left to right."
+/>
+
+## Good to know
+
+- **Each type starts at its own value**, between 3 for sand or snow and 6 for rock. All of them
+  are in [the table of start
+  values](/docs/terrainforge/material/settings#start-values-per-type).
+- The slider ends at 16. You can type up to 32.
+- **Steep slopes** has no Edge hardness. Its edge follows the angle: see [Put rock on steep
+  cliffs](/docs/terrainforge/material/steep-slopes).
+
+## If it does not work
+
+- **Edge hardness is grey:** the surface has no height map, so its edge is always soft. Choose a
+  surface with one. For Megascans, take the [High
+  quality](/docs/terrainforge/material/megascans) download.
+- **You see no difference:** the paint itself changes too fast. Paint the edge with a softer
+  brush, so both layers have some weight there.
+
+<AskAgent>
+  Make the edge between Rocks and Grassland harder, so that whole stones lie in the grass. Then
+  apply it.
+</AskAgent>
+
+Next: [Hide visible tiling](/docs/terrainforge/material/tiling).

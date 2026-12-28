@@ -1,0 +1,201 @@
+---
+title: World, biome and editor settings
+description: Every setting of the World & biomes tab, the Export tab and Editor Preferences, with its range.
+status: shipped
+plugins: [TerrainForge]
+icon: Settings
+---
+
+Every setting of the TerrainForge window outside the nodes, and the pages in
+Editor Preferences. The settings of the nodes are in the
+[node reference](/docs/terrainforge/nodes).
+
+The start values are those of a plain terrain. A preset brings its own.
+
+## World
+
+Task page: [Set the size and height of your world](/docs/terrainforge/world-size).
+
+| Setting | Range | What it does |
+|---|---|---|
+| **Map size (m)** | 500 to 100000; Lite up to 2000 | Width of the square world. |
+| **Output grid** | 1009, 2017, 4033, 8129, 16321; Lite 1009 | Points per side of the heights and all maps. |
+| **Simulation grid** | 129 to 4033, never finer than the output | Points per side that erosion and water run on. |
+| **Lowest height (m)** | -11000 to 9000 | Lowest place the height file can hold. |
+| **Highest height (m)** | -11000 to 9000 | Highest place the height file can hold. Land outside the two stops the build. |
+| **Seed** | 0 to 2147483647 | Another number gives other land. |
+| **Map edges** | Open on all sides, Drain to the south only | Where water may leave the map. |
+
+## Water
+
+Task page: [Rivers, lakes and the sea](/docs/terrainforge/rivers-and-lakes).
+
+| Setting | Range | What it does |
+|---|---|---|
+| **Water** | Terrain drainage, River and lake nodes, No water | Where rivers and lakes come from. |
+| **River starts at (km²)** | 0.001 to 1000 | How much land has to drain into a stream before it becomes a river. |
+| **River width at 1 km² (m)** | 0.1 to 500 | Rivers get wider from this width as more land drains into them. |
+| **Smallest lake (m²)** | 0 to 100000000 | Smaller hollows are filled with ground. |
+| **Sea** | No sea, Sea around the land | Adds a sea. Rivers end at the coast. |
+| **Sea level (m)** | -10000 to 9000 | Height of the sea. Shown only when the sea is on. |
+| **Snow line (m)** | -1000 to 9000 | Height where snow begins. |
+
+## Biomes
+
+Task page: [Decide where forest, meadow, rock and snow belong](/docs/terrainforge/biome-rules).
+
+| Setting | Range | What it does |
+|---|---|---|
+| **Edge softness (m)** | 0 to 500 | How softly one biome turns into the next. |
+| **Edge breakup (m)** | 0 to 500 | Makes the edges wavy. |
+| **Breakup size (m)** | 2 to 5000 | How long the waves are. |
+| **Moisture (-1 dry, 1 wet)** | -1 to 1 | Makes the whole map drier or wetter. |
+| **Moisture patch size (m)** | 1 to 100000 | How large the wet and dry patches are. |
+| **Wet ground near water (m)** | 1 to 10000 | How far water makes the ground wetter. |
+| **Edit biome rules** | | Opens the list of biomes under **All recipe settings**. |
+
+## Named maps
+
+Choose the output of a node, type a **Map name** and press **Add**. Every build
+writes it as a map with 16 bits, `graph_<name>.png`. The X removes one. A terrain
+can have 16 of them.
+
+## Real location (1 m level)
+
+Task page: [Make a level from a real place](/docs/terrainforge/levels).
+
+| Setting | What it does |
+|---|---|
+| **Latitude (°)**, **Longitude (°)** | The middle of the square. The same place as on the **GIS import** tab. |
+| **Level grid** | 1009, 2017 or 4033 points, one metre apart. Lite: 1009. |
+| **Level profile** | What the level needs from the real data. |
+| **Check location** | Finds out what is real and what has to be made up. |
+| **Pick on map** | Goes to the map, to choose the square there. |
+| **Proceed (create level project)** | Replaces the graph and the world settings with the real place. |
+
+## Viewer
+
+**Display mesh** is the number of points per side the viewer draws: 257, 513,
+1025, 2049 or 4033. It does not change the build.
+
+## All recipe settings
+
+The list at the foot of the tab holds every field of the recipe. Most of them
+stand on the page above with a friendlier name. These are only here:
+
+| Setting | Start value | What it does |
+|---|---|---|
+| **Water Mesh Resolution** | 0 | Points per side of the exported water mesh. 0 chooses by itself. |
+| **Layers** | the eight standard layers | The standard paint layers: name, rule, height, slope and strength of each. |
+| **Aspect Fix** | off | Snow stays longer on slopes in the shade. |
+| **Snowline Mode** | absolute | `absolute` uses **Snow line (m)**. `normalized` uses a part of the height of your land. `climate` uses a temperature. |
+| **Snowline Fraction** | 0.78 | For `normalized`: how far up the land the snow begins, from 0 to 1. |
+| **Latitude Deg** | 45 | For `climate`: how far north or south. Also decides which slopes are in the shade. |
+| **Climate Offset C** | 0 | For `climate`: makes it warmer or colder. |
+| **Lapse Rate CPer Km** | 6.5 | For `climate`: how much colder each kilometre up is. |
+| **Snow Temperature C** | -6 | For `climate`: average temperature of a year at the snow line. |
+| **Treeline Gap M** | 700 | How far below the snow line the trees end. |
+| **Treeline Fraction** | 0 | Above 0, the tree line follows the height of your land instead of the gap. |
+
+**Base Height M**, **North South Drop M**, **Noise M**, **Detail M**,
+**Features**, **Uplift MPer Year**, **Erodibility**, **Diffusion M2Per Year**,
+**Duration Years**, **Steps** and **Rock Variation** belong to old terrains without
+a graph. In a graph, the nodes do this work.
+
+Under **Biomes** there are also:
+
+| Setting | Start value | What it does |
+|---|---|---|
+| **Enabled** | on | Makes the biome maps. |
+| **Packing** | none | `rgb` or `rgba` also puts several masks into one picture. |
+| **Fallback Land** | Soil | The biome for land where no rule fits. |
+| **Fallback Water** | Water | The biome for water where no rule fits. |
+| **Hand Channel Area M2** | 0 | Where a channel starts, for rules that use `aboveDrainage`. 0 uses the size of your rivers. |
+| **Wind From Degrees**, **Wind Radius M** | 300, 300 | Direction and reach of the wind, for bands that use it. |
+| **Moisture Wetness** | d8 | `mfd` is smoother and removes streaks near the edge of the map. |
+
+### One biome rule
+
+| Setting | Start value | What it does |
+|---|---|---|
+| **Name** | | Name of the biome, its files and its paint layer. |
+| **Semantic** | soil | The kind of ground, for other tools: forest, meadow, grassland, rock, soil, wetland, snow, water or custom. |
+| **Color** | | The colour in pictures and in the plain landscape material. |
+| **Domain** | land | Where it may be: `land`, `water` or `any`. |
+| **Height Reference** | world | What the heights are measured from: `world`, `snowline`, `treeline`, `normalized` (0 to 1), `aboveDrainage` (the nearest channel), `tpi100` or `tpi1000` (the ground around). |
+| **Min Height M**, **Max Height M** | -10000, 30000 | Lowest and highest place. |
+| **Height Blend M** | 100 | How far it fades out beyond them. |
+| **Min Slope Degrees**, **Max Slope Degrees** | 0, 90 | Flattest and steepest ground. |
+| **Slope Blend Degrees** | 5 | How far it fades out beyond them. |
+| **Min Moisture**, **Max Moisture** | 0, 1 | Driest and wettest ground. |
+| **Moisture Blend** | 0.1 | How far it fades out beyond them. |
+| **Min Water Distance M**, **Max Water Distance M** | 0, 150000 | Nearest and farthest from water. A small maximum keeps the biome on the banks. |
+| **Water Distance Blend M** | 15 | How far it fades out beyond them. |
+| **Strength** | 1 | How strongly it wins ground from other biomes. |
+| **Density** | 1 | How dense the plants are. Changes only the map for plants. |
+| **Patchiness**, **Patch Scale M** | 0.25, 450 | How much it breaks up into patches, and their size. |
+| **Guide**, **Invert Guide** | empty, off | A named map that limits the biome, and the same turned around. |
+| **Northness Shift M** | 0 | Lets snow or trees reach lower on slopes in the shade. |
+| **Bands** | empty | Up to 8 more conditions, each with a field, a lowest and a highest value and a blend. |
+
+## Export
+
+| Control | What it does |
+|---|---|
+| **Suggest bindings** | One binding for each biome layer, plant mask and water file of the last build. |
+| **Validate** | Checks the bindings. |
+| **Export assets** | Makes [assets without a level](/docs/terrainforge/takes#export-without-a-level). |
+| **Export Settings** | The folder for the assets (**Content Path**) and the list of bindings. Each has a source file, a role, a target, **Enabled** and **Weight Blended**. |
+| The path, the water list, **Import as new level** | Make [a new level](/docs/terrainforge/import-level). |
+| The list of levels, **Show build recipe**, **Update masks...** | [Update a level](/docs/terrainforge/update-level) you imported earlier. |
+| **Files in the current take** | The files of the last build. |
+
+A binding has one of these roles: Landscape Layer, PCG Mask, Data Texture, Base
+Color, Water Surface, Water Bottom, Waterlines, GIS Vectors.
+
+## Editor Preferences [#settings]
+
+**Edit > Editor Preferences > Plugins** has four pages.
+
+**TerrainForge**
+
+| Setting | Start value | What it does |
+|---|---|---|
+| **Job Timeout Seconds** | 3600 | The longest a build may run. Then it stops and counts as failed. From 60 to 14400. |
+
+**TerrainForge Native Engine**
+
+| Setting | Start value | What it does |
+|---|---|---|
+| **Cache Budget (GiB)** | 8 | Memory for results that previews and builds share. |
+| **Progressive Preview** | on | Shows a quick small preview first, then the size you chose. |
+| **Drainage Water in Preview** | on | Shows lakes and rivers in the preview of **Terrain output**. |
+| **Compute** | Auto | Processor or graphics card. See [GPU compute](/docs/terrainforge/faster-builds#gpu-compute). |
+| **GPU Memory Budget (MiB)** | 0 | Video memory the nodes may use. 0 takes 40 % of the card, from 512 MiB to 8 GiB. |
+| **Max Concurrent Nodes** | 0 | How many nodes run at the same time. 0 chooses 1 to 4 from your processor. |
+| **Working Memory Budget (GiB)** | 0 | Memory one build may use. 0 takes 40 % of the computer's memory, and keeps the whole editor under 40 GB. |
+| **Spill To Disk** | on | Writes waiting results to the disk when the memory is full. |
+| **Spill Directory** | empty | The folder for them. Empty uses `Saved/TerrainForge/native-spill`. |
+
+**TerrainForge GIS**
+
+| Setting | Start value | What it does |
+|---|---|---|
+| **Overpass endpoints** | the public server | Servers for OpenStreetMap data, tried in order. |
+| **Additional profile folders** | empty | More folders with [level profiles](/docs/terrainforge/level-profiles). |
+| **Terrarium cache limit (MiB)** | 2048 | Disk space for the worldwide height tiles. 0 keeps all. |
+| **GIS caches on disk** | | How much there is now. |
+| **Clear GIS caches** | | Tick it to delete them. The box clears itself. |
+
+**TerrainForge Map**
+
+| Setting | Start value | What it does |
+|---|---|---|
+| **Default Layer** | opentopomap | The map you see first. |
+| **Relief Overlay**, **Relief Overlay Opacity** | off, 0.45 | Shadows of the mountains on the map. |
+| **Keys** | empty | Your own keys for Esri, MapTiler, Stadia, Thunderforest, Mapbox and a place search. They are saved as plain text in the `Saved` folder of this project, so leave that folder out when you share the project. |
+| **Geocoder** | photon | The place search on the web: photon, nominatim, maptiler, stadia, geoapify, opencage or locationiq. |
+| **Preferred Language** | empty | Language of the search results. Empty uses the language of the editor. |
+| **Disk Cache MB** | 1024 | Disk space for map tiles. |
+| **Memory Cache Tiles** | 384 | Map tiles kept in memory. |
+| **Custom Layers** | empty | Your own tile servers: label, address, credit, key and largest zoom. |

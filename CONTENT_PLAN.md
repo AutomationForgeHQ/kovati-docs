@@ -5,6 +5,26 @@ promises documentation, and delivers a placeholder — because a reader who
 follows a link to nothing stops trusting the links. So this file tracks
 intent, and the site only carries what is actually written.
 
+## The lines, 28 December 2026
+
+Every family is a line of its own at `/docs/<family>/`, and Automation Forge is the
+top line that connects them (README, "Product lines"). Every family has a start page,
+an install page, an overview and "What is new". What is still thin or missing, so that
+nobody mistakes a start page for coverage:
+
+| Family | Still missing |
+|---|---|
+| TerrainForge | Videos for sketch, real places, presets and displacement. The pages are there |
+| MeshForge | A first prop from start to finish as one page. The overview explains the stages |
+| SurfaceForge | Pictures of the panel, a video |
+| SkinForge | Pictures of each step, a page about making marks with more than one map, a video |
+| MotionForge | Pictures of the Repair tab, a video of a repair |
+| MontageForge | More than one page: recipes, slots, using it without MotionForge |
+| PerformanceForge | A page about cameras and light, a short video of one take |
+| SpeechForge | A first line from start to finish as one page |
+| FaceForge | A first solve from start to finish as one page, a page on faces that are not MetaHumans |
+| Automation Forge | Connecting an agent is written for Claude Code. The other programs have one line |
+
 ## Depth, decided 2026-09-23
 
 Five sets are documented in depth, because five sets have been built,
@@ -19,8 +39,9 @@ released and used to finish real work in Colony Origins:
 | PerformanceForge | Deep | index, sessions and takes, toolset |
 | AutomationForge | Deep | it is the spine — concepts, pipelines, hub, CLI, keys |
 | MontageForge | Overview | one page |
-| SurfaceForge | Overview | one page |
-| TerrainForge | Deep (in preview) | index, getting started, nodes (generated), GIS, levels, agents, troubleshooting |
+| SurfaceForge | Overview | make a material, engines, overview, agent tools |
+| SkinForge | Overview | first mark, overview, agent tools |
+| TerrainForge | Deep | start page, install, words, videos, agents, and one folder each for the land, Material and Biomes. Contract: `tools/TERRAIN_DOCS_BRIEF.md` |
 | Tools (MeshWeightRemap, NP_ add-ons) | Overview | one page each |
 
 Everything else gets an overview and a feature list, and its page says so.

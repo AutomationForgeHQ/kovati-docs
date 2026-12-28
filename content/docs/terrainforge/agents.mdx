@@ -1,0 +1,89 @@
+---
+title: Work with an AI agent
+description: What an AI agent can do with TerrainForge and TerrainForge Material, how to connect one, requests that work, and what it cannot do. Biomes has no agent tools.
+status: shipped
+plugins: [TerrainForgeToolset, TerrainForgeMaterialToolset]
+icon: Bot
+---
+
+You can do everything on these pages by hand. For **TerrainForge** and
+**TerrainForge Material** you can also ask an AI agent, such as Claude, in your own
+words. **TerrainForge Biomes has no agent tools.**
+
+The agent uses the same functions as the buttons in the editor. You see every
+change in the window, and you can go on by hand at any time.
+
+## Connect an agent
+
+1. Install the two toolsets, the small plugins that give an agent its tools:
+   **TerrainForgeToolset** for the land and **TerrainForgeMaterialToolset** for the
+   ground. Both are free. **Install set** brings them with TerrainForge.
+2. [Connect your AI program to Unreal](/docs/automation-forge/agents#connect-an-agent).
+   The steps are the same for every family. Where they say to turn on the toolset, turn
+   on these two.
+3. Try it with a harmless question:
+
+<AskAgent howTo={false}>
+  Which terrain presets are there?
+</AskAgent>
+
+## What you can ask [#example-requests]
+
+Say which terrain or level you mean. If you want to look first, say so: *"Do not
+change anything yet."*
+
+### The land
+
+- *"Create a terrain at /Game/Terrain/TD_Alps from the preset Alpine ridges, build it,
+  and show me the picture before you do anything else."*
+- *"Add a node that erodes the land after the mountain range in TD_Alps, and preview the
+  result."*
+- *"Can the square around 46.49, 9.84 become a level? Tell me what would be real and what
+  would be made up."*
+
+### The level
+
+- *"Give each biome of TD_Alps its own paint layer, then import the last build as a new
+  level at /Game/Maps/L_Alps."*
+- *"I lowered the snow line in TD_Alps. Build it again and bring only the Snow layer into
+  L_Alps. Show me first what would change."*
+- *"Make Lake_6 in the open level look like glacier water."*
+
+### The ground
+
+- *"List the paint layers of the landscape in this level, and suggest a surface from my
+  project for each. Do not assign anything yet."*
+- *"Save the material of this landscape as a preset called Alpine. Then show me what it
+  would change on the landscape in L_Valley."*
+- *"Tell me why there are no real bumps on this landscape. Do not change any settings."*
+
+Most task pages have a box **With an AI agent**, with a sentence that fits the task.
+
+## What an agent cannot do [#what-an-agent-cannot-do]
+
+- **Delete something.** There is no tool that deletes a terrain, a build, a level, a
+  picture or a material.
+- **Overwrite a level.** An import always makes a new one. In a level you have, the
+  tools change only the paint layers, the look of the water and the material of the
+  landscape.
+- **Overwrite paint you made by hand** without asking. The tool refuses it until the
+  agent says that you agreed.
+- **Draw a sketch.** The [Sketch](/docs/terrainforge/sketch) window has
+  no tool, and **Show build recipe** has none either.
+- **Paint river banks.** [River paint](/docs/terrainforge/material/river-paint)
+  is only in the window.
+- **Plant a biome.**
+- **Restart the editor.** When a setting needs it, you do it.
+- **Enter a key.** Map keys are yours to type in Editor Preferences.
+
+## Good to know
+
+- **You and the agent can work on the same terrain.** If you change the nodes, the
+  agent has to read them again before it can go on. It never writes over your change.
+- **Some changes cannot be undone.** **Apply** and **Restore previous** of TerrainForge
+  Material also save parts of a World Partition level that are not loaded. **Undo** does
+  not reach those.
+- **An agent can be wrong.** Look at the preview before you let it import.
+
+All tools with their names are in the
+[tool reference](/docs/terrainforge/agent-tools).

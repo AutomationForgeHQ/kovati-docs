@@ -1,13 +1,14 @@
 ---
 title: Troubleshooting
-description: Install, account, key and runner problems across the whole family.
+description: A missing key, and problems with installing, signing in and runners.
 status: shipped
 icon: LifeBuoy
 ---
 
-Set-specific problems live on each set's own page — start with
-[MotionForge troubleshooting](/docs/automation-forge/motionforge/troubleshooting)
-if the symptom is a clip. This page is everything below that.
+These are the problems every plugin can have. A problem with one tool is on that
+family's own pages, for example
+[MotionForge](/docs/motionforge/troubleshooting) when a clip looks wrong, or
+[TerrainForge](/docs/terrainforge/troubleshooting).
 
 ## Install and account
 
@@ -20,6 +21,13 @@ Windows asks you to confirm the first run.
 
 Separately: **Smart App Control blocks unsigned plugin DLLs.** If plugins
 install but the editor refuses to load them, that is usually why.
+
+</Accordion>
+
+<Accordion title="The hub cannot install or update a plugin">
+
+Close every open Unreal project and try again. Unreal holds the plugins it has loaded,
+so they cannot be replaced. The version you had stays as it was.
 
 </Accordion>
 
@@ -90,8 +98,13 @@ GitHub sign-ins are never asked.
 
 <Accordion title="Every plugin says it is not for my engine">
 
-The plugins are built for Unreal Engine 5.8. Pick that engine at the top of the
-hub, or pass `--engine 5.8` to `forge`.
+Each plugin runs in certain Unreal versions. The table on a family's install page
+lists them for every plugin.
+
+<UnrealVersions />
+
+Pick one of those versions at the top of the hub, or pass it to `forge` with
+`--engine`.
 
 </Accordion>
 
@@ -128,18 +141,29 @@ it is not transferable by copying the file.
 
 <Accordions type="multiple">
 
+<Accordion title="A plugin says a key is missing">
+
+Open **Tools > Keys** in Unreal, or **Keys** in the hub. Find the service, press
+**Where do I get one?** (in the hub: **Where from**), paste the key and press **Save**. In Unreal, **Test** says
+whether it works.
+
+[Add a key](/docs/automation-forge/keys#add-a-key) shows each step, and
+[what to do when the service is not in the list](/docs/automation-forge/keys#a-key-is-missing).
+
+</Accordion>
+
 <Accordion title="The key is set, and the provider still refuses">
 
 In order of likelihood:
 
 1. **A row exists but the value is wrong.** The Keys page reaching the vault
-   proves only that a row is there. Use the provider's own *Test connection*,
-   which makes one authenticated call — and reports remaining credits, not
-   just validity.
+   proves only that a row is there. Press **Test** beside the key in Unreal, or
+   the provider's own *Test connection*, which makes one authenticated call.
+   Where the service tells us, it reports the credits you have left too.
 2. **A gated model needs access, not a token.** Two routes depend on a grant
    a human at the vendor approves, which can take days. See
    [integrations](/docs/automation-forge/integrations#two-rules-about-keys).
-3. **The key is under the wrong name.** Account-level keys are family-wide:
+3. **The key is under the wrong name.** Account-level keys are shared by all plugins:
    `AutomationForge/Runpod`, `AutomationForge/HuggingFace`. A token written
    under a plugin-specific name before the shared name existed is invisible to
    every other plugin.
@@ -221,7 +245,7 @@ a 15-minute rebuild.
 They will. A high-quality mesh generation measured at 251 seconds with the
 card to itself **did not finish in 45 minutes** beside a resident image model.
 
-The mesh set ships a helper that decides from measured VRAM whether two
+MeshForge ships a helper that decides from measured VRAM whether two
 runners may share the card or must take it in turn.
 
 </Accordion>

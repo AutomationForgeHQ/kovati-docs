@@ -1,0 +1,80 @@
+---
+title: Hide visible tiling
+description: Three helpers against the grid you see from far away.
+status: shipped
+plugins: [TerrainForgeMaterial]
+icon: Grid3x3
+---
+
+A surface is a picture. It covers a few metres of ground and then starts again, so from far away
+the same spots stand in rows. Three settings hide that.
+
+<TaskInfo
+  need="A landscape with your material on it"
+  get="Ground that does not show a grid from far away"
+/>
+
+<Steps>
+
+<Step>
+
+### Check Anti-tiling
+
+In the Landscape Material window, scroll down to **Material options** and click the title to open
+it. **Anti-tiling** is on from the start. It shuffles pieces of the texture, so the rows
+disappear.
+
+</Step>
+
+<Step>
+
+### Add colour variation to a layer
+
+Click a layer that covers a lot of land. Set **Large colour variation**. New layers start at 0.15.
+0.5 is strong: some places get clearly lighter, others darker.
+
+</Step>
+
+<Step>
+
+### Set the size of the patches
+
+In **Material options**, set **Size of colour variation (m)**. It starts at 40 metres. With 120, the
+patches are bigger and you see them from far away too.
+
+</Step>
+
+<Step>
+
+### Apply and look from far away
+
+Press **Apply to** your level. If you switched Anti-tiling on or off, this takes longer, because the
+material is built again. Then press **Save level**.
+
+</Step>
+
+</Steps>
+
+## Good to know
+
+- **Anti-tiling costs more to draw.** Each texture is read three times instead of once, and on steep
+  slopes nine times instead of three. If your level is too slow, compare it with Anti-tiling off.
+- **Anti-tiling cell size**, under **More** in Material options, is the size of the shuffled pieces.
+  It starts at 2 texture repeats. Smaller hides the rows better; larger keeps more of the picture
+  whole.
+- **A bigger tile size** also means fewer repeats. See [Tile size, colour and
+  roughness](/docs/terrainforge/material/tile-size).
+
+## If it does not work
+
+- **One stone shows up again and again:** the pieces move, but they do not turn. Choose a calmer
+  surface for this layer.
+- **The land has big light and dark spots:** lower **Large colour variation** on that layer.
+- **Nothing changes:** press **Apply**.
+
+<AskAgent>
+  My grass shows a grid from far away. Check that anti-tiling is on, give the layer Grassland more
+  colour variation, and apply it.
+</AskAgent>
+
+Next: [Put rock on steep cliffs](/docs/terrainforge/material/steep-slopes).

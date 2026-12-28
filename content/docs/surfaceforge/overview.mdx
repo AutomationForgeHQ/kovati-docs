@@ -1,0 +1,81 @@
+---
+title: SurfaceForge overview
+description: A prompt or a photograph becomes a tiling PBR material.
+status: overview
+plugins: [SurfaceForge, SurfaceForgeLocal, SurfaceForgePatina]
+icon: BookOpen
+---
+
+<Callout type="info">
+  **Overview.** SurfaceForge is one of the youngest families, and the one we have
+  used least in production. To use it, start with
+  [Make a material](/docs/surfaceforge/make-a-material).
+</Callout>
+
+Turns a text prompt, a photo or your own texture maps into an Unreal material.
+With a prompt you first compare small previews, and only the one you choose is
+made into a full material.
+
+<SetMembers set="surfaceforge" />
+
+## The loop
+
+**Describe it → generate previews → choose one → graduate → get a material.**
+
+Previews are **cheap and plural**: base colour only, at generation resolution,
+one per requested variant — each returned with **its own resolved seed**.
+
+Graduation is **a second generation**, with the settings and the seed of the
+preview you chose, and it fetches every map the provider offers. The pattern can
+differ from the preview, so look at the finished material before you use it. If
+you want exactly the picture you saw, press **Use exact swatch** instead.
+
+<Callout type="info">
+  That split is the design. Judging a material needs base colour at low
+  resolution; *using* one needs six maps at full. Paying for the second to do
+  the first is the mistake this avoids.
+</Callout>
+
+## The master material is chosen by what came back
+
+Three master materials ship: a metalness workflow, a specular (no-metallic)
+workflow, and a decal.
+
+Which one a graduation instances is decided by **which maps actually came
+back** — not by which provider was asked. A definition's own override always
+wins if set.
+
+Maps a provider does not return fall back to sane defaults: white for ambient
+occlusion and opacity, black for metallic and height.
+
+## One surface, many scales
+
+You can import the same take again with another size, so **one generated surface
+can be a floor plate or a wall panel without regenerating**. See
+[scale and placement](/docs/surfaceforge/make-a-material#set-the-scale-and-placement).
+
+On the metalness master, the height map drives a bump offset scaled by its own
+ratio.
+
+## Outputs are owned
+
+Every graduated map is copied to `Forge/Library/SurfaceForge/<definition>/<take>/`
+as a PNG and **never auto-deleted**.
+
+A new import gets new names. It leaves the material you already have, and
+everything that uses it, as it is.
+
+## Local first
+
+Built around local generation, so an iteration loop costs nothing by default.
+A metered cloud provider is opt-in.
+
+The core owns definitions, the provider interface, job state, downloads and
+import — and **deliberately owns no vendor HTTP or model code at all.** That
+lives in the provider plugins.
+
+## Release notes
+
+<ReleaseNotes set="surfaceforge" />
+
+[Every version of every plugin in this family](/docs/releases#surfaceforge).

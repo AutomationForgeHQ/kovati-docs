@@ -16,7 +16,7 @@ available on its own as `forge-win-x64.zip`.
 
 ```powershell
 forge engines                     # the Unreal installations on this machine
-forge list [--engine 5.8]         # every set and plugin, with what is installed
+forge list [--engine <version>]   # every family and plugin, with what is installed
 forge install montageforge        # a set, or a plugin, dependencies first
 forge install MotionForge --project C:\Games\MyGame
 forge update                      # everything on a target, to its latest
@@ -62,8 +62,8 @@ skipped: without a licence they install as Lite, and that is exit `0`.
 ## Which engine it uses
 
 Without `--engine` or `--project`, `forge` uses the newest Unreal Engine on the
-machine. The plugins are built for Unreal Engine 5.8, so if you also have a newer
-engine, name the one you mean:
+machine. Not every plugin is built for the newest version, so if you have more than
+one engine, name the one you mean:
 
 ```powershell
 forge install motionforge --engine 5.8

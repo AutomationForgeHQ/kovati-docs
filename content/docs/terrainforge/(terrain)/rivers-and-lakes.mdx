@@ -1,0 +1,88 @@
+---
+title: Rivers, lakes and the sea
+description: Let the land decide where water runs, make more or fewer rivers, and put a sea around an island.
+status: shipped
+plugins: [TerrainForge]
+icon: WavesHorizontal
+---
+
+Let the land decide where water runs, make more or fewer rivers, and put a sea
+around an island.
+
+<TaskInfo
+  need="A terrain open in the TerrainForge window"
+  get="Rivers, lakes and a sea that become Unreal water in your level"
+/>
+
+1. Open **World & biomes** and find the **Water** group.
+2. Set **Water** to **Terrain drainage**.
+3. For more rivers, make **River starts at (km²)** smaller. For fewer, make it
+   larger.
+4. For wider rivers, raise **River width at 1 km² (m)**.
+5. For fewer small lakes, raise **Smallest lake (m²)**. Hollows below that size
+   are filled with ground.
+6. Look at the preview of **Terrain output**, then press **Build terrain**.
+
+## Where the water comes from [#lakes-and-rivers]
+
+| Water | Lakes and rivers |
+|---|---|
+| **Terrain drainage** | Water runs over the land and fills the hollows. |
+| **River and lake nodes** | Only the ones you [place yourself](/docs/terrainforge/place-water), or draw in [Sketch](/docs/terrainforge/sketch). |
+| **No water** | None. |
+
+## A sea around the land
+
+1. In the same group, set **Sea** to **Sea around the land**.
+2. Set **Sea level (m)**. All ground below it becomes sea floor.
+3. Press **Build terrain**.
+
+Rivers now end at the coast, and no lake lies below the sea. When you import, the
+level gets Unreal's ocean at that height. The presets **Coastal island** and
+**Volcanic island** start with a sea. In all other terrains it is off.
+
+To shape cliffs and beaches, add the node
+[Sea and coast](/docs/terrainforge/nodes#sea-and-coast).
+
+## Snow
+
+**Snow line (m)**, in the same group, is the height where snow begins.
+
+## Good to know
+
+- **You see drainage water only on Terrain output.** Other nodes show dry land.
+- **The build can differ from the preview.** It is finer, so a small lake can get
+  another shape. Check it with **Inspect take**.
+- **More water means a longer import.** Unreal saves each lake and river on its
+  own, and one can take from 3 to 70 seconds.
+- **The colour of the water** is the
+  [water look](/docs/terrainforge/water-looks).
+
+<AskAgent>
+  Give TD_FirstTerrain fewer but wider rivers and no lakes under 5000 square
+  metres. Build it and tell me how many lakes and rivers it has.
+</AskAgent>
+
+## How lakes and rivers meet [#where-a-river-leaves-or-enters-a-lake]
+
+With **Terrain drainage**, the build shapes the ground at every lake that a river
+touches:
+
+- **A normal outlet** is opened, so there is no dry strip between lake and river.
+  Its mouth is up to twice as wide as the river, and the water falls slowly over
+  20 to 60 m.
+- **A steep outlet becomes a gorge.** Where the river drops more than 1 m in 4 m
+  right below the lake, it cuts through the rock with falls, pools and boulders.
+  On a coarse grid it is a plain steep channel.
+- **A short river between two lakes**, under 50 m and not steep, falls evenly from
+  one to the other.
+- **A river that enters a lake** always has water at its mouth.
+
+Rivers you place yourself keep the shape you gave them.
+
+### The banks of a river you place [#the-banks-of-a-river-you-draw]
+
+The river gets a flat bed, a slope up to the edge of the water, and a dry bank
+that blends into the ground over 6 m. It only lowers the land. Ground beside the
+river that is lower already stays as it is. For bends, pools and shallow water,
+see [rivers with reaches and riffles](/docs/terrainforge/sketch#rivers-with-reaches-and-riffles).

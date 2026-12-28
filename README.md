@@ -1,8 +1,8 @@
 # kovati-docs
 
 The Kovati wiki — [docs.kovati.dev](https://docs.kovati.dev). Public
-documentation for Automation Forge, the tools around it, and the PlayableOps
-discipline behind them.
+documentation for the Forge plugin families, for Automation Forge, which connects
+them, and for the PlayableOps discipline behind them.
 
 **Every push to `main` deploys the site** (`.github/workflows/deploy.yml`). A
 pull request only builds it and checks the links, so review a change there
@@ -40,26 +40,49 @@ through a major version to let the wiki use one.
 ## Layout
 
 ```
-content/docs/           the wiki itself, as MDX
-  automation-forge/     a docs ROOT — its own sidebar tree
-  tools/                a docs ROOT
-  company/              a docs ROOT
+content/docs/           the wiki itself, as MDX. Every folder here is a product line
+  automation-forge/     the top line: hub, account, keys, pipelines, agents
+  terrainforge/ ...     one folder per family, eight of them
+  tools/ company/       the small lines
+  releases/             generated changelogs, never edited by hand
+data/lines.json         the lines: order, names, sentences, pictures, first steps
+data/redirects.json     every address that has moved
+lib/lines.ts            reads lines.json, and stops the build when it is wrong
 lib/manifest.ts         reads data/manifest.json — every version, size, hash, note
 lib/source.ts           the Fumadocs loader
 components/             Status, SetMembers, PluginVersion, ReleaseNotes
-app/(home)/             landing page and the releases browser
+app/(home)/             the start page, at / and /docs/
 app/docs/               the wiki routes
 tools/sync-manifest.mjs refreshes data/manifest.json
+tools/LINES.md          how to write in a line, move a page, merge an older branch
 ```
 
-### Product lines are content, not routes
+### Product lines
 
-A product line is a folder under `content/docs/` whose `meta.json` carries
-`"root": true`. Fumadocs then gives it its own sidebar tree and a switcher.
+A reader lands on the start page and chooses a family: TerrainForge, MeshForge,
+SurfaceForge, SkinForge, MotionForge, PerformanceForge, SpeechForge or FaceForge.
+Each family has its own start page, its own sidebar and its own address,
+`/docs/<family>/`. **Automation Forge is the top line**: it connects the families,
+and holds only what they share.
 
-Adding **Kovati Pro** or **Kovati Studio** later is therefore a folder and a
-`meta.json` — no route, no layout change, no build change. Both are reserved
-and neither is written; see [CONTENT_PLAN.md](CONTENT_PLAN.md) for why.
+A line is two things: a folder under `content/docs/` whose `meta.json` carries
+`"root": true`, and an entry in `data/lines.json`. The start page, the sidebar
+switcher, the header menu, the family start pages, the search scopes, the share
+cards and the llms files all read that entry, so a name or a sentence is written
+once. [tools/LINES.md](tools/LINES.md) says how to add to a line, how to add a line,
+and how to move a page without breaking its address.
+
+A family appears when it has a release, and the build stops if one is listed
+before that. **Kovati Pro** and **Kovati Studio** are reserved and not written;
+see [CONTENT_PLAN.md](CONTENT_PLAN.md) for why.
+
+### Checks
+
+```bash
+npm run verify       # build
+npm run check        # links and #sections, every old address, sidebars
+npm run preview      # look at the build at http://127.0.0.1:4173
+```
 
 ## The one rule
 

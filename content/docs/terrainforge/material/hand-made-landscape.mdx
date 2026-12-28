@@ -1,0 +1,133 @@
+---
+title: Use it on a landscape you made by hand
+description: Add paint layers to an Unreal landscape, let them replace each other, and give them grass and rock.
+status: shipped
+plugins: [TerrainForgeMaterial]
+icon: Shovel
+---
+
+Your grey landscape gets grass everywhere, and rock where you paint it. You do not
+need TerrainForge for this.
+
+<TaskInfo
+  plugin="TerrainForgeMaterial"
+  need="A landscape made with Unreal's own tools, and a grass and a rock surface in the project"
+  get="Two paint layers with real ground, ready to paint"
+/>
+
+<Video id="m1" />
+
+**A surface is a set of textures for one kind of ground,** such as grass. If your project
+has none yet, [get Megascans surfaces](/docs/terrainforge/material/megascans) or
+[use your own textures](/docs/terrainforge/material/own-textures).
+
+**Your landscape has a material already?** Apply puts the new one in its place. **Restore
+previous** [brings the old one back](/docs/terrainforge/material/apply-and-restore).
+
+<Steps>
+
+<Step>
+
+### Go to the paint tools
+
+Choose **Tools > Landscape Material...** in the menu. The window says that the landscape has no
+paint layers yet. Press **Open Paint in Landscape mode**.
+
+</Step>
+
+<Step>
+
+### Add two layers
+
+Under **Target Layers**, press the **+** button beside **Layers**. Type `Grass` and
+press Enter. Do the same for `Rock`.
+
+</Step>
+
+<Step>
+
+### Give each layer its file
+
+Press the button with the lightning. Tick **Create new assets** and press
+**Unassigned Layers Only**. Unreal makes one small file per layer.
+
+</Step>
+
+<Step>
+
+### Fill the land with grass
+
+Right-click **Grass** and choose **Fill Layer**. You do not see the grass yet.
+
+</Step>
+
+<Step>
+
+### Let rock replace grass
+
+In the Landscape Material window, press **Let painted layers replace each other**.
+
+</Step>
+
+<Step>
+
+### Choose surfaces and apply
+
+Press **Suggest for empty layers...**, then **Fill**, then **Apply to** your level. The
+land is green.
+
+</Step>
+
+<Step>
+
+### Paint
+
+Choose **Rock** in the Landscape panel and paint over a hill. The rock appears at
+once. At the end, save everything with **File > Save All**.
+
+</Step>
+
+</Steps>
+
+<Shot
+  src="/shots/terrainforge/material/hand-made-landscape-half-and-half.png"
+  width={1602}
+  height={488}
+  alt="The top of the Landscape Material window with a blue banner: Paint layers mix half and half. The button on the right says Let painted layers replace each other."
+  caption="The banner only shows when more than one layer would mix."
+/>
+
+## Why layers mix half and half
+
+A new layer in Unreal does not push other layers away: its Blend Method is **No Weight
+Blending**. So rock painted on grass gives half rock and half grass. The button changes
+the Blend Method of the layers, and new paint then replaces the paint under it. Undo
+takes the change back.
+
+## If it does not work
+
+- **Suggest finds nothing:** the project has no surface with a fitting name. Get one, or
+  choose a surface yourself in the **Surface** column.
+- **Two grounds are still mixed:** that paint is from before you pressed the button.
+  Paint there again.
+- **You added a layer and it has no surface:** new paint on an old layer needs no
+  Apply, but a new layer does. Give it a surface, then press **Apply**.
+- **Apply is refused:** a landscape can have 1 to 12 paint layers.
+
+<Shot
+  src="/shots/terrainforge/material/hand-made-landscape-painted.jpg"
+  width={1920}
+  height={742}
+  alt="The same landscape twice: grey with Unreal's checker pattern on the left, green with painted patches of rock on the right."
+  caption="Before the first layer, and after filling with grass and painting rock."
+/>
+
+<AskAgent>
+  My landscape has the paint layers Grass and Rock. Give each a fitting surface from
+  this project, tell me what you chose, then apply it.
+</AskAgent>
+
+An agent can choose surfaces and apply them. Adding paint layers and painting is your part.
+
+Next: [Soft or hard edges between
+layers](/docs/terrainforge/material/edges).

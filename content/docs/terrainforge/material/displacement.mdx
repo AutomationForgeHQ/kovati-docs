@@ -1,0 +1,125 @@
+---
+title: Real height with Nanite displacement
+description: Let the height maps move the ground. Experimental, and off by default.
+status: shipped
+plugins: [TerrainForgeMaterial]
+icon: Box
+---
+
+Stones and drifts become real shapes instead of light and shadow. The height maps move the ground up and
+down.
+
+<Callout type="warn">
+  **Experimental, and off by default.** Step 2 changes settings of the whole project, so every level is
+  affected. The next editor start then compiles shaders, which can take several minutes. Work on a backed-up
+  project.
+</Callout>
+
+<TaskInfo
+  need="A graphics card and driver with DirectX 12 and Shader Model 6, and a layer with a height map or drifts"
+  get="Ground that really moves up and down in the picture"
+/>
+
+## Nanite displacement
+
+<Steps>
+
+<Step>
+
+### Switch it on for this material
+
+In the Landscape Material window, click the title **Nanite displacement** to open the group. Tick **Displace
+this material (experimental)**. This is only for this landscape.
+
+</Step>
+
+<Step>
+
+### Prepare the project
+
+If the line **Project** is not ready, press **Configure...**, read the list and press **Write these lines**.
+Then press **Restart now**.
+
+</Step>
+
+<Step>
+
+### Prepare the landscape
+
+On the line **Landscape**, press **Enable Nanite**. It asks first and changes only this landscape. It builds
+the meshes of the whole landscape, which can take long on a large one.
+
+</Step>
+
+<Step>
+
+### Apply
+
+When the label in the title says *READY*, press **Apply to** your level. Then press **Save level**.
+
+</Step>
+
+</Steps>
+
+Set how far each layer moves with **Displacement (cm)** in its values. The **Height** column then says, for
+example, *Displaces 6 cm*.
+
+## The three lines
+
+| Line | What it needs | Button |
+|---|---|---|
+| **Project** | DirectX 12, Shader Model 6, Nanite and Nanite tessellation, in the project's settings and in the running editor | **Configure...**, or **Restart now** when only the restart is missing |
+| **Landscape** | Nanite on for this landscape, with its meshes up to date | **Enable Nanite** or **Rebuild**. When it is ready, **Change** rebuilds the meshes or turns Nanite off |
+| **Material** | At least one layer with a height map or drifts | none |
+
+Below them, one sentence says what the ground does now, or which condition is still missing. The label *READY*
+looks at the setup, so the ground moves only after you have applied it. The round arrow checks everything
+again.
+
+In a World Partition level, the **Landscape** line and both rebuild actions cover only the loaded parts.
+**Enable Nanite** and turning Nanite off reach all parts. The unloaded ones are saved at once, and Undo does
+not reach them.
+
+## Good to know
+
+- **Feet stay on the flat ground.** Collision does not follow the displacement, so a character can stand a
+  little in or above it.
+- **The ground does not rise as a whole.** Heights are centred on the mean of each height map. Drifts are
+  different: they only go up.
+- **Far away it fades out.** **Fade starts at (px)** and **Fade ends at (px)** set how small a shape gets on
+  the screen before it fades. They start at 4 and 1, and show only while displacement is on.
+- **Gaps in the ground** can show for some seconds while Nanite builds.
+
+If it still does not move, [My ground looks
+wrong](/docs/terrainforge/material/troubleshooting) explains each message.
+
+## What Configure writes to your project
+
+**Configure...** first lists the lines it would write, each with its current value. **Write these lines** writes
+them to `Config/DefaultEngine.ini`. It writes at most these four, and only the ones your project is missing:
+
+```ini
+[/Script/WindowsTargetPlatform.WindowsTargetSettings]
+DefaultGraphicsRHI=DefaultGraphicsRHI_DX12
++D3D12TargetedShaderFormats=PCD3D_SM6
+
+[/Script/Engine.RendererSettings]
+r.Nanite.ProjectEnabled=True
+r.Nanite.Tessellation=True
+```
+
+- Every other line stays, other shader formats included. The file is saved as UTF-8.
+- If nothing is missing, nothing is written.
+- To turn tessellation off again, open **Configure...**, untick **Turn Nanite tessellation on** and press
+  **Write these lines**. That writes only `r.Nanite.Tessellation=False`. DirectX 12 and Shader Model 6 stay,
+  because other assets may need them.
+- Afterwards choose **Restart now**, which asks about unsaved work first, or **Later**. With *Later*, *RESTART
+  PENDING* stays at the top of the window until you restart.
+
+<AskAgent>
+  Check if this project and this landscape are ready for Nanite displacement. Tell me what is missing, but
+  change nothing yet.
+</AskAgent>
+
+Next: [Save your ground, or take it off
+again](/docs/terrainforge/material/apply-and-restore).

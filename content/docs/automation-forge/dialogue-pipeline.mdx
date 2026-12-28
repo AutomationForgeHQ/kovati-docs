@@ -1,12 +1,16 @@
 ---
 title: The dialogue pipeline
 description: How SpeechForge, PerformanceForge and FaceForge are one pipeline with three plugins in it.
+status: shipped
 icon: Workflow
 ---
 
 Voice, performance capture and facial animation look like three products. In
 use they are **one pipeline**, and the thing that makes them one is a single
 string: the line id.
+
+**Used by** [SpeechForge](/docs/speechforge),
+[PerformanceForge](/docs/performanceforge) and [FaceForge](/docs/faceforge).
 
 <YouTube
   id="inOefpBHXcA"
@@ -33,7 +37,7 @@ Perform page says *"covers 5 of 7 line(s)"*, five and seven are these.
 
 ## The five pages are the five steps
 
-The [Speech Library](/docs/automation-forge/speechforge/concepts#the-speech-library)
+The [Speech Library](/docs/speechforge/concepts#the-speech-library)
 is one window with a page per step, and the steps run left to right.
 
 <Steps>
@@ -74,7 +78,7 @@ Speakers and voice profiles, side by side with the vendor's own voice library.
   caption="Four speakers, four profiles, and the arithmetic that tells you the casting is complete: every speaker has a voice and every profile is used by exactly one. The Links column is the speaker's binding out to the dialogue system — the player has none, because the player is not an NPC."
 />
 
-See [casting](/docs/automation-forge/speechforge/casting).
+See [casting](/docs/speechforge/casting).
 </Step>
 
 <Step>
@@ -93,7 +97,7 @@ Text, direction, speaker and a per-line voice override, in a table.
 <Callout type="warn">
   **That mismatch is a warning, not a feature.** The ids here were generated
   before the casting settled, and they stuck — because
-  [renaming an id orphans its audio](/docs/automation-forge/speechforge/concepts#a-line-id-is-the-naming-scheme).
+  [renaming an id orphans its audio](/docs/speechforge/concepts#a-line-id-is-the-naming-scheme).
   Decide the scheme before you generate at volume, or live with ids that read
   like a previous draft of the scene.
 </Callout>
@@ -142,7 +146,7 @@ This is the page that makes them one pipeline.
   two, and 5 + 2 = 7 is the page checking its own arithmetic in front of you.
 
   The buttons on this page arrive by
-  [reflection](/docs/automation-forge/speechforge/concepts#sibling-plugins-add-buttons-without-editing-this).
+  [reflection](/docs/speechforge/concepts#sibling-plugins-add-buttons-without-editing-this).
   SpeechForge does not link FaceForge, PerformanceForge or Narrative Pro, and
   a project without one of them simply sees fewer buttons.
 </Callout>
@@ -151,7 +155,7 @@ This is the page that makes them one pipeline.
 </Steps>
 
 A sixth page, **Localize**, is a sibling of the whole scene rather than a step
-in it — see [localisation](/docs/automation-forge/speechforge/localisation).
+in it — see [localisation](/docs/speechforge/localisation).
 
 ## What it looks like when it has worked
 
@@ -180,9 +184,9 @@ deliberately hide the seams.
 
 | Plugin | Owns | Never knows about |
 |---|---|---|
-| **[SpeechForge](/docs/automation-forge/speechforge)** | Speakers, lines, takes, voice resolution, the Library window | Faces, video, dialogue trees |
-| **[PerformanceForge](/docs/automation-forge/performanceforge)** | Capture, sessions, take folders, the ledger | Solving, conversion, montages |
-| **[FaceForge](/docs/automation-forge/faceforge)** | Solving audio to curves, vocabularies, baking, correction | Where the audio came from |
+| **[SpeechForge](/docs/speechforge)** | Speakers, lines, takes, voice resolution, the Library window | Faces, video, dialogue trees |
+| **[PerformanceForge](/docs/performanceforge)** | Capture, sessions, take folders, the ledger | Solving, conversion, montages |
+| **[FaceForge](/docs/faceforge)** | Solving audio to curves, vocabularies, baking, correction | Where the audio came from |
 
 Each reaches the others **by name through the toolset registry**, never by
 linking. That is why the finisher after a recorded take — convert the voice,
@@ -213,9 +217,9 @@ before volume and never renamed afterwards:
 ## Where to go next
 
 <Cards>
-  <Card title="SpeechForge" href="/docs/automation-forge/speechforge" description="Cast, write, generate, and the timing data that comes back with the audio." />
-  <Card title="PerformanceForge" href="/docs/automation-forge/performanceforge" description="The capture stage, the teleprompter, and the take ledger. Paid." />
-  <Card title="FaceForge" href="/docs/automation-forge/faceforge" description="Audio to curves, curves to a character, and a correction that survives a re-solve." />
-  <Card title="Localisation" href="/docs/automation-forge/speechforge/localisation" description="A bank per language, faces cloned beside it, and dubbing rather than re-synthesis." />
+  <Card title="SpeechForge" href="/docs/speechforge" description="Cast, write, generate, and the timing data that comes back with the audio." />
+  <Card title="PerformanceForge" href="/docs/performanceforge" description="The capture stage, the teleprompter, and the take ledger. Paid." />
+  <Card title="FaceForge" href="/docs/faceforge" description="Audio to curves, curves to a character, and a correction that survives a re-solve." />
+  <Card title="Localisation" href="/docs/speechforge/localisation" description="A bank per language, faces cloned beside it, and dubbing rather than re-synthesis." />
   <Card title="The same route, driven by agents" href="/docs/company/humans-and-agents#the-agent-route-end-to-end" description="A quest authored, narrated, cast and given faces through the toolsets rather than the panels." />
 </Cards>

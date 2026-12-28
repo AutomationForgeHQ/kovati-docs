@@ -1,0 +1,35 @@
+---
+title: Tools for AI agents
+description: The SkinForge toolset. What an AI agent can do with SkinForge, and what it cannot.
+status: overview
+plugins: [SkinForgeToolset]
+icon: Bot
+---
+
+**SkinForge Toolset** is a free, open source plugin that gives an AI agent the same
+actions as the SkinForge window. You and the agent can work on the same skin set.
+[How to connect an agent](/docs/automation-forge/agents).
+
+In Lite, an agent's bake is at most 2K too, and the tool says so in its result.
+
+## The tools
+
+| For | Tools |
+|---|---|
+| **Look at the character** | `DescribeSkinTarget`, `TraceSkinSurface`, `ProbeTextureChannels`, `CaptureSkinPreview` |
+| **Sets and marks** | `CreateSkinSet`, `AddStarterSkinDecals`, `ImportSkinMarks`, `DescribeSkinMark` |
+| **Layers** | `StampSkinLayer`, `EditSkinLayer` |
+| **One mark without a set** | `StampSkinPatch` |
+| **Versions** | `BakeSkinSet`, `ListSkinVersions`, `RestoreSkinVersionLayers`, `IsSkinSetRenderReady` |
+| **Put it on** | `FindSkinMaterialUsers`, `ApplySkinVersion`, `DescribeSkinApply` |
+| **The window** | `OpenSkinForge`, `SetSkinForgeView`, `AimSkinForgeCamera`, `CaptureSkinForgePanel`, `ClickSkinForgeViewport`, `ArmSkinDecal` |
+
+An agent should call `DescribeSkinTarget` first. It says which materials and textures
+the character has. The description of each tool in your installed version is always
+right, also when this page is behind.
+
+## What an agent cannot do
+
+- **Change an original texture or material.** A bake writes copies, and `ApplySkinVersion`
+  only changes which materials are used.
+- **Delete a version.** You do that in the window.

@@ -1,0 +1,98 @@
+---
+title: Use your own plants
+description: Swap the placeholders for your own meshes. The places and the rules stay the same.
+status: shipped
+plugins: [TerrainForgeBiomes]
+icon: Sprout
+---
+
+Your own trees, shrubs and rocks replace the placeholders. The plants stay where they are, and none of your meshes is changed.
+
+<TaskInfo need="A planted biome, and a folder in your project with plant and rock meshes." get="A plant palette with your meshes, used by the biome." />
+
+<Video id="b2" />
+
+## Use your own meshes
+
+<Steps>
+
+<Step>
+
+### Open the window
+
+Select the biome and click **Use my own meshes...** in the Biome panel.
+
+</Step>
+
+<Step>
+
+### Your meshes
+
+Click **Browse...**, choose the folder, and click **Add folder**. **Include subfolders** is ticked. You can also select meshes in the Content Browser and click **Add the Content Browser selection**. Static meshes and skinned plants both work.
+
+</Step>
+
+<Step>
+
+### Biome style
+
+Keep the style the biome uses. Give the new plant palette a name.
+
+</Step>
+
+<Step>
+
+### Groups
+
+Meshes of the same plant stand together as one group. Untick a mesh you do not want. **Split off** takes one out of a group, **Merge into...** joins two groups. About four variants are usually enough, because every extra mesh costs drawing time.
+
+</Step>
+
+<Step>
+
+### Layers
+
+Each row is one layer: the placeholder on the left, your meshes on the right. Tick the matches you like, or click **Accept all suggestions**. To choose something else, open the list of the row. A row without your meshes keeps its placeholder.
+
+</Step>
+
+<Step>
+
+### Create
+
+Choose **Use it on ... and build it again now** and click **Create and use it**. If suggestions still wait for a tick, click **Accept all suggestions** or **Back to the layers** first. **All assets and technical notes** lists everything that will be made. Then choose **File > Save All**.
+
+</Step>
+
+</Steps>
+
+<Shot src="/shots/terrainforge/biomes/own-plants-layers.png" width={1448} height={1078} alt="The Layers page of the Use My Own Meshes window. Rows for Spruce, Stone pine, Fallen logs, Boulders and Stones show the placeholder, the suggested mesh, how good the match is, and notes in yellow about size and pivot." caption="Good match, Possible or Weak match tells you how sure the plugin is. Look at the rest before you accept everything." />
+
+## What the notes mean
+
+| The window says | What to do |
+| --- | --- |
+| **Neighbours may overlap** or **There may be gaps** | Your mesh is wider or narrower than the placeholder. Tick **Make them as wide as the placeholder**, or use **Space for my meshes** in the Tune view afterwards. |
+| **Pivot not at the base**, so it may sit too high or too low | Move the pivot of the mesh to its base, in Modeling mode or in your modelling program. |
+| **No simple collision, so players walk through it** | Add a simple collision in the Static Mesh Editor if players should bump into it. |
+| **Turn on the plugin ...** | The material needs an Unreal plugin that is off, so the plant would be grey. Turn it on under **Edit > Plugins** and restart. |
+
+## Finish the level [#finish-the-level]
+
+Your plants are in. The light is what is left.
+
+1. Hold **Ctrl+L** and move the mouse over the level. The sun turns with it. A low sun from the side lights the trees best.
+2. If the shade is too dark, select the **Sky Light** in the Outliner and raise its intensity in the Details panel.
+3. Choose **File > Save All**.
+
+A level made by TerrainForge has a sun and a Sky Light already. In another level, add them first if they are missing. What goes into a packaged game is on [Save, and your finished game](/docs/terrainforge/biomes/save-and-ship).
+
+## Good to know
+
+- The rows are made for a mountain forest. For palms or cactus, [start an empty biome](/docs/terrainforge/biomes/empty-biome).
+- A layer uses static meshes or skinned plants, not both. Rocks and deadwood are static meshes only.
+- Skinned plants can move in the wind and cost more to draw.
+- One undo in the editor brings the old palette back.
+- You can also start in the Content Browser: right-click a folder and choose **Use these meshes in a biome...**.
+
+Next: [use Megascans plants](/docs/terrainforge/biomes/megascans-plants).

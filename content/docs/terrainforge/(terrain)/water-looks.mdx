@@ -1,0 +1,81 @@
+---
+title: Choose a look for your water
+description: Five looks for lakes and rivers, and how to change one later.
+status: shipped
+plugins: [TerrainForge]
+icon: Droplet
+---
+
+Choose how the lakes and rivers of a level look, and change them later.
+
+<TaskInfo
+  need="A finished build, or a level made with Import as new level"
+  get="Lakes and rivers with the colour you want"
+/>
+
+## Choose or change the water look [#choose-or-change-the-water-look]
+
+| Look | What it is like |
+|---|---|
+| **Alpine** | Clear green-blue mountain water. A new level starts with it. |
+| **Glacial** | Milky turquoise water from a glacier. You see only a few metres deep. |
+| **Clear** | Very clear water. You see the stones on the bed through several metres. |
+| **Peat** | Dark brown water of a moor. Deep places look almost black. |
+| **Engine** | The materials of Unreal's own Water plugin. |
+
+**For a new level**, choose the look in the list beside **Import as new level** on
+the **Export** tab.
+
+**To change the colours a little**, open the folder `<level>_Terrain/Water` beside
+your level. It holds material instances such as `MI_TF_Alpine_Lake` and
+`MI_TF_Alpine_River`. Change them like any material instance. All lakes and rivers
+of that level with this look follow.
+
+**To give a level another look later**, there is no button. Ask an agent, or use
+the small script below.
+
+<AskAgent>
+  Make all lakes and rivers in the open level look like glacier water.
+</AskAgent>
+
+<Accordions type="single">
+
+<Accordion title="Change the look with Python">
+
+Turn on Unreal's **Python Editor Script Plugin**, open the level and stop Play.
+
+```python
+import unreal
+
+terrain = unreal.get_editor_subsystem(unreal.TerrainForgeSubsystem)
+
+# The names you can use.
+print(terrain.list_water_looks())
+
+# One lake and one river, by their names in the Outliner.
+terrain.apply_water_look("Glacial", ["Lake_6", "River_11"])
+
+# Every TerrainForge lake and river in the open level.
+terrain.apply_water_look("Peat", [])
+```
+
+It returns how many lakes and rivers changed. The function also exists in
+Blueprint, as **Apply Water Look** of the TerrainForge subsystem.
+
+</Accordion>
+
+</Accordions>
+
+## Good to know
+
+- Changing the look later saves the lakes and rivers at once, and there is no
+  undo step. To go back, apply the old look again.
+- If one name in your list is wrong, nothing changes.
+- It works in levels you imported with an older version too.
+- The paint on the ground under the water stays the same.
+
+## If it does not work
+
+- **It says that the level has no TerrainForge lakes or rivers.** It changes only
+  water that **Import as new level** made. Water you placed by hand is left alone.
+- **It says that the editor is playing.** Stop Play first.

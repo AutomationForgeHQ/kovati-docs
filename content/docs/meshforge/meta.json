@@ -1,0 +1,27 @@
+{
+  "title": "MeshForge",
+  "description": "Turn a picture or a sentence into a prop, and fit outfits to a body.",
+  "icon": "Box",
+  "root": true,
+  "pages": [
+    "index",
+    "install",
+    "overview",
+    "concepts",
+    "---Guides---",
+    "post-processing",
+    "split-into-parts",
+    "part-pivots",
+    "---Add-ons---",
+    "garment",
+    "---Look something up---",
+    "providers",
+    "agent-tools",
+    "whats-new",
+    "---Automation Forge---",
+    "[The hub](/docs/automation-forge/hub)",
+    "[Account](/docs/automation-forge/accounts)",
+    "[Keys and runners](/docs/automation-forge/keys)",
+    "[Install and sign-in problems](/docs/automation-forge/troubleshooting)"
+  ]
+}

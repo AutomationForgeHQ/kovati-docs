@@ -1,0 +1,87 @@
+---
+title: Make a material
+description: Make a tiling material from words, a photo or your own texture maps, and put it at the right size.
+status: overview
+plugins: [SurfaceForge]
+icon: Paintbrush
+---
+
+At the end of this page you have a material instance in your project that you can put on
+a mesh. You need SurfaceForge [installed and turned on](/docs/surfaceforge/install).
+
+## Choose where to start [#choose-where-to-start]
+
+Open **Tools**, and under **Automation Forge** choose **SurfaceForge**. Press **New
+Surface** and set **Kind**: **Opaque** for things like concrete, wood or bark, and
+**Metal** for bare metal.
+
+| You have | Press | You need an engine |
+|---|---|---|
+| An idea | **Generate swatches** | Yes |
+| A photo | **From photo…** | No |
+| Finished texture maps | **From maps…** | No |
+
+If you want to keep the result, turn on **Save new material and textures to disk**
+before you import.
+
+## From a description [#from-a-description]
+
+1. Write what the surface is, or choose a texture from your project as an example.
+2. Choose an [engine](/docs/surfaceforge/providers), and look at the estimate. In the
+   cloud, every generation costs money on your own account.
+3. Press **Generate swatches**. You get small previews. They show only colour, not how the
+   surface reacts to light.
+4. Pick the preview you like, then choose one of these:
+
+| Press | You get |
+|---|---|
+| **Use exact swatch** | A material from exactly this picture. SurfaceForge works out the relief from its light and dark parts |
+| **Generate full maps** | All maps made by the engine. This is a new generation, so the pattern can differ from the preview, and in the cloud it costs money again |
+
+Look at the finished material on a mesh before you use it.
+
+## From a photo [#from-a-photo]
+
+Press **From photo…** and choose a PNG or JPEG, at most 4096 pixels on each side.
+SurfaceForge makes the relief from the bright and dark parts of the photo, and gives the
+whole surface one roughness.
+
+That works for one plain material. For painted metal, rust or a mix of materials, use your
+own maps instead. Shadows and edges in the photo stay in the picture, so an evenly lit
+photo works best.
+
+## From maps you have [#from-maps-you-have]
+
+Press **From maps…** and choose the base colour PNG. Put the other maps in the same
+folder, with these names:
+
+| File | |
+|---|---|
+| `normal.png`, `roughness.png` | Always needed |
+| `metallic.png` | Needed for **Metal** |
+| `opacity.png` | Needed for a decal |
+| `ao.png`, `height.png`, `specular.png`, `emissive.png` | Used when they are there |
+
+## Set the scale and placement [#set-the-scale-and-placement]
+
+Open **Material import settings** and set **Placement** before you import. It counts for
+the next import.
+
+| Placement | Use it when |
+|---|---|
+| **Automatic** | You are not sure. It picks the usual material |
+| **Packed UV** | You want to set how often the pattern repeats and move it. It uses fewer textures, and has no bumps from a height map |
+| **Mesh UV**, **World** | Your project has its own master material for this. Set it in **Project Settings**, under **SurfaceForge** |
+
+To change the size later, choose the take and press **Reimport selected take**. This makes
+a new material and does not generate again, so it costs nothing.
+
+## Known limits [#known-limits]
+
+- **A preview is not the finished material.** It shows neither light, nor size, nor seams.
+- **The engines make no transparency,** so they cannot make a cut-out decal. Use your own
+  maps for that.
+- **Check the seams yourself.** Put the material on your mesh, with light from the side.
+- **A material uses a master material from the plugin.** Keep SurfaceForge installed, or set
+  a master material of your own project in the settings.
+- **SurfaceForge is experimental.** We have used it less than the other families.

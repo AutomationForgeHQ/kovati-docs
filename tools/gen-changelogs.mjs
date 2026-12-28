@@ -115,6 +115,12 @@ function actions(p, version, rows) {
 const setsById = new Map(manifest.sets.map((s) => [s.id, s]))
 const byId = new Map(manifest.plugins.map((p) => [p.id, p]))
 
+/** Every set in the order of the product lines, so this list reads like the rest of the site. */
+const productLines = JSON.parse(readFileSync(join(root, 'data', 'lines.json'), 'utf8'))
+const order = [productLines.top, ...productLines.families, ...productLines.more].flatMap((l) => l.sets)
+const rank = (s) => (order.includes(s.id) ? order.indexOf(s.id) : order.length)
+const sets = [...manifest.sets].sort((a, b) => rank(a) - rank(b))
+
 const stable = (p) => p.versions.filter((v) => v.channel === 'stable')
 
 const latestOf = (p) =>
@@ -216,7 +222,7 @@ function indexPage() {
     '',
   ]
 
-  for (const s of manifest.sets) {
+  for (const s of sets) {
     const members = s.members.map((m) => byId.get(m)).filter(Boolean)
     if (members.length === 0) continue
     lines.push(`## ${s.name}`, '')
@@ -238,7 +244,7 @@ function indexPage() {
 /** Sidebar order: the index, then each set's plugins under a separator. */
 function metaFile() {
   const pages = ['index']
-  for (const s of manifest.sets) {
+  for (const s of sets) {
     const members = s.members.map((m) => byId.get(m)).filter(Boolean)
     if (members.length === 0) continue
     pages.push(`---${s.name}---`)

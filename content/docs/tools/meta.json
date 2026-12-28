@@ -1,6 +1,6 @@
 {
   "title": "Tools",
-  "description": "Utilities that are not part of a Forge set",
+  "description": "Small helpers that do not belong to a family",
   "icon": "Wrench",
   "root": true,
   "pages": ["index", "mesh-weight-remap", "narrative-pro-addons"]

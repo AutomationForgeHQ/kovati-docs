@@ -1,0 +1,106 @@
+---
+title: Put rock on steep cliffs
+description: Cover every steep place with rock, without painting.
+status: shipped
+plugins: [TerrainForgeMaterial]
+icon: Mountain
+---
+
+Every steep place on your land becomes rock by itself, and flat ground keeps its paint.
+
+<TaskInfo
+  need="A landscape with your material on it, and a rock or cliff surface in the project"
+  get="Rock on all cliffs, from an angle you choose"
+/>
+
+<Video id="m10" caption="Cover every steep place with rock, without painting. In this video you tick Cover steep slopes yourself. Now the tool does it when you choose a surface." />
+
+## Steep slopes
+
+<Steps>
+
+<Step>
+
+### Click Steep slopes
+
+It is the last row in the **Layers** table. It is not a paint layer, and you do not paint it.
+
+</Step>
+
+<Step>
+
+### Choose a surface
+
+Press **Suggest** and take a rock. **Cover steep slopes** is now ticked. The tool does that when you
+choose a surface here.
+
+</Step>
+
+<Step>
+
+### Apply
+
+Press **Apply to** your level. It takes a moment, because the material is built again. The steepest
+parts are rock now.
+
+</Step>
+
+<Step>
+
+### Move the line
+
+**Starts at (°)** is the angle. Flat ground is 0 and a wall is 90. It starts at 50. Type a smaller
+number, such as 38, and the rock comes further down.
+
+</Step>
+
+<Step>
+
+### Apply again and save
+
+Press **Apply**, look, and press **Save level** when you like it.
+
+</Step>
+
+</Steps>
+
+<Shot
+  src="/shots/terrainforge/material/steep-slopes-before-after.jpg"
+  width={1920}
+  height={742}
+  alt="The same mountain above a lake twice. On the left its steep sides are smeared green, on the right they are rock and the gentle slopes are still green."
+  caption="Without and with Cover steep slopes, here with Starts at 38."
+/>
+
+## How wide the change is
+
+**Transition (± °)** is half the width of the change. With 50 and 5, rock begins to show at 45° and
+covers everything from 55°. A bigger number makes the change softer.
+
+<Shot
+  src="/shots/terrainforge/material/steep-slopes-settings.png"
+  width={1002}
+  height={560}
+  alt="The values of Steep slopes: Cover steep slopes ticked, Starts at 50, Transition 5, type Rock, Tile size 12."
+  caption="The start values. Tile size is 12 here, so a cliff does not look like gravel."
+/>
+
+## Good to know
+
+- **Your paint is not gone.** It is still there under the rock. Untick **Cover steep slopes** and
+  press **Apply**, and it comes back.
+- **It follows the land.** When you change the shape of the landscape later, the rock moves with it.
+- **It does not stretch.** This surface is projected from three sides. Painted layers are projected
+  from above only, so they smear on a cliff.
+
+## If it does not work
+
+- **No rock at all:** check that **Cover steep slopes** is ticked and that you pressed **Apply**. Then
+  lower **Starts at**; the land may be less steep than it looks.
+- **Rock covers too much:** raise **Starts at**.
+
+<AskAgent>
+  Put a cliff surface on all slopes steeper than 40 degrees, and apply it.
+</AskAgent>
+
+Next: [Snow drifts and wind](/docs/terrainforge/material/wind-drifts).

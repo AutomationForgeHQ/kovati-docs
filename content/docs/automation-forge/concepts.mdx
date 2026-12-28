@@ -1,19 +1,21 @@
 ---
 title: Concepts
-description: The ledger, the node library, definitions and graduation — the ideas every set shares.
+description: The ledger, the node library, definitions and graduation — the ideas every family shares.
 status: shipped
 plugins: [AutomationForge]
 icon: Boxes
 ---
 
-Five ideas run through every set. Learn them once and each new set is mostly
-vocabulary.
+Five ideas run through every family. Learn them once and each new family is
+mostly vocabulary.
 
 `AutomationForge` itself is where they live. It **runs nothing** — it answers
 "what can run, and what has already", never "run it". The executor is
 [AutomationForgePipelines](/docs/automation-forge/pipelines).
 
-Editor and commandlet only. Nothing here ships inside a packaged game.
+Editor and commandlet only. Nothing here ships inside a packaged game. Of all the
+plugins, only TerrainForge Biomes
+[puts two small parts into your game](/docs/terrainforge/biomes/save-and-ship#shipping-a-game).
 
 ## The ledger
 
@@ -92,7 +94,7 @@ Two ways for a function to qualify:
 | Route | What qualifies |
 |---|---|
 | **Marked** | Any `UFUNCTION` — C++ or Blueprint, on any `UObject` class — tagged `meta = (AFNode = "Category/Path")`. Works from your own game module |
-| **Free** | Any `BlueprintCallable` function on an editor subsystem outside the engine. Every plugin in this family already exposes its capability surface this way |
+| **Free** | Any `BlueprintCallable` function on an editor subsystem outside the engine. Every Forge plugin already exposes its capability surface this way |
 
 A node's identity is a `NodeTypeId`, minted once from the function's current
 address and remembered at `<Project>/AutomationForge/NodeTypeIds.json` —
@@ -137,7 +139,7 @@ run has to survive the editor closing.
 
 ## Definitions
 
-Every set's work starts from a **definition**: a data asset describing intent,
+Every family's work starts from a **definition**: a data asset describing intent,
 not a record of a run.
 
 A motion definition says what motion, for which skeleton, with which provider

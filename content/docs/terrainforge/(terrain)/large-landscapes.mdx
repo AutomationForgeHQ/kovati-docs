@@ -1,0 +1,93 @@
+---
+title: Nanite and very large landscapes
+description: Shader Model 6 for Nanite, what happens when memory is short, and the import without the editor window.
+status: shipped
+plugins: [TerrainForge]
+icon: Maximize
+---
+
+What the question about Shader Model 6 means, how large a landscape can get, and
+what to do when memory is short.
+
+## Nanite needs Shader Model 6 [#nanite-needs-shader-model-6]
+
+Nanite lets Unreal draw a detailed landscape faster. On Windows it needs DirectX
+12 with Shader Model 6. If your project does not use it yet, a window asks you
+when you press **Import as new level**:
+
+| Button | What happens |
+|---|---|
+| **Enable SM6 and import** | Turns it on in your project and imports with Nanite. For most projects this is the right one. |
+| **Open Project Settings** | Opens **Platforms > Windows**, to set it yourself. Nothing is imported. |
+| **Import without Nanite** | Imports now. You can turn Nanite on for the landscape later. |
+| **Cancel** | Nothing changes. |
+
+The setting works after a restart of the editor. When the import is done, choose
+**Restart now** or **Later**. The first start takes several minutes, because
+Unreal prepares its shaders again. With **Later**, a **Restart editor...** button
+stays under **Import as new level** until you have done it.
+
+The change is one line in `Config/DefaultEngine.ini`: `PCD3D_SM6` is added to
+`D3D12TargetedShaderFormats`, and the formats that are there stay. If the file is
+read-only because of source control, TerrainForge says so and imports nothing.
+Check the file out and try again.
+
+## How large can it get? [#bigger-takes]
+
+| Grid of the build | Import in the editor | Nanite |
+|---|---|---|
+| Up to 4033 | Yes | On, unless memory is too short |
+| 8129 | Yes | Off. You can turn it on later. |
+| 16321 | No, only with the command below | Off |
+
+Before an import starts, TerrainForge looks at the free memory. If the landscape
+does not fit in one piece, it is made part by part. If that is still too much, it
+is made without Nanite. The **Export** tab tells you both. Only when this does not
+fit either, the import is refused, and the message says how much memory it needs.
+
+Then close other programs, or choose a smaller **Output grid** and build again.
+
+A landscape made part by part can show a faint line between two parts on steep
+slopes. It goes away the next time Unreal updates the edit layers of the
+landscape.
+
+## Far mountains are missing in Play
+
+The game loads only the land around the player. For the rest, Unreal needs simple
+copies, called HLODs. Choose **Build > Build HLODs**.
+
+If you see thin gaps far away, where two parts of the landscape meet, the level is
+from an older version. See
+[Troubleshooting](/docs/terrainforge/troubleshooting#thin-gaps-far-away).
+
+<AskAgent>
+  Check if my project uses Shader Model 6. If not, tell me what you would change
+  before you change it.
+</AskAgent>
+
+## Import with a command
+
+This part is for developers. The command imports a build without the editor
+window. It has no limit on size, because it makes the landscape one piece at a
+time. A 16321 build needs about 8 GB of memory this way.
+
+```powershell
+& "<Unreal Engine>\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "<project>.uproject" `
+  -run=TerrainForgeImport `
+  "-TakeDir=<absolute path to the take folder>" `
+  "-Level=/Game/TerrainForge/L_Large" `
+  -unattended -nop4 -AllowCommandletRendering
+```
+
+| Option | What it does |
+|---|---|
+| `-WaterLook=<name>` | The [look of the water](/docs/terrainforge/water-looks). Without it: Alpine. |
+| `-VerifyLevel=/Game/<map>` | With the same `-TakeDir`: compares a saved level with its build at every point and writes `Saved/TerrainForge/<map>-verify.json`. It ends with code 0 only when heights, paint and bounds match. |
+| `-NoMemoryGuard` | Does not check the free memory. |
+
+- It does not read the bindings of the **Export** tab. See
+  [paint the landscape from the biomes](/docs/terrainforge/biome-rules#paint-the-landscape-from-the-biomes).
+- It always imports without Nanite. To build Nanite afterwards, in groups of at
+  most 16 parts:
+  `-run=WorldPartitionBuilderCommandlet -Builder=TerrainForgeLandscapeBuilder -FirstProxy=0 -ProxyCount=16`,
+  then the next 16, until all are done. Nanite still needs Shader Model 6.

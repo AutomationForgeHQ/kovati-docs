@@ -1,0 +1,80 @@
+---
+title: More plants, fewer plants, another arrangement
+description: Change the whole biome or one plant, hide a plant, and reroll.
+status: shipped
+plugins: [TerrainForgeBiomes]
+icon: SlidersHorizontal
+---
+
+You will have a thicker or thinner biome, without the plants you do not want.
+
+<TaskInfo need="A planted biome." get="Another density, another mix and another arrangement, in this biome only." />
+
+<Video id="b11" />
+
+## Change what grows
+
+<Steps>
+
+<Step>
+
+### Change the whole biome
+
+Select the biome. Under **Amount and variation**, drag **Amount** between **Sparse** and **Dense**. The biome is planted again when you let go. 1x is the amount of the recipe, 4x is the most.
+
+</Step>
+
+<Step>
+
+### Change one plant
+
+Under **Layers**, type another number in the **Amount** of one row. For half as many spruces, type `0.5` next to **Spruce**. The arrow beside the number goes back to the recipe.
+
+</Step>
+
+<Step>
+
+### Hide a plant
+
+Click the eye of a row. The row shows **hidden** and the plant is gone from this biome. Click the eye again to bring it back.
+
+</Step>
+
+<Step>
+
+### Try another arrangement
+
+Press **Reroll**. The rules stay the same, and the plants stand in other places. Press it as often as you like.
+
+</Step>
+
+<Step>
+
+### Save
+
+Choose **File > Save All**. Ctrl+Z takes back any of these steps.
+
+</Step>
+
+</Steps>
+
+<Shot src="/shots/terrainforge/biomes/amount-hidden.png" width={495} height={636} alt="The Layers section with Spruce hidden. Stone pine shows 85, Larch 97 and Young conifers 483 placed plants. Mountain pine and the flowers are off." caption="Spruce is hidden by its eye. Mountain pine and the flowers are turned off in the recipe." />
+
+## Hidden, off, or 0?
+
+| The row shows | What it means |
+| --- | --- |
+| **hidden** | You closed the eye. Only this biome is changed. |
+| **off** | The layer is turned off in the recipe, for every biome that uses it. |
+| **0** | It could not grow here. Click the number to see why. More in [Nothing grows](/docs/terrainforge/biomes/troubleshooting). |
+
+## Good to know
+
+- When you hide a tree, other plants may change too. They kept clear of its trunk and its shade.
+- Above 1x the plants also stand closer together.
+- **Edge** and **Clearings** shape the outside and open the inside. See [Choose the area](/docs/terrainforge/biomes/area).
+- The menu with three dots has **Show only this layer**, **Reset the amount** and **Thicker in one area...**.
+- These changes belong to this one biome. To give an amount to every biome with the recipe, open **Tune** and choose **Save this amount in the recipe...** in the menu of the row.
+- **Paint the ground...** opens Landscape mode. The panel stays on your biome while you paint.
+
+Next: [when do I press Build & Generate?](/docs/terrainforge/biomes/build-and-generate)

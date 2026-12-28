@@ -1,3 +1,4 @@
+import { hasLite } from '@/lib/lines'
 import { latest, plugin, type Distribution } from '@/lib/manifest'
 
 /**
@@ -55,6 +56,11 @@ const DIST: Record<Distribution, { label: string; hint: string }> = {
   },
 }
 
+const LITE = {
+  label: 'Lite free, Full paid',
+  hint: 'One download. It runs as Lite for free, and as Full when you have bought it.',
+}
+
 export function Status({
   kind,
   plugins,
@@ -77,7 +83,8 @@ export function Status({
     const p = plugin(id)
     if (!p) continue
     const v = latest(id)
-    const d = DIST[p.distribution]
+    // "Paid" alone would be wrong for a tool that also runs without paying.
+    const d = hasLite(id) ? LITE : DIST[p.distribution]
     chips.push(
       <span
         key={id}

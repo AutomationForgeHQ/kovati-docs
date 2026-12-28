@@ -1,0 +1,108 @@
+---
+title: What TerrainForge does
+description: What TerrainForge makes, what it deliberately leaves to you, and its known limits.
+status: shipped
+plugins: [TerrainForge, TerrainForgeToolset]
+icon: Mountain
+---
+
+**TerrainForge** makes land for Unreal Engine: mountains, valleys, canyons,
+islands and deserts, with rivers and lakes. You build it from nodes, look at it
+while you work, and turn it into a level with one button. It runs inside the
+editor. No other program is needed.
+
+<Shot
+  src="/shots/terrainforge/terrain-gallery.jpg"
+  width={1918}
+  height={680}
+  alt="Six terrains in two rows. At the top a volcanic island, a valley with two lakes between steep ridges, and a round crater lake in green hills. Below a desert with flat-topped mesas, a river in a canyon with layered walls, and a field of sand dunes around a dark rock."
+  caption="Six terrains made with the same nodes. The canyon walls and the dunes are real shapes in the ground, not a texture."
+/>
+
+## Where to start
+
+<StartHere>
+  <StartRow have="I want to see something quickly" href="/docs/terrainforge/getting-started" go="Make your first terrain" />
+  <StartRow have="I have a terrain and want a level" href="/docs/terrainforge/import-level" go="Turn it into a level" />
+  <StartRow have="I want to build my own shapes" href="/docs/terrainforge/landforms-and-masks" go="Build your own landform" />
+  <StartRow have="I have a heightmap" href="/docs/terrainforge/heightmap" go="Use your own heightmap" />
+  <StartRow have="I want a real place" href="/docs/terrainforge/levels" go="Make a level from a real place" />
+</StartHere>
+
+<Video id="overview" />
+
+## What you get [#what-you-get]
+
+- **A terrain as an asset.** Its nodes and settings are saved like any other
+  asset, with undo.
+- **Presets** to start from: ridges, canyons, islands, dunes, crater lakes and
+  rivers.
+- **Nodes** for landforms, erosion, ice, wind, rivers, lakes, coasts, masks and
+  colour. See the [node reference](/docs/terrainforge/nodes).
+- **Water** that follows the land, or the way you draw it, and a sea around an
+  island.
+- **A new level** with a landscape, paint layers, lakes and rivers. Large ones are
+  made part by part when memory is short.
+- **New paint for a level you already have**, without a new import. See
+  [Update the paint](/docs/terrainforge/update-level).
+- **Maps for plants.** Each biome gets a mask that PCG and
+  [TerrainForge Biomes](/docs/terrainforge/biomes) can use.
+- **Real places**, with heights and masks from public map data.
+- **Sketch**, an experimental window where you draw a ridge and a river.
+
+<Shot
+  src="/shots/terrainforge/terrain/import-level-result.jpg"
+  width={1920}
+  height={1072}
+  alt="An imported level in Unreal. Four dark blue lakes with bright shores lie between green hills. Thin rivers connect them. Behind them stands a row of steep grey mountains with a little snow."
+  caption="A level right after the import: the land, the lakes, the rivers and the paint are there. The colours are still flat."
+/>
+
+## What it does not do [#what-it-deliberately-does-not-do]
+
+- **It never overwrites a level.** Every import makes a new one. **Update masks**
+  changes only the paint you tick, in one step you can undo.
+- **It does not move new ground into an old level.** For other heights, import
+  again.
+- **It gives no finished ground.** The new level shows each paint layer in one
+  colour. [TerrainForge Material](/docs/terrainforge/material)
+  covers it with your surfaces, and it is free.
+- **It gives no plants.** That is
+  [TerrainForge Biomes](/docs/terrainforge/biomes).
+- **It makes no roads, bridges or houses.** From real places you get masks for
+  them, nothing more.
+- **It does not run in your game.** It is a tool for the editor. The land it makes
+  is normal Unreal content.
+- **It does not send your terrain anywhere.** It goes online only when you use the
+  map or real places.
+
+## Known limits [#known-limits]
+
+<Callout type="warn">
+  **TerrainForge is a preview.** Files, settings and saved data can change between
+  versions. Keep a backup of your project.
+</Callout>
+
+- **A build stops when you close the editor.** Build again.
+- **Lakes and rivers import slowly.** Unreal saves each one on its own, and one can
+  take from 3 to 70 seconds.
+- **A placed lake cannot have an island**, and some water levels are refused. Raise or
+  lower the water by a few metres.
+- **The preview and the build can differ a little**, most of all small lakes and
+  narrow rivers. Check with **Inspect take**.
+- **Faint lines on steep slopes** can show in a landscape that was imported part by
+  part, until Unreal updates its edit layers.
+- **Streaks in forest and meadow** near the edge of the map. One setting
+  [removes them](/docs/terrainforge/troubleshooting#building).
+- **The map server for forests, lakes and paths is often busy.** Wait, or
+  [add another one](/docs/terrainforge/gis-sources#when-the-public-openstreetmap-server-is-busy).
+- **Heights in Great Britain and the Netherlands** can lie 1 to 2 m beside their
+  real place.
+- **An older Unreal version does not open a project saved with a newer one.**
+
+For every plugin with its cost, its Unreal versions and its newest version, see
+[What is in the family](/docs/terrainforge/install#what-is-in-the-family).
+
+## Release notes [#release-notes]
+
+<ReleaseNotes set="terrainforge" />

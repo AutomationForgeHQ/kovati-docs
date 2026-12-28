@@ -1,0 +1,95 @@
+---
+title: Put a Megascans surface on a layer
+description: Choose the right download on Fab, find it in the list, and see if it has a height map.
+status: shipped
+plugins: [TerrainForgeMaterial]
+icon: PackageOpen
+---
+
+You take a scanned stone, grass or snow surface from Megascans and put it on one of your
+paint layers.
+
+<TaskInfo
+  need="A landscape with paint layers, and access to Fab"
+  get="One layer with a real surface, with a height map if the download has one"
+/>
+
+<Steps>
+
+<Step>
+
+### Get a surface
+
+Open the **Content Drawer** and press **Fab**. Find a Megascans **surface**, not a 3D
+model or a decal, and add it in **High** quality. The smaller downloads often have no
+height map.
+
+</Step>
+
+<Step>
+
+### Click the layer
+
+Choose **Tools > Landscape Material...** and click the layer that gets the surface, for
+example Rocks.
+
+</Step>
+
+<Step>
+
+### Choose the surface
+
+Press **Suggest** and pick it from the list. The small line says how big the textures are
+and if there is a height map.
+
+</Step>
+
+<Step>
+
+### Look at the Height column
+
+*Height blend* means that the surface has a height map, so stones can stick out of the
+grass. *No height map* works too, but the edge of this layer is always soft.
+
+</Step>
+
+<Step>
+
+### Apply and save
+
+Press **Apply to** your level and wait a moment. Then press **Save level**.
+
+</Step>
+
+</Steps>
+
+<Shot
+  src="/shots/terrainforge/material/megascans-folders.png"
+  width={1680}
+  height={530}
+  alt="The Content Browser in Fab, Megascans, Surfaces: one folder per surface, with names such as Fresh_Snow, Grass and Rock_Cliff followed by a code."
+  caption="Each surface has its own folder. The files inside only have the code, so the window shows the words of the folder beside it."
+/>
+
+## Good to know
+
+- **Only the textures are used.** If a Megascans material has special effects, they do not
+  come along.
+- **Your files stay as they are.** The tool reads them and never changes them.
+- **To fill all layers at once**, use **Suggest for empty layers...**, as in [Your first
+  ground material](/docs/terrainforge/material/first-material).
+
+## If it does not work
+
+- **The surface is not in the list:** choose **Suggest > Show all surfaces**, or pick it in
+  the **Surface** column.
+- **It says that the surface holds no textures:** select its textures in the Content
+  Browser and press **Use selected textures**.
+
+<AskAgent>
+  Which rock surfaces are in this project, and which of them have a height map? Put the best
+  one on the layer Rocks.
+</AskAgent>
+
+Next: [Soft or hard edges between
+layers](/docs/terrainforge/material/edges).

@@ -1,0 +1,26 @@
+{
+  "title": "TerrainForge",
+  "description": "Make land with rivers and lakes, give it real ground, and plant it.",
+  "icon": "Mountain",
+  "root": true,
+  "pages": [
+    "index",
+    "install",
+    "videos",
+    "---The three tools---",
+    "(terrain)",
+    "material",
+    "biomes",
+    "---AI agents---",
+    "agents",
+    "agent-tools",
+    "---Look something up---",
+    "words",
+    "whats-new",
+    "---Automation Forge---",
+    "[The hub](/docs/automation-forge/hub)",
+    "[Account](/docs/automation-forge/accounts)",
+    "[Keys and runners](/docs/automation-forge/keys)",
+    "[Install and sign-in problems](/docs/automation-forge/troubleshooting)"
+  ]
+}

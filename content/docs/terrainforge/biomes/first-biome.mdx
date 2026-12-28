@@ -1,0 +1,83 @@
+---
+title: Plant your first biome
+description: From an empty hill to a forest with one window, on any landscape.
+status: shipped
+plugins: [TerrainForgeBiomes]
+icon: Rocket
+---
+
+You will have a small forest on your landscape, saved with your level.
+
+<TaskInfo plugin="TerrainForgeBiomes" need="A level with a landscape. Paint layers help, but are not needed." get="A biome with trees, shrubs, grass and rocks as placeholder plants." />
+
+<Video id="b1" caption="From an empty hill to a forest, on any landscape. In this video the panel opens as a window of its own. Now it opens as a tab beside Details." />
+
+## Plant your first biome
+
+<Steps>
+
+<Step>
+
+### Load the land and look at it
+
+In a World Partition level, load the land first: open **Window > World Partition > World Partition Editor**, select the area, right-click and choose **Load Region From Selection**. Then turn the view to the place where the forest should stand.
+
+</Step>
+
+<Step>
+
+### Open the panel
+
+Choose **Window > Biome**. It opens as a tab beside **Details**. Under **New biome**, click the picture of the template, or **New biome from template...**. The **New Biome** window opens.
+
+</Step>
+
+<Step>
+
+### Style
+
+Choose **Realistic** or **Stylized** and click **Next**. The plants stand in the same places in both. Only the meshes look different.
+
+</Step>
+
+<Step>
+
+### Place
+
+Keep **An area where the camera looks** and type a width. 150 m is a good start. Under **The ground**, choose one:
+
+- **Follow the ground paint on my landscape**, when your landscape has painted layers. The table names the layers that will not grow because their paint is missing.
+- **Natural mix of Forest and Meadow**, or **Grow everywhere as Forest**, when there is no paint.
+
+Under **Water**, keep **From my water** if there is a river or a lake, so that the plants stay out of it. The text below the buttons names the water it found. If yours is not there, see [Keep plants out of water, roads and buildings](/docs/terrainforge/biomes/water-and-roads).
+
+</Step>
+
+<Step>
+
+### Name and create
+
+Type a name with letters, numbers, `-` or `_`, without spaces. The last page lists what will happen. Click **Create**. The panel says **Planting...** and then how many plants are placed.
+
+</Step>
+
+<Step>
+
+### Save
+
+Choose **File > Save All**. Nothing is saved before that, not even the new recipe.
+
+</Step>
+
+</Steps>
+
+<Shot src="/shots/terrainforge/biomes/first-biome-planted.jpg" width={1600} height={898} alt="A forest of simple green low-poly conifers on a grassy hill, with small shrubs in a gap between the trees and mountains behind." caption="The first result. The simple trees are placeholders at real size." />
+
+## If it does not work
+
+- **There is no landscape where you look**: turn the view to the landscape, or load that part of the level.
+- **The trees do not look like trees**: they are placeholders. [Put your own plants in their place](/docs/terrainforge/biomes/own-plants).
+- **Some layers show 0**: their ground paint is missing. See [Follow your ground paint](/docs/terrainforge/biomes/ground-paint).
+- **You do not like it**: Ctrl+Z takes back the biome in the level. The new recipe stays in your project until you delete it.
+
+Next: [the Biome panel and its words](/docs/terrainforge/biomes/panel).

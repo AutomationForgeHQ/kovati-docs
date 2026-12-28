@@ -191,7 +191,7 @@ Work **one set at a time**, in this order. For each: open the panel, capture,
 write the caption, build, check the preview, commit, then move on. Do not
 batch five sets and commit once.
 
-### MotionForge — `content/docs/automation-forge/motionforge/`
+### MotionForge — `content/docs/motionforge/`
 
 | Page | Shot |
 |---|---|
@@ -201,7 +201,7 @@ batch five sets and commit once.
 | `sequencer.mdx` | A Motion Prompt Track in Sequencer, one section per beat |
 | `providers.mdx` | The Kimodo Runner panel — *This machine* / *Another machine* / *A rented GPU*, and the measured Llama 3 access row |
 
-### MeshForge — `content/docs/automation-forge/meshforge/`
+### MeshForge — `content/docs/meshforge/`
 
 | Page | Shot |
 |---|---|
@@ -210,7 +210,7 @@ batch five sets and commit once.
 | `garment.mdx` | The Garment Studio, **Pose and place** mode with the joint handles. **Do not press Wrap, Finish or Save** |
 | `post-processing.mdx` | A Post stage with a chain of steps and the reorder arrows |
 
-### SpeechForge — `content/docs/automation-forge/speechforge/`
+### SpeechForge — `content/docs/speechforge/`
 
 | Page | Shot |
 |---|---|
@@ -218,14 +218,14 @@ batch five sets and commit once.
 | `concepts.mdx` | The **Write** page — lines with text, direction and speaker |
 | `concepts.mdx` | The **Produce** page — the pipeline table and the estimate. **Do not press Generate** |
 
-### FaceForge — `content/docs/automation-forge/faceforge/`
+### FaceForge — `content/docs/faceforge/`
 
 | Page | Shot |
 |---|---|
 | `concepts.mdx` | The Face Bank panel — clip list with status, origin, layers and staleness, plus the live preview stage |
 | `correction.mdx` | A face correction sequence in Sequencer — the absolute base section with the additive section above it |
 
-### PerformanceForge — `content/docs/automation-forge/performanceforge/`
+### PerformanceForge — `content/docs/performanceforge/`
 
 | Page | Shot |
 |---|---|

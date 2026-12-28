@@ -35,7 +35,7 @@ export const site = {
   repo: 'https://github.com/AutomationForgeHQ/kovati-docs',
 
   description:
-    'Documentation for Automation Forge, the Kovati tools, and the PlayableOps discipline behind them.',
+    'Documentation for the Kovati plugins for Unreal Engine: TerrainForge, MeshForge, MotionForge and the rest of the Forge families, and Automation Forge, which connects them.',
 
   /** What the share card says. Short enough to read at card size. */
   claim: 'Written against the source, not from memory.',
@@ -50,6 +50,16 @@ export const site = {
    */
   consentKey: 'af.consent.v1',
 } as const
+
+/**
+ * The full address of a page, as the host answers it: with a slash at the end, before
+ * any `#section`. Without the slash it answers with a redirect. Files stay as they are.
+ */
+export function address(href: string): string {
+  if (!href.startsWith('/')) return href
+  const [, path, rest] = /^([^?#]*)(.*)$/.exec(href)!
+  return site.url + (path.endsWith('/') || /\.\w+$/.test(path) ? path : `${path}/`) + rest
+}
 
 /** Counts for the share card, derived rather than typed. */
 export function counts() {

@@ -1,0 +1,29 @@
+{
+  "title": "Biomes: the plants",
+  "description": "Plants, rocks and ground cover that follow your paint",
+  "icon": "Trees",
+  "pages": [
+    "---Get started---",
+    "first-biome",
+    "panel",
+    "own-plants",
+    "megascans-plants",
+    "---Place and ground---",
+    "area",
+    "ground-paint",
+    "water-and-roads",
+    "---Change the plants---",
+    "amount",
+    "build-and-generate",
+    "workshop",
+    "ready-made-layers",
+    "rules",
+    "empty-biome",
+    "---Reference---",
+    "settings",
+    "workshop-reference",
+    "---Help---",
+    "save-and-ship",
+    "troubleshooting"
+  ]
+}

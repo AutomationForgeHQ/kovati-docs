@@ -2,6 +2,14 @@
   "pages": [
     "index",
     "automation-forge",
+    "terrainforge",
+    "meshforge",
+    "surfaceforge",
+    "skinforge",
+    "motionforge",
+    "performanceforge",
+    "speechforge",
+    "faceforge",
     "tools",
     "company",
     "releases"

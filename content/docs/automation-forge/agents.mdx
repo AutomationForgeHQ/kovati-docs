@@ -1,0 +1,73 @@
+---
+title: Work with an AI agent
+description: Let an AI agent use the Forge plugins in your open Unreal editor, with the same buttons and the same limits as you.
+status: overview
+icon: Bot
+---
+
+You can do everything in these docs by hand. You can also ask an AI agent, such as
+Claude, in your own words. The agent works in the Unreal editor you have open, and you
+see what it does.
+
+Most families have a **toolset**: a small, free, open source plugin that gives an agent
+the same actions as the family's own window. It uses the same checks. It cannot do more
+than you can, and a paid service still asks for its key.
+
+## Connect an agent [#connect-an-agent]
+
+1. In the hub, install the family you want to use. **Install set** brings its toolset too.
+2. In Unreal, open **Edit > Plugins**. Turn on the toolset, and also Unreal's own plugin
+   **Unreal MCP**. Restart the editor.
+3. Open **Edit > Editor Preferences**, search for **Model Context Protocol** and tick
+   **Auto Start Server**. From the next start on, the editor waits for an agent at
+   `http://127.0.0.1:8000/mcp`. To start it now, type this in the Unreal console:
+
+   ```text
+   ModelContextProtocol.StartServer
+   ```
+
+4. Connect your AI program. For **Claude Code**, type this in the Unreal console:
+
+   ```text
+   ModelContextProtocol.GenerateClientConfig ClaudeCode
+   ```
+
+   It writes the address into the file `.mcp.json` in your project folder. Open a
+   terminal in that folder, start `claude`, and allow the server **unreal-mcp** when it
+   asks. For another program, write `Cursor`, `VSCode`, `Gemini` or `Codex` instead of
+   `ClaudeCode`, or give it the address from step 3.
+5. Try it with a harmless question, for example *"Which MeshForge definitions are in this
+   project?"*
+
+**The agent finds no server?** The editor has to be open. If another program uses port
+8000, change **Server Port Number** on the page from step 3, restart the editor and do
+step 4 again.
+
+**Update a toolset together with its plugin.** One that was made for another version of
+the plugin can stop working or crash the editor.
+
+## What each toolset can do [#toolsets]
+
+| Family | What an agent can use | The tools |
+|---|---|---|
+| Automation Forge | Pipelines: build one, see what it would cost, run it | [Pipelines](/docs/automation-forge/pipelines) |
+| TerrainForge | The land, the level and TerrainForge Material. Biomes has no agent tools | [TerrainForge](/docs/terrainforge/agents) |
+| MeshForge | Props, their engines, and garments | [MeshForge](/docs/meshforge/agent-tools) |
+| SurfaceForge | Materials from words, photos and maps | [SurfaceForge](/docs/surfaceforge/agent-tools) |
+| SkinForge | Marks, versions, and who wears them | [SkinForge](/docs/skinforge/agent-tools) |
+| MotionForge | Characters, motions, checks and repairs | [MotionForge](/docs/motionforge/agent-tools) |
+| PerformanceForge | Sessions and takes | [PerformanceForge](/docs/performanceforge/agent-tools) |
+| SpeechForge | Speakers, lines and voices | [SpeechForge](/docs/speechforge/agent-tools) |
+| FaceForge | Solving, baking and correcting faces | [FaceForge](/docs/faceforge/agent-tools) |
+
+## Good to know
+
+- **Say what it may change.** If you only want an answer, write *"Do not change anything
+  yet."*
+- **Ask for the price first** when a family uses a paid service.
+- **An agent can be wrong.** Look at the result before you build on it.
+- **Your work by hand is safe.** When you mark something as finished by hand, no tool
+  replaces it. [Graduation](/docs/automation-forge/concepts) explains how.
+
+How we work with agents ourselves is in
+[Humans and agents](/docs/company/humans-and-agents).

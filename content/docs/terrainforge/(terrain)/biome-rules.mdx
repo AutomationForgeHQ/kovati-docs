@@ -1,0 +1,130 @@
+---
+title: Decide where forest, meadow, rock and snow belong
+description: Change the biome rules, soften their edges, and let them paint the landscape.
+status: shipped
+plugins: [TerrainForge]
+icon: Trees
+---
+
+Decide where forest, meadow, rock and snow belong on your land, how soft their
+edges are, and let them paint the landscape.
+
+A biome here is a kind of ground. It has no plants and no textures. The rules
+make maps: one for the paint and one for the plants.
+[TerrainForge Material](/docs/terrainforge/material) and
+[TerrainForge Biomes](/docs/terrainforge/biomes) use them.
+
+<TaskInfo
+  need="A terrain open in the TerrainForge window"
+  get="Biomes in the places you want, as paint layers in your level"
+/>
+
+## Change where a biome grows
+
+The example keeps the forest out of the high mountains.
+
+1. Open **World & biomes**. In the **Biomes** group, press **Edit biome rules**.
+   The list opens under **All recipe settings**.
+2. Open **Rules** and then the rule named *Forest*.
+3. Lower **Max Height M**, the highest place where forest grows.
+4. Press **Build terrain** and look at the colours.
+
+Each rule says what ground a biome likes: height, slope, moisture and the
+distance to water. Where several fit, the one with the higher **Strength** gets
+more of the ground. Where none fits, the **Fallback** biome covers it. Every field
+stands in [Settings](/docs/terrainforge/settings#one-biome-rule).
+
+The rules a new terrain starts with:
+
+| Biome | Where it grows |
+|---|---|
+| Forest | Moist ground up to 1250 m, not steeper than 30° |
+| Meadow | Gentle ground up to 1500 m, half moist |
+| Grassland | Dry ground up to 1650 m, not steeper than 30° |
+| Rocks | Slopes from 30° |
+| Wetland | Flat, wet ground within 45 m of water |
+| Snow | From the snow line up, not steeper than 60° |
+| Soil | What is left |
+| Water | Rivers and lakes |
+
+A preset can have other rules and heights.
+
+## Soften the edges between biomes [#soften-the-edges-between-biomes]
+
+New terrains have hard edges. In the **Biomes** group:
+
+| Setting | What it does |
+|---|---|
+| **Edge softness (m)** | How softly one biome turns into the next. 0 is a hard edge. The change reaches about three times as far as the number. |
+| **Edge breakup (m)** | Makes the edges wavy, by up to this many metres. |
+| **Breakup size (m)** | How long the waves are. It does nothing while **Edge breakup** is 0. |
+
+Press **Build terrain** to see them. Some things to know:
+
+- Water keeps a sharp edge.
+- The maps for plants (`pcg_...png`) do not change.
+- A softness much smaller than the distance between two points of your grid has no
+  visible effect. On a map of 4 km with 1009 points, that distance is about 4 m.
+
+## Make the map drier or wetter
+
+| Setting | What it does |
+|---|---|
+| **Moisture (-1 dry, 1 wet)** | Forest and wetland spread on wet ground, grassland on dry ground. |
+| **Moisture patch size (m)** | How large the wet and dry patches are. |
+| **Wet ground near water (m)** | How far rivers and lakes make the ground around them wetter. |
+
+The snow line is in the **Water** group above.
+
+<Shot
+  src="/shots/terrainforge/terrain/biome-rules-group.png"
+  width={640}
+  height={436}
+  alt="The Biomes group on the World and biomes tab. A text says that the ground paint comes from fixed formulas and that Suggest bindings on the Export page paints your biomes. Below stand edge softness 0, edge breakup 0, breakup size 40, moisture 0, moisture patch size 300, wet ground near water 30, and the button Edit biome rules."
+  caption="Read the sentence in the middle: it tells you if your biome rules paint the ground or not. In this picture they do not yet."
+/>
+
+## Paint the landscape from the biomes [#paint-the-landscape-from-the-biomes]
+
+At first, the biome rules do not paint the landscape. Its eight standard layers
+follow fixed rules for height and slope. To paint your biomes instead:
+
+1. Press **Build terrain**.
+2. On the **Export** tab, press **Suggest bindings**. Each biome gets a paint
+   layer with its name. The line under **Level** lists them.
+3. Press **Import as new level**. For a level you have already, use
+   [Update masks](/docs/terrainforge/update-level).
+
+To go back to the eight standard layers, delete these bindings under **Export
+Settings**, or clear **Enabled** on them.
+
+You can tick **Weight Blended** on the bindings, so that the layers always add up
+to 100 %. Then tick it on all biome layers, not on some of them. If they do not
+add up, the import stops and says so.
+
+The [import without the editor window](/docs/terrainforge/large-landscapes#bigger-takes)
+does not read bindings. For it, open **All recipe settings > Layers** and make one
+layer for each biome, with exactly the same names.
+
+## Your own mask for a biome [#your-own-mask]
+
+A biome can follow a mask from your graph, for example a clearing you drew.
+
+1. In the **Named maps** group, choose the output of a node, type a **Map name**
+   and press **Add**. Every build now writes this mask as a picture.
+2. Press **Edit biome rules** and open the rule.
+3. Type the name of the map in **Guide**. The biome grows where the map is white.
+   **Invert Guide** turns it around.
+4. Press **Build terrain**.
+
+## If it does not work
+
+- **The colours in the level did not change.** Changing a rule needs a new build,
+  and the level needs **Suggest bindings** and an import or **Update masks**.
+- **Long streaks in forest and meadow near the edge of the map.** Under **All
+  recipe settings > Biomes**, set **Moisture Wetness** to `mfd` and build again.
+
+<AskAgent>
+  In TD_FirstTerrain, let the forest grow only below 900 m and give all biomes
+  soft edges of 10 m. Build it, and show me how much of the map is forest.
+</AskAgent>

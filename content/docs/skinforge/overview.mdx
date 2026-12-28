@@ -1,0 +1,89 @@
+---
+title: SkinForge overview
+description: What SkinForge does, how versions work, Wrap and Planar, and what Lite and Full can do.
+status: overview
+plugins: [SkinForge, SkinForgeToolset]
+icon: BookOpen
+---
+
+SkinForge puts scars, tattoos, wounds, implants and other marks on a character's
+skin. A mark is a layer: you can move it, turn it, resize it and change its look
+until it is right. Then you **bake**, and SkinForge writes new textures and
+materials with the marks in them.
+
+**It never changes your original textures or materials.** A bake makes copies.
+
+It works on skeletal meshes, and on assembled MetaHumans with their face and body.
+
+## The window
+
+Open it from **Tools**, under **Automation Forge**, or double-click a skin set.
+
+| Part | What you do there |
+|---|---|
+| **Top bar** | Pick a skin set, make a new one, save |
+| **Target** | See which meshes the set works on |
+| **Library** | Pick a mark to stamp, import your own, or add the starter marks |
+| **Layers** | Show, hide, order, copy and delete the marks you stamped |
+| **Layer** | Change the selected mark: size, turn, tint, strength, relief |
+| **Bake and versions** | Bake a new version, look at older ones, rename or delete them |
+| **Apply** | Choose which characters wear the version |
+
+Three views show the same skin: **Original** without marks, **Projection** with
+your layers live on it, and **Baked** with what the new textures really hold.
+
+## Versions and Apply [#versions-and-apply]
+
+Every bake is a **version** in its own folder, with a copy of the layers it was
+made from. A new bake never replaces an old one. So one character can have a clean,
+a scarred and a veteran version side by side, and two characters that share a body
+can wear different ones.
+
+- **Apply** puts a version on something: a character's appearance, a Blueprint, a
+  mesh, or an actor in the level. It changes which materials are used, and nothing
+  else.
+- **Revert** puts the original materials back.
+- **Edit layers** brings the layers of an old version back, so you can change them
+  and bake again.
+
+Apply and Revert can be undone. SkinForge reads what a character wears from the
+character itself, so the panel is right even after somebody changed it by hand.
+
+## Wrap or Planar [#wrap-or-planar]
+
+| Mode | What it does | Use it for |
+|---|---|---|
+| **Wrap** | Lays the mark on the skin like a sticker, at its true size, also over seams and from the face onto the body | Almost everything, and always an arm or a neck |
+| **Planar** | Projects the mark straight on, like a slide. It stretches where the skin turns away and fades there | A mark on a flat area that should fade at its edges |
+
+**Wrap** is the default.
+
+## Lite and Full [#lite-and-full]
+
+SkinForge is one download. Without a licence it runs as **Lite**, which is free.
+With a licence, the same copy runs as **Full**.
+
+| | Lite | Full |
+|---|---|---|
+| Stamping, layers, versions, Apply and Revert | Yes | Yes |
+| Size of the baked maps | At most 2K | The size of your original textures |
+| Make the base colour larger, to 4K or 8K | No | Yes |
+| Watermark | None | None |
+
+What you baked in Full stays as it is, also when a computer later runs Lite. After
+the hub has seen your licence, Full keeps working offline for 30 days.
+
+## Known limits [#known-limits]
+
+- **Marks are not part of an editable MetaHuman Character.** They go on the
+  assembled MetaHuman. If you assemble it again in MetaHuman Creator, apply your
+  version again.
+- **Apply on an actor in the level is only for that actor.** To keep a mark on the
+  character everywhere, apply it to the character's Blueprint or assets, and save
+  them.
+- **SkinForge is experimental.** Its settings and assets can still change between
+  versions.
+
+## Release notes
+
+<ReleaseNotes set="skinforge" />

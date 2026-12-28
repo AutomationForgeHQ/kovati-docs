@@ -1,6 +1,6 @@
 {
   "title": "Automation Forge",
-  "description": "The plugin family for Unreal Engine",
+  "description": "The line that connects every family: hub, account, keys, pipelines and agents",
   "icon": "Hammer",
   "root": true,
   "pages": [
@@ -11,21 +11,14 @@
     "hub",
     "cli",
     "keys",
-    "---How it works---",
+    "---What connects the families---",
+    "overview",
     "concepts",
     "pipelines",
     "dialogue-pipeline",
+    "agents",
     "integrations",
     "distribution",
-    "---The sets---",
-    "motionforge",
-    "meshforge",
-    "speechforge",
-    "faceforge",
-    "performanceforge",
-    "montageforge",
-    "surfaceforge",
-    "terrainforge",
     "---Help---",
     "troubleshooting"
   ]

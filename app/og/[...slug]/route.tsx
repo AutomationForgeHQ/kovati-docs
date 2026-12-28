@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { source } from '@/lib/source'
 import { site } from '@/lib/site'
+import { lineOf } from '@/lib/lines'
 
 /**
  * A share card per page, carrying that page's own title.
@@ -44,12 +45,7 @@ function markDataUri(): string {
 }
 
 /** The line above the title, so a card says where in the wiki it came from. */
-const SECTION: Record<string, string> = {
-  'automation-forge': 'Automation Forge',
-  releases: 'Changelogs',
-  company: 'Company',
-  tools: 'Tools',
-}
+const sectionOf = (slug?: string) => lineOf(slug)?.name ?? 'Documentation'
 
 export async function GET(_req: Request, props: { params: Promise<{ slug: string[] }> }) {
   const { slug } = await props.params
@@ -59,7 +55,7 @@ export async function GET(_req: Request, props: { params: Promise<{ slug: string
   const page = source.getPage(lookup)
   const title = page?.data.title ?? site.name
   const description = page?.data.description ?? site.description
-  const section = SECTION[lookup[0] ?? ''] ?? 'Documentation'
+  const section = sectionOf(lookup[0])
 
   // Long titles have to shrink, or they wrap into the description.
   const titleSize = title.length > 34 ? 62 : title.length > 22 ? 74 : 86

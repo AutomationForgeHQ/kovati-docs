@@ -1,11 +1,14 @@
 ---
 title: Getting started
-description: From nothing installed to a Forge set running in your project.
+description: From nothing installed to your first plugin running in your project.
 status: shipped
 icon: Rocket
 ---
 
-Requirements: **Windows 10 or 11, 64-bit, and Unreal Engine 5.8.**
+You need **Windows 10 or 11, 64-bit, and Unreal Engine.**
+The table on each family's install page lists the Unreal versions of every plugin.
+
+<UnrealVersions />
 
 Prefer to watch first? The same five steps, done once end to end:
 
@@ -64,11 +67,13 @@ forge login
 
 <Step>
 
-### Add a Forge set
+### Add a family [#add-a-forge-set]
 
-In the hub's **Plugins** tab, pick a set — say, MotionForge — and press
+Close Unreal first. A plugin that Unreal has open cannot be replaced.
+
+In the hub's **Plugins** tab, pick a family, for example MotionForge, and press
 **Install set**. Free plugins are added to your account and installed in the
-same click; a paid member of a set is named and left out until you buy it. The
+same click; a paid one is named and left out until you buy it. The
 exceptions are TerrainForge and SkinForge, which install as Lite, free, until
 you buy Full.
 
@@ -76,7 +81,7 @@ you buy Full.
 forge install motionforge
 ```
 
-`forge list` shows every set, what is on your account, and what is installed.
+`forge list` shows every family, what is on your account, and what is installed.
 `forge engines` shows which Unreal installations the hub found.
 
 </Step>
@@ -85,9 +90,10 @@ forge install motionforge
 
 ### Open Unreal
 
-Open your project, or a fresh 5.8 one. **Automation Forge** is in the toolbar,
-after Play — that menu comes with every engine install and is on in every
-project.
+Open your project, or make a new one. **Automation Forge** is in the toolbar,
+after Play. That menu comes with the hub and is on in every project. If your
+Unreal version does not have it, open **Edit > Plugins** and tick the plugins
+there.
 
 Under **Installed**, tick the plugins this project should use. The editor
 applies them when it restarts.
@@ -96,21 +102,23 @@ applies them when it restarts.
 forge enable MotionForge --project C:\Games\MyGame
 ```
 
-Each set's panels are then in the **Tools** menu, grouped under an
-*Automation Forge* heading:
+Most panels are then in the **Tools** menu, under *Automation Forge*. Some plugins open
+from another place. TerrainForge is in the **Add** menu of the Content Drawer, for
+example, and Biomes is in the **Window** menu. The install page of
+[each family](/docs) says where to look.
 
 <Shot
   src="/shots/keys/tools-menu.png"
   width={1498}
   height={892}
   alt="The Unreal editor with the Tools menu open and scrolled to its Automation Forge section. Beneath that heading are MotionForge, Keys, an Automation Forge submenu, Kimodo Runner, Face Bank, Audio2Face Runner, Performance Capture, Speech Library and SurfaceForge; engine sections such as Revision Control, Data Validation and Python sit above it. The Content Browser below shows the project's _Generated tree with Face, Mesh, Motion, Performance, Pipelines, Speech and SurfaceForge folders, with Mesh open on Definitions, Images, Imported, Meshes, References and Tests."
-  caption="One entry per installed set, plus the shared Keys page. The list grows and shrinks with what is installed — a set you have not installed is simply not in the menu. Note the Automation Forge button in the toolbar above too: that one is the hub."
+  caption="One entry per installed tool, plus the shared Keys page. The list grows and shrinks with what is installed: a family you have not installed is not in the menu. Note the Automation Forge button in the toolbar above too: that one is the hub."
 />
 
 The Content Browser in that shot shows the other half of the convention:
-generated work lands under `_Generated`, one folder per set, and each set
+generated work lands under `_Generated`, one folder per family, and each one
 subdivides by kind. See
-[generated content is organised](/docs/automation-forge/meshforge/concepts#where-things-land).
+[generated content is organised](/docs/meshforge/concepts#where-things-land).
 
 </Step>
 
@@ -128,9 +136,9 @@ version you have — skipped ones included — before you take it.
 
 </Steps>
 
-## If a set needs a key or a local runner
+## If a plugin needs a key or a local runner [#if-a-set-needs-a-key-or-a-local-runner]
 
-Some sets need an API key (a hosted voice or motion provider) or a local model
+Some plugins need an API key (a hosted voice or motion provider) or a local model
 runner (a Docker container, or a GPU rented by the hour).
 
 The hub's **Keys** and **Runners** drawers cover both. Keys go straight into
@@ -163,7 +171,7 @@ write the same vault entries, and each says so:
   request it on the day you install, not on the day you first generate.
 </Callout>
 
-See [keys and runners](/docs/automation-forge/keys).
+[Add a key](/docs/automation-forge/keys#add-a-key) shows it step by step.
 
 ## Where to go next
 
@@ -171,12 +179,12 @@ See [keys and runners](/docs/automation-forge/keys).
   <Card
     title="Concepts"
     href="/docs/automation-forge/concepts"
-    description="Definitions, providers, the ledger and graduation — the ideas every set shares."
+    description="Definitions, providers, the ledger and graduation — the ideas every family shares."
   />
   <Card
-    title="The sets"
-    href="/docs/automation-forge"
-    description="What each one is for, and how far it has actually been taken."
+    title="The families"
+    href="/docs"
+    description="What each one makes. Choose yours."
   />
   <Card
     title="Troubleshooting"
