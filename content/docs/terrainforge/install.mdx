@@ -19,56 +19,30 @@ their windows.
 | Let an AI agent help with the land | **TerrainForgeToolset** | Free, open source |
 | Let an AI agent help with the ground | **TerrainForgeMaterialToolset** | Free, open source |
 
-You can use each of the first three alone. Material and Biomes work on any Unreal
-landscape, also on one you made by hand. To try everything up to a level with real
-ground, you need only the free ones: TerrainForge Lite and TerrainForge Material.
+To try everything up to a level with real ground, you need only the free ones:
+TerrainForge Lite and TerrainForge Material.
 
-## Install through the hub [#install-through-the-hub]
+## Install the family [#install-through-the-hub]
 
-<Steps>
-<Step>
+<InstallLine line="terrainforge" />
 
-### Get the hub
+## Install only one of them [#one-tool]
 
-If you do not have the Kovati Hub yet, install it and sign in.
-[Getting started](/docs/automation-forge/getting-started) shows how.
+TerrainForge Material and TerrainForge Biomes work alone, on any Unreal landscape. You
+do not need the rest of the family for them.
 
-</Step>
-<Step>
+1. In the hub, open **Plugins** and pick **TerrainForge**. Do not press **Install set**.
+2. Look for the row of the plugin you want.
+   - **TerrainForgeMaterial**: press **Add & install**. It is free.
+   - **TerrainForgeBiomes**: press **Buy**. After that, press **Refresh** in the hub, and
+     then **Install** in the same row.
+3. [Turn it on in your project](#turn-on). Tick only the plugin you installed.
 
-### Install the plugins
-
-Close Unreal. In the hub, open **Plugins**, choose the set **TerrainForge** and press
-**Install set**. This installs TerrainForge as Lite, TerrainForge Material and both
-agent toolsets. What you bought is installed too, in full.
-
-Two plugins can be bought:
-
-- **TerrainForge Full.** Press **Buy Full** in the row of TerrainForge. It opens the
-  shop. Then press **Refresh** in the hub, and your copy becomes Full. You do not have
-  to install it again.
-- **TerrainForgeBiomes.** It has no free version, so **Install set** leaves it out until
-  you own it. Press **Buy** in its row. Then press **Refresh** in the hub, and
-  **Install** in the same row.
-
-If you like the command line better, the first line installs the set and the second only
-the ground material:
+For Material there is also a command:
 
 ```powershell
-forge install terrainforge
 forge install TerrainForgeMaterial
 ```
-
-</Step>
-<Step>
-
-### Turn them on
-
-Open your project. In the toolbar, open the **Automation Forge** menu and tick the
-plugins under **Installed**. Then restart the editor. **Edit > Plugins** works too.
-
-</Step>
-</Steps>
 
 ## Where to find them
 
@@ -98,8 +72,9 @@ Lite and Full are the same plugin. Your licence decides which one runs.
 - **Which one runs?** The line at the top of **World & biomes** says it, and why. If
   you bought Full and see Lite, sign in to the hub with the account you bought it
   with.
-- **Offline.** Full keeps working without internet for 30 days after the hub last
-  checked your licence.
+- **After you buy Full,** press **Refresh** in the hub.
+- **Without internet.** Full goes on working for a while. See
+  [the licence on this computer](/docs/automation-forge/accounts#the-licence-on-this-computer).
 - **Previews** finer than 1009 are computed at 1009 in Lite.
 - **You got TerrainForge while it was free?** That copy now runs as Lite. What you made
   with it stays yours.
@@ -116,7 +91,7 @@ use and to sell in your game.
 ## What your computer needs [#requirements]
 
 - **Windows, 64-bit.**
-- **Unreal Engine 5.8 or 5.9.** On 5.8, TerrainForge Biomes needs 5.8.4 or later.
+- **Unreal Engine.** The table below says which versions each plugin runs in.
 - **Memory for the size of your land.** **World & biomes** shows how much a build
   needs. A grid of 16321 needs about 16 GB, the import of a real place at 4033 about
   1.2 GB.
@@ -134,10 +109,13 @@ TerrainForge Biomes. Epic marks the last one as experimental.
 TerrainForge and TerrainForge Material work only in the editor. Two small parts of
 TerrainForge Biomes go into your packaged game, which has to be for Windows.
 
+## What is in the family [#what-is-in-the-family]
+
+<LinePlugins line="terrainforge" />
+
 ## If it does not work
 
 - **TerrainForge is not in the Add menu.** It is not ticked in this project, or the
   editor was not restarted.
-- **The hub cannot update a plugin.** Close every open Unreal project first.
-- **An agent toolset crashes the editor.** Update it together with the plugin it
-  belongs to.
+- **Something else does not install or does not show up.** Look at
+  [install and sign-in problems](/docs/automation-forge/troubleshooting).

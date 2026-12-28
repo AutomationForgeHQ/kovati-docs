@@ -1,47 +1,31 @@
 ---
 title: TerrainForge Material
-description: A landscape material made from your own surfaces, one per paint layer. For any landscape, free, and without any other plugin.
+description: Give any Unreal landscape real ground, with one of your own surfaces for each paint layer. Free, and it works without any other plugin.
 status: shipped
 plugins: [TerrainForgeMaterial, TerrainForgeMaterialToolset]
 icon: Layers
 ---
 
 A landscape with painted layers still needs a material that says what each layer
-looks like. **TerrainForge Material** makes that material. It reads the paint
-layers of your landscape, takes one of your surfaces for each, and blends them
-into one ground.
+looks like. This plugin makes that material. It reads the paint layers of your
+landscape, takes one of your surfaces for each, and blends them into one ground.
 
-<Shot
-  src="/shots/terrainforge/material/index-before-after.jpg"
-  width={1920}
-  height={742}
-  alt="The same hill above a lake twice. On the left it is flat beige and green. On the right it is cracked rock with grass and moss between the stones."
-  caption="The same level before and after the first Apply. The paint is the same; only the material is new."
-/>
-
-- **It is free.** It is closed source and asks for no licence.
-- **It works on any landscape** with 1 to 12 paint layers, also on one you made by
-  hand in Unreal.
-- **It needs no other plugin.** You do not need TerrainForge for it.
-- **It brings no surfaces.** You use materials and textures that are already in
-  your project. They are read, never changed.
-
-## Where to start
+## Where to start [#where-to-start]
 
 <StartHere>
-  <StartRow
-    have="My level comes from TerrainForge"
-    href="/docs/terrainforge/material/first-material"
-    go="Your first ground material"
-  >
-    Its paint layers are there already. They only need surfaces.
-  </StartRow>
   <StartRow
     have="I have my own landscape"
     href="/docs/terrainforge/material/hand-made-landscape"
     go="Use it on a landscape you made by hand"
   >
     You add the paint layers first, then the surfaces.
+  </StartRow>
+  <StartRow
+    have="My level comes from TerrainForge"
+    href="/docs/terrainforge/material/first-material"
+    go="Your first ground material"
+  >
+    Its paint layers are there already. They only need surfaces.
   </StartRow>
   <StartRow
     have="I have no ground surfaces yet"
@@ -51,6 +35,42 @@ into one ground.
     Get a few, then come back.
   </StartRow>
 </StartHere>
+
+<Shot
+  src="/shots/terrainforge/material/index-before-after.jpg"
+  width={1920}
+  height={742}
+  alt="The same hill above a lake twice. On the left it is flat beige and green. On the right it is cracked rock with grass and moss between the stones."
+  caption="The same level before and after the first Apply. The paint is the same; only the material is new."
+/>
+
+## Videos [#videos]
+
+<VideoCourse group="material-start" heading={false} />
+
+[All videos about TerrainForge Material](/docs/terrainforge/videos#material-start)
+
+## What it does, and what it needs [#what-it-does]
+
+- **It works on any landscape** with 1 to 12 paint layers, also on one you made by
+  hand in Unreal.
+- **It needs no other plugin.** You do not need TerrainForge for it.
+- **It is free.** It is closed source and asks for no licence.
+- **It brings no surfaces.** You use materials and textures that are already in
+  your project. They are read, never changed.
+
+## Install and open [#install-and-open]
+
+1. [Install only this plugin](/docs/terrainforge/install#one-tool), or the whole family.
+   It runs in Unreal Engine <EngineVersions plugin="TerrainForgeMaterial" /> on Windows.
+2. Open your level and choose **Tools > Landscape Material...** in the menu.
+
+You can also [work with an AI agent](/docs/terrainforge/agents).
+
+<Callout type="warn">
+  Unreal lists this plugin as experimental. Try it on a level that is backed up or
+  under source control.
+</Callout>
 
 ## Look something up
 
@@ -71,25 +91,6 @@ into one ground.
     href="/docs/terrainforge/material/troubleshooting"
   />
 </Cards>
-
-## Install and open
-
-You need Windows, Unreal Engine 5.8 or 5.9 and a free Kovati account.
-
-1. In the hub's **Plugins** tab, open the **TerrainForge** set and press **Add &
-   install** on **TerrainForgeMaterial**. You do not need the rest of the set.
-2. In Unreal, tick **TerrainForgeMaterial** in the **Automation Forge** toolbar
-   menu under **Installed**, and restart the editor. **Edit > Plugins** works too.
-3. Open your level and choose **Tools > Landscape Material...** in the menu.
-
-[Install TerrainForge](/docs/terrainforge/install) shows every
-step. If an AI agent will use the tool, install **TerrainForgeMaterialToolset** as
-well: see [agent tools](/docs/terrainforge/agent-tools#agent-tools).
-
-<Callout type="warn">
-  Unreal lists this plugin as experimental. Try it on a level that is backed up or
-  under source control.
-</Callout>
 
 ## Known limits
 

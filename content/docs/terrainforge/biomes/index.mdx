@@ -1,14 +1,34 @@
 ---
 title: TerrainForge Biomes
-description: Forest, meadow, rocks and ground cover that follow the paint of any landscape. Start from a template, change it on a test ground, use your own plants.
+description: Plant any Unreal landscape with forest, meadow, rocks and ground cover that follow its paint. It works without any other Forge plugin.
 status: shipped
 plugins: [TerrainForgeBiomes]
 icon: Trees
 ---
 
-**TerrainForge Biomes** plants a landscape. Trees, shrubs, grass, rocks and deadwood follow the ground paint of the landscape, the slope and the water. You shape a biome in the Biome panel or in the Biome Workshop, and the plugin builds it as an ordinary PCG graph that you can open and read.
+Trees, shrubs, grass, rocks and deadwood follow the ground paint of the landscape, the slope and the water. You shape a biome in the Biome panel or in the Biome Workshop, and the plugin builds it as an ordinary PCG graph that you can open and read.
+
+## Where to start [#where-to-start]
+
+<StartHere>
+  <StartRow have="I have never used it" href="/docs/terrainforge/biomes/first-biome" go="Plant your first biome">
+    From an empty hill to a forest with one window.
+  </StartRow>
+  <StartRow have="I have a forest of placeholders" href="/docs/terrainforge/biomes/own-plants" go="Use your own plants">
+    Swap the simple meshes for yours.
+  </StartRow>
+  <StartRow have="I want to change what grows where" href="/docs/terrainforge/biomes/workshop" go="Change a biome in the Workshop">
+    Try things on a small test ground first.
+  </StartRow>
+</StartHere>
 
 <Shot src="/shots/terrainforge/biomes/index-planted-level.jpg" width={1920} height={1080} alt="A dense conifer forest on a hill beside a lake, with snowy mountains behind it. The meadow in front of the trees is free." caption="One biome of about 200 x 200 m. The placeholder plants are replaced with real tree meshes." />
+
+## Videos [#videos]
+
+<VideoCourse group="biomes-start" heading={false} />
+
+[All videos about TerrainForge Biomes](/docs/terrainforge/videos#biomes-start)
 
 ## What it does
 
@@ -26,27 +46,21 @@ icon: Trees
 - It plants nothing while the game runs. The plants are saved with the level.
 - It has no agent tools.
 
-It is a paid plugin without a free version.
+## Install and open [#install-and-open]
+
+1. [Install only this plugin](/docs/terrainforge/install#one-tool), or the whole family. It is a paid plugin without a free version.
+2. It runs in Unreal Engine <EngineVersions plugin="TerrainForgeBiomes" /> on Windows. In 5.8 you need the update 5.8.4 or a later one.
+3. The engine plugins **PCG** and **PCG Geometry Script Interop** turn on with it. Epic marks the second one as experimental.
+4. Choose **Window > Biome**. The panel opens next to **Details**.
 
 <Callout type="warn">
   **Experimental.** File formats, settings and saved data may change between versions. Try it on a level that is backed up or under source control.
 </Callout>
 
-## Install and open
-
-You need Windows, and Unreal Engine 5.9, or 5.8.4 or later. [Install the plugins](/docs/terrainforge/install) shows every step, and [Getting started](/docs/automation-forge/getting-started) covers the hub and the account.
-
-1. In the hub, open the **Plugins** tab and the **TerrainForge** set. Install **TerrainForgeBiomes** with the account you bought it with.
-2. In Unreal, open the **Automation Forge** menu in the toolbar, tick **TerrainForgeBiomes** under **Installed**, and restart the editor. The engine plugins **PCG** and **PCG Geometry Script Interop** turn on with it. Epic marks the second one as experimental.
-3. Choose **Window > Biome**. The panel opens next to **Details**.
-
-## Where to start
+## Look something up
 
 <Cards>
-  <Card title="Plant your first biome" href="/docs/terrainforge/biomes/first-biome" description="From an empty hill to a forest with one window." />
   <Card title="The Biome panel and its words" href="/docs/terrainforge/biomes/panel" description="Biome, recipe, plant palette and layer, explained once." />
-  <Card title="Use your own plants" href="/docs/terrainforge/biomes/own-plants" description="Swap the placeholders for your meshes." />
-  <Card title="Change a biome in the Workshop" href="/docs/terrainforge/biomes/workshop" description="Try things on a small test ground first." />
   <Card title="Panel and project settings" href="/docs/terrainforge/biomes/settings" description="Every control in tables." />
   <Card title="Nothing grows, and other problems" href="/docs/terrainforge/biomes/troubleshooting" description="What the messages mean and what to do." />
 </Cards>
@@ -57,7 +71,7 @@ You need Windows, and Unreal Engine 5.9, or 5.8.4 or later. [Install the plugins
 - Up to about 150 m a side is comfortable for one biome. [Choose the area](/docs/terrainforge/biomes/area) explains what to do for more.
 - Make your changes in the panel or the Workshop. You can open the PCG graph and read it, but the next build resets the nodes it made.
 - For large biomes the plugin raises the memory limit of Unreal's PCG cache, and frees that cache after planting. Both can be turned off in the [project settings](/docs/terrainforge/biomes/settings#project-settings).
-- Unreal Engine 5.8 cannot open what you saved with 5.9.
+- An older Unreal version cannot open what you saved with a newer one.
 
 ## Release notes
 
