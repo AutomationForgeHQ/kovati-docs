@@ -1,4 +1,4 @@
-import { source } from '@/lib/source'
+import { near, source } from '@/lib/source'
 /**
  * `fumadocs-ui/page` rather than `fumadocs-ui/layouts/docs/page` — the former
  * wraps the latter and is the entry that carries `editOnGithub`, which is the
@@ -52,6 +52,7 @@ export default async function Page(props: {
     <DocsPage
       toc={start ? [] : page.data.toc}
       full={start ? true : page.data.full}
+      footer={{ items: near(page), className: 'kv-near' }}
       breadcrumb={start ? { enabled: false } : { includeRoot: true }}
       editOnGithub={{
         owner: 'AutomationForgeHQ',

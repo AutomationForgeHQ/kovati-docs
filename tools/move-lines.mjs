@@ -6,7 +6,9 @@
  *   node tools/move-lines.mjs                 do the move (safe to run again)
  *   node tools/move-lines.mjs --check         change nothing; fail if an old path is left
  *   node tools/move-lines.mjs --take <ref>    replace content/docs/terrainforge with the
- *                                             TerrainForge folder of <ref>, then do the move
+ *                                             TerrainForge folder of <ref>, keep the moved
+ *                                             sections of both sides, then do the move and
+ *                                             point data/lines.json at the new pages
  *
  * Why it is a script and not one commit: other branches still write pages at
  * the old place (`content/docs/automation-forge/terrainforge`). After such a
@@ -78,7 +80,8 @@ const names = [...new Set([...families, ...Object.keys(SINGLE)])].join('|')
  * A section of a family's old index page now lives on its overview.
  */
 const PATH = new RegExp(`(?<![\\w-])${OLD}/(${names})(?![\\w-])((?:/(?:[\\w-]+|\\([\\w-]+\\)))*)(\\.mdx)?(/)?(#[\\w-]+)?`, 'g')
-const JOINED = new RegExp(`(['"])${OLD}\\1,\\s*(['"])(${names})\\2`, 'g')
+/** `'automation-forge', 'terrainforge'` in a join(). On one line only: a list in meta.json is not a path. */
+const JOINED = new RegExp(`(['"])${OLD}\\1,[ \\t]*(['"])(${names})\\2`, 'g')
 
 const hasStartPage = (family) => {
   const f = join(docs, family, 'index.mdx')
@@ -127,6 +130,11 @@ if (check) {
   // A page shows the first sidebar that has it, so a family's sidebar may lead
   // to its own pages and to Automation Forge, which comes first, and nowhere else.
   let lost = 0
+  const order = json(join(docs, 'meta.json')).pages.filter((p) => p !== 'index')
+  if (order[0] !== OLD) {
+    console.error(`  content/docs/meta.json must have "${OLD}" before every family, or its pages open with a family's sidebar`)
+    lost++
+  }
   for (const f of families) {
     for (const file of walk(join(docs, f)).filter((x) => /[\\/]meta\.json$/.test(x))) {
       for (const p of json(file).pages ?? []) {
@@ -153,6 +161,15 @@ if (take) {
   if (git('ls-files', '--', theirs).trim()) git('rm', '-rqf', '--', theirs)
   rmSync(at(theirs), { recursive: true, force: true })
   git('checkout', take, '--', theirs)
+  const file = 'data/moved-anchors.json'
+  const at_ = (ref) => {
+    try {
+      return JSON.parse(git('show', `${ref}:${file}`))
+    } catch {
+      return {}
+    }
+  }
+  writeFileSync(at(file), JSON.stringify({ ...at_('HEAD'), ...at_(take) }, null, 2) + '\n')
   console.log(`Took the TerrainForge pages of ${take}.`)
 }
 
@@ -187,6 +204,7 @@ for (const [name, to] of Object.entries(SINGLE)) {
 
 /* ------------------------------------------- start page, news page, sidebar */
 
+const LOOK_UP = '---Look something up---'
 const HELP = [
   '---Automation Forge---',
   `[The hub](/docs/${OLD}/hub)`,
@@ -214,13 +232,19 @@ for (const f of lines.families) {
   const metaFile = join(dir, 'meta.json')
   const meta = existsSync(metaFile) ? json(metaFile) : {}
   const pages = (meta.pages ?? []).map((p) => (p === 'toolset' ? 'agent-tools' : p))
-  const own = pages.filter((p) => p !== 'index' && p !== 'whats-new' && !HELP.includes(p))
+  const own = pages.filter((p) => p !== 'index' && !HELP.includes(p))
+  if (!own.includes('whats-new')) {
+    // The last group may be about something else, for example AI agents.
+    const last = own.findLast((p) => p.startsWith('---'))
+    if (last && last !== LOOK_UP) own.push(LOOK_UP)
+    own.push('whats-new')
+  }
   const next = {
     title: f.name,
     description: f.line,
     icon: f.icon,
     root: true,
-    pages: ['index', ...own, 'whats-new', ...HELP],
+    pages: ['index', ...own, ...HELP],
   }
   const text = JSON.stringify(next, null, 2) + '\n'
   if (!existsSync(metaFile) || read(metaFile).replaceAll('\r\n', '\n') !== text) writeFileSync(metaFile, text)
@@ -233,6 +257,22 @@ for (const f of lines.families) {
   const gone = new Set([...families, ...Object.keys(SINGLE), '---The sets---'])
   const pages = meta.pages.filter((p) => !gone.has(p))
   if (pages.length !== meta.pages.length) writeFileSync(file, JSON.stringify({ ...meta, pages }, null, 2) + '\n')
+}
+
+// A family that has a page with its videos, or an install page, uses it.
+{
+  const file = at('data', 'lines.json')
+  const now = json(file)
+  for (const f of now.families) {
+    const own = (name) => walk(join(docs, f.id)).some((p) => p === join(docs, f.id, `${name}.mdx`))
+    if (own('videos')) {
+      f.videosPage = `/docs/${f.id}/videos`
+      delete f.videos
+    }
+    if (own('install') && f.install) f.install = `/docs/${f.id}/install`
+  }
+  const text = JSON.stringify(now, null, 2) + '\n'
+  if (read(file).replaceAll('\r\n', '\n') !== text) writeFileSync(file, text)
 }
 
 /* ----------------------------------------------------------------- rewrite */

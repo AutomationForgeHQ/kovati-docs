@@ -182,10 +182,20 @@
       font-size: 2.5rem;
       line-height: 1.05;
     }
+    p {
+      margin-top: 10px;
+      font-size: 1.0625rem;
+      line-height: 1.4;
+      color: var(--color-fd-muted-foreground);
+    }
     @media (width < 640px) {
       display: block;
       h1 {
-        font-size: 1.875rem;
+        font-size: 1.75rem;
+      }
+      p {
+        margin-top: 6px;
+        font-size: 0.9375rem;
       }
     }
   }
@@ -208,7 +218,7 @@
     }
     @media (width < 640px) {
       width: 100%;
-      margin-top: 16px;
+      margin-top: 14px;
     }
   }
 
@@ -216,7 +226,7 @@
     margin-top: 28px;
     padding: 20px 24px;
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
     gap: 32px;
     background: var(--color-fd-muted);
     border-left: 3px solid var(--kv-top-line);
@@ -234,9 +244,9 @@
     }
     ul {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       align-content: center;
-      gap: 0 24px;
+      gap: 0 20px;
     }
     li a {
       display: block;
@@ -268,7 +278,7 @@
       padding: 16px 16px 8px;
       gap: 10px;
       ul {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 0 16px;
       }
       li a {
@@ -406,9 +416,27 @@
     font-size: 0.8125rem;
     line-height: 1.4;
     color: var(--color-fd-muted-foreground);
-    @media (width < 640px) {
-      display: none;
+    b {
+      font-weight: 600;
     }
+    b + span::before {
+      content: ' · ';
+    }
+    @media (width < 640px) {
+      span {
+        display: none;
+      }
+    }
+  }
+  .kv-stage {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 2px 10px;
+    border: 1px solid var(--kv-strong-line);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-fd-muted-foreground);
   }
 
   .kv-more {
@@ -755,6 +783,72 @@
     }
   }
 
+  /* What is new: one release after the other. */
+  .kv-news {
+    .kv-news-date {
+      margin-block: -0.75rem 0.75rem !important;
+      font-size: 0.875rem;
+      color: var(--color-fd-muted-foreground);
+    }
+    code {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* The table of a line's plugins. On a phone every plugin is a block of its own. */
+  .kv-plugins {
+    overflow: hidden;
+    border: 1px solid var(--color-fd-border);
+    border-radius: 8px;
+    > p {
+      padding: 10px 12px;
+      border-top: 1px solid var(--color-fd-border);
+      font-size: 0.875rem;
+      color: var(--color-fd-muted-foreground);
+    }
+    @media (width < 640px) {
+      thead {
+        display: none;
+      }
+      table,
+      tbody {
+        display: block;
+      }
+      tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 16px;
+        padding: 12px;
+      }
+      tr:first-child {
+        border-top: 0;
+      }
+      td {
+        padding: 0;
+      }
+      td:nth-child(1) {
+        order: 1;
+      }
+      td:nth-child(4) {
+        order: 2;
+        text-align: right;
+      }
+      td:nth-child(2) {
+        order: 3;
+      }
+      td:nth-child(3) {
+        order: 4;
+        text-align: right;
+      }
+      td[data-unreal]::before {
+        content: 'Unreal ';
+      }
+      td:nth-child(n + 2) {
+        font-size: 0.8125rem;
+      }
+    }
+  }
+
   .kv-code {
     overflow-x: auto;
   }
@@ -836,13 +930,50 @@
     }
   }
 
-  /* The families in the header menu: four in a row, in the order of the start page. */
+  /* The header menu: Automation Forge, then the two groups, as on the start page. */
+  .kv-menu {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 10px;
+    p {
+      padding: 0 8px 4px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--color-fd-muted-foreground);
+    }
+    > div > div {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    @media (width >= 640px) {
+      > div > div {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (width >= 1024px) {
+      > div > div {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+    }
+  }
   .kv-menu-item {
-    display: grid !important;
-    grid-template-columns: 80px minmax(0, 1fr);
+    display: flex;
     align-items: center;
-    gap: 12px !important;
-    padding: 8px !important;
+    gap: 12px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    @media (width < 640px) {
+      padding-block: 4px;
+      img {
+        width: 56px !important;
+        height: 35px !important;
+      }
+    }
+    &:hover,
+    &:focus-visible {
+      background: var(--color-fd-accent);
+    }
     img {
       width: 80px;
       height: 50px;
@@ -860,11 +991,6 @@
       font-size: 0.8125rem;
       line-height: 1.35;
       color: var(--color-fd-muted-foreground);
-    }
-  }
-  @media (width >= 1024px) {
-    #nd-nav :has(> .kv-menu-item) {
-      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     }
   }
 }

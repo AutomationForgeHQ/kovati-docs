@@ -1,5 +1,5 @@
 import { source } from '@/lib/source'
-import { families, familyOf, top } from '@/lib/lines'
+import { families, familyOf, lineOf, top } from '@/lib/lines'
 
 /**
  * Two search indexes, because one of them grows without limit.
@@ -42,15 +42,29 @@ function tagsOf(slugs: string[]): string[] {
   return familyOf(slugs[0]) ? [slugs[0]] : []
 }
 
+/**
+ * "MotionForge › What is new". Eight families have a page with that title, so a
+ * result has to say whose it is, and "motionforge new" has to find it.
+ */
+function titleOf(slugs: string[], title: string): string {
+  const name = slugs[0] === CHANGELOG_PREFIX ? undefined : lineOf(slugs[0])?.name
+  return !name || title.toLowerCase().includes(name.toLowerCase()) ? title : `${name} › ${title}`
+}
+
+/** Without the cards, which are only links to other pages. */
+function textOf<T extends { contents: Array<{ content: string }> }>(data: T): T {
+  return { ...data, contents: data.contents.filter((c) => !/^<Card\b/.test(c.content)) }
+}
+
 function entriesWhere(keep: (slugs: string[]) => boolean): IndexEntry[] {
   return source.getPages().reduce<IndexEntry[]>((acc, page) => {
     if (!keep(page.slugs)) return acc
     acc.push({
       id: page.url,
-      title: page.data.title,
+      title: titleOf(page.slugs, page.data.title),
       description: page.data.description,
       url: page.url,
-      structuredData: page.data.structuredData,
+      structuredData: textOf(page.data.structuredData),
       tag: tagsOf(page.slugs),
     })
     return acc

@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
 import { useDocsSearch } from 'fumadocs-core/search/client'
-import { staticClient } from 'fumadocs-core/search/client/orama-static'
+import { searchClient } from '@/lib/search-client'
 import type { SharedProps } from 'fumadocs-ui/contexts/search'
 import {
   SearchDialog,
@@ -22,7 +22,8 @@ import {
  *
  * The site exports to plain files, so there is no server to answer a query.
  * `createSearchAPI(...).staticGET` writes each index out at build time and
- * `staticClient()` downloads one and searches in the browser.
+ * `searchClient()` downloads one, searches in the browser and puts the
+ * best page first.
  *
  * There are two because release notes grow without limit and the pages people
  * read do not, see `lib/search-index.ts`. Inside a family the search starts in
@@ -91,7 +92,7 @@ function SearchDialogFor({
   onTextChange: (s: string) => void
 }) {
   const tag = scope === 'family' ? family?.id : undefined
-  const client = useMemo(() => staticClient({ from: INDEX[scope], tag }), [scope, tag])
+  const client = useMemo(() => searchClient({ from: INDEX[scope], tag }), [scope, tag])
   const { search, setSearch, query } = useDocsSearch({ client })
 
   useEffect(() => {

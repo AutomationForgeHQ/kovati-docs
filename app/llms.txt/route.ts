@@ -55,7 +55,7 @@ export function GET() {
 
 > ${site.description}
 
-${site.claim} Every page states how far to trust it: *documented in depth* means
+${site.claim} Every guide and reference page states how far to trust it: *documented in depth* means
 written against the code and used in production, *overview* means what it is and
 what it does. No page contains a hand-typed version number, date or file size —
 those are read from the release manifest CI generates from the git tags and the

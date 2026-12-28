@@ -32,13 +32,21 @@ A family with a better start page of its own writes it in `index.mdx` instead of
 - **The sentence of a family is written once,** in `data/lines.json`. Do not write a second
   one for the start page, the menu or the switcher.
 - **No typed version, date or price.** Read them from the manifest.
-- **Only what is released.** The build stops when a family without a release is listed, and
-  when a released set belongs to no line.
+- **Only what is released.** The build stops when a family without a release is listed. A
+  released set that has no family yet does not stop it: the manifest is refreshed by a job, and
+  one new release must not block every later deploy. The build warns, and the start page shows
+  the set with its changelog until it has a family. **So a release of a new set includes one
+  more step: add it to `data/lines.json`** (see "Add a family").
 - **A thin family gets a short, true start page.** Do not fill it. Write what is missing in
   `CONTENT_PLAN.md`.
 - **A family's sidebar links to its own pages and to Automation Forge, nothing else.** A page
   opens with the first sidebar that has it, so a link to another family would open that page
-  with the wrong one. Links in the text can go anywhere.
+  with the wrong one. That is also why `automation-forge` comes first in
+  `content/docs/meta.json`. Links in the text can go anywhere.
+- **"Family", not "set".** A product line is a family in all text. "Set" is only the word on
+  the hub's **Install set** button and in the `forge` command line.
+- **The label Beta, Early access or Released** comes from the version of the main plugin, by
+  the rule of the website. Nobody types it.
 - **Amber as a line means Automation Forge.** It connects the groups on the start page and the
   steps on a family page. Do not use it as decoration.
 - **Pictures are real captures.** The family pictures are `public/shots/families/<family>.jpg`,
@@ -95,7 +103,7 @@ left, tried out on 28 December 2026:
 
 ```bash
 git checkout --ours   -- "app/docs/[...slug]/page.tsx" app/llms-full.txt/route.ts tools/check-links.mjs CONTENT_PLAN.md
-git checkout --theirs -- data/moved-anchors.json tools/gen-terrainforge-nodes.mjs
+git checkout --theirs -- tools/gen-terrainforge-nodes.mjs
 # The cleaning of text for the llms files moved to lib/llms-text.ts, so its changes go there.
 git diff $(git merge-base HEAD $B) $B -- app/llms-full.txt/route.ts \
   | sed 's#app/llms-full.txt/route.ts#lib/llms-text.ts#g' > llms.patch
@@ -104,12 +112,10 @@ git apply --3way llms.patch && rm llms.patch
 ```
 
 `lib/llms-text.ts` then has one conflict in its imports: keep both sides, without the
-`dynamic` line. In `data/lines.json`, give TerrainForge the pages the rewrite made:
-
-- `"videosPage": "/docs/terrainforge/videos"`, and take `videos` out
-- `"install": "/docs/terrainforge/install"`
-- `steps`, `tasks` and `reference`: its own start page shows its own steps now, but the llms files
-  still read them. Point them at the new pages.
+`dynamic` line. `--take` already merged `data/moved-anchors.json` and set `videosPage` and
+`install` of TerrainForge in `data/lines.json`. Do the rest of that entry by hand: `steps`,
+`tasks` and `reference`. The new start page shows steps of its own, but the llms files still read
+these. `npm run check` lists every address in them that no longer exists.
 
 Then:
 

@@ -1,6 +1,7 @@
 {
   "pages": [
     "index",
+    "automation-forge",
     "terrainforge",
     "meshforge",
     "surfaceforge",

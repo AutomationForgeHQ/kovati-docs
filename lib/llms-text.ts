@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { source } from '@/lib/source'
 import { site } from '@/lib/site'
-import { installText, line, pluginsOf, pluginName, startText } from '@/lib/lines'
+import { installText, line, pluginsOf, pluginName, startText, unrealVersions } from '@/lib/lines'
 import { latest } from '@/lib/manifest'
 
 /**
@@ -74,6 +74,7 @@ function clean(mdx: string): string {
   const link = (href: string) => (href.startsWith('/') ? site.url + href : href)
   out = out.replace(/<LineStart\s+line="([^"]*)"\s*\/>/g, (_m, id) => startText(id, link))
   out = out.replace(/<InstallLine\s+line="([^"]*)"\s*\/>/g, (_m, id) => installText(id, link))
+  out = out.replace(/<UnrealVersions\s*\/>/g, unrealVersions)
   out = out.replace(/<(?:LinePlugins|LineNews)\s+line="([^"]*)"\s*\/>/g, (_m, id) =>
     pluginsOf(line(id))
       .map((p) => `- ${pluginName(p.id)} ${latest(p.id)?.version ?? ''}: ${site.url}/docs/releases/${p.id.toLowerCase()}`)

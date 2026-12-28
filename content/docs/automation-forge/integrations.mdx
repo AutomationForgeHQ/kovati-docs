@@ -1,6 +1,6 @@
 ---
 title: Integrations
-description: Every provider and runner the family speaks to, what it needs from you, and what it costs.
+description: Every provider and runner the plugins speak to, what it needs from you, and what it costs.
 status: shipped
 icon: Network
 ---
@@ -32,7 +32,7 @@ Detail: [SpeechForge providers](/docs/speechforge/providers).
 
 | Provider | Where it runs | Cost | Needs |
 |---|---|---|---|
-| **The engine's own solver** | In-process, CPU | Free | Nothing. Models ship with UE 5.8 |
+| **The engine's own solver** | In-process, CPU | Free | Nothing. Models ship with Unreal |
 | **NVIDIA Audio2Face-3D** | A container on your GPU, or a rented one | Free beyond hardware | Docker. **The lip-sync models are ungated**; only the optional emotion detector is gated |
 
 Detail: [FaceForge providers](/docs/faceforge/providers).
@@ -64,13 +64,13 @@ Detail: [SurfaceForge engines](/docs/surfaceforge/providers).
 | **Docker Desktop** | How every local runner runs. The hub detects it, and can start it |
 | **Runpod** | Renting a GPU by the hour. Ranked by real per-datacenter stock against a price ceiling; weights persist on a network volume |
 | **Another machine** | Point a project at a runner on a studio workstation. Its token lives in your machine's vault |
-| **Hugging Face** | Where gated model weights come from. One family-wide token |
+| **Hugging Face** | Where gated model weights come from. One token, shared by all plugins |
 
 ## Engines and frameworks
 
 | | |
 |---|---|
-| **Unreal Engine 5.8** | The only supported version today |
+| **Unreal Engine** | The install page of each family lists the versions every plugin runs in |
 | **Blender** | Optional. The garment solver, the mesh round trip, and a parked motion normalisation pass |
 | **Narrative Pro** | Bridged by separate add-ons — see [Narrative Pro add-ons](/docs/tools/narrative-pro-addons) |
 | **MetaHuman** | Supported as a face and body target. No MetaHuman asset is required by the face solver itself |
@@ -89,13 +89,13 @@ Detail: [SurfaceForge engines](/docs/surfaceforge/providers).
 </Callout>
 
 <Callout type="info">
-  **Account-level keys are shared across the family.** A Runpod key and a
+  **Account-level keys are shared by all plugins.** A Runpod key and a
   Hugging Face token belong to you, not to a plugin, so they live at
   `AutomationForge/Runpod` and `AutomationForge/HuggingFace` and every plugin
   reads them. Set once.
 </Callout>
 
-See [keys](/docs/automation-forge/keys).
+See [add a key](/docs/automation-forge/keys#add-a-key).
 
 ## Adding your own
 

@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { Step, Steps } from 'fumadocs-ui/components/steps'
-import { compareVersions, formatDate, latest, set as setOf, type ManifestPlugin } from '@/lib/manifest'
-import { familyOf, line, pluginName, pluginsOf } from '@/lib/lines'
-import { ReleaseNotes } from '@/components/ReleaseNotes'
+import { formatDate, latest, set as setOf, type ManifestPlugin } from '@/lib/manifest'
+import { engineList, familyOf, line, pluginName, pluginsOf, unrealVersions } from '@/lib/lines'
+import { WhatChanged } from '@/components/WhatChanged'
 
 /**
  * How to install one family, and what is in it.
@@ -28,14 +28,7 @@ const KIND: Record<ManifestPlugin['role'], string> = {
 /** What a plugin is. The one provider that is not an engine is DeepL, which translates. */
 const kind = (p: ManifestPlugin) => (p.id === 'SpeechForgeDeepL' ? 'An add-on that translates' : KIND[p.role] ?? '')
 
-/** The Unreal versions the newest release was built for. */
-function engines(p: ManifestPlugin): string {
-  const v = latest(p.id)
-  if (!v) return ''
-  return [...new Set(p.versions.filter((x) => x.version === v.version).map((x) => x.engine))]
-    .sort(compareVersions)
-    .join(' and ')
-}
+const engines = (p: ManifestPlugin) => engineList(p.id).join(' and ')
 
 const link = 'underline decoration-dotted underline-offset-4 hover:text-fd-primary'
 
@@ -45,6 +38,9 @@ export function InstallLine({ line: id }: { line: string }) {
   const plugins = pluginsOf(family)
   const core = plugins.find((p) => p.set === family.sets[0] && p.role === 'core')
   const buyFirst = core?.distribution === 'paid' && !family.lite
+  // The menu is a plugin of its own, and may not be built for every version a family runs in.
+  const menu = engineList('AutomationForgeHub')
+  const without = core ? engineList(core.id).filter((e) => !menu.includes(e)) : []
   const paid = plugins.filter((p) => p.distribution === 'paid' && p !== core)
 
   return (
@@ -73,10 +69,16 @@ export function InstallLine({ line: id }: { line: string }) {
                 .map((s) => setOf(s)?.name)
                 .join(' and ')} is a set of its own: install it the same way if you want it.`
             : ''}
-          {paid.length
-            ? ` ${paid.map((p) => pluginName(p.id)).join(' and ')} ${paid.length > 1 ? 'are' : 'is'} paid, and left out until you buy ${paid.length > 1 ? 'them' : 'it'}.`
-            : ''}
         </p>
+        {paid.length ? (
+          <p>
+            {paid.map((p) => pluginName(p.id)).join(' and ')} {paid.length > 1 ? 'are' : 'is'} paid, so <b>Install set</b>{' '}
+            leaves {paid.length > 1 ? 'them' : 'it'} out. Buy {paid.length > 1 ? 'them' : 'it'} on{' '}
+            <a href="https://app.kovati.dev">your account page</a>. Then press <b>Refresh</b> in the hub, press{' '}
+            <b>Install</b> beside {paid.length > 1 ? 'them' : 'it'}, and tick {paid.length > 1 ? 'them' : 'it'} in the next
+            step.
+          </p>
+        ) : null}
         <p>Or from the command line:</p>
         <pre className="kv-code">
           <code>{family.sets.map((s) => `forge install ${s}`).join('\n')}</code>
@@ -88,6 +90,12 @@ export function InstallLine({ line: id }: { line: string }) {
           Open your project in Unreal. In the toolbar, open <b>Automation Forge</b>, tick {family.name} under{' '}
           <b>Installed</b>, and tick any add-on or engine you want to use. Then restart the editor.
         </p>
+        {without.length ? (
+          <p>
+            Unreal Engine {without.join(' and ')} does not have the Automation Forge menu. There, open{' '}
+            <b>Edit</b>, then <b>Plugins</b>, and tick them in that window.
+          </p>
+        ) : null}
       </Step>
     </Steps>
   )
@@ -96,8 +104,9 @@ export function InstallLine({ line: id }: { line: string }) {
 /** Every plugin of a line: what it is, what it costs, where it runs, its version. */
 export function LinePlugins({ line: id }: { line: string }) {
   const rows = pluginsOf(line(id))
+  const note = familyOf(id)?.pluginsNote
   return (
-    <div className="not-prose my-6 overflow-x-auto rounded-lg border border-fd-border">
+    <div className="kv-plugins not-prose my-6">
       <table className="w-full border-collapse text-sm">
         <thead className="bg-fd-muted/60">
           <tr className="text-left">
@@ -118,7 +127,9 @@ export function LinePlugins({ line: id }: { line: string }) {
                   <span className="block text-xs text-fd-muted-foreground">{kind(p)}</span>
                 </td>
                 <td className="px-3 py-2">{lite ? 'Lite is free, Full is paid' : COST[p.distribution]}</td>
-                <td className="px-3 py-2">{engines(p)}</td>
+                <td className="px-3 py-2" data-unreal="">
+                  {engines(p)}
+                </td>
                 <td className="px-3 py-2 whitespace-nowrap">
                   {v ? (
                     <Link href={`/docs/releases/${p.id.toLowerCase()}`} className={link}>
@@ -134,27 +145,31 @@ export function LinePlugins({ line: id }: { line: string }) {
           })}
         </tbody>
       </table>
+      {note ? (
+        <p>
+          {note.title}{' '}
+          <Link href={note.href} className={link}>
+            {note.go}
+          </Link>
+          .
+        </p>
+      ) : null}
     </div>
   )
 }
 
-/** The "What is new" page of a line. */
+/** Which Unreal versions the plugins run in, for the pages every family shares. */
+export const UnrealVersions = () => <p>{unrealVersions()}</p>
+
+/** The "What is new" page of a line: what changed first, the versions after it. */
 export function LineNews({ line: id }: { line: string }) {
   const l = line(id)
   return (
     <>
-      <p>
-        The newest release of every {l.name} plugin. A version opens its changelog, with everything that changed.
-      </p>
+      <WhatChanged sets={l.sets} />
+      <h2 id="versions">Every plugin and its version</h2>
+      <p>A version opens its changelog, with everything that changed.</p>
       <LinePlugins line={id} />
-      {l.sets.map((s) => (
-        <div key={s}>
-          <h2 id={`latest-${s}`}>
-            {l.sets.length > 1 ? `Released last: ${setOf(s)?.name}` : 'Released last'}
-          </h2>
-          <ReleaseNotes set={s} limit={l.sets.length > 1 ? 5 : 8} />
-        </div>
-      ))}
     </>
   )
 }

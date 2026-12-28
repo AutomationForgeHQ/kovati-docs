@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { families, groups, more, news, top, type Family } from '@/lib/lines'
+import { families, familyCount, groups, more, news, stageOf, top, unplacedSets, type Family } from '@/lib/lines'
 import { SearchButton } from '@/components/SearchButton'
 
 /**
@@ -20,7 +20,12 @@ export function FamilyTile({ family, small = false }: { family: Family; small?: 
       </span>
       <h3 className="kv-wide">{family.name}</h3>
       {small ? null : <span className="kv-tile-line">{family.line}</span>}
-      {small ? null : <span className="kv-tile-parts">{family.belongs}</span>}
+      {small ? null : (
+        <span className="kv-tile-parts">
+          <b>{stageOf(family)}</b>
+          <span>{family.belongs}</span>
+        </span>
+      )}
     </Link>
   )
 }
@@ -29,7 +34,10 @@ export function LineHome() {
   return (
     <>
       <div className="kv-top">
-        <h1 className="kv-wide">What do you want to make?</h1>
+        <div>
+          <h1 className="kv-wide">What do you want to make?</h1>
+          <p>Plugins for Unreal Engine, in {familyCount} families. Choose yours.</p>
+        </div>
         <SearchButton />
       </div>
 
@@ -93,8 +101,16 @@ export function LineHome() {
             <Also
               title="Something is wrong"
               href={`${top.href}/troubleshooting`}
-              text="Fixes for the hub, for signing in and for installing."
+              text="Fixes for installing, for signing in and for a missing key."
             />
+            {unplacedSets.map((s) => (
+              <Also
+                key={s.id}
+                title={s.name}
+                href={`/docs/releases/${s.members[0].toLowerCase()}`}
+                text="New. Its changelog is here."
+              />
+            ))}
             <Also title="Company" href="/docs/company" text={more.find((m) => m.id === 'company')?.line} />
           </ul>
         </div>

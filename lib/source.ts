@@ -1,4 +1,5 @@
 import { docs } from '@/.source/server'
+import type * as PageTree from 'fumadocs-core/page-tree'
 import { loader } from 'fumadocs-core/source'
 import { icons } from 'lucide-react'
 import { createElement } from 'react'
@@ -52,3 +53,30 @@ export const source = loader({
 })
 
 export type Page = ReturnType<typeof source.getPage>
+
+/**
+ * The pages before and after this one, in its own line.
+ *
+ * The theme's own answer follows the sidebar, and a family's sidebar ends with
+ * links to Automation Forge: the last page of a family would lead to the hub.
+ */
+export function near(page: { url: string; slugs: string[] }) {
+  const own = `/docs/${page.slugs[0]}`
+  const folder = source.pageTree.children.find(
+    (n): n is PageTree.Folder =>
+      n.type === 'folder' && (n.index?.url === own || n.children.some((c) => c.type === 'page' && c.url === own)),
+  )
+  const list: PageTree.Item[] = []
+  const add = (nodes: PageTree.Node[]) => {
+    for (const n of nodes) {
+      if (n.type === 'folder') add(n.index ? [n.index, ...n.children] : n.children)
+      else if (n.type === 'page' && (n.url === own || n.url.startsWith(`${own}/`)) && !list.some((x) => x.url === n.url)) {
+        list.push(n)
+      }
+    }
+  }
+  if (folder) add([folder])
+  const at = list.findIndex((n) => n.url === page.url)
+  const item = (n: PageTree.Item | undefined) => n && { name: n.name, description: n.description, url: n.url }
+  return at < 0 ? {} : { previous: item(list[at - 1]), next: item(list[at + 1]) }
+}

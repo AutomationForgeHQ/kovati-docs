@@ -1,5 +1,5 @@
 import data from '@/data/lines.json'
-import { formatDate, latest, manifest, membersOf, releaseFeed, set as manifestSet, type ManifestPlugin } from '@/lib/manifest'
+import { compareVersions, formatDate, latest, manifest, membersOf, plugin as manifestPlugin, releaseFeed, set as manifestSet, type ManifestPlugin } from '@/lib/manifest'
 
 /**
  * The product lines, in one place.
@@ -10,8 +10,11 @@ import { formatDate, latest, manifest, membersOf, releaseFeed, set as manifestSe
  * search scopes, the share cards and the llms files all read it. Adding a
  * family is an entry there and a folder in `content/docs`.
  *
- * The checks below stop the build. A family whose set has no release cannot
- * appear, and a released set that belongs to no line cannot be forgotten.
+ * The checks at the end stop the build when this file is wrong, for example
+ * when a family has no release. A released set that has no family yet only
+ * warns: the manifest is refreshed by a job with nobody watching, and a new
+ * release must not stop every later deploy. Until it has a family, the set is
+ * shown on the start page with its changelog (`unplacedSets`).
  */
 export type Go = { title: string; text?: string; href: string }
 export type Task = { want: string; go: string; href: string }
@@ -55,6 +58,8 @@ export type Family = Line & {
   reference: Go[]
   /** The page about its tools for AI agents, when there is one. */
   agents?: string
+  /** Under the table of its plugins: what the manifest cannot say. */
+  pluginsNote?: Go & { go: string }
 }
 
 export const groups = data.groups
@@ -98,6 +103,44 @@ export function pluginName(id: string): string {
     .replace('GarmentMetaHuman', 'Garment MetaHuman')
     .replace(/^AutomationForge/, 'Automation Forge')
     .replace(/ {2,}/g, ' ')
+}
+
+/**
+ * How far along a family is, in the words of the website, by the website's
+ * rule (`stageOf` in its catalogue): it is read from the latest version of the
+ * main plugin, so it cannot go stale.
+ */
+export function stageOf(l: Line): string {
+  const core = l.sets.flatMap(membersOf).find((p) => p.role === 'core')
+  const [major, minor] = (core && latest(core.id)?.version)?.split('.').map(Number) ?? []
+  if (major === undefined) return ''
+  if (major >= 1) return 'Released'
+  if (minor >= 2) return 'Beta'
+  return minor === 1 ? 'Early access' : 'Labs'
+}
+
+const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
+/** "eight", for a sentence. */
+export const familyCount = NUMBERS[families.length] ?? String(families.length)
+
+/** The Unreal versions the newest release of a plugin was built for. */
+export function engineList(id: string): string[] {
+  const v = latest(id)
+  const all = manifestPlugin(id)?.versions ?? []
+  return [...new Set(all.filter((x) => x.version === v?.version).map((x) => x.engine))].sort(compareVersions)
+}
+
+/** The sentence about Unreal versions on the shared pages, so that no page types one. */
+export function unrealVersions(): string {
+  const usual = engineList('AutomationForgeHub')
+  const more = (f: Family) => pluginsOf(f).flatMap((p) => engineList(p.id)).filter((e) => !usual.includes(e))
+  const wide = families.filter((f) => more(f).length)
+  const extra = [...new Set(wide.flatMap(more))].sort(compareVersions)
+  return (
+    `Today the plugins run in Unreal Engine ${usual.join(' and ')}` +
+    (extra.length ? `, and the ${wide.map((f) => f.name).join(' and ')} plugins also in ${extra.join(' and ')}` : '') +
+    '.'
+  )
 }
 
 export type News = { id: string; name: string; date: string; href: string }
@@ -163,9 +206,15 @@ for (const l of allLines) {
     owner.set(s, l.id)
   }
 }
-for (const s of manifest.sets) if (!owner.has(s.id)) problems.push(`the released set "${s.id}" belongs to no line`)
 for (const f of families) {
   if (!f.sets.flatMap(membersOf).some((p) => latest(p.id))) problems.push(`${f.id} has no released plugin, so it cannot be shown`)
   if (!groups.some((g) => g.id === f.group)) problems.push(`${f.id} is in an unknown group "${f.group}"`)
+}
+
+/** Released, and not in `data/lines.json` yet. */
+export const unplacedSets = manifest.sets.filter((s) => !owner.has(s.id) && membersOf(s.id).some((p) => latest(p.id)))
+for (const s of unplacedSets) {
+  const text = `The released set "${s.id}" has no family in data/lines.json. The start page shows only its changelog. See "Add a family" in tools/LINES.md.`
+  console.warn(process.env.GITHUB_ACTIONS ? `::warning file=data/lines.json::${text}` : `\n[lines] ${text}\n`)
 }
 if (problems.length) throw new Error(`data/lines.json:\n  ${problems.join('\n  ')}`)

@@ -6,8 +6,9 @@ plugins: [MeshForgeGarment, MeshForgeGarmentToolset]
 icon: Shirt
 ---
 
-MeshForgeGarment dresses a character in an imported or generated garment, as
-steps on MeshForge's [Post stage](/docs/meshforge/post-processing).
+MeshForge Garment dresses a character in an imported or generated garment, as
+steps on MeshForge's [Post stage](/docs/meshforge/post-processing). It is a paid
+add-on: [buy and install it](#install-and-open).
 
 <Shot
   src="/shots/meshforge/armour-in-game.png"
@@ -23,14 +24,45 @@ steps on MeshForge's [Post stage](/docs/meshforge/post-processing).
   one piece at a time and the character wears whichever it is given.
 </Callout>
 
-<Callout type="info">
-  **Paid.** Bought once on [the account app](https://app.kovati.dev), and
-  installed by the hub like anything else. Its toolset is open — see
-  [distribution](/docs/automation-forge/distribution#a-toolset-beside-a-paid-plugin-is-still-open).
+## Install and open [#install-and-open]
 
-  It needs MeshForge 0.3.0 or later. Removing it changes nothing about
-  MeshForge, and what it made stays as ordinary assets.
-</Callout>
+<Steps>
+
+<Step>
+
+### Buy it and install it
+
+Buy **MeshForge Garment** on [your account page](https://app.kovati.dev). In the
+hub, press **Refresh**, open **Plugins** and **MeshForge**, and press **Install**
+beside MeshForgeGarment. It needs MeshForge, so [install that](/docs/meshforge/install)
+too, and update the two together.
+
+</Step>
+
+<Step>
+
+### Turn it on in your project
+
+In Unreal, open **Automation Forge** in the toolbar, tick **MeshForgeGarment**
+under **Installed**, and restart the editor.
+
+</Step>
+
+<Step>
+
+### Add the fit step
+
+Open the mesh definition of your garment. In its **Post-processing** stage, open
+**Add a step** and choose **Garment fit - wrap around a character**. The rest of this page starts there.
+
+</Step>
+
+</Steps>
+
+You pay for it once. Its plugin for AI agents is
+[free and open](/docs/automation-forge/distribution#a-toolset-beside-a-paid-plugin-is-still-open).
+If you remove MeshForge Garment, MeshForge works as before, and what you made
+stays as ordinary assets.
 
 ## The fit step
 

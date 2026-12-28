@@ -15,12 +15,13 @@ has since touched.
 
 <SetMembers set="automationforge" />
 
-## The unit is a set, not a plugin
+## The unit is a family, not a plugin [#the-unit-is-a-set-not-a-plugin]
 
 Nobody installs `MotionForgeKimodo` on its own. They install motion
 generation, which happens to be a core plugin, a provider, a quality add-on
-and three toolsets. **The set is what you choose; the members are how it is
-packaged**, and they only start to matter once you are already interested.
+and three toolsets. **The family is what you choose; its plugins are how it is
+packaged**, and they only start to matter once you are already interested. In the
+hub, one button installs a family: *Install set*.
 
 Every core plugin ships a matching **toolset** — the same subsystem exposed as
 typed Model Context Protocol tools, adding nothing of its own. That is not a
@@ -50,9 +51,9 @@ Each family has its own part of these docs, with its own start page. The
 ## The spine
 
 `AutomationForge` itself is not a content generator. It is the part every
-other set plugs into:
+family plugs into:
 
-- **A pipeline executor** — wire the sets that declare nodes into one
+- **A pipeline executor** — wire the plugins that declare nodes into one
   definition, and leave a run going for hours. Stepped, resumable and cached,
   so nothing generates twice.
 - **A ledger** — every generated asset knows what made it, what it cost, and
@@ -62,7 +63,7 @@ other set plugs into:
 - **Graduation** — the moment an asset is hand-authored, the tooling stops
   touching it. A force-regenerate is not a licence to destroy authored work.
 - **One keys page** — a provider account is entered once, into the operating
-  system's credential vault, and every set that needs it finds it.
+  system's credential vault, and every plugin that needs it finds it.
 
 All editor-side. Nothing from Automation Forge ships inside your packaged
 game.
@@ -79,12 +80,12 @@ game.
   <Card
     title="Getting started"
     href="/docs/automation-forge/getting-started"
-    description="Hub installed, account signed in, a set running in your project."
+    description="Hub installed, account signed in, a family running in your project."
   />
   <Card
     title="Concepts"
     href="/docs/automation-forge/concepts"
-    description="Definitions, runners, provenance and graduation — the five ideas every set shares."
+    description="Definitions, runners, provenance and graduation — the five ideas every family shares."
   />
   <Card
     title="Open, free and paid"
@@ -97,4 +98,4 @@ game.
 
 <ReleaseNotes set="automationforge" />
 
-[Every version of every plugin in this set](/docs/releases#automationforge).
+[Every version of these plugins](/docs/releases#automationforge).

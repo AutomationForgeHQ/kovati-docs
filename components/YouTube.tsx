@@ -78,13 +78,15 @@ export function YouTube({
                   <path d="M12.5 7.5 0 15V0z" />
                 </svg>
               </span>
-              <span className="text-start text-sm font-medium text-white drop-shadow">
+              <span className="hidden text-start text-sm font-medium text-white drop-shadow sm:inline">
                 {title}
               </span>
             </span>
           </button>
         )}
       </div>
+      {/* On a phone the title would lie on the words in the picture. */}
+      <p className="mt-2 text-sm font-medium sm:hidden">{title}</p>
       {caption ? (
         <figcaption className="mt-2 text-sm text-fd-muted-foreground">
           {caption}

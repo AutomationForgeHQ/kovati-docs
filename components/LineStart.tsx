@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { families, familyOf, line, news, top, type Family, type Go, type Part as LinePart } from '@/lib/lines'
+import { families, familyOf, line, news, stageOf, top, type Family, type Go, type Part as LinePart } from '@/lib/lines'
 import { FamilyTile } from '@/components/LineHome'
 import { YouTube } from '@/components/YouTube'
 
@@ -34,20 +34,20 @@ export function LineHero({ id }: { id: string }) {
       <div className="kv-hero-in">
         <div>
           <h1 className="kv-wide">{family.name}</h1>
+          <span className="kv-stage">{stageOf(family)}</span>
           <p>{family.line}</p>
           <div className="kv-hero-go">
             <Link href={family.action.href} className="kv-button">
               {family.action.title}
             </Link>
+            <Link href={family.install} className="kv-link">
+              Install it
+            </Link>
             {video ? (
               <Link href={video} className="kv-link">
                 {family.videosPage ? 'All videos' : 'Watch the video'}
               </Link>
-            ) : (
-              <Link href={family.install} className="kv-link">
-                Install it
-              </Link>
-            )}
+            ) : null}
           </div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}

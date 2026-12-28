@@ -1,9 +1,73 @@
 ---
 title: Keys, settings and runners
-description: Where a secret lives, where a setting lives, and who starts the container.
+description: Add a key for an online service, find out why one is missing, and start a runner.
 status: shipped
 icon: KeyRound
 ---
+
+Some engines work on a server of somebody else, for example Meshy, Tripo or
+ElevenLabs. They need a **key** from that service, also called an API key, on your own
+account there.
+You add a key once on this computer, and every project and every plugin finds it.
+
+## Add a key [#add-a-key]
+
+<Steps>
+
+<Step>
+
+### Open the list of keys
+
+In Unreal, choose **Tools > Keys**, under *Automation Forge*. Or, in
+[the hub](/docs/automation-forge/hub), open **Keys**. Both show the same keys.
+
+</Step>
+
+<Step>
+
+### Get the key from the service
+
+Find the service in the list and press **Where do I get one?** (in the hub:
+**Where from**). It opens the page of that service. Sign in there, make a key and
+copy it.
+
+</Step>
+
+<Step>
+
+### Paste it and save
+
+Paste the key into its field and press **Save**. The field clears, and the key is
+stored in Windows, not in your project.
+
+</Step>
+
+<Step>
+
+### Test it
+
+In Unreal, press **Test** beside the key. It should say **The key works.** Not
+every service has a test.
+
+</Step>
+
+</Steps>
+
+**In an Unreal version without the Automation Forge menu,** use the hub.
+
+## A plugin says a key is missing [#a-key-is-missing]
+
+1. Open the list of keys, as above, and find the service. If it says **Not set**,
+   add the key.
+2. If the service is not in the list, its plugin is not installed for this Unreal
+   version, or not turned on in this project.
+3. If the key is there and **Test** says **The provider refused it**, make a new
+   key at the service, paste it over the old one and save.
+4. If amber text under the key says that you must also be granted access, press
+   the link beside it. Some models need a yes from their owner, and that can
+   take days.
+
+More: [the key is set, and the provider still refuses](/docs/automation-forge/troubleshooting#keys-and-providers).
 
 ## Who owns it decides where it lives
 
@@ -59,7 +123,7 @@ and the **Keys** drawer in [the hub](/docs/automation-forge/hub), are the same
 list: every key every installed plugin declares, with what it is for and
 whether it is set.
 
-A provider account is entered **once**, and every set that needs it finds it.
+A provider account is entered **once**, and every plugin that needs it finds it.
 
 <Shot
   src="/shots/keys/keys-panel.png"
@@ -80,7 +144,7 @@ A provider account is entered **once**, and every set that needs it finds it.
 A Runpod key and a Hugging Face token are accounts *a person* has. They are
 not owned by whichever plugin happened to ask first.
 
-So they live in one family-wide entry that every plugin agrees on:
+So they live in one shared entry that every plugin agrees on:
 
 | Entry | Environment variable |
 |---|---|

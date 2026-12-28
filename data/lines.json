@@ -20,9 +20,14 @@
         "href": "/docs/automation-forge/hub"
       },
       {
-        "title": "Account and keys",
-        "text": "Sign in, and keys for paid services",
+        "title": "Account",
+        "text": "Sign in and see what you own",
         "href": "/docs/automation-forge/accounts"
+      },
+      {
+        "title": "Keys",
+        "text": "Add a key for an online service",
+        "href": "/docs/automation-forge/keys"
       },
       {
         "title": "AI agents",
@@ -60,8 +65,8 @@
       },
       {
         "want": "A plugin asks me for a key",
-        "go": "Keys, settings and runners",
-        "href": "/docs/automation-forge/keys"
+        "go": "Add a key",
+        "href": "/docs/automation-forge/keys#add-a-key"
       },
       {
         "want": "I want to know which services the plugins can use",
@@ -119,7 +124,7 @@
       "sets": [
         "terrainforge"
       ],
-      "belongs": "Material, Biomes",
+      "belongs": "Add-ons: Material, Biomes",
       "imageAlt": "A mountain lake in Unreal Engine with reeds on the near shore, green slopes and a rocky peak behind.",
       "action": {
         "title": "Make your first terrain",
@@ -208,7 +213,12 @@
         }
       ],
       "agents": "/docs/terrainforge/agents",
-      "lite": true
+      "lite": true,
+      "pluginsNote": {
+        "title": "TerrainForge Biomes does not run in every update of these versions.",
+        "go": "See what it needs",
+        "href": "/docs/terrainforge/biomes#install-and-open"
+      }
     },
     {
       "id": "meshforge",
@@ -220,7 +230,7 @@
       "sets": [
         "meshforge"
       ],
-      "belongs": "Garment, Cloud, TRELLIS",
+      "belongs": "Add-on: Garment",
       "imageAlt": "A white and orange off-road buggy parked in a flowering forest meadow in Unreal Engine.",
       "action": {
         "title": "Make your first prop",
@@ -326,7 +336,7 @@
       "sets": [
         "surfaceforge"
       ],
-      "belongs": "Local, PATINA",
+      "belongs": "On your graphics card or in the cloud",
       "imageAlt": "A mossy red brick material made with SurfaceForge, beside two of its maps: the normal map and a greyscale map.",
       "action": {
         "title": "Make your first material",
@@ -471,7 +481,7 @@
         "motionforge",
         "montageforge"
       ],
-      "belongs": "Quality, MontageForge, Kimodo, Uthana, Meshy",
+      "belongs": "Add-ons: Quality, MontageForge",
       "imageAlt": "Three different characters in Unreal Engine walking side by side with the same motion.",
       "action": {
         "title": "Make your first motion",
@@ -664,8 +674,8 @@
       "sets": [
         "speechforge"
       ],
-      "belongs": "ElevenLabs, DeepL",
-      "imageAlt": "A bearded man with tied-up hair speaking at dusk, in Unreal Engine.",
+      "belongs": "Add-on: DeepL translation",
+      "imageAlt": "A dark-haired woman speaking in a forest in Unreal Engine, with her line as a subtitle: \"Trees, Gideon. Actual trees.\"",
       "action": {
         "title": "Voice your first line",
         "href": "/docs/speechforge/overview#the-screenwriter-model"
@@ -771,8 +781,8 @@
       "sets": [
         "faceforge"
       ],
-      "belongs": "MetaHuman, ACE",
-      "imageAlt": "A dark-haired woman smiling as she speaks, in Unreal Engine.",
+      "belongs": "Goes with SpeechForge and PerformanceForge",
+      "imageAlt": "A woman with a high bun and a red collar in the middle of a sentence, in Unreal Engine.",
       "action": {
         "title": "Solve your first line",
         "href": "/docs/faceforge/overview#solve-and-bake-are-separate-deliberately"
@@ -872,7 +882,7 @@
       "sets": [
         "tools"
       ],
-      "line": "Small helpers outside the families: move skin weights between meshes, and the Narrative Pro add-ons."
+      "line": "Small helpers that do not belong to a family: move skin weights between meshes, and the Narrative Pro add-ons."
     },
     {
       "id": "releases",
