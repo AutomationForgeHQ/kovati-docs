@@ -95,13 +95,20 @@ const size = (bytes) => {
  * normal rather than missing — the paid plugins carry their whole history here
  * and publish only their current build publicly.
  */
-function actions(p, version, row) {
+function actions(p, version, rows) {
   if (p.distribution === 'paid') {
     return 'Installed through [the account app](https://app.kovati.dev)'
   }
-  if (!row) return ''
-  const parts = [`[Download (${size(row.size)})](${row.url})`]
-  if (row.notes) parts.push(`[Release on GitHub](${row.notes})`)
+  if (!rows?.length) return ''
+  // One build per engine version, newest engine first. The engine is named only when there is a choice.
+  const builds = [...rows].sort((a, b) => compare(b.engine, a.engine))
+  const parts = builds.map((row) =>
+    builds.length > 1
+      ? `[Download for UE ${row.engine} (${size(row.size)})](${row.url})`
+      : `[Download (${size(row.size)})](${row.url})`,
+  )
+  const { notes } = builds[0]
+  if (notes) parts.push(`[Release on GitHub](${notes})`)
   return parts.join(' · ')
 }
 
@@ -118,7 +125,7 @@ function pluginPage(p) {
   const set = setsById.get(p.set)
   const releases = stable(p)
   const dates = new Map(releases.map((v) => [v.version, v.releasedAt]))
-  const rows = new Map(releases.map((v) => [v.version, v]))
+  const rows = Map.groupBy(releases, (v) => v.version)
   const entries = [...p.changelog].sort((a, b) => compare(b.version, a.version))
   const newest = latestOf(p)
 

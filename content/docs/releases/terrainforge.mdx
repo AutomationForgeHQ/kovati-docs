@@ -1,6 +1,6 @@
 ---
 title: TerrainForge
-description: Every released version of TerrainForge, newest first. Latest 0.2.1.
+description: Every released version of TerrainForge, newest first. Latest 0.3.0.
 plugins: [TerrainForge]
 icon: ScrollText
 ---
@@ -11,8 +11,178 @@ icon: ScrollText
 |---|---|
 | **Set** | TerrainForge |
 | **Role** | core |
-| **Latest** | `0.2.1` — 22 December 2026 |
-| **Versions here** | 3 |
+| **Latest** | `0.3.0` — 28 December 2026 |
+| **Versions here** | 4 |
+
+## 0.3.x
+
+### 0.3.0
+
+*28 December 2026* · Installed through [the account app](https://app.kovati.dev)
+
+**A sea around your island, natural dunes, and an import that tells you what it does.** New nodes fit the size of your map,
+large landscapes import part by part when memory is short, and every message says which button helps. For Unreal Engine 5.8
+and 5.9.
+
+#### Added
+- **The next step after an import.** When **Import as new level** has finished, the Export tab says what was made (paint
+  layers, lakes and rivers) and what to do next.
+- **What to know about the new level**. After an import the Export tab says how to load the land when you
+  open the level again, and that far land is missing in Play until you build HLODs, when that is so for this level.
+- **A name for every new level.** The Export tab suggests a level named after the terrain and takes the next free number
+  after an import. A path you typed stays as it is.
+- **Which layers will be painted.** The Export tab lists the paint layers of the next import and says where they come from:
+  your bindings, your biome rules or fixed formulas. The tooltip of **Suggest bindings** says that it replaces the standard
+  paint layers with your biomes.
+- **A Biomes group in World & biomes.** Edge softness, edge breakup and moisture are on the page, with a button to the
+  full list of biome rules. Every field of a rule now has a tooltip that says what it does.
+- **Where the ground paint comes from.** World & biomes says whether the landscape paint follows your biome rules or comes
+  from fixed formulas. When it comes from your bindings, the page says whether these use your biome masks.
+- **Import progress.** Import as new level shows a progress window that names the step it is at.
+- **Choose the size of a preset.** Presets wider than 2 km open at 2 km, which builds quickly. Pick **As designed** beside
+  **Create** for their full size. Scripts and agents get the full size, as before.
+- **Map credits.** After an import from real maps, the Map tab names every source that gave data, with a **Copy** button.
+- **Undo for settings.** Changes in World & biomes, of the preview grid and of the build size can be undone,
+  one step for each change. A recipe set by a script or an agent (`SetRecipe`) is an undo step of its own too.
+- **New nodes that fit your map**. A node you add from the Library, from the right-click menu or by dragging a
+  wire gets lengths and heights for the size of your terrain. Before, they were made for 8 km and far too strong on 2 km.
+  Presets, saved terrains, and nodes that a script or an agent adds keep their numbers.
+- **A sea around an island**. Choose **Sea around the land** in the Water group of World & biomes and set the
+  **Sea level**. The viewer shows the sea, rivers end at the coast instead of running on over the sea floor, and no lake lies
+  below the sea. This holds for the rivers and lakes you draw too, and for both choices of **Map edges**. A drawn river may end
+  in the sea. Import as new level adds Unreal's ocean at that height, without changing the landscape. The presets **Coastal
+  island** and **Volcanic island** start with a sea. In every other terrain it is off.
+- **Two settings for natural sand**. **Steepest slope** of the Dune field node is the angle at which sand slides.
+  New nodes start with 33 degrees, and with lower and softer dunes. **Smallest form** of the Wind erosion node is the size of the
+  smallest dune the wind makes. In a terrain you saved before, both keep the old result until you change them.
+
+#### Changed
+- **The preset list starts with the quick presets**, and Alpine ridges is preselected. The two detailed Alpine valleys stand at the
+  end, with a note that they take minutes to build.
+- **A real-world import into a new terrain needs no box to tick.** While the graph is still the one you started with, the import
+  replaces it. After any change of yours, it replaces the graph only when you tick **Replace graph and world settings**. When
+  the sizes do not match, the page says so before the download.
+- **Import as new level goes on when Unreal's Water plugin is not ready**. The level then has no lakes, rivers
+  or sea, and the Export tab says so. Before, the import was refused.
+- **Import as new level fits large terrains in memory**. When a landscape does not fit in free memory in
+  one piece, it is made part by part and loaded afterwards, and the Export tab says so. Before, the import was refused. When
+  memory is short for that too, the landscape is made without Nanite, and you can turn Nanite on later. The import is refused
+  only when that does not fit either, and the text then says how much memory it needs.
+- **Import as new level also saves the terrain**, because the import writes a line into it. When the terrain
+  had unsaved changes before the import, or its file is read only, it stays as it is and the Export tab says so.
+- When a step cannot be removed because a named map uses it, the editor names the map and says where to remove it.
+- The documentation link of the plugin opens the TerrainForge pages.
+- **Suggest bindings says what it did.** Without a build it says what to press first; otherwise it says how many paint layers
+  and plant masks it added. It also switches off bindings to biome and plant masks that the last build did not make, for
+  example after you renamed a biome, all in one undo step. Bindings to other files stay as they are.
+- **Binding messages name the binding.** When a binding stops an export or an import, the text says which one, what is wrong
+  and what to press or change.
+- **Messages you can act on.** When an import, an export or a build is refused, the text says what happened and which button
+  helps ("This terrain changed since the last build. Press Build terrain, then import again.").
+  No script names in brackets any more.
+- **The small arrow beside a number goes back to where you started**: to the number of the preset, of the
+  terrain you opened, of the project file, or the one the node was added with. The tooltip says which number that is. Before, it
+  set the number of the node list, which can break a preset.
+- **Dragging a number is fine enough to hit it**. A whole number such as Octaves goes on by one within ten
+  pixels. Hold **Ctrl** to go finer and **Shift** to go coarser. Typing and the allowed ranges stay as they are.
+- **A wire that does not fit says why**, for example "A mask does not fit here. This input needs an
+  elevation." A loop and a full graph are named too.
+- **Shorter node tooltips**. They show over the title only, so the pins stay free while you connect. The Node
+  panel has the full text.
+- **Clearer node descriptions**. Stream erosion and Stream power erosion, and Erode and Gullies (fine
+  incision), now say when to use which.
+- **Files in the current take** is folded and stands at the foot of the Export tab.
+- **A coarse simulation grid says so**. When the Output grid is more than four times finer than the Simulation
+  grid, World & biomes says that slopes will look soft, without small gullies, and so does the status line of the viewer while the
+  terrain is being built. A button in World & biomes sets the grid that fits, and the text beside it says how much longer the
+  simulation takes. Terrains without a simulation do not get the message, nor do **Native 2K** and **Native 4K** in the toolbar.
+- **Numbers of the square in the Map tab drag as finely as those of a node**, and they move while you drag.
+- **Heights, positions and angles drag in steady steps**. A pixel moves them by the same amount wherever they
+  stand, so a height of 1800 m no longer jumps by 10 or 20 m. Latitude and longitude move by 0.0001 degrees, about 11 m, and
+  keep their other digits. **Shift** is ten times coarser.
+- **Validate names nodes and settings as you see them**, and says which numbers are allowed. Before, it wrote
+  internal ids.
+
+#### Fixed
+- **The dunes of the presets are as steep as real sand**. The slip faces of **Dunes & mesa** and **Wind-worn
+  desert** stood at 55 to 60 degrees, so rock was painted on every dune. They now end at about 33 degrees, below a long windward
+  side. Terrains you made from these presets stay as they are.
+- **No more small teeth along the crests** when the Wind erosion node works on a fine grid.
+- **No light gaps between the pieces of a landscape with Nanite**. On steep ground, light dots and diamonds
+  showed far away where two streaming pieces meet. The skirt that closes them was one metre deep; now an import makes it as deep
+  as the size and the slopes of the terrain need. To get it in a level you imported before, import the terrain again as a new
+  level. That is the safer way for a large one, because by hand Unreal makes the Nanite meshes of all loaded pieces at once: with
+  the 64 pieces of a 4033 level the editor took about 41 GB of memory. To do it by hand:
+  1. In the World Partition window, unload the pieces of the landscape.
+  2. Select the Landscape and set **Nanite Skirt Depth** in the Details panel to the depth in centimetres divided by the Z scale
+     of the Landscape. About 25 m is right for a steep terrain of 8 km.
+  3. Load about four pieces, choose **Build > Build Landscape**, wait until it is done and save all.
+  4. Unload them and do the same with the next ones.
+- **Softer slopes from a coarse simulation grid**. When the Output grid is more than four times finer than the
+  Simulation grid, the ground between the simulated samples is curved. Before, it was made of flat facets. Other terrains
+  stay exactly as they were.
+- **Inspect take after a build that did not finish** opens the last finished build and says so, whether the
+  build failed, was cancelled or ended because the editor closed.
+- **A Simulation grid picked in World & biomes counts at the next build**, as the Output grid does. Before,
+  **Native 2K** or **Native 4K** in the toolbar changed it back.
+- **A build that runs out of memory says what to do**: close other programs, or choose a smaller Output grid
+  when there is a smaller one. Before, it named an internal step ("RefineRivers: not enough memory."). That name is in the
+  Output Log now. Previews do the same.
+- **An Output grid picked in World & biomes counts at the next build**. Before, **Native 2K** or **Native 4K**
+  in the toolbar changed it back.
+- **The line under the viewer says when the last build is shown**, after **Inspect take**, after a build and
+  when a terrain opens. Before, it went on with "Showing the preview of ...". When a script or an agent builds the terrain while
+  a build is shown, the viewer shows the new one.
+- When you undo a change while its preview is still running, the viewer goes back too.
+- **Lakes and rivers have a surface after an import without a graphics card**. Before, they stayed invisible
+  until each was changed in an editor with graphics. Import such a level again to get them.
+- **A large import with Nanite no longer runs out of memory**. A 4033 terrain took about 50 GB, because all
+  Nanite meshes were made at once. Now a few are made at a time, as many as free memory allows. Meshes that have to be made a
+  second time are made the same way.
+- **A lake from real maps that crosses the edge of the square has water**. It keeps its level up to the edge.
+  Before, it was dug out and stayed dry. Build the terrain again to get it.
+- **Slopes that face away from the sun are lit softly by the sky** in the terrain viewer. Before, they were black and hid the
+  shape of the land.
+- In the graphs of Alpine ridges, Crater lake, Layered canyon, Coastal island and both Alpine valleys presets, no step lies on
+  another one any more, and the wires run from left to right.
+- A new terrain with the name of a deleted one starts fresh. Before, it showed the last build of the deleted terrain until you
+  built it.
+- **Frame** and the first look at a terrain show all of it, in a window of any shape. Before, the near corner was cut off. The
+  terrain stays framed while you resize the window, until you move the camera.
+- In a narrow window, the message under the map wraps instead of losing its end, and the buttons above the viewer fit.
+- Undo no longer takes a finished build away from the terrain. Before, undoing an edit made before the build did.
+- Biome layers no longer all come in brown: in a new level each has the colour of its biome.
+- Changing a world setting while the terrain is being built says why it is refused. The text goes away when the build has
+  ended.
+- Undo of the preview grid also brings the old preview back.
+- The Export tab no longer keeps the text of a refused action after the terrain was built again, and the line above the import
+  says when the file of a paint layer binding is missing.
+- The Export tab lists the files of a build that finished while the tab was open. Before, it kept saying that there is no take.
+- **Suggest bindings** also adds biomes with "ids", "color" or "preview" inside their name, such as Orchids.
+- Correcting only the capitals in the path of a new level is no longer ignored.
+- After an import that worked, the Export tab no longer shows the error of an earlier try.
+- **The sun of a new level** stands 38 degrees above the horizon, as it was meant to. It stood at 84 degrees, almost overhead,
+  so slopes looked flat and the sides of trees stayed dark. Levels you imported before keep their light; to change one, set
+  the pitch of its Directional Light to -38.
+- **Adding a node by dragging a wire is one undo step**. A node from the Library lands on a free spot in the
+  part of the graph you see. Before, it could land on another node.
+- **Pin no longer moves the buttons beside it**. The name in the viewer's toolbar has a fixed width; the full
+  name is in its tooltip.
+- **Physical materials of an imported landscape are built before the level is saved**, so Unreal should no
+  longer ask to rebuild them. A landscape that is made part by part without Nanite leaves this step out. When Unreal still asks,
+  the Export tab says what to press.
+
+#### Known issues
+- **Positioned lake refuses some water levels.** In a natural hollow the shore of a lake can have islands, or can touch itself.
+  The node then stops with "a lake with islands or touching shoreline loops is not supported for surface export yet". Raise or
+  lower the water level by a few metres until it works.
+- **The preview and the build can differ for such a lake.** A level that works in the preview can be refused by the build, or the
+  other way round, and a part of the lake can be missing after the build. Look at the lake with **Inspect take** before you
+  import.
+
+#### Compatibility
+- Unreal Engine 5.8 and 5.9, one download for each. A project you saved with 5.9 does not open in 5.8.
+- Update **TerrainForge Toolset** to 0.1.3 together with this version.
 
 ## 0.2.x
 
