@@ -103,7 +103,8 @@ project.
 
 ### The OS credential vault — secrets, and nothing else
 
-**Never in any `.ini`.** Not in a project one, not in a user one.
+**Never in any `.ini`.** Not in a project one, not in a user one. There is
+[one exception](#terrainforge-map-keys).
 
 </Step>
 
@@ -115,6 +116,16 @@ project.
   That was fixed in August 2026. If you are reading an old tutorial that shows
   a key field in Project Settings, it is out of date.
 </Callout>
+
+### The exception: map keys of TerrainForge [#terrainforge-map-keys]
+
+TerrainForge can show maps from services such as Esri or MapTiler. Their keys are
+optional, and they are not in the list of keys, in Unreal or in the hub. You type them
+in **Editor Preferences**, under **TerrainForge Map**, once for each project.
+
+They are saved as plain text in the project's `Saved` folder. Leave that folder out
+when you share or copy the project. See
+[the map settings](/docs/terrainforge/settings).
 
 ## One Keys page for everything installed
 
