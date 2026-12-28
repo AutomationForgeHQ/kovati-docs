@@ -1,0 +1,161 @@
+---
+title: Choose your own map data
+description: Pick a square on the map, see which sources cover it, and import its real heights and masks.
+status: shipped
+plugins: [TerrainForge]
+icon: Globe
+---
+
+Bring the real heights of a place into your terrain, with masks for its forests,
+lakes and paths. You choose the data yourself.
+
+For a finished game level from a real place, there is a shorter way:
+[Make a level from a real place](/docs/terrainforge/levels).
+
+<TaskInfo
+  need="A new Terrain Definition and an internet connection. No account and no key."
+  get="The land of a real place as a node, and its forests and water as masks"
+  lite="A square of up to 2 km, and a grid of 257 or 513."
+/>
+
+<Steps>
+<Step>
+
+### Find the place [#the-map]
+
+Open the **GIS import** tab. Type a place or coordinates under **Search** and
+choose a result. Then press **Move the square here**.
+
+</Step>
+<Step>
+
+### Set the square
+
+Drag the square to move it, drag a corner or a side to change its size. **Size
+(m)** goes from 500 m to 50 km. **Grid (samples)** says how many points are read on
+each side. A finer grid than the source gives no more detail.
+
+</Step>
+<Step>
+
+### See what there is [#discover]
+
+Press **Discover datasets**. This takes 10 to 40 seconds and imports nothing. You
+get a list with the resolution of each source and how much of the square it
+covers.
+
+</Step>
+<Step>
+
+### Choose and import [#import]
+
+Tick **Elevation · best available**, and the masks you want: forest, water, paths
+and more. Then press **Import ticked**.
+
+</Step>
+<Step>
+
+### Turn the water on
+
+The import switches water off. Open **World & biomes** and set **Water** to
+**Terrain drainage** if you want rivers and lakes. Then press **Build terrain**.
+
+</Step>
+</Steps>
+
+<Shot
+  src="/shots/terrainforge/gis-map.jpg"
+  width={1900}
+  height={900}
+  alt="The GIS import tab. A topographic map of the Dolomites fills the left. A blue square of about 8 km lies over a group of mountains, with a grid inside. The right column has the groups Search, Map, Area, Sources here and Datasets. Under Datasets stand two elevation sources, water, roads and tree cover, each with a box to tick."
+  caption="The grid inside the square shows the parts of the landscape you will get. The note under Area says how far apart two points are. The picture comes from a test of the plugin, with recorded data."
+/>
+
+<AskAgent>
+  Show me which data exists for a square of 4 km around 46.62 north, 12.30 east.
+  Then import the best heights and the forest mask into a new terrain.
+</AskAgent>
+
+## Good to know
+
+- **The best available heights** use the finest source first. Where it has holes,
+  the next one fills them.
+- **Not on the map does not mean not there.** The masks from OpenStreetMap show
+  only what people have drawn.
+- **A mask does nothing by itself.** Each one arrives as an **Imported mask** node
+  without a wire, and as a Named map with the name `GIS_...`. Connect it to a
+  node, or use it as the **Guide** of a
+  [biome](/docs/terrainforge/biome-rules#your-own-mask).
+- **You have to name your sources.** After an import, the group **Datasets** shows
+  the text for your credits under *Map credits*. **Copy** copies it. See
+  [licences](/docs/terrainforge/gis-sources#attribution-and-licences).
+- **Coarse data stays coarse.** Outside the countries with fine surveys, a point
+  every 30 m is the best there is. Add erosion or noise for small shapes.
+
+## If your terrain already has nodes [#replace-or-add]
+
+In a new, unchanged terrain, the import replaces the starter nodes. In any other
+terrain there is a box, **Replace graph and world settings**:
+
+| The box | What happens |
+|---|---|
+| Ticked | The import takes the place of your nodes and world settings. **Ctrl+Z** brings them back. |
+| Not ticked | The data comes in as extra nodes. The square must have the same size as your world. Nothing is moved to fit. |
+
+If you change the terrain while an import runs, your changes win. The import is
+kept as a file, and the message names it. Load it into a new terrain with **Open
+project**.
+
+## All controls of the map
+
+| Control | What it does |
+|---|---|
+| **Search** | Suggestions come from a list on your computer. Enter asks a service on the web. You can paste coordinates, or a link from OpenStreetMap or Google Maps. **Hide** removes a place you chose. |
+| **Layer** | The map you see: OpenTopoMap, OpenStreetMap, relief, and more with [your own key](/docs/terrainforge/settings#settings). It is only for looking. It never goes into your terrain. |
+| **Overlays** | **Relief shading**, **1 km grid**, **Landscape components**, **Streaming proxies**, **World Partition cells**, **Dim outside the square**, **Show source areas** and **Show Discover coverage**. |
+| **Frame**, or **F** | Shows the whole square. |
+| **Quick 3D** | Shows the square in the Terrain viewer, from coarse data. It is not the import. |
+| **1 m level size** | Makes the square 1008, 2016 or 4032 m wide, for a [level project](/docs/terrainforge/levels). Clear it for an import on this tab with another size. |
+| **Sources here** | Which height data covers the square. |
+| **Use this area** | Imports what you ticked. When the square has moved, it looks for the datasets first. |
+| **Cancel import** | Stops the import. |
+
+With the mouse: the wheel zooms, **Ctrl** makes it finer, and
+**Alt+double-click** puts the square there. With the keyboard: the arrows move,
+**+** and **-** zoom. A right-click on the map opens a menu:
+**Centre the square here** moves your square to that point, **Open in browser
+(OpenStreetMap)** shows the point on the web, and you can copy its coordinates.
+
+## Grid and build size [#resolutions]
+
+When the import replaces your nodes, the grid also sets the **Output grid**:
+
+| Grid (samples) | Output grid |
+|---|---|
+| 257 | 505 |
+| 513 | 1009 |
+| 1025 | 2017 |
+| 2017 | 2017 |
+| 2049 | 4033 |
+| 4033 | 4033 |
+
+A grid of 1009 works only for a level project.
+
+## Limits [#limits]
+
+- At most 15 masks in one import.
+- One import at a time in the whole editor.
+- The middle of the square has to be within 80° of the equator.
+- An import with a grid of 4033 needs about 1.2 GB of free memory. It stops when
+  the computer is nearly full.
+
+## If it does not work
+
+- **The OpenStreetMap server is busy.** Wait a few minutes. The heights still
+  work. See
+  [what you can do](/docs/terrainforge/gis-sources#when-the-public-openstreetmap-server-is-busy).
+- **The land is flat.** You ticked only masks, no elevation.
+- **Forest looks like a hill.** The worldwide source measures the top of the trees
+  and houses, not the ground.
+- **Another message.** See
+  [Troubleshooting](/docs/terrainforge/troubleshooting#real-world-data).

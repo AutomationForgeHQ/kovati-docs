@@ -1,0 +1,78 @@
+---
+title: Change a node, and go back
+description: Change the numbers of a node, read what they mean, undo, reset, and try another seed.
+status: shipped
+plugins: [TerrainForge]
+icon: SlidersHorizontal
+---
+
+Every number in a node changes your land, and you can always take it back.
+
+<TaskInfo
+  need="A terrain with a few nodes, for example from a preset"
+  get="Higher or lower mountains, and other mountains with one number"
+/>
+
+<Video id="t6" caption="Change the numbers of a node, undo them, and try another seed. In this video the small arrow sets the default of the node. Now it goes back to the value you started with." />
+
+1. Click **Terrain output** and tick the box beside **Pin**. Now you always see
+   the finished land, whichever node you click.
+2. Click the node you want to change. **Fractal noise** makes the mountains in
+   the preset Alpine ridges. Its numbers stand on the **Node** tab.
+3. Change **Relief**, the height of the mountains. Hold the left mouse button on
+   the number and drag to the right. The mountains grow.
+4. For an exact value, click the number, type a new one and press Enter.
+5. Rest the mouse on the name of a number. You see how far it can go, and its
+   default.
+6. You do not like it? Click an empty spot beside the numbers and press
+   **Ctrl+Z**. Each press takes back one change.
+7. For other mountains of the same kind, open **World & biomes** and type another
+   **Seed**.
+8. When you like what you see, press **Build terrain**.
+
+<Shot
+  src="/shots/terrainforge/terrain/change-a-node-panel.png"
+  width={660}
+  height={822}
+  alt="The Node tab for a node named Rolling hills, of the type Fractal noise. The group Node has Duplicate, Delete, Bypass and the name. The group Parameters lists noise basis, fractal, feature size 2500, relief 180, base elevation 250, octaves 5, persistence, lacunarity and seed offset. Feature size, relief and octaves have a small curved arrow beside them. At the bottom stands Use as build output."
+  caption="A small curved arrow beside a number means that you, or the preset, changed it. Click it to go back."
+/>
+
+## The small arrow
+
+The arrow beside a number sets it back to the value you started with: the one
+from the preset, from the opened project, or from when you added the node. Rest
+the mouse on it, and it says which.
+
+## The other controls of a node
+
+| Control | What it does |
+|---|---|
+| **Ctrl** while you drag | The number changes in finer steps. |
+| **Shift** while you drag | The number changes in coarser steps. |
+| **Name** | Your own name for the node, for example *North ridge*. Empty shows the name of its type. |
+| **Duplicate** | Makes a copy with the same numbers. |
+| **Bypass** | The land passes through unchanged, as if the node were not there. Good for a comparison. |
+| **Delete** | Removes the node and its wires. |
+| **Use as build output** | **Build terrain** now builds from this node. |
+
+Some nodes have a list of points, such as the path of a river. Each row is one
+point in metres from the middle of the map: X goes east, Y goes south. **Add
+point** adds one after the last, the X removes one.
+
+What each number means stands in the
+[node reference](/docs/terrainforge/nodes).
+
+## If it does not work
+
+- **Nothing changes.** The node is not connected to **Terrain output**, or it is
+  bypassed. See [Add and connect nodes](/docs/terrainforge/connect-nodes).
+- **Ctrl+Z does nothing.** The cursor is still in a number. Click an empty spot
+  first.
+- **Bypass is grey.** Only a node that takes land in and gives land out can be
+  bypassed.
+
+<AskAgent>
+  Show me the graph of TD_FirstTerrain, then make the mountains about half as
+  high and preview the finished land.
+</AskAgent>

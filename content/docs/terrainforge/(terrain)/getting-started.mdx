@@ -1,0 +1,101 @@
+---
+title: Make your first terrain
+description: Start from a preset, look at the land, and build it. No drawing needed.
+status: shipped
+plugins: [TerrainForge]
+icon: Rocket
+---
+
+At the end of this page you have a finished terrain with rivers, lakes and
+colours. You start from a preset, so there is nothing to draw.
+
+<TaskInfo
+  need="TerrainForge, turned on in your project"
+  get="A Terrain Definition with one finished build"
+  lite="Every quick preset, on a map of 2 km. The two large eroded presets need Full."
+/>
+
+<Video id="t2" />
+
+<Steps>
+<Step>
+
+### Create it from a preset [#create-a-terrain-definition-from-a-preset]
+
+Open the Content Drawer and go to the folder where your terrain should be.
+Click **Add**, then **Automation Forge**, **TerrainForge**, and choose
+**Terrain Definition (from preset)**.
+
+</Step>
+<Step>
+
+### Choose a landscape
+
+Each preset has a picture, its size and one line about it. The quick ones are at
+the top. Take **Alpine ridges**, leave **Size** on **2 km** and press **Create**.
+
+<Shot
+  src="/shots/terrainforge/terrain/getting-started-presets.png"
+  width={996}
+  height={1074}
+  alt="The window New Terrain Definition from Preset. A list of presets, each with a small picture of the land, a sentence about it and a line with its biomes, its number of nodes, its size and its grid. Alpine ridges is selected; below it stand Layered canyon, Coastal island, Placed mountains, Authored canyon, Volcanic island, Dunes and mesa, and Weathered massif. At the bottom, Size offers 2 km and As designed, next to Cancel and Create."
+  caption="The grey line under each name says how large the map is and how fine its grid is. That decides how long a build takes."
+/>
+</Step>
+<Step>
+
+### Name it and open it
+
+Type a name, press Enter, and double-click the new asset. The TerrainForge window
+opens: your land at the top, and below it the nodes that make it, from left to
+right.
+
+</Step>
+<Step>
+
+### Build it [#build-a-take]
+
+What you see now is a quick preview. Press **Build terrain** in the toolbar to
+get the real one. The build adds the rivers and the colours for forest, meadow,
+rock and snow, and saves the asset.
+
+When the line above the picture says *"Last build is current."*, it is ready.
+
+</Step>
+<Step>
+
+### Look at it
+
+Hold the left mouse button and drag to turn the land. The wheel goes closer.
+**F** shows the whole land again.
+
+</Step>
+</Steps>
+
+## Good to know
+
+- **Another landscape.** **Start from preset** in the toolbar replaces the nodes
+  and the world settings you have now. Do it before you change things.
+  **Ctrl+Z** brings them back.
+- **As designed.** Most quick presets were made for a larger map. At 2 km their
+  heights are made smaller to match. With Full, **As designed** gives you the
+  full width.
+- **The two alpine presets at the end** are eroded mountains of 4 km and 8 km.
+  They take minutes to build.
+- **An empty start.** **Terrain Definition**, without "from preset", opens with
+  four nodes. See [Build your own landform](/docs/terrainforge/landforms-and-masks).
+
+## If it does not work
+
+- **TerrainForge is not in the Add menu.** The plugin is not turned on. See
+  [Install and turn on](/docs/terrainforge/install).
+- **A preset is locked.** It is larger than Lite can build.
+- **The line says the build failed.** It also says why. Look the message up in
+  [Troubleshooting](/docs/terrainforge/troubleshooting#building).
+
+<AskAgent>
+  Create a Terrain Definition from the preset Alpine ridges in /Game/Terrain,
+  build it, and tell me when the build is finished.
+</AskAgent>
+
+Next: [turn your terrain into a level](/docs/terrainforge/import-level).

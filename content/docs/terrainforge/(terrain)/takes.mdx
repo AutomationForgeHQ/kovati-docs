@@ -1,0 +1,73 @@
+---
+title: Takes, files and other programs
+description: What a build writes to disk, how to use the height and mask files elsewhere, and what an update of the plugin changes.
+status: shipped
+plugins: [TerrainForge]
+icon: FolderOpen
+---
+
+Every build writes a folder of files. Here you see what is in it, and how to use
+the heights and the masks in another program.
+
+## Takes [#takes]
+
+A finished build is called a **take**. It stands in your project under
+`Forge/Library/TerrainForge/<terrain>/<number>/`. A new build makes a new folder
+and never writes over an old one.
+
+| File | What it is |
+|---|---|
+| `height.png`, `height.r16` | The heights, with 16 bits. |
+| `<Layer>.png` | One picture for each paint layer. Together they are always 100 %. |
+| `biome_<name>.png` | Where each biome is. Together they are always 100 %. |
+| `pcg_<name>.png` | How well a place fits a biome, for plants. These can overlap. |
+| `data_*.png` | Slope, direction, flow, wetness, deposits, distance to water, snow, water and moisture. They are masks, not exact measurements. |
+| `graph_<name>.png` | The [Named maps](/docs/terrainforge/biome-rules#your-own-mask) you asked for. |
+| `water.json`, `water_surface.obj`, `water_bottom.obj` | Lakes and rivers, as outlines and as meshes. Waterfalls in the list are good places for one, not a simulation. |
+| `preview.png`, `validation.json` | A picture of the land, and the checks the build ran. |
+
+The **Export** tab lists the files of the last build at its foot, under **Files in
+the current take**. If you need space, you can delete old folders. A level keeps
+its land, but **Update masks** and **Show build recipe** need the folder the level
+was made from.
+
+## Use the heights in another program
+
+1. Press **Build terrain**.
+2. Open the folder of the newest take.
+3. Load `height.png`, or `height.r16` if your program wants a raw file with 16
+   bits.
+4. Give it the size and the heights from **World & biomes**: **Map size**,
+   **Lowest height** and **Highest height**.
+
+The first row of the picture is north, the first column is west. If a program asks
+for a formula: height = lowest + value / 65536 × (highest − lowest).
+
+The masks work the same way: white is full, black is none.
+
+## Export without a level [#export-without-a-level]
+
+You need this only when you already have a landscape or your own PCG setup and want
+the maps as Unreal assets.
+
+1. On the **Export** tab, press **Suggest bindings**. It finds the biome layers,
+   the plant masks and the water files by their names.
+2. Open **Export Settings**. For each binding you can change the target, or clear
+   **Enabled**. **Content Path** is the folder for the new assets.
+3. Press **Validate**.
+4. Press **Export assets**. You get textures, layer infos and a list of what was
+   made. No level is opened or changed.
+
+For everything else, use [Import as new level](/docs/terrainforge/import-level).
+
+## After an update of TerrainForge [#after-an-update]
+
+An update changes what your **next** build makes. It never changes a take or a
+level you have. You can still import an old take.
+
+To get the new version of the ground around lakes and rivers, build the terrain
+again and import it as a new level. The first build after an update can take
+longer, because nothing from before can be used again.
+
+If you work with an AI agent, update **TerrainForgeToolset** together with
+TerrainForge. An old one can crash the editor.

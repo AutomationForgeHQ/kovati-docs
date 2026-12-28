@@ -1,0 +1,177 @@
+---
+title: "Agent tools: reference"
+description: Every tool of TerrainForgeToolset and TerrainForgeMaterialToolset, the rules for long operations and graph edits, and the agent skills.
+status: shipped
+plugins: [TerrainForgeToolset, TerrainForgeMaterialToolset]
+icon: Wrench
+---
+
+For people who set up or write agents. If you only want to ask one, see
+[Work with an AI agent](/docs/terrainforge/agents).
+
+Every input and every answer has a type that the agent can read. The tools in your
+installed version are what counts, so let the agent read them before it calls one.
+
+## The tools of TerrainForge [#the-tools]
+
+`TerrainForgeToolset.TerrainForgeToolset`, in the plugin **TerrainForgeToolset**. It
+is open source (Apache-2.0).
+
+| Group | Tools |
+|---|---|
+| **Definitions** | `ListDefinitions`, `CreateDefinition`, `SaveDefinition`, `OpenDefinition` |
+| **Presets** | `ListPresets`, `CreateDefinitionFromPreset`, `ApplyPreset` |
+| **Recipe** | `GetRecipe`, `SetRecipe`, `ValidateRecipe` |
+| **Graph** | `GetGraph`, `ListNodeTypes`, `RefreshNodeCatalog`, `ValidateGraph`, `ReplaceGraph`, `AddNode`, `SetNode`, `RemoveNode`, `ConnectNodes`, `DisconnectNodes`, `SetGraphOutput`, `PreviewNode` |
+| **Sources** | `ListSources`, `ImportRaster`, `ImportProject`, `SaveProject` |
+| **Generation** | `GenerateTerrain`, `GetStatus`, `CancelGeneration`, `RecoverGeneration`, `ListTakes` |
+| **Landscape** | `ImportNewLevel`, `ImportNewLevelWithWaterLook`, `EnableNaniteShaderModel` |
+| **Water looks** | `ListWaterLooks`, `ApplyWaterLook` |
+| **Masks of an imported level** | `PreviewLevelMasks`, `UpdateLevelMasks` |
+| **GIS** | `DiscoverGIS`, `ImportGIS`, `GetGISStatus`, `CancelGIS`, `AssessGIS`, `CreateLevelProject`, `ListGISProfiles` |
+| **Export** | `ListArtifacts`, `GetExportSettings`, `SetExportSettings`, `ValidateExport`, `ExportAssets` |
+
+The two mask tools, both import tools and `ExportAssets` need a last build that still
+fits the nodes and the settings. `ValidateExport` tells you when it does not.
+`ListArtifacts` lists the files of the last build, also when it is out of date.
+`GetExportSettings` and `SetExportSettings` work without a build.
+
+`SetExportSettings` does the work of the button **Suggest bindings**: the agent writes
+one Landscape layer binding for each `biome_...` file.
+
+There is no tool for the Sketch window, for **Show build recipe**, or for deleting
+anything.
+
+### A first session
+
+1. `ListPresets`, then `CreateDefinitionFromPreset`.
+2. `GetGraph` for the nodes and the revision. Change them with `SetNode`, `AddNode`
+   and `ConnectNodes`, and look with `PreviewNode`.
+3. `GenerateTerrain`, then `GetStatus` until the build is finished.
+4. `SetExportSettings`, so that each biome gets its own paint layer.
+5. `ImportNewLevel`. Show the picture of the build to the person first.
+6. Later, after a new build: `PreviewLevelMasks`, then `UpdateLevelMasks`.
+
+### Long operations return an async result
+
+`GenerateTerrain`, `ImportNewLevel`, `ImportNewLevelWithWaterLook`,
+`PreviewLevelMasks`, `UpdateLevelMasks`, `PreviewNode`, `RefreshNodeCatalog`,
+`ImportRaster`, `ImportProject`, `DiscoverGIS`, `ImportGIS`, `AssessGIS` and
+`CreateLevelProject` return a typed asynchronous result. The builds, previews
+and GIS tools wait a bounded time for their answer: about three minutes for
+Discover and the site check, 25 minutes for a GIS import or level build, and
+about four hours for a build ("Generation wait expired. Call Get Status.").
+When a graph or GIS wait runs out:
+
+> Operation wait expired. Inspect terrain/GIS status before retrying; an
+> accepted job may still finish.
+
+That is not a failure. `GetStatus` and `GetGISStatus` read the job, which
+keeps running in the editor.
+
+### Graph edits are revision-checked
+
+`GetGraph` returns the graph **and its revision**. Every edit
+(`ReplaceGraph`, `AddNode`, `SetNode`, `RemoveNode`, `ConnectNodes`,
+`DisconnectNodes`, `SetGraphOutput`, `ApplyPreset`, `SetExportSettings`) takes
+that revision and is refused if the definition changed since. A person editing
+the same graph in the editor is never overwritten; the agent rereads and tries
+again.
+
+### Profiles
+
+`AssessGIS` and `CreateLevelProject` take a profile id, `game_level` by
+default. `ListGISProfiles` lists the ids, their labels and requirement ids,
+and every profile file that failed to load with its error. See
+[level projects](/docs/terrainforge/levels#profiles).
+
+### Nanite needs Shader Model 6
+
+On Windows, both import tools refuse `bNanite` when the project does not target
+Shader Model 6, and say what to do. The agent can call
+`EnableNaniteShaderModel`, which adds the format to the project's
+`Config/DefaultEngine.ini` and keeps the others, or import with `bNanite`
+false. The tool does not restart the editor. A person does that, and Nanite
+shows after it. See
+[Nanite needs Shader Model 6](/docs/terrainforge/large-landscapes#nanite-needs-shader-model-6).
+
+### Water looks
+
+`ListWaterLooks` returns each look with a sentence about it.
+`ImportNewLevelWithWaterLook` imports with the one you name;
+`ImportNewLevel` uses the default, Alpine. `ApplyWaterLook` gives the lakes and
+rivers of the open level another look: the ones named by their actor labels, or
+all of them when the list is empty. It saves what it changes. See
+[water looks](/docs/terrainforge/water-looks#choose-or-change-the-water-look).
+
+### Masks of an imported level
+
+`PreviewLevelMasks` without a level lists the levels imported from a
+definition. With one, it opens that level and shows, per paint layer, the cover
+now and after and the layers painted by hand. It warns when the ground differs
+and when painting by hand cannot be recognised. The figures are for updating
+every layer that can be updated, not for a selection of them. It writes
+nothing, and it is refused while another open level has unsaved changes.
+
+`UpdateLevelMasks` replaces the layers the agent names. **A named layer that was
+painted by hand is refused unless `bOverwritePainted` is true.** So is a named
+layer where painting cannot be recognised, because the take the level was
+imported from is gone. The tool's own description tells the agent to ask you
+first.
+
+A painted layer that is not named can still give way to the named ones. The
+result lists it under `Adjusted`. The change is one undo step, unless it is
+larger than Unreal's undo buffer, and it is saved only with `bSave`. See
+[Update masks](/docs/terrainforge/update-level#update-the-paint-masks-of-an-existing-level)
+for the same rules in the editor's window.
+
+## Skills
+
+The toolset brings eight agent skills. Each says when to load it.
+
+| Skill | Load when |
+|---|---|
+| Authoring | Translating a terrain description into an authored layout |
+| Graph | Authoring the node graph alongside people in the editor |
+| Generation | Generating or resuming passes |
+| Water | Inspecting rivers, lake junctions or water artifacts |
+| Import | Importing a take into a new level |
+| Export | Binding outputs to Landscape layers or PCG |
+| GIS | Georeferenced elevation, OpenStreetMap and mask imports |
+| Troubleshooting | Failed jobs, stale passes or import problems |
+
+They hold the rules an agent has to know: positions are metres from the middle, X east
+and Y south; a height is `min + code / 65536 × (max − min)`; biome masks add up, plant
+masks overlap; *"unmapped is different from absent"*; an added real-world import needs
+the same size as the terrain. They also tell the agent to look at the preview before an
+import. Nothing forces it to, so say so if you want to see it first.
+
+## The tools of TerrainForge Material [#agent-tools]
+
+`TerrainForgeMaterialToolset.TerrainMaterialToolset`, in the plugin
+**TerrainForgeMaterialToolset**. It is open source (Apache-2.0), needs TerrainForge
+Material, and works on the same setup as the window. Update both together. The skill
+`TerrainMaterialSkill` tells an agent how to use the tools.
+
+| Group | Tools |
+|---|---|
+| **Find** | `ListLandscapes`, `ListLayers`, `ListTargets`, `FindSurfaces`, `InspectSurface` |
+| **Setup** | `GetSetup`, `GetSlot`, `SetSlotSurface`, `ClearSlot`, `SetSlotParameters`, `GetOptions`, `SetOptions`, `ValidateSetup`, `SaveSetup`, `OpenWizard` |
+| **Presets** | `ListPresets`, `PlanPreset`, `SavePreset`, `LoadPreset` |
+| **Apply** | `Apply`, `Revert` |
+| **Nanite** | `GetNaniteStatus`, `PlanNaniteConfig`, `ConfigureNanite`, `SetLandscapeNanite` |
+
+- **No tool deletes an asset or edits your materials.**
+- `Revert` is the window's **Restore previous**. Unlike the window, it does not
+  ask for confirmation.
+- `Apply` and `Revert` do not save the level. In a World Partition level they do
+  change and save the unloaded parts, and Undo does not reach those.
+- `ConfigureNanite` changes the whole project. `PlanNaniteConfig` shows the same
+  lines without writing them; ask the agent to show you that first.
+- `SetSlotSurface` also accepts a folder, and takes the most complete texture set
+  in it.
+- River paint has no agent tool.
+
+## TerrainForge Biomes
+
+There are no agent tools for TerrainForge Biomes.

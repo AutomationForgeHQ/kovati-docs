@@ -1,0 +1,100 @@
+---
+title: Your first ground material
+description: Let the tool suggest a surface for every paint layer, check the pictures, and apply them to your land.
+status: shipped
+plugins: [TerrainForgeMaterial]
+icon: Rocket
+---
+
+Your level has flat colours now. After this page it has real grass, rock and snow
+from your own surfaces.
+
+<TaskInfo
+  need="A level whose landscape has paint layers, and a few ground surfaces in the project"
+  get="One material on the landscape, with a surface for each layer"
+/>
+
+<Video id="m3" />
+
+A level that you imported from TerrainForge has its paint layers already. For
+surfaces, see [Put a Megascans surface on a
+layer](/docs/terrainforge/material/megascans) or [Use your own
+textures](/docs/terrainforge/material/own-textures).
+
+## Your first material
+
+<Steps>
+
+<Step>
+
+### Open the window
+
+Choose **Tools > Landscape Material...** in the menu. Drag its tab beside the level, so you see
+the land while you work. Every paint layer has a row in the **Layers** table.
+
+</Step>
+
+<Step>
+
+### Give each layer a surface
+
+Press **Suggest for empty layers...** above the table. The tool searches your project for a surface
+that fits the name of each layer, and shows what it found. Untick what you do not
+like, then press **Fill**. The button says how many layers it fills.
+
+</Step>
+
+<Step>
+
+### Check the rows
+
+The surfaces are in the table now, but the land has not changed yet. An icon marks a
+row with a problem. Click the row to read the reason under its values. Only errors
+stop Apply; warnings do not.
+
+</Step>
+
+<Step>
+
+### Apply, then save the level
+
+Press **Apply to**, followed by the name of your level. The first time takes a
+moment. Then press **Save level**. Apply saves the material, but not the level.
+
+</Step>
+
+<Step>
+
+### Swap one surface
+
+Click a layer, press **Suggest** and choose another surface. Press **Apply** again.
+
+</Step>
+
+</Steps>
+
+<Shot
+  src="/shots/terrainforge/material/first-material-table.png"
+  width={1002}
+  height={640}
+  alt="The Layers table with eight paint layers. Seven have a surface, Water has none, and the last row, Steep slopes, is off."
+  caption="Seven layers have a surface. Water can stay empty: it lies under the lakes and rivers."
+/>
+
+## If it does not work
+
+- **A layer gets no suggestion:** your project has no surface with a fitting name.
+  Choose one in the **Surface** column.
+- **A layer is not ticked in the list:** its only match is used by another layer.
+  Tick it to use the surface for both.
+- **You do not like the result:** press **Restore previous**. The old look comes back,
+  and your surfaces stay in the table.
+
+<AskAgent>
+  Give every paint layer of my landscape a fitting surface from this project. Tell me
+  what you chose, then apply it.
+</AskAgent>
+
+Next: [plant your first biome](/docs/terrainforge/biomes/first-biome),
+if you follow the four steps. Or make the ground look better first:
+[tile size, colour and roughness](/docs/terrainforge/material/tile-size).

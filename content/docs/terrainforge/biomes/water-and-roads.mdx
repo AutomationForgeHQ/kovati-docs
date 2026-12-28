@@ -1,0 +1,63 @@
+---
+title: Keep plants out of water, roads and buildings
+description: Mark rivers, lakes, roads and areas, so that nothing grows there.
+status: shipped
+plugins: [TerrainForgeBiomes]
+icon: Droplets
+---
+
+You will have rivers, buildings and roads with no trees standing in them.
+
+<TaskInfo need="A planted biome, and the river, building or road in your level." get="Actors that keep plants away, in every biome of the level." />
+
+<Shot src="/shots/terrainforge/biomes/water-and-roads-buttons.png" width={480} height={330} alt="The section Ground and water of the panel. It says that 76 water actors were found in this level, and has the buttons Paint the ground, Keep plants out of rivers and Keep an area free of plants." caption="The section Ground and water, near the end of the panel." />
+
+## Rivers and lakes [#rivers-lakes-and-roads]
+
+Plants stay away from water that has the actor tag `Biome.Water`. Rivers and lakes that TerrainForge brings into the level have the tag already, and the **New Biome** window finds them.
+
+1. Select your biome and open **Ground and water** in the panel.
+2. Click **Keep plants out of rivers...**.
+3. When it finds no water, select the river in the level and click **Mark the selected actors as water**.
+4. The panel lists what will change in the recipe. Agree. One undo takes it back.
+
+The distance is measured along the river, so the land inside a bend keeps its plants. Plants that grow in water stay there.
+
+**Lakes**: only the shore stays free, and plants can grow in the middle. Cover the middle with a box that has the tag `Biome.Exclude`, as below.
+
+## Buildings and free areas
+
+1. Select your biome. In the panel, click **Keep an area free of plants...**.
+2. Select the house in the level. For an empty place, put a **Trigger Volume** over it and select that.
+3. Click **Mark the selected actors as an area without plants**, which appears below the first button.
+
+Plants stay out of the whole box around the actor, in every biome. Meshes and volumes work when that box reaches down to the ground. A spline alone does not work.
+
+## Roads
+
+The plugin makes no roads. If your road is an actor with a spline, add the tag `Biome.Road` under **Actor > Tags** in the Details panel. Then give the layers the rule **Stay away from roads** in the [Workshop](/docs/terrainforge/biomes/rules). A layer without a road rule ignores the tag.
+
+## What happens after a change
+
+When you add, move, scale or delete a marked actor, only the biomes it touches are planted again, about a second after your last change. The panel names the biome and the reason. **Stop** finishes the biome that is being planted and leaves the others as they are. **Update them** plants those later.
+
+A biome with **Live** off waits for **Build & Generate** while it is open in the panel. Nothing is planted while you play in the editor.
+
+## Actor tags
+
+| Tag | Who sets it | What it does |
+| --- | --- | --- |
+| `Biome.Water` | TerrainForge on import, the panel, or you | Marks a river or lake. The water rules of the layers use it. |
+| `Biome.WaterWidthCm=800` | TerrainForge on imported rivers, or you | A second tag with the width of the river in cm. Without it, the widest river width of the spline is used. |
+| `Biome.Exclude` | The panel, or you | Nothing grows in the box around the actor. |
+| `Biome.Road` | You | Marks a road for the road rules. |
+
+To free an actor again, remove the tag under **Actor > Tags** in the Details panel.
+
+## If it does not work
+
+- **Trees stand in the river**: the river has no tag, or a layer has no water rule. Click **Keep plants out of rivers...**.
+- **"... an old spelling of a biome tag"**: click **Fix the tags** in the panel.
+- **Plants still stand under the house**: the box around the actor does not reach the ground.
+
+Next: [more plants, fewer plants](/docs/terrainforge/biomes/amount).

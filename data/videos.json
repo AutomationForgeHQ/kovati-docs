@@ -1,0 +1,583 @@
+{
+  "groups": [
+    {
+      "id": "workflow",
+      "title": "The whole way, in six parts",
+      "tool": "all",
+      "intro": "One level from start to end: the land, the level, the ground, the forest. Watch these first if everything is new.",
+      "href": "/docs/terrainforge"
+    },
+    {
+      "id": "terrain-start",
+      "title": "TerrainForge: get started",
+      "tool": "terrainforge",
+      "intro": "Your first terrain, your first level, and what every tab is for.",
+      "href": "/docs/terrainforge/getting-started"
+    },
+    {
+      "id": "terrain-shape",
+      "title": "TerrainForge: shape the land",
+      "tool": "terrainforge",
+      "intro": "Change, add and connect nodes, and let water and rock wear the land down.",
+      "href": "/docs/terrainforge/change-a-node"
+    },
+    {
+      "id": "terrain-water",
+      "title": "TerrainForge: water",
+      "tool": "terrainforge",
+      "intro": "Put water where you want it.",
+      "href": "/docs/terrainforge/place-water"
+    },
+    {
+      "id": "material-start",
+      "title": "TerrainForge Material: get started",
+      "tool": "material",
+      "intro": "From flat colours to a real ground, on any landscape.",
+      "href": "/docs/terrainforge/material/first-material"
+    },
+    {
+      "id": "material-look",
+      "title": "TerrainForge Material: make it look good",
+      "tool": "material",
+      "intro": "The values that change how the ground looks.",
+      "href": "/docs/terrainforge/material/tile-size"
+    },
+    {
+      "id": "biomes-start",
+      "title": "TerrainForge Biomes: get started",
+      "tool": "biomes",
+      "intro": "Your first forest, your own plants, and the words in the panel.",
+      "href": "/docs/terrainforge/biomes/first-biome"
+    },
+    {
+      "id": "biomes-change",
+      "title": "TerrainForge Biomes: change the plants",
+      "tool": "biomes",
+      "intro": "More, fewer, another arrangement, and when to press the button.",
+      "href": "/docs/terrainforge/biomes/amount"
+    },
+    {
+      "id": "biomes-workshop",
+      "title": "TerrainForge Biomes: the Workshop",
+      "tool": "biomes",
+      "intro": "Change what grows where on a test ground, then plant it in your level.",
+      "href": "/docs/terrainforge/biomes/workshop"
+    },
+    {
+      "id": "terrain-overview",
+      "title": "TerrainForge: the longer look",
+      "tool": "terrainforge",
+      "intro": "One older video about TerrainForge alone.",
+      "href": "/docs/terrainforge/overview"
+    }
+  ],
+  "videos": [
+    {
+      "id": "part1",
+      "title": "Part 1: Shape the land",
+      "tool": "all",
+      "group": "workflow",
+      "order": 1,
+      "seconds": 142,
+      "summary": "Start from a preset, make the hills softer, try another seed and build the terrain.",
+      "page": "/docs/terrainforge/getting-started",
+      "poster": "/shots/terrainforge/videos/part1.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329924",
+        "hash": "0d1b2e265e"
+      },
+      "youtube": null
+    },
+    {
+      "id": "part2",
+      "title": "Part 2: From terrain to level",
+      "tool": "all",
+      "group": "workflow",
+      "order": 2,
+      "seconds": 123,
+      "summary": "Let the biomes decide the paint layers, then import the terrain as a new level.",
+      "page": "/docs/terrainforge/import-level",
+      "poster": "/shots/terrainforge/videos/part2.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329926",
+        "hash": "9f6ba393db"
+      },
+      "youtube": null
+    },
+    {
+      "id": "part3",
+      "title": "Part 3: Real ground",
+      "tool": "all",
+      "group": "workflow",
+      "order": 3,
+      "seconds": 121,
+      "summary": "Give every paint layer a surface, put rock on the steep slopes and make the whole ground darker.",
+      "page": "/docs/terrainforge/material/first-material",
+      "poster": "/shots/terrainforge/videos/part3.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329927",
+        "hash": "32311e8834"
+      },
+      "youtube": null
+    },
+    {
+      "id": "part4",
+      "title": "Part 4: Plant a first forest",
+      "tool": "all",
+      "group": "workflow",
+      "order": 4,
+      "seconds": 134,
+      "summary": "Plant the ready biome so that it follows the ground paint and stays out of the river.",
+      "page": "/docs/terrainforge/biomes/first-biome",
+      "poster": "/shots/terrainforge/videos/part4.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329925",
+        "hash": "a1851a403d"
+      },
+      "youtube": null
+    },
+    {
+      "id": "part5",
+      "title": "Part 5: Shape the forest",
+      "tool": "all",
+      "group": "workflow",
+      "order": 5,
+      "seconds": 144,
+      "summary": "Change the forest on a test ground in the Biome Workshop, then plant it in the level.",
+      "page": "/docs/terrainforge/biomes/workshop",
+      "poster": "/shots/terrainforge/videos/part5.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329997",
+        "hash": "d71467df03"
+      },
+      "youtube": null
+    },
+    {
+      "id": "part6",
+      "title": "Part 6: The finished level",
+      "tool": "all",
+      "group": "workflow",
+      "order": 6,
+      "seconds": 137,
+      "summary": "Swap the placeholders for real plants, set the light and save the level.",
+      "page": "/docs/terrainforge/biomes/own-plants",
+      "poster": "/shots/terrainforge/videos/part6.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258330020",
+        "hash": "ece4568447"
+      },
+      "youtube": null
+    },
+    {
+      "id": "t2",
+      "title": "Make your first terrain",
+      "tool": "terrainforge",
+      "group": "terrain-start",
+      "order": 1,
+      "seconds": 109,
+      "summary": "From a preset to a finished terrain.",
+      "page": "/docs/terrainforge/getting-started",
+      "poster": "/shots/terrainforge/videos/t2.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329258",
+        "hash": "126a04371a"
+      },
+      "youtube": null
+    },
+    {
+      "id": "t3",
+      "title": "Turn your terrain into a level",
+      "tool": "terrainforge",
+      "group": "terrain-start",
+      "order": 2,
+      "seconds": 132,
+      "summary": "Import the terrain as a level, open it again later and press Play.",
+      "page": "/docs/terrainforge/import-level",
+      "poster": "/shots/terrainforge/videos/t3.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329271",
+        "hash": "2565f802dc"
+      },
+      "youtube": null
+    },
+    {
+      "id": "t4",
+      "title": "The TerrainForge window: what every tab is for",
+      "tool": "terrainforge",
+      "group": "terrain-start",
+      "order": 3,
+      "seconds": 105,
+      "summary": "The toolbar, the Library, the Flow graph, the Terrain viewer and the tabs.",
+      "page": "/docs/terrainforge/window",
+      "poster": "/shots/terrainforge/videos/t4.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329321",
+        "hash": "49a41bffdd"
+      },
+      "youtube": null
+    },
+    {
+      "id": "t5",
+      "title": "Look around, and keep one node in view",
+      "tool": "terrainforge",
+      "group": "terrain-start",
+      "order": 4,
+      "seconds": 81,
+      "summary": "Turn, move and zoom the view, choose how fine the preview is, and pin the finished land.",
+      "page": "/docs/terrainforge/viewer",
+      "poster": "/shots/terrainforge/videos/t5.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329256",
+        "hash": "94e08cba08"
+      },
+      "youtube": null
+    },
+    {
+      "id": "t6",
+      "title": "Change a node, and go back",
+      "tool": "terrainforge",
+      "group": "terrain-shape",
+      "order": 1,
+      "seconds": 113,
+      "summary": "Change the numbers of a node, undo them, and try another seed.",
+      "page": "/docs/terrainforge/change-a-node",
+      "poster": "/shots/terrainforge/videos/t6.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329201",
+        "hash": "6ff7dd7bc6"
+      },
+      "youtube": null
+    },
+    {
+      "id": "t7",
+      "title": "Add and connect nodes",
+      "tool": "terrainforge",
+      "group": "terrain-shape",
+      "order": 2,
+      "seconds": 129,
+      "summary": "Three ways to add a node, and why a new node does nothing at first.",
+      "page": "/docs/terrainforge/connect-nodes",
+      "poster": "/shots/terrainforge/videos/t7.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329203",
+        "hash": "291e857dc3"
+      },
+      "youtube": null
+    },
+    {
+      "id": "t8",
+      "title": "Build your own landform, and use a mask",
+      "tool": "terrainforge",
+      "group": "terrain-shape",
+      "order": 3,
+      "seconds": 134,
+      "summary": "Put shapes together without a preset, and add steps only where the land is steep.",
+      "page": "/docs/terrainforge/landforms-and-masks",
+      "poster": "/shots/terrainforge/videos/t8.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329204",
+        "hash": "617222f2d2"
+      },
+      "youtube": null
+    },
+    {
+      "id": "t9",
+      "title": "Add erosion, so your mountains look real",
+      "tool": "terrainforge",
+      "group": "terrain-shape",
+      "order": 4,
+      "seconds": 136,
+      "summary": "Switch rivers, rain and falling rock off and on, and see what each one does.",
+      "page": "/docs/terrainforge/erosion",
+      "poster": "/shots/terrainforge/videos/t9.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329202",
+        "hash": "4acc926705"
+      },
+      "youtube": null
+    },
+    {
+      "id": "t10",
+      "title": "Use your own heightmap",
+      "tool": "terrainforge",
+      "group": "terrain-shape",
+      "order": 5,
+      "seconds": 116,
+      "summary": "Import a height picture and say how high black and white are.",
+      "page": "/docs/terrainforge/heightmap",
+      "poster": "/shots/terrainforge/videos/t10.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329307",
+        "hash": "35c42ae6c4"
+      },
+      "youtube": null
+    },
+    {
+      "id": "t14",
+      "title": "Put a river and a lake where you want them",
+      "tool": "terrainforge",
+      "group": "terrain-water",
+      "order": 1,
+      "seconds": 164,
+      "summary": "Place a lake in a hollow and draw a river out of it, point by point.",
+      "page": "/docs/terrainforge/place-water",
+      "poster": "/shots/terrainforge/videos/t14.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329262",
+        "hash": "21b109f456"
+      },
+      "youtube": null
+    },
+    {
+      "id": "m3",
+      "title": "Your first ground material",
+      "tool": "material",
+      "group": "material-start",
+      "order": 1,
+      "seconds": 108,
+      "summary": "Let the tool suggest a surface for every layer, then apply it.",
+      "page": "/docs/terrainforge/material/first-material",
+      "poster": "/shots/terrainforge/videos/m3.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258328359",
+        "hash": "3c422de615"
+      },
+      "youtube": null
+    },
+    {
+      "id": "m1",
+      "title": "Use it on a landscape you made by hand",
+      "tool": "material",
+      "group": "material-start",
+      "order": 2,
+      "seconds": 110,
+      "summary": "Add two paint layers to an Unreal landscape and give them grass and rock.",
+      "page": "/docs/terrainforge/material/hand-made-landscape",
+      "poster": "/shots/terrainforge/videos/m1.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258328990",
+        "hash": "b4e4d18d7c"
+      },
+      "youtube": null
+    },
+    {
+      "id": "m4",
+      "title": "The Landscape Material window",
+      "tool": "material",
+      "group": "material-start",
+      "order": 3,
+      "seconds": 138,
+      "summary": "What each part of the window is for.",
+      "page": "/docs/terrainforge/material/window",
+      "poster": "/shots/terrainforge/videos/m4.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258328897",
+        "hash": "43ef560649"
+      },
+      "youtube": null
+    },
+    {
+      "id": "m7",
+      "title": "Tile size, colour and roughness",
+      "tool": "material",
+      "group": "material-look",
+      "order": 1,
+      "seconds": 119,
+      "summary": "Bigger stones, a warmer colour, or rock that looks wet.",
+      "page": "/docs/terrainforge/material/tile-size",
+      "poster": "/shots/terrainforge/videos/m7.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258328896",
+        "hash": "7235ad118e"
+      },
+      "youtube": null
+    },
+    {
+      "id": "m8",
+      "title": "Soft or hard edges between layers",
+      "tool": "material",
+      "group": "material-look",
+      "order": 2,
+      "seconds": 105,
+      "summary": "Let the stones stick out of the grass with Edge hardness.",
+      "page": "/docs/terrainforge/material/edges",
+      "poster": "/shots/terrainforge/videos/m8.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258328899",
+        "hash": "f6d08ecb33"
+      },
+      "youtube": null
+    },
+    {
+      "id": "m10",
+      "title": "Put rock on steep cliffs",
+      "tool": "material",
+      "group": "material-look",
+      "order": 3,
+      "seconds": 103,
+      "summary": "Cover every steep place with rock, without painting.",
+      "page": "/docs/terrainforge/material/steep-slopes",
+      "poster": "/shots/terrainforge/videos/m10.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258328894",
+        "hash": "ef0ac48d40"
+      },
+      "youtube": null
+    },
+    {
+      "id": "b1",
+      "title": "Plant your first biome",
+      "tool": "biomes",
+      "group": "biomes-start",
+      "order": 1,
+      "seconds": 104,
+      "summary": "From an empty hill to a forest, on any landscape.",
+      "page": "/docs/terrainforge/biomes/first-biome",
+      "poster": "/shots/terrainforge/videos/b1.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329458",
+        "hash": "883004f553"
+      },
+      "youtube": null
+    },
+    {
+      "id": "b2",
+      "title": "Use your own plants",
+      "tool": "biomes",
+      "group": "biomes-start",
+      "order": 2,
+      "seconds": 106,
+      "summary": "Swap the placeholders for your own meshes. The places and the rules stay.",
+      "page": "/docs/terrainforge/biomes/own-plants",
+      "poster": "/shots/terrainforge/videos/b2.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329679",
+        "hash": "c66b886baf"
+      },
+      "youtube": null
+    },
+    {
+      "id": "b4",
+      "title": "The Biome panel and its words",
+      "tool": "biomes",
+      "group": "biomes-start",
+      "order": 3,
+      "seconds": 110,
+      "summary": "Recipe, plant palette, layer and ground paint, and where to find each button.",
+      "page": "/docs/terrainforge/biomes/panel",
+      "poster": "/shots/terrainforge/videos/b4.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329673",
+        "hash": "033774ea3d"
+      },
+      "youtube": null
+    },
+    {
+      "id": "b11",
+      "title": "More plants, fewer plants, another arrangement",
+      "tool": "biomes",
+      "group": "biomes-change",
+      "order": 1,
+      "seconds": 111,
+      "summary": "Change the whole biome or one plant, hide a plant, and reroll.",
+      "page": "/docs/terrainforge/biomes/amount",
+      "poster": "/shots/terrainforge/videos/b11.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329459",
+        "hash": "a0d314c9a1"
+      },
+      "youtube": null
+    },
+    {
+      "id": "b12",
+      "title": "When do I press Build & Generate?",
+      "tool": "biomes",
+      "group": "biomes-change",
+      "order": 2,
+      "seconds": 114,
+      "summary": "What is planted by itself, and when you have to press the button.",
+      "page": "/docs/terrainforge/biomes/build-and-generate",
+      "poster": "/shots/terrainforge/videos/b12.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329680",
+        "hash": "5bf6b866ea"
+      },
+      "youtube": null
+    },
+    {
+      "id": "b13",
+      "title": "Change a biome in the Workshop and plant it in your level",
+      "tool": "biomes",
+      "group": "biomes-workshop",
+      "order": 1,
+      "seconds": 106,
+      "summary": "Work on a safe draft, plant it, and put the old one back if you want.",
+      "page": "/docs/terrainforge/biomes/workshop",
+      "poster": "/shots/terrainforge/videos/b13.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329457",
+        "hash": "4803cf881d"
+      },
+      "youtube": null
+    },
+    {
+      "id": "b14",
+      "title": "Add a ready-made layer",
+      "tool": "biomes",
+      "group": "biomes-workshop",
+      "order": 2,
+      "seconds": 105,
+      "summary": "Add boulders from the list, set how many, and plant them.",
+      "page": "/docs/terrainforge/biomes/ready-made-layers",
+      "poster": "/shots/terrainforge/videos/b14.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258329455",
+        "hash": "2ffa5deed0"
+      },
+      "youtube": null
+    },
+    {
+      "id": "overview",
+      "title": "I Made Unreal Engine Generate Any Terrain, Real or Imaginary",
+      "tool": "terrainforge",
+      "group": "terrain-overview",
+      "order": 1,
+      "seconds": 407,
+      "summary": "A mountain range from an empty graph, the presets, a real place, the build, the import, and an agent doing the same. Some windows look different now.",
+      "page": "/docs/terrainforge/overview",
+      "poster": "/shots/terrainforge/videos/overview.jpg",
+      "host": "youtube",
+      "vimeo": null,
+      "youtube": "CfemxyIAgSA"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+---
+title: Use the same ground on another level
+description: Save a ground as a preset, load it on another landscape, and work with several levels.
+status: shipped
+plugins: [TerrainForgeMaterial]
+icon: Copy
+---
+
+You set up a ground once and use it again, for example on a new import of the same terrain.
+
+<TaskInfo
+  need="A landscape with a finished ground, and a second one with paint layers"
+  get="The same surfaces and values on the second landscape"
+/>
+
+## Presets
+
+<Steps>
+
+<Step>
+
+### Save the ground
+
+Open the level with the finished ground. In the Landscape Material window, choose **Presets > Save
+preset...** in the top right corner. Give it a name, and a description if you like, and save.
+
+</Step>
+
+<Step>
+
+### Choose it in the other level
+
+Open the other level. Open **Presets** and click the name of your preset. A list opens. Nothing has
+changed yet.
+
+</Step>
+
+<Step>
+
+### Check the list
+
+Each row is a layer of this landscape. **Takes from preset** says which layer of the preset it uses, and
+**Result** says what changes. Rows that need your eye come first. Choose another preset layer, or **Leave as it
+is**.
+
+</Step>
+
+<Step>
+
+### Load and apply
+
+Press the **Load** button; it says how many layers change. Then press **Apply to** your level and **Save
+level**.
+
+</Step>
+
+</Steps>
+
+## How layers find each other
+
+- **By name first.** Then **by type**, when exactly one layer of that type is left on each side. Those rows
+  start with *Same type*. Check them.
+- **A layer without a match** stays as it is until you choose something for it.
+- **A preset points to your textures; it does not contain them.** In another project they may be missing. The row
+  says so, and the layer keeps the surface it has.
+- **Also load the material options** brings Whole ground, anti-tiling, the wind, the displacement switch with its
+  fade, and **Cover steep slopes** with its angle and transition. Untick it to keep the options of this landscape.
+  The output folder is never loaded.
+- The preset is an asset in `/Game/TerrainMaterial/Presets`. Loading is one undo step.
+
+## Several levels
+
+**Level** and **Landscape** at the top choose what the window shows. If you choose a level that is not open, you
+see its saved setup without opening the level. You can change it there and save it as a preset. To apply it, press
+**Open** in the banner; the editor asks about unsaved work first.
+
+- Your changes go into the setup asset. *not saved* in the line under the selectors, or an asterisk in the list,
+  means that the asset still has to be saved.
+- A duplicated level starts with a copy of the original's setup. Editing it does not change the original.
+- If a paint layer disappears from the landscape, its surface and values are kept, and return with the layer.
+- A level that is not open is listed when Unreal stores its landscape in its own file, as World Partition does. Any
+  other level is listed once its landscape has a setup.
+
+<AskAgent>
+  Save the ground of this landscape as a preset called Alpine. Then show me what would change if you load it on the
+  other landscape.
+</AskAgent>
+
+Next: [Every value and option](/docs/terrainforge/material/settings).

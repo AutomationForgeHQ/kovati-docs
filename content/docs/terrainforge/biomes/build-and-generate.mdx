@@ -1,0 +1,78 @@
+---
+title: When do I press Build & Generate?
+description: What is planted by itself, and when the button is needed.
+status: shipped
+plugins: [TerrainForgeBiomes]
+icon: Hammer
+---
+
+You will know when the biome plants by itself, and when it waits for you.
+
+<Video id="b12" />
+
+The short answer: a change in the Biome panel is planted by itself while **Live** is ticked. After sculpting, painting, or moving a biome, press **Build & Generate**.
+
+| What you did | Planted by itself? |
+| --- | --- |
+| Moved Amount, Edge or Clearings, or pressed Reroll | Yes, with **Live** on |
+| Opened or closed an eye | Yes, always |
+| Turned a layer on or off | Yes, with **Live** on. In **Tune** you can make it wait for **Apply** |
+| Sculpted the landscape | No. Press **Build & Generate** |
+| Painted the landscape | No. Press **Build & Generate** |
+| Moved, scaled or copied the biome | No. Press **Build & Generate** |
+| Added, moved or deleted a marked river, road or free area | Yes, for the biomes it touches |
+| Changed something in the Workshop | No. Press **Plant in level** |
+
+## Try it once
+
+<Steps>
+
+<Step>
+
+### Change the panel
+
+Select your biome and drag **Amount**. The panel says **Planting...** and then **Done**, with the time and the number of plants.
+
+</Step>
+
+<Step>
+
+### Sculpt a hill
+
+Open Landscape mode and raise the ground under the trees. The trees stay where they were, and the panel shows a yellow line.
+
+</Step>
+
+<Step>
+
+### Press the button
+
+Press **Build & Generate**. The trees stand on the new ground.
+
+</Step>
+
+</Steps>
+
+<Shot src="/shots/terrainforge/biomes/build-and-generate-changed.png" width={485} height={460} alt="The panel after sculpting. A yellow line under Build and Generate says that the landscape changed since this biome was planted, and to press Build and Generate to follow it." caption="The yellow line appears when the ground is newer than the plants." />
+
+## What the line under the button says
+
+| The line | What it means |
+| --- | --- |
+| **Planting... 4.2 s** | It is working. You can select something else, the biome is finished anyway. **Cancel** stops it. |
+| **Updating in a moment...** | It waits a little, in case you change more. |
+| **Done in 18.0 s** and a number | Finished. |
+| **Changed. Press Build & Generate to see it.** | **Live** is off, and something is new. |
+| **A big change waits. Press Apply to take it in.** | A layer was turned on or off, and **Also when a layer is turned on or off** is not ticked. |
+| **Not finished: there is a problem.** | Read the first problem below it. **Show all** lists the rest. |
+| **Stopped.** | You pressed **Cancel**. |
+| **N other biomes use this recipe and do not show the change yet.** | Press **Update them**. |
+
+## Good to know
+
+- Turn **Live** off before you change many things in a large biome. Then press the button once.
+- To move a biome or its box, see [Choose the area](/docs/terrainforge/biomes/area).
+- While you drag a slider nothing is planted. It starts when you let go.
+- A large, dense biome takes longer than a small one. Work on a small one first.
+
+Next: [change a biome in the Workshop](/docs/terrainforge/biomes/workshop).

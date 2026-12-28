@@ -1,0 +1,113 @@
+---
+title: Put a river and a lake where you want them
+description: Place a lake in a hollow and draw a river out of it, point by point.
+status: shipped
+plugins: [TerrainForge]
+icon: Droplets
+---
+
+Choose the place of a lake and the path of a river, instead of letting the land
+decide.
+
+<TaskInfo
+  need="A terrain with a hollow for the lake"
+  get="One lake and one river, exactly where you want them"
+/>
+
+<Video id="t14" />
+
+All places are in metres from the middle of the map. X goes east, Y goes south.
+
+<Steps>
+<Step>
+
+### Add a lake
+
+Pin **Terrain output**, so that you see the finished land. Then add **Positioned
+lake** from the **Library**. **Source X** and **Source Y** say where it is: a
+point inside a hollow. **Water level (m)** says how high the water stands.
+
+</Step>
+<Step>
+
+### Connect it
+
+Drag from the node that makes your land to **Positioned lake**, and from there to
+**Terrain output**.
+
+</Step>
+<Step>
+
+### Turn off the other water
+
+The old lakes are still there. Open **World & biomes** and set **Water** to
+**River and lake nodes**. Now there is only your lake.
+
+</Step>
+<Step>
+
+### Add a river
+
+Add **River path**. On the **Node** tab, scroll down to **Control points**. The
+river goes through these points, from the first to the last. Put the first one
+inside your lake and the last one on the edge of the map.
+
+</Step>
+<Step>
+
+### Give the river water
+
+Tick **Export water surface**. Without it, the river stays a dry channel. Then
+connect **Positioned lake** to **River path**, and **River path** to **Terrain
+output**.
+
+</Step>
+<Step>
+
+### Build
+
+Press **Build terrain**. The build is finer than the preview, so the lake can look
+a little different.
+
+</Step>
+</Steps>
+
+<Shot
+  src="/shots/terrainforge/terrain/place-water-lake-and-river.jpg"
+  width={1470}
+  height={732}
+  alt="The Terrain viewer with a mountain range on green land. On the right, a blue lake lies at the foot of the mountains. A thin blue river leaves it to the left and reaches the edge of the map."
+  caption="The river starts in the lake and ends at the edge of the map. Between them it goes through one more point."
+/>
+
+## Rules to remember
+
+- **A lake needs a hollow** that holds its water. It cannot have an island.
+- **A river has to end somewhere:** at the edge of the map, in a lake, in another
+  river or in the sea.
+- **To find the hollows**, set **Water** back to **Terrain drainage** for a
+  moment. The blue lakes in the preview are the hollows.
+- **Wider or deeper:** **Water full width (m)** and **Water depth (m)** on the
+  river, and **Bed half width (m)** and **Bank half width (m)** for the ground
+  around it.
+
+For one ridge and one river, [Sketch](/docs/terrainforge/sketch)
+can be quicker. You draw both on a map. It is experimental.
+
+## If it does not work
+
+- **"The lake source is above its water level."** The point is not in the hollow,
+  or the level is too low. Move the point or raise the level.
+- **"This lake spills across the world boundary."** The water would run off the
+  map. Lower the level.
+- **The lake is refused because of islands.** Raise or lower the level by a few
+  metres.
+- **"... extend the downstream endpoint ..."** The river ends in the middle of
+  the land. Move its last point to the edge of the map or into a lake.
+- **The river is dry.** Tick **Export water surface**, and set **Water** to
+  **River and lake nodes**.
+
+<AskAgent>
+  Put a lake in the hollow near X 1800, Y 2800 in TD_MyWater, and a river from
+  the lake to the west edge of the map. Preview it before you build.
+</AskAgent>

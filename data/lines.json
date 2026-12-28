@@ -130,7 +130,7 @@
         "title": "Make your first terrain",
         "href": "/docs/terrainforge/getting-started"
       },
-      "install": "/docs/terrainforge/getting-started",
+      "install": "/docs/terrainforge/install",
       "steps": [
         {
           "title": "Build a terrain",
@@ -140,7 +140,7 @@
         {
           "title": "Turn it into a level",
           "text": "The import makes a level with a landscape, water and paint layers.",
-          "href": "/docs/terrainforge/getting-started#import-it-as-a-world-partition-landscape"
+          "href": "/docs/terrainforge/import-level#import-it-as-a-world-partition-landscape"
         }
       ],
       "tasks": [
@@ -167,7 +167,7 @@
         {
           "want": "I changed the terrain and want to update my level",
           "go": "Update the paint masks",
-          "href": "/docs/terrainforge/getting-started#update-the-paint-masks-of-an-existing-level"
+          "href": "/docs/terrainforge/update-level#update-the-paint-masks-of-an-existing-level"
         }
       ],
       "addons": [
@@ -182,12 +182,6 @@
           "text": "Plants any landscape with trees, rocks and ground cover. Works without TerrainForge.",
           "href": "/docs/terrainforge/biomes",
           "image": "/shots/families/addon-biomes.jpg"
-        }
-      ],
-      "videos": [
-        {
-          "youtube": "CfemxyIAgSA",
-          "title": "Make any terrain, real or imaginary"
         }
       ],
       "reference": [
@@ -218,7 +212,8 @@
         "title": "TerrainForge Biomes does not run in every update of these versions.",
         "go": "See what it needs",
         "href": "/docs/terrainforge/biomes#install-and-open"
-      }
+      },
+      "videosPage": "/docs/terrainforge/videos"
     },
     {
       "id": "meshforge",

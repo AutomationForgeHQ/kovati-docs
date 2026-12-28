@@ -1,0 +1,73 @@
+---
+title: Look around and pin the finished land
+description: Turn, move and zoom the preview, choose how fine it is, and keep one node in view while you work on another.
+status: shipped
+plugins: [TerrainForge]
+icon: Eye
+---
+
+Turn, move and zoom your land, choose how fine the preview is, and keep the
+finished land in view while you change a node.
+
+<TaskInfo
+  need="A terrain open in the TerrainForge window"
+  get="A steady view of the finished land while you work"
+  lite="Previews up to 1009 points."
+/>
+
+<Video id="t5" />
+
+## Move the view
+
+| Do this | What happens |
+|---|---|
+| Hold the left mouse button and drag | The land turns. |
+| Hold the right or the middle button and drag | The land moves sideways. |
+| Turn the wheel | You go closer to the spot under the mouse. |
+| Double-click a spot | That spot becomes the middle, and the land turns around it. |
+| **Frame**, or **F** | You see the whole land again. |
+
+This is not Unreal's level camera. **W**, **A**, **S** and **D** do nothing here.
+
+## Keep the finished land in view
+
+When you click a node, the viewer shows the land at that step.
+
+1. Click **Terrain output**, the last node in the graph.
+2. Tick the box beside **Pin**. The name in the bar now starts with *"Pinned:"*.
+3. Click any other node and change it. The viewer still shows the finished land.
+
+<Shot
+  src="/shots/terrainforge/terrain/viewer-pinned.jpg"
+  width={1470}
+  height={732}
+  alt="The Terrain viewer. Its bar reads Pinned: Terrain output, then the output terrain, Preview 513, a ticked Live preview, a ticked Pin, and the buttons Preview, Inspect take and Frame. Below, a square of mountain land with six blue lakes."
+  caption="Pinned: Terrain output, at the top left, tells you that the picture stays on the finished land. The line below it says whether the last build is still up to date."
+/>
+
+## The bar above the picture [#preview]
+
+| Control | What it does |
+|---|---|
+| The first list | Which output of the node you see. Many nodes also give masks. |
+| **Preview 513²** and the other sizes | How fine the preview is: Draft 129², 257², 513² or 1025². A bigger number shows more and takes longer. The build stays the same. |
+| **Live preview** | The picture follows every change. Without it, press **Preview**. |
+| **Pin** | Keeps this node in view. |
+| **Preview** | Computes the preview again now. |
+| **Inspect take** | Shows the last finished build at its full resolution. |
+| **Frame** | Shows the whole land. |
+
+A preview is a quick look on a coarse grid, and it can differ a little from the
+build. That matters most for small lakes and narrow rivers. Before you import,
+press **Build terrain** and check the result with **Inspect take**.
+
+The picture itself is drawn with 513 points per side. For a finer picture, raise
+**Display mesh** under **Viewer** on the **World & biomes** tab. 4033 needs a lot
+of memory.
+
+## If it does not work
+
+- **The picture does not change.** Look for *"Pinned:"* in the bar. Another node
+  may be pinned, or **Live preview** is off.
+- **The land is black and white.** You see a mask. Click **Terrain output**.
+- **You lost the land.** Press **F**.

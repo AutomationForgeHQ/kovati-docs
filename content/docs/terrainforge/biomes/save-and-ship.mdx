@@ -1,0 +1,46 @@
+---
+title: Save, and your finished game
+description: What is saved with the level, what goes into a packaged game, and what to keep turned on.
+status: shipped
+plugins: [TerrainForgeBiomes]
+icon: Save
+---
+
+The plants are part of your level. This page says what to save, and what goes into your finished game.
+
+## Save your work
+
+1. Choose **File > Save All**. It saves the level with its plants, the recipe, the palette and new landscape paint.
+2. Close the level and open it again. The plants are there at once. Nothing is planted again.
+3. Press **Play**. You see the same plants.
+
+| What | Where it is |
+| --- | --- |
+| The plants | In the level |
+| A recipe from the **New Biome** window | `/Game/Biomes/` and the name of the biome, unless you chose another folder |
+| A recipe and palette from the Workshop | `/Game/Biomes/Workshop` |
+| A palette of your own meshes | The folder you chose in the window |
+| The template and the ready-made layers | In the plugin. They never change |
+
+Nothing is saved until you do it. The panel reminds you after planting: "Happy with it? Save the level and the recipe with File > Save All."
+
+## Shipping a game
+
+- Plants are placed in the editor. Nothing is planted when a level opens or a game starts.
+- Keep the plugin turned on in the project you package. Two small runtime modules go into the game: the biome volume, and the PCG nodes its graphs use.
+- Levels with a biome can be packaged for **Windows only**.
+- Before you package, open the panel and look at **Messages**. A biome without saved plants would be empty in the game, and the panel says so.
+
+## Can players walk through the trees?
+
+That depends on the mesh. A mesh with a simple collision blocks players, a mesh without one does not. The window **Use my own meshes...** names every tree, rock and log without a simple collision. Add one in the Static Mesh Editor if players should bump into it.
+
+## Changes in the graph
+
+A biome is an ordinary PCG graph. You can open it and read it. The next build resets the nodes the plugin made, so make your changes in the panel or in the Workshop.
+
+## Before you update
+
+The plugin is experimental, and saved data may change between versions. Keep a backup or use source control. Unreal Engine 5.8 cannot open what you saved with 5.9.
+
+Next: [nothing grows, and other problems](/docs/terrainforge/biomes/troubleshooting).

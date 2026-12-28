@@ -1,7 +1,119 @@
 ---
-title: TerrainForge
-description: Make land from a real place or a node graph, as a level you can walk.
-icon: House
+title: From an empty project to a planted level
+description: Make the land with TerrainForge, give it real ground with TerrainForge Material, and plant it with TerrainForge Biomes. What each tool does, how they join, and where to start.
+status: shipped
+plugins: [TerrainForge, TerrainForgeMaterial, TerrainForgeBiomes]
+icon: Mountain
 ---
 
-<LineStart line="terrainforge" />
+Three tools for Unreal Engine take you from an empty project to a level with
+land, water, ground and plants. Each one does one job, and each one works
+inside the editor.
+
+- **TerrainForge** makes the land: mountains, valleys, rivers and lakes, and a
+  new level with a landscape in it.
+- **TerrainForge Material** gives a landscape its ground: grass, rock, soil and
+  snow from surfaces in your project.
+- **TerrainForge Biomes** plants a landscape: trees, bushes, rocks and grass
+  that follow the ground.
+
+## The four steps
+
+First, [install the plugins and turn them on](/docs/terrainforge/install).
+Then go from the land to the plants:
+
+<Pipeline>
+  <PipelineStep
+    step={1}
+    title="Shape the land"
+    tool="TerrainForge"
+    tag="Lite is free"
+    href="/docs/terrainforge/getting-started"
+    image="/shots/terrainforge/terrain/index-land.jpg"
+  >
+    Start from a preset, change a few numbers and build the terrain with its rivers and lakes.
+  </PipelineStep>
+  <PipelineStep
+    step={2}
+    title="Turn it into a level"
+    tool="TerrainForge"
+    tag="Lite is free"
+    href="/docs/terrainforge/import-level"
+    image="/shots/terrainforge/terrain/import-level-result.jpg"
+  >
+    One button makes a new level with a landscape, water and paint layers. The colours are still flat.
+  </PipelineStep>
+  <PipelineStep
+    step={3}
+    title="Give it real ground"
+    tool="TerrainForge Material"
+    tag="Free"
+    href="/docs/terrainforge/material/first-material"
+    image="/shots/terrainforge/material/index-ground.jpg"
+  >
+    Every paint layer gets a surface from your project. The tool suggests them, you decide.
+  </PipelineStep>
+  <PipelineStep
+    step={4}
+    title="Plant it"
+    tool="TerrainForge Biomes"
+    tag="Paid"
+    href="/docs/terrainforge/biomes/first-biome"
+    image="/shots/terrainforge/biomes/index-planted-level.jpg"
+  >
+    Forest grows where forest is painted and stays out of the river. First with placeholders, then with your own plants.
+  </PipelineStep>
+</Pipeline>
+
+**The paint layers join the tools.** TerrainForge writes them into the level,
+Material covers each one with a surface, and Biomes reads them to know what
+grows where. That is why one small click matters: press **Suggest bindings**
+before you import, and the paint layers get the names of your biomes.
+
+## The whole way, in six videos [#workflow]
+
+<VideoCourse group="workflow" heading={false} />
+
+## Where do you start?
+
+You do not need all three. Material and Biomes work on any Unreal landscape, also
+on one you made by hand.
+
+<StartHere>
+  <StartRow have="Nothing is installed yet" href="/docs/terrainforge/install" go="Install and turn on" />
+  <StartRow have="I have no landscape yet" href="/docs/terrainforge/getting-started" go="Make your first terrain" />
+  <StartRow have="I have a landscape and want better ground" href="/docs/terrainforge/material/hand-made-landscape" go="Use Material on your landscape" />
+  <StartRow have="I have a landscape and want plants" href="/docs/terrainforge/biomes/first-biome" go="Plant your first biome" />
+  <StartRow have="I have a heightmap from another program" href="/docs/terrainforge/heightmap" go="Use your own heightmap" />
+  <StartRow have="I want a real place" href="/docs/terrainforge/levels" go="Make a level from a real place" />
+</StartHere>
+
+## Free and paid
+
+| | What you can do | What you need |
+|---|---|---|
+| **Without paying** | Steps 1 to 3, on a map of up to 2 km x 2 km | TerrainForge Lite and TerrainForge Material |
+| **Bigger land, and builds on the graphics card** | Steps 1 to 3 without the size limit | TerrainForge Full and TerrainForge Material |
+| **Plants** | Step 4, on any landscape | TerrainForge Biomes. It does not need TerrainForge. |
+
+Lite is the same tool with a limit on size, and it always builds on the CPU. Nothing
+is watermarked. See
+[Lite and Full](/docs/terrainforge/install#lite-and-full).
+
+## By hand, or with an AI agent
+
+Everything on these pages can be done by hand in the editor. For TerrainForge and
+TerrainForge Material you can also ask an AI agent, because both have tools for
+it. TerrainForge Biomes has no agent tools. See
+[Work with an AI agent](/docs/terrainforge/agents).
+
+## Looking for one answer?
+
+<Cards>
+  <Card title="Video tutorials" href="/docs/terrainforge/videos" description="Short videos, one question each, in order." />
+  <Card title="Words you will meet" href="/docs/terrainforge/words" description="Node, take, mask, paint layer, recipe and more, in one line each." />
+  <Card title="Node reference" href="/docs/terrainforge/nodes" description="Every node of TerrainForge with all its settings." />
+  <Card title="Problems with the land or the import" href="/docs/terrainforge/troubleshooting" description="TerrainForge messages and what to do." />
+  <Card title="My ground looks wrong" href="/docs/terrainforge/material/troubleshooting" description="The checklist for TerrainForge Material." />
+  <Card title="Nothing grows" href="/docs/terrainforge/biomes/troubleshooting" description="The checklist for TerrainForge Biomes." />
+</Cards>

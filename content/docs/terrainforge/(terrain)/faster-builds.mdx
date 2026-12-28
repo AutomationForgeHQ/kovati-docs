@@ -1,0 +1,88 @@
+---
+title: Make builds faster
+description: "The graphics card, the grids, memory and the cache: what costs time and what to change first."
+status: shipped
+plugins: [TerrainForge]
+icon: Gauge
+---
+
+Find out what makes a build slow, and what to change first.
+
+<TaskInfo
+  need="A terrain that takes too long to build"
+  get="Shorter builds while you work, and full quality at the end"
+  lite="Builds always run on the CPU, up to 1009 points."
+/>
+
+## What to change first
+
+1. **Build small while you work.** On **World & biomes**, choose a smaller
+   **Output grid**. Set the large one for the last build.
+2. **Use a coarser simulation grid.** Erosion and water run on the **Simulation
+   grid**. It costs more time than anything else. See
+   [world size](/docs/terrainforge/world-size#simulation-grid).
+3. **Switch off what you do not need now.** Tick **Bypass** on slow nodes, and
+   take the tick away for the last build.
+4. **Make the preview smaller.** Choose **Draft 129²** or 257² above the
+   picture.
+5. **Close other programs** that use the graphics card or much memory.
+
+A second build is often much faster than the first, because parts that did not
+change are used again.
+
+## See which node is slow
+
+Open the **Build monitor** tab.
+
+<Shot
+  src="/shots/terrainforge/terrain/faster-builds-monitor.png"
+  width={640}
+  height={444}
+  alt="The Build monitor after a build that succeeded. At the top stand the elapsed time, the pass, 4 of 4 nodes, 56 maps written, the memory and 0 warnings. Below, a table lists each node with its state, progress, time, time left, the device it ran on and its memory. Stream erosion took 0.37 seconds, the other three nodes 0.01 seconds or less."
+  caption="Look at Time first. Here Stream erosion takes longer than the other nodes together. Ran on says if a node used the processor or the graphics card."
+/>
+
+- **Time**, **Ran on** and **Memory** show what each node costs.
+- **Maps written and warnings** lists the files and everything the build wants to
+  tell you.
+- **Past builds** keeps the last twelve builds of a terrain. Click one to see it
+  again. **Follow latest** goes back to the newest.
+- **Previews**, at the top, shows the same for your previews.
+- **Cancel** stops the build. Finished builds are kept.
+
+## GPU compute [#gpu-compute]
+
+With Full, some nodes run on the graphics card. The setting is **Compute**, under
+**Editor Preferences > Plugins > TerrainForge Native Engine**:
+
+| Choice | What it does |
+|---|---|
+| **Auto** | The graphics card where it helps, the processor for the rest. This is the start value. |
+| **Cpu Only** | Everything on the processor. |
+| **Prefer Gpu** | The graphics card wherever a node can use it, also for small grids. |
+| **Reference** | Everything on the processor, as exact as possible. Slower. |
+
+These can use the card: Erode, also with Geology connected, Rockfall & scree in
+parallel mode, Hydraulic erosion with parallel droplets, some steps of Geologic
+weathering, blur, and the flow of water. If the card cannot do it, the node runs
+on the processor by itself. The land looks the same on both.
+
+One measurement on one fast laptop: a 4033 build of the 4 km alpine preset took 79
+seconds with **Auto** and 233 seconds with **Cpu Only**. Your computer will give
+other numbers.
+
+## When memory is short
+
+- The line under **Output grid** says how much memory a build needs.
+- **Spill To Disk**, on the same settings page, writes waiting results to the disk
+  when the memory is full. It is on by default.
+- If Unreal's viewport runs out of video memory, set a lower **GPU Memory Budget
+  (MiB)**.
+
+All settings of the page are in
+[Settings](/docs/terrainforge/settings#settings).
+
+<AskAgent>
+  Build TD_FirstTerrain, then tell me which three nodes took the longest and what
+  I could change to make it faster.
+</AskAgent>

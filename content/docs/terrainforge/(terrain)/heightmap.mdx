@@ -1,0 +1,79 @@
+---
+title: Use your own heightmap
+description: Bring in a height picture from another program and give it the right height in metres.
+status: shipped
+plugins: [TerrainForge]
+icon: Image
+---
+
+Turn a height picture from another program into land, with the right height in
+metres.
+
+<TaskInfo
+  need="A grey height picture with 16 bits"
+  get="Your picture as land, ready for erosion, water and a level"
+/>
+
+<Video id="t10" />
+
+1. Save the picture with **16 bits** in the other program. Black is the lowest
+   place, white is the highest.
+2. Open a Terrain Definition and press **Import raster** in the toolbar. Choose
+   your file.
+3. There is a new node, **Imported heightfield**. The land is often much too high
+   or too low, because a picture knows nothing about metres.
+4. On the **Node** tab, set **Encoded zero (m)** to the height of black, and
+   **Encoded one (m)** to the height of white.
+5. Drag from **terrain** on the new node to **terrain** on **Terrain output**.
+   The old wire goes away by itself.
+6. Open **World & biomes** and set **Map size (m)** to the real width of your
+   picture. Check that **Lowest height** and **Highest height** leave room.
+7. Press **Build terrain**.
+
+<Shot
+  src="/shots/terrainforge/terrain/heightmap-values.png"
+  width={660}
+  height={822}
+  alt="The Node tab for Imported heightfield. The parameters are source image, height decoding set to Normalized, Encoded zero 0, Encoded one 1200, fit to world set to Stretch, resampling set to Linear, and two boxes to flip the picture east to west and north to south."
+  caption="These two numbers decide how high your land is: here black is 0 m and white is 1200 m."
+/>
+
+## Which files work
+
+- PNG or TIFF in shades of grey, or RAW / R16. A RAW file has to be square.
+- At most 1280 MiB for one file, and 16 pictures in one terrain.
+
+A picture with 8 bits knows only 256 heights, so slopes get steps. Always use 16
+bits for land.
+
+## The other settings of the node
+
+| Setting | What it does |
+|---|---|
+| **Source image** | The picture. The small button beside it reads in another file. |
+| **Height decoding** | How the grey values become metres. **Normalized** uses the two numbers above. The other choices are for files from Unreal, files that already hold metres, and files that use only a part of the grey range. |
+| **Fit to world** | **Stretch** fills the map. **Crop** cuts a picture that is not square. |
+| **Resampling** | How points between two pixels are made. Linear is smooth. |
+| **Flip east / west**, **Flip north / south** | Turn the picture around when it is mirrored. The first row of a picture is north. |
+
+## A picture as a mask [#a-picture-as-a-mask]
+
+Add the node **Imported mask** and choose a picture on its **Node** tab. White
+means full effect, black means none. Connect it to the **mask** input of any
+node, or make it a [Named map](/docs/terrainforge/biome-rules#your-own-mask)
+for a biome.
+
+## If it does not work
+
+- **The slopes have steps.** The picture has 8 bits.
+- **The build says that the terrain is outside the vertical range.** Raise
+  **Highest height** or lower **Lowest height**.
+- **Nothing changed.** The new node is not connected to **Terrain output**.
+
+<AskAgent>
+  Import the heightmap D:/Maps/island.png into a new terrain. Black is 0 m, white
+  is 1200 m, and the map is 4 km wide. Preview it before you build.
+</AskAgent>
+
+Next: [add erosion](/docs/terrainforge/erosion), or
+[place a river and a lake](/docs/terrainforge/place-water).

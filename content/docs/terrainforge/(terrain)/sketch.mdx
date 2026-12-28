@@ -1,0 +1,178 @@
+---
+title: Sketch
+description: Draw a ridge and a river on a map, preview the terrain, and apply it to the definition's graph as ordinary nodes.
+status: shipped
+plugins: [TerrainForge]
+icon: PenLine
+---
+
+<Callout type="warn">
+  **Sketch is experimental.** It may change between versions. Try it on a new
+  terrain, or keep a copy of the one you work on.
+</Callout>
+
+Draw a ridge and a river on a map, and get a terrain with both. It has the usual
+nodes, so you can change it further like any other terrain.
+
+<TaskInfo
+  need="A new, unchanged Terrain Definition"
+  get="A terrain of about 1 km with your ridge and your river"
+/>
+
+## Draw your first sketch [#draw-your-first-sketch]
+
+<Steps>
+<Step>
+
+### Start with a new terrain [#start-from-a-new-definition]
+
+In the Content Drawer, choose **Add > Automation Forge > TerrainForge > Terrain
+Definition**. Not the one from a preset. Open it, change nothing, and press
+**Sketch** in the toolbar.
+
+</Step>
+<Step>
+
+### Draw the ridge
+
+**Ridge** is on already. Click along the top of the ridge, point by point. Drag a
+point to move it. **Undo stroke** takes back the last change.
+
+</Step>
+<Step>
+
+### Draw the river [#draw-the-river-and-end-it-on-the-edge-of-the-map]
+
+Press **Draw river** and click from the source **downstream**. The last point has
+to lie on the edge of the map: keep the mouse button down, drag it out over the
+edge and let go. It stops on the edge.
+
+</Step>
+<Step>
+
+### Choose a style and a river
+
+| Style | The ridge |
+|---|---|
+| **Realistic** | A mountain range, worn by rain and rivers. |
+| **Semi-realistic** | A ridge with side ridges, a little smoothed. A new sketch starts with it. |
+| **Stylized** | A plain ridge with steps of 18 m, smoothed. |
+
+| River | How it starts |
+|---|---|
+| **Stream** | A mountain stream, 5.5 m wide and about half a metre deep. |
+| **River** | A river in a valley, 14 m wide and about 1 m deep. A new sketch starts with it. |
+| **Graded** | An even channel, 16 m wide and 1.1 m deep. |
+
+Choose both now. After you change the nodes by hand, they are locked.
+
+</Step>
+<Step>
+
+### Apply it [#apply-build-import]
+
+The preview runs after every change. **Preview** runs it again. When the line
+says *"1009 x 1009 native preview ready"*, press **Apply to graph** and close the
+window. It is one step for **Ctrl+Z**.
+
+</Step>
+<Step>
+
+### Build it
+
+Press **Build terrain** with the list beside it on **World settings**. Then
+[turn it into a level](/docs/terrainforge/import-level).
+
+</Step>
+</Steps>
+
+## Change a sketch later [#change-a-sketch-later]
+
+Press **Sketch** again. Your lines, the style and the river come back.
+
+- **Nodes you added stay.** The sketch owns only the points of its ridge and its
+  river.
+- **Style and river are locked** when you changed the nodes by hand, because a
+  switch makes the whole graph new. You can still move points.
+- **Move points in one place only.** If you move a point of the ridge or the river
+  in the graph, the sketch refuses until you put it back.
+- **Keep the size.** The map has to stay 1008 m wide, with both grids at 1009.
+  **Native 2K** and **Native 4K** change that. To go back, set **Output grid** and
+  then **Simulation grid** to 1009 on **World & biomes**.
+
+## Protect a place while you change the rest [#protect-a-place-while-you-reshape-the-rest]
+
+A circle can hold the ground under a building while you move the ridge or the
+river.
+
+1. Press **Apply to graph** first.
+2. Press **Protect** and click the map. A red circle with a radius of 40 m holds
+   the ground.
+3. Press **Apply to graph** again, to keep the circle.
+4. Move a point. If the ground in the circle would change, the preview is blocked
+   and tells you.
+
+**Unlock** removes the circle. There is one circle in a sketch. It does not hold
+back changes you make in the nodes.
+
+**Delta** shows in colour what your change does: blue where ground goes away,
+orange where it is added.
+
+## What Sketch does not do [#what-sketch-does-not-do]
+
+- **More than one ridge and one river.** Add more with nodes.
+- **Another size.** A sketch is 1008 m wide.
+- **Lakes.** Add a [Positioned lake](/docs/terrainforge/place-water).
+- **Add or delete a point in the middle of a line.** A click adds a point at the
+  end. A line has 2 to 64 points.
+- **Work for an agent.** There is no agent tool for this window.
+
+## If it does not work
+
+- **"A sketch starts in a new Terrain Definition."** The terrain was changed
+  before, or comes from a preset. Make a new one. This also happens with an
+  untouched terrain you made in Lite and open in Full.
+- **"extend the downstream endpoint to a world edge ..."** The river ends inside
+  the map. Drag its last point out over the edge.
+- **Another message.** See
+  [Troubleshooting](/docs/terrainforge/troubleshooting#sketch).
+
+## Rivers with reaches and riffles [#rivers-with-reaches-and-riffles]
+
+This part is for people who want to shape a river in detail. **Stream** and
+**River** make a **River path** node with its **Channel model** on `alluvial`: a
+river that bends, gets wider and narrower, and has deep and shallow places. You
+can set any River path node to `alluvial`, also without a sketch.
+
+Click the river node and look at the **Node** tab. A **reach** is one stretch of
+the river. Each node has one that you can change:
+
+| Setting | Start value | What it does |
+|---|---|---|
+| **Reach centre (fraction downstream)** | 0.5 | Where it is: 0 is the source, 1 is the end. |
+| **Reach influence radius (m)** | 60 | How far the change goes, in both directions. |
+| **Reach width multiplier** | 1 | From 0.4 to 2.5 times as wide. |
+| **Reach depth multiplier** | 1 | From 0.4 to 3 times as deep. |
+
+These change the whole river:
+
+| Setting | Start value | What it does |
+|---|---|---|
+| **Alluvial width and pool variation** | 0 | How much width and depth change along the river. |
+| **Alluvial pattern seed** | 73 | Another number gives other bends and pools. |
+| **Guided meander corridor (m)** | 0 | How far the river may leave the line you drew. |
+| **Bend spacing (m)** | 90 | The distance between two bends. |
+| **Valley side rise / run (0 keeps original cut)** | 0 | How steep the sides of the valley are. |
+| **Alluvial bank slope width multiplier** | 1 | Wider or narrower banks. |
+| **Shallow standing relief (cm)** | 0 | The height of the riffles, up to 24 cm. |
+
+A sketch sets most of them for you. The
+[node reference](/docs/terrainforge/nodes#river-path) has all of
+them.
+
+### Riffles [#riffles]
+
+A riffle is a low wave that stands still where shallow water runs over the bed.
+You see riffles only in the level, not in the TerrainForge window. They form where
+the water is between 0.2 and 1.7 m deep, and get smaller towards both ends of the
+river. This is the shape of a river, not a simulation of moving water.

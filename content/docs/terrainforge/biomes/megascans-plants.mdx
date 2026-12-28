@@ -1,0 +1,86 @@
+---
+title: Use Megascans plants
+description: Choose the quality, check the list, and give wide plants more room.
+status: shipped
+plugins: [TerrainForgeBiomes]
+icon: Leaf
+---
+
+You will have a forest of scanned plants that fit next to each other.
+
+<TaskInfo need="Megascans plants in your project, and a planted biome." get="A plant palette made from them, with enough room for wide plants." />
+
+<Steps>
+
+<Step>
+
+### Start from the folder
+
+Select your biome in the level. In the Content Browser, right-click the folder with the plants and choose **Use these meshes in a biome...**.
+
+</Step>
+
+<Step>
+
+### Choose the quality
+
+The page **Your meshes** asks for the quality when a plant is there in more than one.
+
+| Quality | For |
+| --- | --- |
+| **Raw** | The most detail. Made for Nanite. |
+| **High** | A good start. |
+| **Medium**, **Low** | Lighter meshes. |
+
+</Step>
+
+<Step>
+
+### Add trees from another folder
+
+Megascans has many small plants and few trees. Click **Browse...** and **Add folder** to add a second folder with trees.
+
+</Step>
+
+<Step>
+
+### Check the layers
+
+On the **Layers** page, look at every row, then click **Accept all suggestions**. Change a row with its list when the plugin chose the wrong plant.
+
+</Step>
+
+<Step>
+
+### Create
+
+Click **Create and use it**. The biome is planted again with the new meshes.
+
+</Step>
+
+<Step>
+
+### Give wide plants more room
+
+Scanned plants are often wider than the placeholders. In the Biome panel, open **Tune** and tick **Space for my meshes**. The plants now keep the distance your meshes need. Some of them move, and there may be fewer.
+
+</Step>
+
+<Step>
+
+### Save
+
+Choose **File > Save All**.
+
+</Step>
+
+</Steps>
+
+## If it does not work
+
+- **There is no question about the quality**: your plants exist in one quality only. Nothing to choose.
+- **A plant is grey**: its material needs an Unreal plugin that is off. The window names it. Turn it on under **Edit > Plugins** and restart Unreal.
+- **Space for my meshes cannot be ticked**: the biome needs a plant palette first. Choose one under **Plant palette**.
+- **Plants still touch**: raise **Space it needs** for that mesh in the [Workshop](/docs/terrainforge/biomes/workshop-reference#plants-one-layer).
+
+Next: [choose the area](/docs/terrainforge/biomes/area).

@@ -1,0 +1,56 @@
+---
+title: The TerrainForge window
+description: What the toolbar, the Library, the graph, the viewer and every tab are for.
+status: shipped
+plugins: [TerrainForge]
+icon: AppWindow
+---
+
+Double-click a Terrain Definition and this window opens. Pick a node on the left,
+connect it in the middle, change its numbers on the right.
+
+<Video id="t4" />
+
+<Shot
+  src="/shots/terrainforge/terrain/window-overview.jpg"
+  width={1920}
+  height={1043}
+  alt="The TerrainForge window with a small mountain terrain. Along the top, the toolbar from Build terrain to Refresh nodes. On the left, the Library with groups of nodes. In the middle, the Terrain viewer with the land and its lakes, and below it the Flow graph with six connected nodes and a seventh, Cliff selection, on a branch. On the right, the Node tab for Terrain output, beside the tabs World and biomes and Build monitor."
+  caption="The land in the middle is the result of the row of nodes below it. The tabs on the right belong to the selected node, to the whole map, and to the build."
+/>
+
+## The parts
+
+| Part | What it is for | More |
+|---|---|---|
+| **Library** | All nodes, in groups. Search with **Find a node**. A click adds a node to the graph. | [Add and connect nodes](/docs/terrainforge/connect-nodes) |
+| **Flow graph** | The nodes that make your land, from left to right. **Validate** checks the graph for mistakes, **Fit graph** shows all of it. | [Add and connect nodes](/docs/terrainforge/connect-nodes) |
+| **Terrain viewer** | A preview of the land while you work. | [Look around](/docs/terrainforge/viewer) |
+| **Node** | The numbers of the selected node and what is connected to it. | [Change a node](/docs/terrainforge/change-a-node) |
+| **World & biomes** | The whole map: size, height, water, biomes. | [World size](/docs/terrainforge/world-size), [water](/docs/terrainforge/rivers-and-lakes), [biomes](/docs/terrainforge/biome-rules) |
+| **Build monitor** | How far a build is, and how long each node took. | [Faster builds](/docs/terrainforge/faster-builds) |
+| **GIS import** | A map of the world. Brings in the real heights of a place. | [Real places](/docs/terrainforge/gis) |
+| **Export** | Makes a level from the finished land, or updates one. | [Import](/docs/terrainforge/import-level), [update](/docs/terrainforge/update-level) |
+
+If you closed a tab, the **Window** menu brings it back.
+
+## The toolbar
+
+| Button | What it does |
+|---|---|
+| **Build terrain** | Makes the finished land with water and all maps, and saves the asset. |
+| The list beside it | The size of the build. **World settings** uses the grid from **World & biomes**. **Native 2K** and **Native 4K** set a grid of 2017 or 4033 points. In Lite these two are locked. |
+| **Cancel** | Stops the running build. Finished builds are kept. |
+| **Sketch** | Draw a ridge and a river on a map. [Experimental](/docs/terrainforge/sketch). |
+| **Start from preset** | Replaces the graph and the world settings with a preset. **Ctrl+Z** brings the old ones back. |
+| **Open project** | Replaces the graph with one from a project file. |
+| **Save project** | Writes the graph into a file you can give to somebody else. |
+| **Import raster** | Brings in a [heightmap or a mask](/docs/terrainforge/heightmap) as a new node. |
+| **Refresh nodes** | Loads the list of nodes again. |
+
+**Save** (the disk, or Ctrl+S) saves the asset in your Unreal project. **Save
+project** is different: it writes a separate `.json` file, with the pictures you
+imported inside it. Use it to move a terrain to another project.
+
+A very old terrain can show one more button, **Convert to graph**. It turns the
+old recipe into nodes you can edit.

@@ -1,0 +1,78 @@
+---
+title: Words you will meet
+description: "Short explanations of the words these pages use: node, take, heightmap, mask, paint layer, World Partition, recipe, plant palette and more."
+status: shipped
+icon: BookOpen
+---
+
+The words these pages use, in one line each. The link goes to the page that uses it.
+
+## Words from Unreal
+
+| Word | What it means | More |
+|---|---|---|
+| <span id="landscape">**Landscape**</span> | The ground of a level in Unreal. TerrainForge makes one for you. | [Turn your terrain into a level](/docs/terrainforge/import-level) |
+| <span id="paint-layer">**Paint layer**</span> | One kind of ground, painted on the landscape, such as Forest or Rocks. Unreal also calls it a target layer. | [Decide where forest, meadow, rock and snow belong](/docs/terrainforge/biome-rules#paint-the-landscape-from-the-biomes) |
+| <span id="layer-info">**Layer info**</span> | A small asset that belongs to one paint layer. Unreal needs it to store the paint. TerrainForge makes them for you. |  |
+| <span id="edit-layer">**Edit layer**</span> | A sheet of paint or sculpting on top of the landscape. You can have several and switch them on and off. | [Update the paint of a finished level](/docs/terrainforge/update-level) |
+| <span id="world-partition">**World Partition**</span> | Unreal's way to store a large level in parts. Only the parts you need are loaded. | [Turn your terrain into a level](/docs/terrainforge/import-level) |
+| <span id="region">**Region**</span> | The part of a World Partition level that you load in the editor. | [Turn your terrain into a level](/docs/terrainforge/import-level) |
+| <span id="hlod">**HLOD**</span> | A simple copy of land that is far away, so that you see it without loading it. | [Nanite and very large landscapes](/docs/terrainforge/large-landscapes) |
+| <span id="nanite">**Nanite**</span> | Unreal's way to draw very detailed meshes. A landscape can use it too. | [Nanite and very large landscapes](/docs/terrainforge/large-landscapes) |
+| <span id="displacement">**Displacement**</span> | Real bumps in the ground, made from a height map. | [Real height with Nanite displacement](/docs/terrainforge/material/displacement) |
+| <span id="pcg">**PCG**</span> | Unreal's system that places many things by rules. TerrainForge Biomes builds PCG graphs for you. | [TerrainForge Biomes](/docs/terrainforge/biomes) |
+| <span id="spline">**Spline**</span> | A curve in a level, for example the middle of a river or a road. | [Keep plants out of water, roads and buildings](/docs/terrainforge/biomes/water-and-roads) |
+
+## Words about the land
+
+| Word | What it means | More |
+|---|---|---|
+| <span id="terrain-definition">**Terrain Definition**</span> | The asset that holds your terrain: its nodes and its settings. You find it in the Content Drawer. | [Make your first terrain](/docs/terrainforge/getting-started) |
+| <span id="preset">**Preset**</span> | A finished example to start from. TerrainForge Material has presets too: there it is a saved ground. | [Make your first terrain](/docs/terrainforge/getting-started) |
+| <span id="node">**Node**</span> | One step that makes your land, such as a mountain or erosion. | [Add and connect nodes](/docs/terrainforge/connect-nodes) |
+| <span id="graph">**Graph**</span> | All nodes of a terrain, with the wires between them. | [Add and connect nodes](/docs/terrainforge/connect-nodes) |
+| <span id="elevation">**Elevation**</span> | The height of the land. | [Add and connect nodes](/docs/terrainforge/connect-nodes) |
+| <span id="mask">**Mask**</span> | A black and white picture that says where something happens. White is full effect, black is none. | [Build your own landform, and use a mask](/docs/terrainforge/landforms-and-masks) |
+| <span id="heightmap">**Heightmap**</span> | A grey picture of the heights. Black is low, white is high. | [Use your own heightmap](/docs/terrainforge/heightmap) |
+| <span id="raster">**Raster**</span> | A picture made of pixels, such as a heightmap or a mask. | [Use your own heightmap](/docs/terrainforge/heightmap) |
+| <span id="erosion">**Erosion**</span> | How rain, rivers, ice and wind wear the land down. | [Add erosion](/docs/terrainforge/erosion) |
+| <span id="seed">**Seed**</span> | A number that starts the chance. Another seed gives other mountains of the same kind. | [Change a node, and go back](/docs/terrainforge/change-a-node) |
+| <span id="grid">**Grid, samples**</span> | How many points your land has on each side. More points mean finer ground. | [Set the size and height of your world](/docs/terrainforge/world-size) |
+| <span id="simulation-grid">**Simulation grid**</span> | The coarser grid that erosion and water run on. | [Set the size and height of your world](/docs/terrainforge/world-size#simulation-grid) |
+| <span id="preview">**Preview**</span> | A quick picture on a coarse grid, while you work. | [Look around and pin the finished land](/docs/terrainforge/viewer) |
+| <span id="pin">**Pin**</span> | Keeps one node in the picture while you change another. | [Look around and pin the finished land](/docs/terrainforge/viewer) |
+| <span id="bypass">**Bypass**</span> | Switches a node off without removing it. | [Change a node, and go back](/docs/terrainforge/change-a-node) |
+| <span id="build">**Build**</span> | Computing the finished land in full quality. | [Make your first terrain](/docs/terrainforge/getting-started) |
+| <span id="take">**Take**</span> | One finished build: a folder with the heights, the masks and the water. | [Takes, files and other programs](/docs/terrainforge/takes) |
+| <span id="binding">**Binding**</span> | Says which map of a build goes into which paint layer. | [Turn your terrain into a level](/docs/terrainforge/import-level) |
+| <span id="biome-rule">**Biome rule**</span> | Says which height, slope and moisture a biome likes. | [Decide where forest, meadow, rock and snow belong](/docs/terrainforge/biome-rules) |
+| <span id="named-map">**Named map**</span> | The output of a node that every build writes as a picture. | [Decide where forest, meadow, rock and snow belong](/docs/terrainforge/biome-rules#your-own-mask) |
+| <span id="water-look">**Water look**</span> | The colour and clearness of lakes and rivers. | [Choose a look for your water](/docs/terrainforge/water-looks) |
+| <span id="drainage">**Drainage**</span> | How water runs down the land and collects in rivers. | [Rivers, lakes and the sea](/docs/terrainforge/rivers-and-lakes) |
+| <span id="gis">**GIS**</span> | Map data of real places. The tab GIS import brings it in. | [Choose your own map data](/docs/terrainforge/gis) |
+| <span id="level-project">**Level project**</span> | A real place, prepared as a game level. | [Make a level from a real place](/docs/terrainforge/levels) |
+| <span id="lite-full">**Lite, Full**</span> | The free and the paid version of TerrainForge. | [Install and turn on](/docs/terrainforge/install#lite-and-full) |
+
+## Words about ground and plants
+
+| Word | What it means | More |
+|---|---|---|
+| <span id="surface">**Surface**</span> | The textures that cover one paint layer, such as grass or rock. | [Your first ground material](/docs/terrainforge/material/first-material) |
+| <span id="height-map-surface">**Height map of a surface**</span> | A picture that says which parts of a surface are high. With it, stones can stick out of the grass. | [Soft or hard edges between layers](/docs/terrainforge/material/edges) |
+| <span id="tile-size">**Tile size**</span> | How many metres a texture covers before it starts again. | [Tile size, colour and roughness](/docs/terrainforge/material/tile-size) |
+| <span id="setup">**Setup**</span> | The asset where TerrainForge Material keeps your choices for one landscape. | [The files it makes, and your finished game](/docs/terrainforge/material/files) |
+| <span id="biome">**Biome**</span> | An area with plants in your level. See also the note below. | [The Biome panel and its words](/docs/terrainforge/biomes/panel) |
+| <span id="recipe">**Recipe**</span> | Which plants grow where: the layers of a biome and their rules. | [The Biome panel and its words](/docs/terrainforge/biomes/panel) |
+| <span id="plant-palette">**Plant palette**</span> | Which meshes the plants use. Another palette gives another look with the same rules. | [The Biome panel and its words](/docs/terrainforge/biomes/panel) |
+| <span id="layer">**Layer**</span> | In a biome: one kind of plant, such as Spruce. See also the note below. | [The Biome panel and its words](/docs/terrainforge/biomes/panel) |
+| <span id="ground-paint">**Ground paint**</span> | A paint layer of the landscape that plants follow. | [Follow your ground paint](/docs/terrainforge/biomes/ground-paint) |
+| <span id="placeholder">**Placeholder**</span> | A simple plant that stands in until you choose your own mesh. | [Use your own plants](/docs/terrainforge/biomes/own-plants) |
+| <span id="test-ground">**Test ground**</span> | The small piece of land in the Workshop where you try a biome. | [Change a biome in the Workshop](/docs/terrainforge/biomes/workshop) |
+
+## Two words that mean two things
+
+- **Layer.** In the window **Landscape Material**, a layer is a paint layer: one kind
+  of ground. In the **Biome** panel, a layer is one kind of plant.
+- **Biome.** In TerrainForge, a biome is a kind of ground that gets its own paint. In
+  TerrainForge Biomes, a biome is an area with plants. The plants follow the paint,
+  so a forest grows where Forest is painted.

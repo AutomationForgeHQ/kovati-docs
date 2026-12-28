@@ -1,0 +1,120 @@
+---
+title: TerrainForge Material
+description: A landscape material made from your own surfaces, one per paint layer. For any landscape, free, and without any other plugin.
+status: shipped
+plugins: [TerrainForgeMaterial, TerrainForgeMaterialToolset]
+icon: Layers
+---
+
+A landscape with painted layers still needs a material that says what each layer
+looks like. **TerrainForge Material** makes that material. It reads the paint
+layers of your landscape, takes one of your surfaces for each, and blends them
+into one ground.
+
+<Shot
+  src="/shots/terrainforge/material/index-before-after.jpg"
+  width={1920}
+  height={742}
+  alt="The same hill above a lake twice. On the left it is flat beige and green. On the right it is cracked rock with grass and moss between the stones."
+  caption="The same level before and after the first Apply. The paint is the same; only the material is new."
+/>
+
+- **It is free.** It is closed source and asks for no licence.
+- **It works on any landscape** with 1 to 12 paint layers, also on one you made by
+  hand in Unreal.
+- **It needs no other plugin.** You do not need TerrainForge for it.
+- **It brings no surfaces.** You use materials and textures that are already in
+  your project. They are read, never changed.
+
+## Where to start
+
+<StartHere>
+  <StartRow
+    have="My level comes from TerrainForge"
+    href="/docs/terrainforge/material/first-material"
+    go="Your first ground material"
+  >
+    Its paint layers are there already. They only need surfaces.
+  </StartRow>
+  <StartRow
+    have="I have my own landscape"
+    href="/docs/terrainforge/material/hand-made-landscape"
+    go="Use it on a landscape you made by hand"
+  >
+    You add the paint layers first, then the surfaces.
+  </StartRow>
+  <StartRow
+    have="I have no ground surfaces yet"
+    href="/docs/terrainforge/material/megascans"
+    go="Put a Megascans surface on a layer"
+  >
+    Get a few, then come back.
+  </StartRow>
+</StartHere>
+
+## Look something up
+
+<Cards>
+  <Card
+    title="The window"
+    description="What each part of the Landscape Material window is for."
+    href="/docs/terrainforge/material/window"
+  />
+  <Card
+    title="Every value and option"
+    description="Start values, ranges and what each setting does."
+    href="/docs/terrainforge/material/settings"
+  />
+  <Card
+    title="My ground looks wrong"
+    description="The most common reasons, and every message explained."
+    href="/docs/terrainforge/material/troubleshooting"
+  />
+</Cards>
+
+## Install and open
+
+You need Windows, Unreal Engine 5.8 or 5.9 and a free Kovati account.
+
+1. In the hub's **Plugins** tab, open the **TerrainForge** set and press **Add &
+   install** on **TerrainForgeMaterial**. You do not need the rest of the set.
+2. In Unreal, tick **TerrainForgeMaterial** in the **Automation Forge** toolbar
+   menu under **Installed**, and restart the editor. **Edit > Plugins** works too.
+3. Open your level and choose **Tools > Landscape Material...** in the menu.
+
+[Install TerrainForge](/docs/terrainforge/install) shows every
+step. If an AI agent will use the tool, install **TerrainForgeMaterialToolset** as
+well: see [agent tools](/docs/terrainforge/agent-tools#agent-tools).
+
+<Callout type="warn">
+  Unreal lists this plugin as experimental. Try it on a level that is backed up or
+  under source control.
+</Callout>
+
+## Known limits
+
+- **At most 12 paint layers.** With more, Apply is refused.
+- **Two landscapes with the same name can share one material.** This happens when
+  their material is saved in the same folder: two in one level, levels whose setups
+  have the same **Output Path**, and levels that were never saved. The last Apply
+  wins for all of them. Give the landscapes different names in the Outliner first.
+- **Painted ground stretches on a cliff.** Only the surface for steep slopes is
+  projected from the sides. See [Put rock on steep
+  cliffs](/docs/terrainforge/material/steep-slopes).
+- **Anti-tiling moves the texture but does not turn it.** One very special stone can
+  still show up again and again.
+- **OpenGL normal maps are not converted.** `_NormalGL` and `_NGL` are recognised but
+  read as they are, so bumps can look like dents.
+- **No separate texture for the far distance, and no runtime virtual texture.**
+- **No water surface, grass, plants or seasons.** A layer called Water is a flat grey
+  until you give it a surface or a colour.
+- **Displacement only moves the ground up and down**, and collision does not follow.
+- **Gaps while Nanite builds.** After Apply, or when a level opens on a slow disk, the
+  landscape can show gaps for some seconds. High drifts can add a thin seam during
+  that time.
+
+## Release notes
+
+<ReleaseNotes plugin="TerrainForgeMaterial" />
+
+The toolset has [its own list](/docs/releases/terrainforgematerialtoolset).

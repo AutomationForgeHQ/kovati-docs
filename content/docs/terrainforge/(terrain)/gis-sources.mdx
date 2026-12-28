@@ -1,0 +1,200 @@
+---
+title: Map sources, licences and internet access
+description: Which elevation, land cover and OpenStreetMap data TerrainForge can read, what is cached, how to credit it, and what goes online.
+status: shipped
+plugins: [TerrainForge]
+icon: Map
+---
+
+Where the real heights and masks come from, how to name the sources in your game,
+and what TerrainForge sends over the internet. To import a place, see
+[Choose your own map data](/docs/terrainforge/gis).
+
+## Attribution and licences
+
+Most sources ask you to name them wherever you show the terrain.
+
+- **The text for your credits** is on the **GIS import** tab. After an import, it
+  stands under **Datasets**, after *Map credits*. **Copy** copies all of it. An
+  export also writes it beside the files.
+- **You have to name** IGN, swisstopo, Kartverket, the Environment Agency,
+  Copernicus DEM, ESA WorldCover, Terrain Tiles and OpenStreetMap. The list for
+  Terrain Tiles is long. It is in `Resources/GIS/terrain-attribution.txt` of the
+  plugin.
+- **You do not have to name** USGS 3DEP, AHN and Geobasis NRW. It is still good
+  practice.
+- **OpenStreetMap** data is © OpenStreetMap contributors, under the Open Database
+  Licence (ODbL) 1.0. Masks and terrain made from it need the credit
+  "© OpenStreetMap contributors".
+
+All the listed sources allow commercial use.
+
+### The OpenStreetMap vectors are a database [#the-openstreetmap-vectors-are-a-database]
+
+An export can write the outlines from OpenStreetMap as `gis_vectors.geojson`. That
+file is a database made from OpenStreetMap. If you give it to others, or a
+database made from it, you have to offer it under the ODbL. TerrainForge writes the
+notice beside it, in a file that ends in `.ODbL.txt`. Keep the two together. If the
+notice cannot be written, the export stops.
+
+The masks are different. A picture made from the data needs only the credit.
+
+## Elevation sources
+
+The list that comes with the plugin, in `Resources/GIS/sources.json`:
+
+| Source | Covers | Resolution | Kind | Licence | Credit required |
+|---|---|---|---|---|---|
+| IGN LiDAR HD MNT | Metropolitan France; national coverage is still being completed | 0.5 m | Bare earth, airborne LiDAR | Licence Ouverte 2.0 (Etalab) | Yes |
+| IGN RGE ALTI | All of France; coarser photogrammetry, up to 5 m, in parts of the mountains | 1 m | Bare earth | Licence Ouverte 2.0 (Etalab) | Yes |
+| swisstopo swissALTI3D | Switzerland and Liechtenstein; newest survey per 1 km tile | 0.5 m | Bare earth | swisstopo Open Government Data | Yes |
+| USGS 3DEP | The United States: the lower 48, Alaska, the Aleutians, Hawaii, Puerto Rico, Guam and the Northern Marianas, American Samoa | 1 m lidar where flown, about 10 m elsewhere | Bare earth | Public domain | No (good practice) |
+| Kartverket DTM | Norway | 1 m | Bare earth | CC BY 4.0 | Yes |
+| AHN DTM | The Netherlands; buildings and water are voids by design, filled from the next source | 0.5 m | Bare earth, LiDAR | CC0 1.0 | No (good practice) |
+| Environment Agency LIDAR Composite DTM | England | 1 m | Bare earth, LiDAR | Open Government Licence v3.0 | Yes |
+| Geobasis NRW DGM1 | North Rhine-Westphalia, Germany | 1 m | Bare earth, LiDAR | dl-de/zero-2.0 | No (good practice) |
+| Copernicus DEM GLO-30 | Worldwide, land only | 30 m | **Surface**: includes forest canopy and buildings | Copernicus DEM licence | Yes |
+| Terrain Tiles (Terrarium) | Worldwide, within 80° latitude; last resort | about 30 m | Mixed sources | Mixed open sources, listed in `terrain-attribution.txt` | Yes |
+
+**The best available heights** use them in this order: national and worldwide surveys
+before the last-resort tiles, finer data before coarser, more coverage before less.
+Holes in one source are filled from the next.
+
+<Callout type="warn">
+  **Copernicus measures the top of things.** A forest looks like raised ground, and a
+  town like blocks. Where a national survey of the bare ground covers the square, it
+  is used first.
+</Callout>
+
+- **Datum accuracy.** Elevation and OpenStreetMap are aligned to about 1 m,
+  and to about 2 m in Great Britain, where the national grid-shift files are
+  not used. Masks can sit that far off the terrain.
+- Places outside a survey count as holes, not as sea level.
+- One source you chose yourself may not cover the whole square. Then it says so:
+  *"… cover only x % of the square. Choose "elevation" (best available) to
+  fill the rest from other sources."*
+- Holes that no source fills get the height of the nearest point,
+  and the import tells you how many: *"… void pixels (…) were filled from the
+  nearest measured sample."*
+
+## Land cover
+
+**ESA WorldCover 2021**, 10 m, worldwide, CC BY 4.0 (credit required). Ten
+classes, each importable as its own mask:
+
+| Dataset id | Class |
+|---|---|
+| `worldcover:trees` | Tree cover |
+| `worldcover:shrubland` | Shrubland |
+| `worldcover:grassland` | Grassland |
+| `worldcover:cropland` | Cropland |
+| `worldcover:built` | Built-up |
+| `worldcover:bare` | Bare / sparse vegetation |
+| `worldcover:snow` | Snow and ice |
+| `worldcover:water` | Permanent water bodies |
+| `worldcover:wetland` | Herbaceous wetland and mangroves |
+| `worldcover:moss` | Moss and lichen |
+
+Each class becomes a soft 0 to 1 mask, interpolated onto the grid and stored
+as an 8-bit image. It is a 10 m classification: a fine edge on the map is a
+10 m step in the mask.
+
+## OpenStreetMap features
+
+Fetched through the Overpass API. Each dataset becomes a mask, and the
+features themselves are kept as vectors.
+
+| Dataset id | What it holds |
+|---|---|
+| `water` | Mapped water (lakes and rivers) |
+| `lakes` | Mapped lakes and ponds |
+| `rivers` | Mapped rivers and streams |
+| `forest` | Mapped woodland |
+| `grassland` | Mapped grassland and meadows |
+| `wetland` | Mapped wetland |
+| `glacier` | Mapped glaciers |
+| `scree` | Mapped scree |
+| `bare_rock` | Mapped bare rock |
+| `shingle` | Mapped shingle |
+| `cliffs` | Mapped cliffs (buffered lines) |
+| `roads` | Mapped roads |
+| `paths` | Mapped paths and tracks |
+| `buildings` | Mapped buildings |
+
+- **Lines are painted at a width.** Roads, paths, rivers and water use the
+  feature's `width` tag when it is a sensible number. Otherwise roads are 6 m,
+  paths 2 m, cliffs 6 m and the rest 4 m, and the import says so: *"Line masks
+  use approximate width where OSM has no width tag; vectors preserve the
+  original centreline."*
+- **A river is never a lake.** A water area tagged as a river, stream, canal,
+  ditch, drain or rapids counts as a river, in the masks, in the site check
+  and in a level build.
+- Masks are 0 or 255. **They do not carve the terrain by themselves**; your
+  graph decides what they do.
+
+## What is cached
+
+| What | Where | For how long |
+|---|---|---|
+| Discover results | Memory | 10 minutes per square |
+| Site-check results | Memory | 15 minutes per square and profile |
+| Web elevation tiles (Terrarium) | `Saved/TerrainForge/GIS/terrarium` | Until the cache limit (2 GiB by default); least recently used go first |
+| Map tiles | `Saved/TerrainForge/MapTiles` | Up to the disk budget (1 GB by default) |
+| Import records | `Saved/TerrainForge/gis-imports` | The newest 20, at most 30 days |
+
+Elevation from the national services, land cover and OpenStreetMap are **not**
+cached on disk. A second import of the same square downloads them again.
+
+**Clear GIS caches** in **Editor Preferences > Plugins > TerrainForge GIS**
+(or the console command `TerrainForge.GIS.ClearCaches`) deletes the tiles on
+disk and the results in memory.
+
+## Internet access
+
+TerrainForge contacts these servers only when you use the map or the GIS
+features:
+
+| Data | Provider | Server |
+|---|---|---|
+| Elevation, France | IGN Géoplateforme | `data.geopf.fr` |
+| Elevation, Switzerland | swisstopo | `data.geo.admin.ch` |
+| Elevation, United States | USGS 3DEP | `elevation.nationalmap.gov` |
+| Elevation, Norway | Kartverket | `wcs.geonorge.no` |
+| Elevation, Netherlands | AHN (PDOK) | `service.pdok.nl` |
+| Elevation, England | Environment Agency | `environment.data.gov.uk` |
+| Elevation, North Rhine-Westphalia | Geobasis NRW | `www.wcs.nrw.de` |
+| Elevation, worldwide | Copernicus DEM GLO-30 | `copernicus-dem-30m.s3.amazonaws.com` |
+| Elevation, worldwide | Terrain Tiles | `s3.amazonaws.com` |
+| Land cover, worldwide | ESA WorldCover | `esa-worldcover.s3.eu-central-1.amazonaws.com` |
+| OpenStreetMap features | Overpass API | `overpass-api.de`, or the servers you set |
+
+The map adds its basemap's tile server and, when you press Enter in search,
+the place-search service. **Requests carry the square's coordinates and
+nothing else from your project**: no account, and no key except a map key you
+entered for that provider.
+
+Requests are polite by design:
+
+- **At most four at a time to one server**, and one at a time to Overpass.
+- A server that answers busy (429, 502, 503 or 504) is **waited for and
+  retried**, honouring its own *Retry-After*.
+- GIS requests go only to the servers above. A redirect to another host is refused:
+  *"… redirected the request to another host."*
+
+### When the public OpenStreetMap server is busy
+
+The Overpass server at `overpass-api.de` is shared by everyone and is often
+busy. When it gives up, TerrainForge says so in plain words:
+
+> The public OpenStreetMap server (overpass-api.de) is busy; try again in a few
+> minutes, or add another Overpass server in Editor Preferences > TerrainForge
+> GIS.
+
+Add servers under **Overpass endpoints** in **Editor Preferences > Plugins >
+TerrainForge GIS**. They are tried in order. When one is busy and the next
+answers, the import notes it; when all of them are busy, the import stops:
+
+> OpenStreetMap (Overpass) is busy on every configured endpoint (…). Wait a
+> minute and import again.
+
+For heavy use, point it at an Overpass server of your own.

@@ -1,0 +1,94 @@
+---
+title: Set the size and height of your world
+description: "Map size, output grid, simulation grid, and the lowest and highest height: what they mean and what to choose for a game."
+status: shipped
+plugins: [TerrainForge]
+icon: Ruler
+---
+
+Set how large your world is, how fine its ground is, and how high it can get. All
+of this stands in the **World** group on the **World & biomes** tab.
+
+<TaskInfo
+  need="A terrain open in the TerrainForge window"
+  get="A map with the size and the detail your game needs"
+  lite="Up to 2 km wide, and a grid of 1009 points."
+/>
+
+1. Open the **World & biomes** tab.
+2. Set **Map size (m)**, the width of the square map in metres.
+3. Choose the **Output grid**, the number of points on each side. More points
+   mean finer ground, larger files and a slower build.
+4. If a line says that the simulation grid is too coarse, press **Simulate on ...**.
+5. Set **Lowest height (m)** and **Highest height (m)**, with room below and
+   above your land.
+6. Press **Build terrain**.
+
+<Shot
+  src="/shots/terrainforge/terrain/world-size-group.png"
+  width={640}
+  height={362}
+  alt="The World group: map size 2000 metres, output grid 1009 by 1009 with an estimated build memory under 1 GB, simulation grid 257 by 257, lowest height minus 125, highest height 750, seed 23, and map edges open on all sides."
+  caption="The line under Output grid says how much memory a build will need. Read it before you choose a large grid."
+/>
+
+## Good starting points
+
+The distance between two points is the map size divided by the number of points
+minus one. Around 1 m is fine ground for a game on foot. Around 2 m is enough for
+most large maps.
+
+| Map size | Output grid | Between two points |
+|---|---|---|
+| 1008 m | 1009 | 1 m |
+| 2000 m | 1009 | about 2 m |
+| 2016 m | 2017 | 1 m |
+| 4032 m | 2017 | 2 m |
+| 4032 m | 4033 | 1 m |
+| 8064 m | 4033 | 2 m |
+| 8128 m | 8129 | 1 m |
+
+Start with a small map. When you like the land, make it larger.
+
+## Every setting
+
+| Setting | What it does |
+|---|---|
+| **Map size (m)** | From 500 m to 100 km. The numbers in your nodes stay in metres, so a mountain keeps its size and the land around it grows. |
+| **Output grid** | 1009, 2017, 4033, 8129 or 16321 points per side. A grid of 16321 needs about 16 GB of memory for the build and a [special import](/docs/terrainforge/large-landscapes#bigger-takes). |
+| **Simulation grid** | See below. |
+| **Lowest height (m)**, **Highest height (m)** | The range the height file can hold. |
+| **Seed** | Another number gives other land of the same kind. The same seed and settings always give the same land. |
+| **Map edges** | Where water may leave the map: **Open on all sides**, or **Drain to the south only**. |
+
+### Simulation grid [#simulation-grid]
+
+Erosion and water can run on a coarser grid than the finished land. That is much
+faster. But the finer points in between get no new detail from the simulation, so
+slopes and river banks can look soft. When the output grid is more than four
+times finer, a line tells you, and a button sets a grid that fits. It also says
+how much longer the simulation will take.
+
+### Lowest and highest height
+
+Land that does not fit between the two heights stops the build:
+
+> Terrain [`<min>`, `<max>`]m is outside recipe vertical range; widen it before
+> Generate.
+
+The two numbers are the real lowest and highest place of your land. Set the range
+a little wider and build again. Do not make it much wider than you need: the
+height file has a fixed number of steps, and a very wide range makes them larger.
+
+## If it does not work
+
+- **The larger sizes are locked.** Lite builds up to 2 km and 1009 points. See
+  [Lite and Full](/docs/terrainforge/install#lite-and-full).
+- **The build runs out of memory.** Choose a smaller output grid.
+- **An imported level did not change.** A new size needs a
+  [new import](/docs/terrainforge/import-level).
+
+<AskAgent>
+  Make TD_FirstTerrain 4032 m wide with one point per metre, check the settings,
+  and tell me if anything needs to change before I build.
+</AskAgent>

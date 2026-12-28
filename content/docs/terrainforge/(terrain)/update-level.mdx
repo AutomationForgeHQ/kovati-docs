@@ -1,0 +1,119 @@
+---
+title: Update the paint of a finished level
+description: Bring new paint layers into a level you imported earlier, without importing it again.
+status: shipped
+plugins: [TerrainForge]
+icon: RefreshCw
+---
+
+Bring new paint into a level you imported earlier, without importing it again.
+
+<TaskInfo
+  need="A level made with Import as new level, and the terrain it came from"
+  get="New paint layers in that level. Its land, water and actors stay as they are."
+/>
+
+**What needs a new level:** other heights, other rivers and lakes, or another size.
+For those, use [Import as new level](/docs/terrainforge/import-level)
+again.
+
+## Update the paint masks of an existing level [#update-the-paint-masks-of-an-existing-level]
+
+The example is a lower snow line.
+
+<Steps>
+<Step>
+
+### Change the terrain and build it [#build-the-new-take]
+
+Change the snow line or a biome rule and press **Build terrain**. Keep the map
+size and the output grid, or the paint does not fit the level.
+
+</Step>
+<Step>
+
+### Pick the level [#pick-the-level]
+
+Open the **Export** tab. The second row under **Level** lists the levels you made
+from this terrain. Pick one and press **Update masks...**.
+
+TerrainForge opens that level if needed, and asks about unsaved changes first.
+Nothing is written yet.
+
+</Step>
+<Step>
+
+### Choose the layers [#choose-the-layers]
+
+A window has one row for each paint layer. **Now** and **New** say how much of the
+level it covers before and after. **Result** says what will happen. Layers that
+changed are ticked already. Layers somebody painted by hand are not.
+
+</Step>
+<Step>
+
+### Update, look, save [#update-look-save]
+
+Press **Update ... layers**. Look at the landscape. Then save the level, or press
+**Ctrl+Z**: it is one step.
+
+</Step>
+</Steps>
+
+<AskAgent>
+  I lowered the snow line in TD_FirstTerrain. Build it, then show me what would
+  change in L_FirstTerrain if you update only the Snow layer. Do not write
+  anything yet.
+</AskAgent>
+
+## What Result says
+
+| Result | What it means |
+|---|---|
+| *"Replaced by the take's mask: ... % of the level changes"* | The layer is ticked and gets the new paint. |
+| *"Shares what the ticked layers leave"* | Its paint moves together with the ticked layers. |
+| *"Not ticked, but it changes: ..."* | The layers share one total of 100 %. Where a ticked layer grows, this one gives way. |
+| *"Kept: the take differs on ... % of the level"* | Not ticked and not changed. |
+| *"Same in the take"* | Nothing to do. |
+| *"Only in the level: kept"* | The new build has no such layer. |
+| *"Only in the take: not brought over"* | The level has no such layer. An update never adds one. |
+| *"Painted by hand on ... % of the level: lost when ticked"* | Somebody painted here after the import. |
+
+## Keep paint you made by hand
+
+- **Leave the layer unticked, and read its Result again.** When it says *"Not
+  ticked, but it changes"*, a ticked layer still takes some of it away. Untick
+  other layers until that line is gone.
+- **Better: paint on your own edit layer.** An update writes only into the
+  landscape edit layer that the import filled. Your other edit layers stay as they
+  are.
+- **Do not delete the old build.** TerrainForge finds your paint by comparing the
+  level with the build it came from. Without that folder it cannot tell, and says
+  so under the table.
+
+A warning about the ground means that the heights of the new build are not the
+heights of your level. This also happens after an update of TerrainForge. A small
+difference does not matter. For a large one, import a new level.
+
+## See what a level was built from [#see-what-a-level-was-built-from]
+
+Pick a level and press **Show build recipe**. You see the world settings, the
+biome rules and the paint layers of the build it came from. At the top stands what
+you changed since then. **Edit biome settings** takes you to the settings of the
+terrain.
+
+- You can read the recipe, not change it.
+- Changes to the nodes are not listed.
+- After **Update masks**, it still shows the build the level was imported from.
+- It is gone when the folder of that build is deleted.
+
+## If it does not work
+
+- **The level is not in the list.** The list shows only levels made from this
+  terrain with **Import as new level**.
+- **The masks do not fit.** The size or the grid changed. Build with the size of
+  the level, or import a new one.
+- **Ctrl+Z does not bring the paint back.** The change was too large for Unreal's
+  undo. Open the level again without saving.
+- **Another message.** See
+  [Troubleshooting](/docs/terrainforge/troubleshooting#updating-masks).

@@ -1,0 +1,88 @@
+---
+title: Choose the area, and how big it can be
+description: Where a biome starts and ends, natural edges and clearings, and how to fill a bigger place.
+status: shipped
+plugins: [TerrainForgeBiomes]
+icon: Scan
+---
+
+You will have a biome of the size you want, with an edge that does not look like a box.
+
+<TaskInfo need="A planted biome." get="The right size, a natural edge, and a plan for bigger places." />
+
+<Steps>
+
+<Step>
+
+### Select the biome
+
+Click it in the level, in the Outliner, or in the list **Biomes in this level**. A thin box shows its area.
+
+</Step>
+
+<Step>
+
+### Move or scale the box
+
+Use the normal move and scale tools of Unreal. Keep the box over the landscape.
+
+</Step>
+
+<Step>
+
+### Plant it again
+
+Press **Build & Generate**. Moving and scaling do not plant by themselves. The panel reminds you: "This biome was moved or resized since it was planted."
+
+</Step>
+
+<Step>
+
+### Set the edge
+
+Under **Amount and variation**, drag **Edge**. At 0 the plants fill the box up to its straight sides. A higher value breaks the sides into groups, gaps and single trees that get smaller towards the outside.
+
+</Step>
+
+<Step>
+
+### Open some clearings
+
+Drag **Clearings**. Trees and shrubs leave open spots, and grass, flowers and stones stay there.
+
+</Step>
+
+</Steps>
+
+<Shot src="/shots/terrainforge/biomes/area-box.jpg" width={1590} height={900} alt="A planted biome next to a lake, seen from above. A thin yellow box marks its area, and the trees fill the box up to its straight sides." caption="The yellow box is the biome. Here Edge is 0, so the trees end in straight lines." />
+
+## How big can it be?
+
+The panel tells you what it costs. This is what it says:
+
+| Size of one biome | What the panel says |
+| --- | --- |
+| Up to about 150 x 150 m | Nothing. This size is comfortable. |
+| Larger | "Planting it needs a few GB of memory. Up to about 150 m a side is comfortable." |
+| From about 250 x 250 m | "This biome is large." It may need many GB of memory. Split it. |
+| Over 500 x 500 m | The **New Biome** window asks you to tick **Create a biome this large**. |
+
+Dense grass counts most. The **New Biome** window tells you that every 100,000 plants need about 1 GB of memory while they grow.
+
+## Fill a bigger place
+
+Place several biomes side by side. When two boxes touch, with a gap of at most 2 m, the plants go on from one to the next without an edge between them.
+
+- Copy a biome with **Ctrl+D**, move it, and press **Build & Generate**. The copy keeps the settings.
+- Several biomes can share one recipe. Then one change in the recipe is for all of them.
+- Let boxes touch, not overlap. Where they overlap, both biomes plant the same ground.
+
+## Good to know
+
+- A new biome starts with an **Edge** of about a quarter of its shorter side, and with 5 % **Clearings** from 100 m on.
+- An **Edge** deeper than half of the shorter side changes nothing more.
+- **Reroll** gives the edge and the clearings another shape too.
+- Only the loaded part of a World Partition level is planted.
+- To remove a biome, select it and press **Delete**. Its recipe and palette stay in the project.
+
+Next: [follow your ground paint](/docs/terrainforge/biomes/ground-paint).

@@ -1,0 +1,72 @@
+---
+title: Save your ground, or take it off again
+description: What NOT APPLIED, CHANGED and APPLIED mean, how to undo, and what to do before you turn the plugin off.
+status: shipped
+plugins: [TerrainForgeMaterial]
+icon: Undo2
+---
+
+You can try anything on your ground, keep it when you like it, and go back when you do not.
+
+<TaskInfo
+  need="A landscape with surfaces chosen in the Landscape Material window"
+  get="A ground that is saved, or the old look back"
+/>
+
+## Apply and restore
+
+1. Look at the label at the bottom left of the window. It says if the land has what you see in the window.
+2. Press **Apply to**, followed by the name of your level. The label changes to **APPLIED**.
+3. Press **Save level**. The tool saves its own material by itself, but not your level.
+4. To go back one step, click an empty place in the window and press **Ctrl+Z**. The first time takes back the
+   Apply, the next time takes back your last change of a value.
+5. To take the material off, press **Restore previous**, confirm with **Restore**, and save the level.
+
+<Shot
+  src="/shots/terrainforge/material/apply-and-restore-bar.png"
+  width={1002}
+  height={100}
+  alt="The bottom bar: a green APPLIED label, the text Applied to L_LakeValley in 30 s, Save the level to keep it, and the buttons Save level, More, Restore previous and Apply."
+  caption="Right after an Apply. Save level is still waiting for you."
+/>
+
+| Label | Meaning |
+|---|---|
+| **NOT APPLIED** | The material is not on the landscape, or another material has replaced it. |
+| **CHANGED** | You changed something since the last Apply. The land still has the old look. |
+| **APPLIED** | The landscape uses the material as the window shows it. |
+
+While the tool works, the label reads *APPLYING*.
+
+The Apply button names the level it changes, and the landscape too when the level has several.
+
+**Cancel** in the progress window stops at the next safe point. Press **Apply** again to finish the rest, even if
+the bar already says *APPLIED*. While Unreal finishes its shaders and meshes, the button reads **Stop waiting**.
+It ends only the wait: Unreal goes on in the background.
+
+## Restore previous
+
+**Restore previous** does not go back one step. It puts back the material the landscape had before your
+**first** Apply, however often you applied since. Your surfaces and values stay in the window, so you can apply
+them again.
+
+<Callout type="warn">
+  **Before you turn the plugin off or remove it**, press **Restore previous** on every landscape and save each
+  level. The material needs parts that are inside the plugin.
+</Callout>
+
+## If it does not work
+
+- **The ground is gone after you opened the level again:** the level was not saved. Press **Apply**, then **Save
+  level**.
+- **"Applied, but not saved":** the files may be read-only, or someone else has them checked out. Free them and
+  use **File > Save All**.
+- **Ctrl+Z did not change the whole land:** in a World Partition level it reaches only the loaded parts. **Restore
+  previous** reaches all of them.
+
+<AskAgent>
+  Apply my landscape material and tell me if there are warnings.
+</AskAgent>
+
+Next: [Use the same ground on another
+level](/docs/terrainforge/material/presets).

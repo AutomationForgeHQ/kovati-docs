@@ -1,204 +1,113 @@
 ---
-title: Agents
-description: The TerrainForgeToolset MCP tools and agent skills — what an agent can do with TerrainForge, what it cannot, and requests that work.
+title: Work with an AI agent
+description: What an AI agent can do with TerrainForge and TerrainForge Material, how to connect one, requests that work, and what it cannot do. Biomes has no agent tools.
 status: shipped
-plugins: [TerrainForgeToolset]
+plugins: [TerrainForgeToolset, TerrainForgeMaterialToolset]
 icon: Bot
 ---
 
-**TerrainForgeToolset** exposes TerrainForge to an agent through Unreal
-Engine's MCP toolset registry, as `TerrainForgeToolset.TerrainForgeToolset`.
-It is open source (Apache-2.0) and adds nothing of its own: every tool calls
-the same editor subsystems the TerrainForge editor's buttons call, with the
-same checks and the same refusals.
+You can do everything on these pages by hand. For **TerrainForge** and
+**TerrainForge Material** you can also ask an AI agent, such as Claude, in your own
+words. **TerrainForge Biomes has no agent tools.**
 
-Enable Unreal's **Model Context Protocol** plugin to connect a client. When you
-update TerrainForge, **update the toolset with it**: a toolset built for an
-older TerrainForge can crash the editor.
+The agent uses the same functions as the buttons in the editor. You see every
+change in the window, and you can go on by hand at any time.
 
-Every recipe, graph and result is a typed, reflected struct. Read a tool's
-live schema before building a call; the installed build is the authority.
+## Connect an agent
 
-## The tools
+1. In the hub, install **TerrainForgeToolset** for the land and
+   **TerrainForgeMaterialToolset** for the ground. Both are free. **Install set**
+   brings them with TerrainForge.
+2. In Unreal, open **Edit > Plugins** and turn on both, and also Unreal's own plugin
+   **Unreal MCP**. Restart the editor.
+3. Open **Edit > Editor Preferences**, search for **Model Context Protocol** and tick
+   **Auto Start Server**. From the next start on, the editor waits for an agent at
+   `http://127.0.0.1:8000/mcp`. To start it now, type this in the Unreal console:
 
-| Group | Tools |
-|---|---|
-| **Definitions** | `ListDefinitions`, `CreateDefinition`, `SaveDefinition`, `OpenDefinition` |
-| **Presets** | `ListPresets`, `CreateDefinitionFromPreset`, `ApplyPreset` |
-| **Recipe** | `GetRecipe`, `SetRecipe`, `ValidateRecipe` |
-| **Graph** | `GetGraph`, `ListNodeTypes`, `RefreshNodeCatalog`, `ValidateGraph`, `ReplaceGraph`, `AddNode`, `SetNode`, `RemoveNode`, `ConnectNodes`, `DisconnectNodes`, `SetGraphOutput`, `PreviewNode` |
-| **Sources** | `ListSources`, `ImportRaster`, `ImportProject`, `SaveProject` |
-| **Generation** | `GenerateTerrain`, `GetStatus`, `CancelGeneration`, `RecoverGeneration`, `ListTakes` |
-| **Landscape** | `ImportNewLevel`, `ImportNewLevelWithWaterLook`, `EnableNaniteShaderModel` |
-| **Water looks** | `ListWaterLooks`, `ApplyWaterLook` |
-| **Masks of an imported level** | `PreviewLevelMasks`, `UpdateLevelMasks` |
-| **GIS** | `DiscoverGIS`, `ImportGIS`, `GetGISStatus`, `CancelGIS`, `AssessGIS`, `CreateLevelProject`, `ListGISProfiles` |
-| **Export** | `ListArtifacts`, `GetExportSettings`, `SetExportSettings`, `ValidateExport`, `ExportAssets` |
+   ```text
+   ModelContextProtocol.StartServer
+   ```
 
-<SetMembers set="terrainforge" />
+4. Connect your AI program. For **Claude Code**, type this in the Unreal console:
 
-### Long operations return an async result
+   ```text
+   ModelContextProtocol.GenerateClientConfig ClaudeCode
+   ```
 
-`GenerateTerrain`, `ImportNewLevel`, `ImportNewLevelWithWaterLook`,
-`PreviewLevelMasks`, `UpdateLevelMasks`, `PreviewNode`, `RefreshNodeCatalog`,
-`ImportRaster`, `ImportProject`, `DiscoverGIS`, `ImportGIS`, `AssessGIS` and
-`CreateLevelProject` return a typed asynchronous result. The builds, previews
-and GIS tools wait a bounded time for their answer: about three minutes for
-Discover and the site check, 25 minutes for a GIS import or level build, and
-about four hours for a build ("Generation wait expired. Call Get Status.").
-When a graph or GIS wait runs out:
+   It writes the address into the file `.mcp.json` in your project folder. Open a
+   terminal in that folder, start `claude`, and allow the server **unreal-mcp** when it
+   asks. For another program, write `Cursor`, `VSCode`, `Gemini` or `Codex` instead of
+   `ClaudeCode`, or give it the address from step 3.
+5. Try it with a harmless question:
 
-> Operation wait expired. Inspect terrain/GIS status before retrying; an
-> accepted job may still finish.
+<AskAgent howTo={false}>
+  Which terrain presets are there?
+</AskAgent>
 
-That is not a failure. `GetStatus` and `GetGISStatus` read the job, which
-keeps running in the editor.
+**The agent finds no server?** The editor has to be open. If another program uses port
+8000, change **Server Port Number** on the page from step 3, restart the editor and do
+step 4 again.
 
-### Graph edits are revision-checked
+**Update a toolset together with its plugin.** A toolset for an older TerrainForge can
+crash the editor.
 
-`GetGraph` returns the graph **and its revision**. Every edit
-(`ReplaceGraph`, `AddNode`, `SetNode`, `RemoveNode`, `ConnectNodes`,
-`DisconnectNodes`, `SetGraphOutput`, `ApplyPreset`, `SetExportSettings`) takes
-that revision and is refused if the definition changed since. A person editing
-the same graph in the editor is never overwritten; the agent rereads and tries
-again.
+## What you can ask [#example-requests]
 
-### Profiles
+Say which terrain or level you mean. If you want to look first, say so: *"Do not
+change anything yet."*
 
-`AssessGIS` and `CreateLevelProject` take a profile id, `game_level` by
-default. `ListGISProfiles` lists the ids, their labels and requirement ids,
-and every profile file that failed to load with its error. See
-[level projects](/docs/terrainforge/levels#profiles).
+### The land
 
-### Nanite needs Shader Model 6
+- *"Create a terrain at /Game/Terrain/TD_Alps from the preset Alpine ridges, build it,
+  and show me the picture before you do anything else."*
+- *"Add a node that erodes the land after the mountain range in TD_Alps, and preview the
+  result."*
+- *"Can the square around 46.49, 9.84 become a level? Tell me what would be real and what
+  would be made up."*
 
-On Windows, both import tools refuse `bNanite` when the project does not target
-Shader Model 6, and say what to do. The agent can call
-`EnableNaniteShaderModel`, which adds the format to the project's
-`Config/DefaultEngine.ini` and keeps the others, or import with `bNanite`
-false. The tool does not restart the editor. A person does that, and Nanite
-shows after it. See
-[Nanite needs Shader Model 6](/docs/terrainforge/getting-started#nanite-needs-shader-model-6).
+### The level
 
-### Water looks
+- *"Give each biome of TD_Alps its own paint layer, then import the last build as a new
+  level at /Game/Maps/L_Alps."*
+- *"I lowered the snow line in TD_Alps. Build it again and bring only the Snow layer into
+  L_Alps. Show me first what would change."*
+- *"Make Lake_6 in the open level look like glacier water."*
 
-`ListWaterLooks` returns each look with a sentence about it.
-`ImportNewLevelWithWaterLook` imports with the one you name;
-`ImportNewLevel` uses the default, Alpine. `ApplyWaterLook` gives the lakes and
-rivers of the open level another look: the ones named by their actor labels, or
-all of them when the list is empty. It saves what it changes. See
-[water looks](/docs/terrainforge/getting-started#choose-or-change-the-water-look).
+### The ground
 
-### Masks of an imported level
+- *"List the paint layers of the landscape in this level, and suggest a surface from my
+  project for each. Do not assign anything yet."*
+- *"Save the material of this landscape as a preset called Alpine. Then show me what it
+  would change on the landscape in L_Valley."*
+- *"Tell me why there are no real bumps on this landscape. Do not change any settings."*
 
-`PreviewLevelMasks` without a level lists the levels imported from a
-definition. With one, it opens that level and shows, per paint layer, the cover
-now and after and the layers painted by hand. It warns when the ground differs
-and when painting by hand cannot be recognised. The figures are for updating
-every layer that can be updated, not for a selection of them. It writes
-nothing, and it is refused while another open level has unsaved changes.
+Most task pages have a box **With an AI agent**, with a sentence that fits the task.
 
-`UpdateLevelMasks` replaces the layers the agent names. **A named layer that was
-painted by hand is refused unless `bOverwritePainted` is true.** So is a named
-layer where painting cannot be recognised, because the take the level was
-imported from is gone. The tool's own description tells the agent to ask you
-first.
+## What an agent cannot do [#what-an-agent-cannot-do]
 
-A painted layer that is not named can still give way to the named ones. The
-result lists it under `Adjusted`. The change is one undo step, unless it is
-larger than Unreal's undo buffer, and it is saved only with `bSave`. See
-[Update masks](/docs/terrainforge/getting-started#update-the-paint-masks-of-an-existing-level)
-for the same rules in the editor's window.
+- **Delete something.** There is no tool that deletes a terrain, a build, a level, a
+  picture or a material.
+- **Overwrite a level.** An import always makes a new one. In a level you have, the
+  tools change only the paint layers, the look of the water and the material of the
+  landscape.
+- **Overwrite paint you made by hand** without asking. The tool refuses it until the
+  agent says that you agreed.
+- **Draw a sketch.** The [Sketch](/docs/terrainforge/sketch) window has
+  no tool, and **Show build recipe** has none either.
+- **Paint river banks.** [River paint](/docs/terrainforge/material/river-paint)
+  is only in the window.
+- **Plant a biome.**
+- **Restart the editor.** When a setting needs it, you do it.
+- **Enter a key.** Map keys are yours to type in Editor Preferences.
 
-## What an agent cannot do
+## Good to know
 
-- **Delete anything.** There is no tool that deletes a definition, a take, a
-  map or a source. *"No tool deletes vault data."*
-- **Overwrite a map.** `ImportNewLevel` makes a new World Partition map at an
-  unused path, and refuses an open map with unsaved changes or a running Play
-  In Editor session. In a level that exists, the tools change only paint layers
-  (`UpdateLevelMasks`) and the look of lakes and rivers (`ApplyWaterLook`).
-- **Draw a sketch.** The [Sketch](/docs/terrainforge/sketch)
-  window has no tool. An agent edits the graph's nodes instead.
-- **Restart the editor.** Where a setting needs a restart, a person does it.
-- **Touch a credential.** The toolset has no credential tools. GIS needs none.
+- **You and the agent can work on the same terrain.** If you change the nodes, the
+  agent has to read them again before it can go on. It never writes over your change.
+- **Some changes cannot be undone.** **Apply** and **Restore previous** of TerrainForge
+  Material also save parts of a World Partition level that are not loaded. **Undo** does
+  not reach those.
+- **An agent can be wrong.** Look at the preview before you let it import.
 
-TerrainForge Material has its own toolset, **TerrainForgeMaterialToolset**. See
-[TerrainForge Material](/docs/terrainforge/material#agent-tools).
-
-## Skills
-
-The toolset ships eight agent skills. Each says when to load it.
-
-| Skill | Load when |
-|---|---|
-| Authoring | Translating a terrain description into an authored layout |
-| Graph | Authoring the node graph alongside people in the editor |
-| Generation | Generating or resuming passes |
-| Water | Inspecting rivers, lake junctions or water artifacts |
-| Import | Importing a take into a new level |
-| Export | Binding outputs to Landscape layers or PCG |
-| GIS | Georeferenced elevation, OpenStreetMap and mask imports |
-| Troubleshooting | Failed jobs, stale passes or import problems |
-
-They carry the rules a person learns the hard way: coordinates are metres
-from the centre with X east and Y south; height decodes as
-`min + code / 65536 × (max − min)`, not division by 65535; biome masks add up
-while PCG masks overlap; *"unmapped is different from absent"*; a GIS merge
-needs matching extents and infers no alignment. They also tell an agent to
-inspect a take's preview before importing it; nothing enforces that, so say
-so in the request if you want to see it first.
-
-## Example requests
-
-Requests that map cleanly onto the tools:
-
-> Create a terrain definition at /Game/Terrain/TD_Alps from the alpine-eroded
-> preset, build it at 2017, and show me the preview before anything else.
-
-`CreateDefinitionFromPreset`, then `SetRecipe` for the resolution,
-`GenerateTerrain` through `Maps`, then `GetStatus` for the preview file. It
-stops there.
-
-> Can the square around 46.49, 9.84 become a level? Tell me what would be real
-> and what would be generated.
-
-`AssessGIS` at 4033 with `game_level`, then a summary of the verdict, each
-requirement's status and source, and the fills.
-
-> That looks fine. Build the level project into TD_Engadin, then build a take.
-
-`CreateLevelProject` with the same square and profile, `GetGISStatus` until
-it ends, then `GenerateTerrain`.
-
-> Add OpenStreetMap paths and lakes for the same square to TD_Valley without
-> replacing its graph.
-
-`DiscoverGIS` for the dataset ids, then `ImportGIS` with
-`bReplaceGraph=false`. It is refused if TD_Valley's size does not match the
-square, and the refusal says so.
-
-> Add an Erode node after the mountain range, with Geology feeding its
-> resistance, and preview its flow output at 513.
-
-`GetGraph`, `AddNode` twice, `ConnectNodes`, then `PreviewNode` on output
-`flow`. Every edit carries the revision from `GetGraph`.
-
-> Import the current take of TD_Alps into a new level at
-> /Game/Maps/L_AlpsTest with Nanite.
-
-`ImportNewLevel`. If the project does not target Shader Model 6, the agent gets
-the refusal above and asks how to go on. At 8129 Nanite comes off with a
-warning. A 16321 take is refused in the editor; it imports through the headless
-commandlet.
-
-> I lowered the snow line in TD_Alps. Build it again and bring only the Snow
-> layer into L_AlpsTest. Show me what would change first.
-
-`GenerateTerrain`, then `PreviewLevelMasks` with the level. It stops there. After
-your answer, `UpdateLevelMasks` with the layer `Snow`. Weight-blended layers that
-are not named give way where Snow grows, and the result lists them.
-
-> Make Lake_6 in the open level look like glacier water.
-
-`ListWaterLooks`, then `ApplyWaterLook` with `Glacial` and `Lake_6`.
+All tools with their names are in the
+[tool reference](/docs/terrainforge/agent-tools).

@@ -1,0 +1,143 @@
+---
+title: Install and turn on
+description: Get TerrainForge, TerrainForge Material and TerrainForge Biomes through the hub, turn them on in your project, and see what Lite and Full do.
+status: shipped
+plugins: [TerrainForge, TerrainForgeMaterial, TerrainForgeBiomes]
+icon: Download
+---
+
+Get the plugins through the Kovati Hub, turn them on in your project, and find
+their windows.
+
+## Which ones do you need? [#the-plugins]
+
+| I want to | Install | Cost |
+|---|---|---|
+| Make land and a level | **TerrainForge** | Lite is free, Full is paid |
+| Give a landscape real ground | **TerrainForgeMaterial** | Free |
+| Plant trees, grass and rocks | **TerrainForgeBiomes** | Paid |
+| Let an AI agent help with the land | **TerrainForgeToolset** | Free, open source |
+| Let an AI agent help with the ground | **TerrainForgeMaterialToolset** | Free, open source |
+
+You can use each of the first three alone. Material and Biomes work on any Unreal
+landscape, also on one you made by hand. To try everything up to a level with real
+ground, you need only the free ones: TerrainForge Lite and TerrainForge Material.
+
+## Install through the hub [#install-through-the-hub]
+
+<Steps>
+<Step>
+
+### Get the hub
+
+If you do not have the Kovati Hub yet, install it and sign in.
+[Getting started](/docs/automation-forge/getting-started) shows how.
+
+</Step>
+<Step>
+
+### Install the plugins
+
+Close Unreal. In the hub, open **Plugins**, choose the set **TerrainForge** and press
+**Install set**. This installs TerrainForge as Lite, TerrainForge Material and both
+agent toolsets. What you bought is installed too, in full.
+
+Two plugins can be bought:
+
+- **TerrainForge Full.** Press **Buy Full** in the row of TerrainForge. It opens the
+  shop. Then press **Refresh** in the hub, and your copy becomes Full. You do not have
+  to install it again.
+- **TerrainForgeBiomes.** It has no free version, so **Install set** leaves it out until
+  you own it. Press **Buy** in its row. Then press **Refresh** in the hub, and
+  **Install** in the same row.
+
+If you like the command line better, the first line installs the set and the second only
+the ground material:
+
+```powershell
+forge install terrainforge
+forge install TerrainForgeMaterial
+```
+
+</Step>
+<Step>
+
+### Turn them on
+
+Open your project. In the toolbar, open the **Automation Forge** menu and tick the
+plugins under **Installed**. Then restart the editor. **Edit > Plugins** works too.
+
+</Step>
+</Steps>
+
+## Where to find them
+
+| Plugin | Where |
+|---|---|
+| **TerrainForge** | Content Drawer: **Add > Automation Forge > TerrainForge** |
+| **TerrainForge Material** | **Tools > Landscape Material...** |
+| **TerrainForge Biomes** | **Window > Biome** and **Window > Biome Workshop** |
+
+Next: [make your first terrain](/docs/terrainforge/getting-started),
+or [give a landscape real ground](/docs/terrainforge/material/first-material).
+
+## Lite and Full [#lite-and-full]
+
+Lite and Full are the same plugin. Your licence decides which one runs.
+
+| | Lite (free) | Full (paid) |
+|---|---|---|
+| **Size** | Builds, imports and exports up to 2 km x 2 km, with 1009 x 1009 points | No limit from the licence |
+| **Speed** | Every node runs on the CPU | Erosion and some other nodes run on the graphics card |
+| **Everything else** | The same. Nothing is marked with a watermark. | The same |
+
+- **Too large for Lite?** Then the build is refused, with one sentence that says
+  why. TerrainForge does not make your terrain smaller without telling you.
+- **Presets.** The quick ones open at 2 km in Lite. The two large eroded ones are
+  locked.
+- **Which one runs?** The line at the top of **World & biomes** says it, and why. If
+  you bought Full and see Lite, sign in to the hub with the account you bought it
+  with.
+- **Offline.** Full keeps working without internet for 30 days after the hub last
+  checked your licence.
+- **Previews** finer than 1009 are computed at 1009 in Lite.
+- **You got TerrainForge while it was free?** That copy now runs as Lite. What you made
+  with it stays yours.
+- **To see what Lite does with a project**, type `TerrainForge.Tier.ForceLite 1` in
+  the Unreal console. 0 goes back.
+
+An agent toolset stays free and open, also when its plugin is paid. The
+[distribution page](/docs/automation-forge/distribution#a-toolset-beside-a-paid-plugin-is-still-open)
+says why.
+
+What you make with either of them, the land, the masks and the levels, is yours to
+use and to sell in your game.
+
+## What your computer needs [#requirements]
+
+- **Windows, 64-bit.**
+- **Unreal Engine 5.8 or 5.9.** On 5.8, TerrainForge Biomes needs 5.8.4 or later.
+- **Memory for the size of your land.** **World & biomes** shows how much a build
+  needs. A grid of 16321 needs about 16 GB, the import of a real place at 4033 about
+  1.2 GB.
+- **A graphics card helps, but is not needed** for the nodes. Without a DirectX 12 card,
+  they run on the CPU and the land looks the same.
+- **For a Nanite landscape:** DirectX 12 with Shader Model 6. TerrainForge asks you
+  and can [turn it on](/docs/terrainforge/large-landscapes#nanite-needs-shader-model-6).
+- **Internet** only for the map and for real places. See
+  [internet access](/docs/terrainforge/gis-sources#internet-access).
+
+Some engine plugins turn on by themselves: **Water** and **Procedural Mesh
+Component** with TerrainForge, **PCG** and **PCG Geometry Script Interop** with
+TerrainForge Biomes. Epic marks the last one as experimental.
+
+TerrainForge and TerrainForge Material work only in the editor. Two small parts of
+TerrainForge Biomes go into your packaged game, which has to be for Windows.
+
+## If it does not work
+
+- **TerrainForge is not in the Add menu.** It is not ticked in this project, or the
+  editor was not restarted.
+- **The hub cannot update a plugin.** Close every open Unreal project first.
+- **An agent toolset crashes the editor.** Update it together with the plugin it
+  belongs to.

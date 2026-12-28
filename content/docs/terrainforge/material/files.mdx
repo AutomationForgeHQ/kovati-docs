@@ -1,0 +1,64 @@
+---
+title: The files it makes, and your finished game
+description: What Apply writes, what happens in World Partition levels, and what to keep in the project.
+status: shipped
+plugins: [TerrainForgeMaterial]
+icon: FolderOpen
+---
+
+## What Apply makes
+
+Three assets, in a folder beside the level and named after it, such as `L_Valley_Material`:
+
+| Asset | What it is |
+|---|---|
+| `TMS_<Landscape>` | The setup: every surface, value and option, and the material the landscape had before. |
+| `M_<Landscape>_Terrain` | The generated material. |
+| `MI_<Landscape>_Terrain` | The material instance on the landscape. It holds the textures and values. |
+
+- **Do not edit the two materials by hand.** The next Apply writes over them. Change the values in the window instead.
+- **Keep the setup asset.** Without it the window does not know your choices.
+- **Apply saves these three assets, but not the level.**
+- A level that was never saved uses `/Game/TerrainMaterial/<Landscape>`. Save a new level first, so it gets its own folder.
+- Your own surfaces are used where they are. Nothing is copied.
+
+## Your finished game
+
+The landscape uses a normal Unreal material, and the plugin itself is a tool for the editor only.
+
+<Callout type="warn">
+  **Keep the plugin on wherever the project is opened in the editor or cooked**, also on a build machine and for your team.
+  The generated material uses material functions that are inside the plugin. To remove the plugin, first [take the material
+  off](/docs/terrainforge/material/apply-and-restore#restore-previous).
+</Callout>
+
+## World Partition levels
+
+Parts of the landscape that are not loaded get the material too. Apply loads them one at a time, changes them, saves them and
+unloads them again, so memory use stays low on a large landscape. If you use source control, check the landscape's files out
+first.
+
+**Undo takes back an Apply only on the loaded parts.** The others are already saved. **Restore previous** reaches all of them.
+
+## Applying again
+
+A new tile size, tint, edge hardness or similar value is quick to apply, and so is another texture of the same kind. Parts of
+the landscape that already have the material take the new values from the instance and are not loaded again.
+
+**The material is built again**, which takes longer, when:
+
+- the layers change;
+- a surface brings other kinds of maps than the one before;
+- a layer gets its first drifts, or loses them;
+- you switch anti-tiling, steep slopes or displacement on or off;
+- a plugin update changes how the material is made. This happens once, at the next Apply.
+
+**Every part of the landscape is updated again**, and the unloaded ones are loaded and saved, when:
+
+- the material was built again;
+- displacement is on, and the largest displacement, the largest drift height or the fade changes;
+- a setting of the landscape itself changes, such as its scale;
+- you apply for the first time on another computer or after an update of Unreal.
+
+The list of updated parts is in `Saved/TerrainForgeMaterial/Proxies.txt`. You can delete it; the next Apply then visits every
+part once.

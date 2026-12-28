@@ -1,0 +1,81 @@
+---
+title: Snow drifts and wind
+description: Give snow or sand larger shapes that lie across the wind.
+status: shipped
+plugins: [TerrainForgeMaterial]
+icon: Wind
+---
+
+Scanned snow is almost flat: a few centimetres, too little to see from far away. Drifts give it larger
+shapes, with a steep side away from the wind and small ridges along it.
+
+<TaskInfo
+  need="A landscape with your material on it, and a painted layer such as Snow or Sand"
+  get="Drifts on that layer, in the direction of your wind"
+/>
+
+## Wind drifts
+
+<Steps>
+
+<Step>
+
+### Set the height
+
+In the Landscape Material window, click the layer and set **Drift height (cm)**. 20 to 60 suits snow. 0
+means no drifts.
+
+</Step>
+
+<Step>
+
+### Set the distance
+
+**Drift spacing (m)** is the distance from one drift to the next. It starts at 8.
+
+</Step>
+
+<Step>
+
+### Set the wind
+
+Open **Material options** and set **Wind direction (°)**. It is the direction the wind blows **to**. 0 is
+the landscape's +X axis, 90 is +Y. All layers share one wind.
+
+</Step>
+
+<Step>
+
+### Apply
+
+Press **Apply to** your level. A low sun shows drifts best. Then press **Save level**.
+
+</Step>
+
+</Steps>
+
+## Good to know
+
+- **Snow starts with 40 cm.** All other types start without drifts, and so does a setup made before the
+  plugin had them.
+- **Drifts need no texture.** They are calculated, so they also work on a layer with only a flat colour.
+- **They follow the paint.** Thin paint gets lower drifts. They fade on steep ground, and the surface for
+  steep slopes has none.
+- **Without displacement they are only light and shadow.** The ground itself stays flat. With
+  [displacement](/docs/terrainforge/material/displacement) on, they also move it.
+- **They only go up, and collision does not follow.** With displacement on, a character stands in the
+  snow, up to the drift height deep.
+
+## If it does not work
+
+- **You see no drifts:** the sun may be too high. Turn it lower for a test, or raise **Drift height**.
+- **Drift spacing or Wind direction is grey:** no drifts are set yet. Raise **Drift height** first.
+- **No drifts on a mountainside:** the ground is too steep there.
+
+<AskAgent>
+  Give the layer Snow drifts of 50 centimetres, 12 metres apart, with the wind blowing along +Y. Then apply
+  it.
+</AskAgent>
+
+Next: [Real height with Nanite
+displacement](/docs/terrainforge/material/displacement).

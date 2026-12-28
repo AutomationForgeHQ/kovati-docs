@@ -1,0 +1,167 @@
+---
+title: Make a level from a real place
+description: Check whether a real place can become a 1 m game level, then build it with paint layers, masks and water.
+status: shipped
+plugins: [TerrainForge]
+icon: LandPlot
+---
+
+Check if a real place can become a game level, and let TerrainForge prepare it:
+real heights with one point per metre, biomes, lakes and rivers.
+
+<TaskInfo
+  need="A Terrain Definition and an internet connection"
+  get="A terrain of a real place, ready to build and import"
+  lite="A square of 1008 m. Full also makes 2016 m and 4032 m."
+/>
+
+<Steps>
+<Step>
+
+### Choose the place
+
+Open **World & biomes** and scroll to **Real location (1 m level)**. Press **Pick
+on map**, find your place and drag the square onto it. Or type **Latitude** and
+**Longitude**.
+
+</Step>
+<Step>
+
+### Choose the size
+
+**Level grid** is the size of the level: 1009, 2017 or 4033 points, one metre
+apart.
+
+</Step>
+<Step>
+
+### Check it [#check-location]
+
+Press **Check location**. It takes 10 to 40 seconds. You get an answer, and a list
+that says what is real and what has to be made up.
+
+</Step>
+<Step>
+
+### Make the project
+
+Press **Proceed (create level project)**. It replaces the nodes and the world
+settings of this terrain. **Ctrl+Z** brings them back.
+
+</Step>
+<Step>
+
+### Build and import
+
+Press **Build terrain**, look at the land, and
+[turn it into a level](/docs/terrainforge/import-level).
+
+</Step>
+</Steps>
+
+<Shot
+  src="/shots/terrainforge/real-location.png"
+  width={680}
+  height={410}
+  alt="The group Real location, 1 m level. A text says what the check covers. Below stand latitude 62.101, longitude 7.095, level grid 4033 by 4033, the level profile Game level, and the buttons Check location and Pick on map. The button Proceed, create level project, is grey."
+  caption="Proceed stays grey until you have checked this square. When you move the square, check it again."
+/>
+
+<AskAgent>
+  Can the square around 46.49, 9.84 become a level? Tell me what would be real and
+  what would be made up. Do not build anything yet.
+</AskAgent>
+
+## What the answer means
+
+| Answer | What it means |
+|---|---|
+| **Ready** | Everything the level needs is real. |
+| **Ready with generated fills** | It works. The list says what TerrainForge will make up. |
+| **Not recommended** | Too much sea, no heights, or very coarse heights in steep mountains. You can go on, but the result will be poor. |
+
+For each thing, such as rivers, forest or paths, the list has one of these words:
+
+| Word | What it means |
+|---|---|
+| `native` | It is on the map with real edges. For heights: one point per metre. |
+| `acceptable` | Heights with a point every 10 m or finer. |
+| `partial` | Only a part is on the map, or only coarse data has it. |
+| `missing` | It should be there, such as snow on high mountains, but no map has it. TerrainForge makes it up. |
+| `absent` | It is not on the map, and nothing says that it should be there. |
+
+**Full report (Markdown)** shows all of it as text, with the licences.
+
+## What is real, and what is made up
+
+- **Real:** the heights, the outlines of lakes, forests, glaciers, paths, roads and
+  buildings, as far as the maps have them.
+- **Always made up: the depth of the lakes.** No map has it. A lake gets deeper
+  towards the middle, from 1.5 m to 10 m.
+- **Rivers follow the land.** They come from the shape of the ground, not from the
+  map.
+- **Small shapes under coarse data.** Where the heights are coarse, TerrainForge
+  adds noise and weathering. It looks natural, but it is not the real ground.
+- **Things that are missing.** They follow simple rules, see the table.
+
+| Made up | The rule |
+|---|---|
+| Snow | Above the snow line, on slopes under 55° |
+| Forest | Below the tree line, on slopes under 38° |
+| Meadow | Below the meadow line, on slopes under 35° |
+| Rock | Slopes over 40° |
+| Scree | Slopes from 28° to 42° above the tree line |
+| Wetland | Flat, wet ground within 25 m of water |
+
+The snow line and the tree line come from the latitude. Where the maps show them,
+the real ones are used.
+
+## What you get [#what-a-level-build-produces]
+
+- The heights as a node, and one mask for each kind of ground.
+- Eight biomes: Snow, Rocks, Scree, Meadow, Wetland, Soil, Forest and Water. To
+  paint with them, press **Suggest bindings** before you import.
+- Every mapped lake of 200 m² or more that is level on the ground, cut into the
+  land.
+- **Water** set to **Terrain drainage**.
+- The names and licences of all sources, for
+  [your credits](/docs/terrainforge/gis-sources#attribution-and-licences).
+
+You can change all of it: add nodes, move the snow line, or make a flat place for a
+building.
+
+<Shot
+  src="/shots/terrainforge/real-places.jpg"
+  width={1918}
+  height={336}
+  alt="Three real places in the Terrain viewer, each a square of 4 km. On the left the Lauterbrunnen valley in Switzerland, with a flat green floor between steep walls. In the middle the Matterhorn, a single pointed peak with snow. On the right Mount St Helens, with its open crater."
+  caption="Lauterbrunnen, the Matterhorn and Mount St Helens. These show only the imported heights, about one point per metre, with nothing added."
+/>
+
+## Good to know
+
+- **Fine heights exist only in some countries.** See
+  [the list of sources](/docs/terrainforge/gis-sources#elevation-sources).
+  Elsewhere there is a point every 30 m.
+- **It is not an exact copy.** The masks can sit one or two metres beside the
+  ground.
+- **Buildings and roads are only masks.** You get no houses and no road meshes.
+- A level with 4033 points needs about 1.2 GB of free memory while it is prepared.
+  If the memory is short, it stops. It never takes coarser data without telling
+  you.
+
+## Profiles [#profiles]
+
+**Level profile** says what a level needs. The one that comes with TerrainForge
+starts with *Game level* and is enough for most projects. If you want other rules, you can write
+your own file and put it into `<Project>/Config/TerrainForge/GISProfiles/`. See
+[Level profile files](/docs/terrainforge/level-profiles).
+
+## If it does not work
+
+- **Proceed is grey.** Press **Check location** again. You have not checked this
+  place, or you moved the square or chose another profile after the check. It is also
+  grey while a check or a build of the project is running.
+- **The map server is busy.** Wait a few minutes and check again.
+- **Another message.** See
+  [Troubleshooting](/docs/terrainforge/troubleshooting#real-world-data).
