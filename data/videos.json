@@ -76,7 +76,10 @@
       "page": "/docs/automation-forge/terrainforge/getting-started",
       "poster": "/shots/terrainforge/videos/part1.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329924",
+        "hash": "0d1b2e265e"
+      },
       "youtube": null
     },
     {
@@ -90,7 +93,10 @@
       "page": "/docs/automation-forge/terrainforge/import-level",
       "poster": "/shots/terrainforge/videos/part2.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329926",
+        "hash": "9f6ba393db"
+      },
       "youtube": null
     },
     {
@@ -104,7 +110,10 @@
       "page": "/docs/automation-forge/terrainforge/material/first-material",
       "poster": "/shots/terrainforge/videos/part3.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329927",
+        "hash": "32311e8834"
+      },
       "youtube": null
     },
     {
@@ -118,7 +127,10 @@
       "page": "/docs/automation-forge/terrainforge/biomes/first-biome",
       "poster": "/shots/terrainforge/videos/part4.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329925",
+        "hash": "a1851a403d"
+      },
       "youtube": null
     },
     {
@@ -132,7 +144,10 @@
       "page": "/docs/automation-forge/terrainforge/biomes/workshop",
       "poster": "/shots/terrainforge/videos/part5.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329997",
+        "hash": "d71467df03"
+      },
       "youtube": null
     },
     {
@@ -146,7 +161,10 @@
       "page": "/docs/automation-forge/terrainforge/biomes/own-plants",
       "poster": "/shots/terrainforge/videos/part6.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258330020",
+        "hash": "ece4568447"
+      },
       "youtube": null
     },
     {
@@ -160,7 +178,10 @@
       "page": "/docs/automation-forge/terrainforge/getting-started",
       "poster": "/shots/terrainforge/videos/t2.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329258",
+        "hash": "126a04371a"
+      },
       "youtube": null
     },
     {
@@ -174,7 +195,10 @@
       "page": "/docs/automation-forge/terrainforge/import-level",
       "poster": "/shots/terrainforge/videos/t3.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329271",
+        "hash": "2565f802dc"
+      },
       "youtube": null
     },
     {
@@ -188,7 +212,10 @@
       "page": "/docs/automation-forge/terrainforge/window",
       "poster": "/shots/terrainforge/videos/t4.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329321",
+        "hash": "49a41bffdd"
+      },
       "youtube": null
     },
     {
@@ -202,7 +229,10 @@
       "page": "/docs/automation-forge/terrainforge/viewer",
       "poster": "/shots/terrainforge/videos/t5.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329256",
+        "hash": "94e08cba08"
+      },
       "youtube": null
     },
     {
@@ -216,7 +246,10 @@
       "page": "/docs/automation-forge/terrainforge/change-a-node",
       "poster": "/shots/terrainforge/videos/t6.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329201",
+        "hash": "6ff7dd7bc6"
+      },
       "youtube": null
     },
     {
@@ -230,7 +263,10 @@
       "page": "/docs/automation-forge/terrainforge/connect-nodes",
       "poster": "/shots/terrainforge/videos/t7.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329203",
+        "hash": "291e857dc3"
+      },
       "youtube": null
     },
     {
@@ -244,7 +280,10 @@
       "page": "/docs/automation-forge/terrainforge/landforms-and-masks",
       "poster": "/shots/terrainforge/videos/t8.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329204",
+        "hash": "617222f2d2"
+      },
       "youtube": null
     },
     {
@@ -258,7 +297,10 @@
       "page": "/docs/automation-forge/terrainforge/erosion",
       "poster": "/shots/terrainforge/videos/t9.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329202",
+        "hash": "4acc926705"
+      },
       "youtube": null
     },
     {
@@ -272,7 +314,10 @@
       "page": "/docs/automation-forge/terrainforge/heightmap",
       "poster": "/shots/terrainforge/videos/t10.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329307",
+        "hash": "35c42ae6c4"
+      },
       "youtube": null
     },
     {
@@ -286,7 +331,10 @@
       "page": "/docs/automation-forge/terrainforge/place-water",
       "poster": "/shots/terrainforge/videos/t14.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329262",
+        "hash": "21b109f456"
+      },
       "youtube": null
     },
     {
@@ -300,7 +348,10 @@
       "page": "/docs/automation-forge/terrainforge/material/first-material",
       "poster": "/shots/terrainforge/videos/m3.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258328359",
+        "hash": "3c422de615"
+      },
       "youtube": null
     },
     {
@@ -314,7 +365,10 @@
       "page": "/docs/automation-forge/terrainforge/material/hand-made-landscape",
       "poster": "/shots/terrainforge/videos/m1.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258328990",
+        "hash": "b4e4d18d7c"
+      },
       "youtube": null
     },
     {
@@ -328,7 +382,10 @@
       "page": "/docs/automation-forge/terrainforge/material/window",
       "poster": "/shots/terrainforge/videos/m4.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258328897",
+        "hash": "43ef560649"
+      },
       "youtube": null
     },
     {
@@ -342,7 +399,10 @@
       "page": "/docs/automation-forge/terrainforge/material/tile-size",
       "poster": "/shots/terrainforge/videos/m7.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258328896",
+        "hash": "7235ad118e"
+      },
       "youtube": null
     },
     {
@@ -356,7 +416,10 @@
       "page": "/docs/automation-forge/terrainforge/material/edges",
       "poster": "/shots/terrainforge/videos/m8.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258328899",
+        "hash": "f6d08ecb33"
+      },
       "youtube": null
     },
     {
@@ -370,7 +433,10 @@
       "page": "/docs/automation-forge/terrainforge/material/steep-slopes",
       "poster": "/shots/terrainforge/videos/m10.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258328894",
+        "hash": "ef0ac48d40"
+      },
       "youtube": null
     },
     {
@@ -384,7 +450,10 @@
       "page": "/docs/automation-forge/terrainforge/biomes/first-biome",
       "poster": "/shots/terrainforge/videos/b1.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329458",
+        "hash": "883004f553"
+      },
       "youtube": null
     },
     {
@@ -398,7 +467,10 @@
       "page": "/docs/automation-forge/terrainforge/biomes/own-plants",
       "poster": "/shots/terrainforge/videos/b2.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329679",
+        "hash": "c66b886baf"
+      },
       "youtube": null
     },
     {
@@ -412,7 +484,10 @@
       "page": "/docs/automation-forge/terrainforge/biomes/panel",
       "poster": "/shots/terrainforge/videos/b4.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329673",
+        "hash": "033774ea3d"
+      },
       "youtube": null
     },
     {
@@ -426,7 +501,10 @@
       "page": "/docs/automation-forge/terrainforge/biomes/amount",
       "poster": "/shots/terrainforge/videos/b11.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329459",
+        "hash": "a0d314c9a1"
+      },
       "youtube": null
     },
     {
@@ -440,7 +518,10 @@
       "page": "/docs/automation-forge/terrainforge/biomes/build-and-generate",
       "poster": "/shots/terrainforge/videos/b12.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329680",
+        "hash": "5bf6b866ea"
+      },
       "youtube": null
     },
     {
@@ -454,7 +535,10 @@
       "page": "/docs/automation-forge/terrainforge/biomes/workshop",
       "poster": "/shots/terrainforge/videos/b13.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329457",
+        "hash": "4803cf881d"
+      },
       "youtube": null
     },
     {
@@ -468,7 +552,10 @@
       "page": "/docs/automation-forge/terrainforge/biomes/ready-made-layers",
       "poster": "/shots/terrainforge/videos/b14.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258329455",
+        "hash": "2ffa5deed0"
+      },
       "youtube": null
     }
   ]
