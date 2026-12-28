@@ -1,7 +1,7 @@
 # Writing the TerrainForge section
 
 The contract for everybody who writes in `content/docs/terrainforge/`.
-Read it once, then open your own pages. Every stub has a `BRIEF` comment that says what goes on it.
+Read it once, then open your own pages. The landing page (`index.mdx`) is drawn from `data/lines.json`: see `tools/LINES.md`. Every stub has a `BRIEF` comment that says what goes on it.
 
 Checks:
 
@@ -87,14 +87,14 @@ All of these are registered. No imports.
 | Component | Use |
 |---|---|
 | `<Video id="t2" />` | One tutorial, by id in `data/videos.json`. Optional `caption="..."`. Shows **nothing** on the live site until the video has an address, so never write "see the video above". |
-| `<VideoCourse group="workflow" heading={false} />` | One group of videos, under a heading of the page. `videos.mdx` has one heading per group, the landing page shows `workflow`. |
+| `<VideoCourse group="workflow" heading={false} />` | One group of videos, under a heading of the page. `videos.mdx` has one heading per group, the landing page shows `workflow` by itself. |
 | `<TaskInfo need="..." get="..." lite="..." />` | The box at the top of a task page. `lite` only when Lite and Full differ for this task. |
 | `<AskAgent>Make me a ...</AskAgent>` | The same task as a sentence to an agent. Not on Biomes pages: there are no agent tools for Biomes. |
-| `<Pipeline>` with `<PipelineStep step title tool tag href image>` | The four picture cards. Landing page only. |
-| `<StartHere>` with `<StartRow have="..." href="..." go="..." />` | "I have this: go there" rows. Landing and the three overview pages. |
+| `<StartHere>` with `<StartRow have="..." href="..." go="..." />` | "I have this: go there" rows. The overview and the start pages of Material and Biomes. |
 | `<Shot src width height alt caption />` | A picture. `width` and `height` are the file's real pixels. |
 | `<Steps>`, `<Step>`, `<Callout>`, `<Cards>`, `<Card title href description>` | From the site. |
 | `<PluginVersion plugin="TerrainForgeBiomes" />` | The only way to show a version. |
+| `<EngineVersions plugin="TerrainForgeBiomes" />` | The Unreal versions it runs in, for a sentence: "5.8 or 5.9". |
 
 At most one `<Callout>` on a page. Amber means "stop and read this" on this site.
 

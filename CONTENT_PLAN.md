@@ -14,7 +14,7 @@ nobody mistakes a start page for coverage:
 
 | Family | Still missing |
 |---|---|
-| TerrainForge | Its rewrite, with Material and Biomes, is on its own branch and is merged into this structure |
+| TerrainForge | Videos for sketch, real places, presets and displacement. The pages are there |
 | MeshForge | A first prop from start to finish as one page. The overview explains the stages |
 | SurfaceForge | Pictures of the panel, a page for its agent tools, a video |
 | SkinForge | Pictures of each step, a page about making marks with more than one map, a video |
@@ -23,7 +23,7 @@ nobody mistakes a start page for coverage:
 | PerformanceForge | A page about cameras and light, a short video of one take |
 | SpeechForge | A first line from start to finish as one page |
 | FaceForge | A first solve from start to finish as one page, a page on faces that are not MetaHumans |
-| Automation Forge | A tested walkthrough of connecting an agent, client by client |
+| Automation Forge | Connecting an agent is written for Claude Code. The other programs have one line |
 
 ## Depth, decided 2026-09-23
 
@@ -41,7 +41,7 @@ released and used to finish real work in Colony Origins:
 | MontageForge | Overview | one page |
 | SurfaceForge | Overview | make a material, engines, overview |
 | SkinForge | Overview | first mark, overview, agent tools |
-| TerrainForge | Deep (in preview) | index, getting started, nodes (generated), GIS, levels, agents, troubleshooting |
+| TerrainForge | Deep | start page, install, words, videos, agents, and one folder each for the land, Material and Biomes. Contract: `tools/TERRAIN_DOCS_BRIEF.md` |
 | Tools (MeshWeightRemap, NP_ add-ons) | Overview | one page each |
 
 Everything else gets an overview and a feature list, and its page says so.

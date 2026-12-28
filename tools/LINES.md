@@ -25,7 +25,23 @@ parts of TerrainForge.
 | What is new | `whats-new.mdx` | `<LineNews />`, from the release manifest |
 
 A family with a better start page of its own writes it in `index.mdx` instead of
-`<LineStart />`. The picture, the sentence and the button above it stay.
+`<LineStart />`. The picture, the sentence and the button above it stay. Text between
+`<LineStart line="...">` and `</LineStart>` comes before "Look something up".
+
+### A family with several tools
+
+TerrainForge is three tools in one family, and is the example to copy:
+
+- `tools` in `data/lines.json` lists them. One with an `action` gets a start page with a
+  picture and buttons at `/docs/<family>/<id>`, and search says its name:
+  "TerrainForge Biomes › ...". What a tool costs is read from the manifest.
+- Each tool is a folder. From twelve pages on, the `---Headings---` in its `meta.json`
+  become groups that open and close, so nobody meets a list of thirty pages.
+- `steps` may have a `plugin` and an `image`.
+- Its videos are in `data/videos.json`. The start page shows the group `workflow` and then
+  one row for each tool. Everything else about them is in `tools/TERRAIN_DOCS_BRIEF.md`.
+- How to install, how to connect an agent and how to add a key are written **once**, in
+  `<InstallLine />` and in Automation Forge. A family page says only what is different.
 
 ## Rules
 
@@ -90,45 +106,16 @@ For a `#section` that moved to another page, add a row to `data/moved-anchors.js
 ## Merge a branch that still has the old folders
 
 Until December 2026 the families were in `content/docs/automation-forge/<family>/`. A branch
-from before that still writes there. `docs/terrain-rework` is the big one:
+from before that still writes there. After the merge, and after you solved its conflicts:
 
 ```bash
-B=docs/terrain-rework
-git merge --no-commit --no-ff $B
-node tools/move-lines.mjs --take $B     # its TerrainForge pages, whole, in the new place
-```
-
-`--take` settles every conflict inside the TerrainForge pages: that branch owns them. These are
-left, tried out on 28 December 2026:
-
-```bash
-git checkout --ours   -- "app/docs/[...slug]/page.tsx" app/llms-full.txt/route.ts tools/check-links.mjs CONTENT_PLAN.md
-git checkout --theirs -- tools/gen-terrainforge-nodes.mjs
-# The cleaning of text for the llms files moved to lib/llms-text.ts, so its changes go there.
-git diff $(git merge-base HEAD $B) $B -- app/llms-full.txt/route.ts \
-  | sed 's#app/llms-full.txt/route.ts#lib/llms-text.ts#g' > llms.patch
-git add -A app lib data tools content CONTENT_PLAN.md
-git apply --3way llms.patch && rm llms.patch
-```
-
-`lib/llms-text.ts` then has one conflict in its imports: keep both sides, without the
-`dynamic` line. `--take` already merged `data/moved-anchors.json` and set `videosPage` and
-`install` of TerrainForge in `data/lines.json`. Do the rest of that entry by hand: `steps`,
-`tasks` and `reference`. The new start page shows steps of its own, but the llms files still read
-these. Sections that moved are followed by the script. `npm run check` lists every other address
-in them that no longer exists.
-
-Tried again on 28 December 2026 with `docs/terrain-rework` at 9ccb6a6: 207 pages, all of `npm run check` and
-`check-terrain-docs.mjs` pass.
-
-Then:
-
-```bash
-node tools/move-lines.mjs           # links in the files you just solved. Safe to run again
+node tools/move-lines.mjs           # files, links and redirects. Safe to run again
 node tools/redirects.mjs            # rules for firebase.json
 npm run verify && npm run check
-node tools/check-terrain-docs.mjs
+node tools/check-terrain-docs.mjs --final
 ```
 
-After the merge `public/shots/families/addon-material.jpg` can be cut from a final picture of
-TerrainForge Material.
+`docs/terrain-rework`, the big one, was merged into `docs/product-lines` on 28 December 2026
+with `node tools/move-lines.mjs --take docs/terrain-rework`. If that branch gets more commits,
+take single files from it, and do not run `--take` again: the start pages, the install page and
+the agent page were changed after the merge.
