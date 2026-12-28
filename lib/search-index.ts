@@ -52,9 +52,22 @@ function titleOf(slugs: string[], title: string): string {
   return !name || title.toLowerCase().includes(name.toLowerCase()) ? title : `${name} › ${title}`
 }
 
-/** Without the cards, which are only links to other pages. */
+/**
+ * Without what nobody searches for: the cards, which are only links to other
+ * pages, table cells such as "0.5", and text that stands on the page already.
+ * The dialog shows one of those anyway. In a page of tables like the node
+ * reference that is half of all rows, and the reader downloads every one.
+ */
 function textOf<T extends { contents: Array<{ content: string }> }>(data: T): T {
-  return { ...data, contents: data.contents.filter((c) => !/^<Card\b/.test(c.content)) }
+  const seen = new Set<string>()
+  return {
+    ...data,
+    contents: data.contents.filter(({ content }) => {
+      if (/^<Card\b/.test(content) || !/\p{L}{2}/u.test(content) || seen.has(content)) return false
+      seen.add(content)
+      return true
+    }),
+  }
 }
 
 function entriesWhere(keep: (slugs: string[]) => boolean): IndexEntry[] {
