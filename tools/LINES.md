@@ -115,7 +115,11 @@ git apply --3way llms.patch && rm llms.patch
 `dynamic` line. `--take` already merged `data/moved-anchors.json` and set `videosPage` and
 `install` of TerrainForge in `data/lines.json`. Do the rest of that entry by hand: `steps`,
 `tasks` and `reference`. The new start page shows steps of its own, but the llms files still read
-these. `npm run check` lists every address in them that no longer exists.
+these. Sections that moved are followed by the script. `npm run check` lists every other address
+in them that no longer exists.
+
+Tried again on 28 December 2026 with `docs/terrain-rework` at 9ccb6a6: 207 pages, all of `npm run check` and
+`check-terrain-docs.mjs` pass.
 
 Then:
 

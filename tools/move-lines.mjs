@@ -287,6 +287,37 @@ for (const f of linkFiles()) {
   }
 }
 
+// A section that moved to another page: data/lines.json goes straight there.
+{
+  const file = at('data', 'lines.json')
+  const sections = json(at('data', 'moved-anchors.json'))
+  const before = read(file)
+  const after = before.replace(/"(\/docs\/[\w/-]+)#([\w-]+)"/g, (all, page, id) => {
+    const to = sections[page]?.[id]
+    return to ? `"${to}"` : all
+  })
+  if (after !== before) {
+    writeFileSync(file, after)
+    changed++
+  }
+}
+
+// The terrain checker knows only the TerrainForge pages, and this table has other pages too.
+{
+  const file = at('tools', 'check-terrain-docs.mjs')
+  if (existsSync(file)) {
+    const before = read(file)
+    const after = before.replace(
+      "for (const [from, map] of Object.entries(json('data/moved-anchors.json'))) {",
+      "for (const [from, map] of Object.entries(json('data/moved-anchors.json')).filter(([f]) => f.startsWith('/docs/terrainforge'))) {",
+    )
+    if (after !== before) {
+      writeFileSync(file, after)
+      changed++
+    }
+  }
+}
+
 /* --------------------------------------------------------------- redirects */
 
 const table = json(at('data', 'redirects.json'))
