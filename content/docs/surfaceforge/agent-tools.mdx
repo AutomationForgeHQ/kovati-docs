@@ -1,0 +1,38 @@
+---
+title: Tools for AI agents
+description: The SurfaceForge toolset. What an AI agent can do with SurfaceForge, and what it cannot.
+status: overview
+plugins: [SurfaceForgeToolset]
+icon: Bot
+---
+
+**SurfaceForge Toolset** is a free, open source plugin that gives an AI agent the same
+actions as the SurfaceForge panel. You and the agent can work on the same material.
+[How to connect an agent](/docs/automation-forge/agents).
+
+## The tools
+
+| For | Tools |
+|---|---|
+| **Look around** | `ListSurfaceProviders`, `ListSurfaceDefinitions`, `GetSurfaceDefinition` |
+| **Say what you want** | `CreateSurfaceDefinition`, `SetSurfaceBrief`, `SetSurfaceControl`, `SetSurfaceFinish` |
+| **Ask what it costs** | `EstimateSurfaceGeneration` |
+| **Make previews and the material** | `GenerateSurfaceCandidates`, `SelectSurfaceCandidate`, `GraduateSurface`, `ImportSurfaceCandidate` |
+| **Use exactly the picture you saw** | `FreezeSurfaceSwatch`, `MakeMapsFromSwatch` |
+| **Use your own photo or maps** | `ImportLocalSurface` |
+
+The description of each tool in your installed version is always right, also when this
+page is behind.
+
+## Before an agent spends money
+
+- **Let it ask for the price first.** `EstimateSurfaceGeneration` answers without
+  spending anything. A preview and a full material have very different prices, so it has
+  to ask for the one it is about to make.
+- **`GraduateSurface` can cost money** with an engine in the cloud. It makes the full
+  material from the preview you chose.
+
+## What an agent cannot do
+
+- **Enter a key.** You [add it yourself](/docs/automation-forge/keys#add-a-key).
+- **Delete a material.** You do that in the Content Browser.

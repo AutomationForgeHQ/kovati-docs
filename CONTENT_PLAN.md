@@ -16,7 +16,7 @@ nobody mistakes a start page for coverage:
 |---|---|
 | TerrainForge | Videos for sketch, real places, presets and displacement. The pages are there |
 | MeshForge | A first prop from start to finish as one page. The overview explains the stages |
-| SurfaceForge | Pictures of the panel, a page for its agent tools, a video |
+| SurfaceForge | Pictures of the panel, a video |
 | SkinForge | Pictures of each step, a page about making marks with more than one map, a video |
 | MotionForge | Pictures of the Repair tab, a video of a repair |
 | MontageForge | More than one page: recipes, slots, using it without MotionForge |
@@ -39,7 +39,7 @@ released and used to finish real work in Colony Origins:
 | PerformanceForge | Deep | index, sessions and takes, toolset |
 | AutomationForge | Deep | it is the spine — concepts, pipelines, hub, CLI, keys |
 | MontageForge | Overview | one page |
-| SurfaceForge | Overview | make a material, engines, overview |
+| SurfaceForge | Overview | make a material, engines, overview, agent tools |
 | SkinForge | Overview | first mark, overview, agent tools |
 | TerrainForge | Deep | start page, install, words, videos, agents, and one folder each for the land, Material and Biomes. Contract: `tools/TERRAIN_DOCS_BRIEF.md` |
 | Tools (MeshWeightRemap, NP_ add-ons) | Overview | one page each |
