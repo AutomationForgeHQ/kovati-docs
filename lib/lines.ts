@@ -129,12 +129,17 @@ export function pluginName(id: string): string {
 
 const COST = { open: 'Free, open source', fab: 'Free', paid: 'Paid' } as const
 
+/** One download that runs as Lite for free, and as Full when it is bought. */
+export function hasLite(id: string): boolean {
+  const p = manifestPlugin(id)
+  return p?.role === 'core' && Boolean(families.find((f) => f.sets.includes(p.set))?.lite)
+}
+
 /** What a plugin costs, in words, from the release manifest. */
 export function costOf(id: string): string {
   const p = manifestPlugin(id)
   if (!p) throw new Error(`No plugin "${id}" in the release manifest`)
-  const lite = p.role === 'core' && families.find((f) => f.sets.includes(p.set))?.lite
-  return lite ? 'Lite is free, Full is paid' : COST[p.distribution]
+  return hasLite(id) ? 'Lite is free, Full is paid' : COST[p.distribution]
 }
 
 /**

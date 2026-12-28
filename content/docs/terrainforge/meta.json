@@ -1,6 +1,6 @@
 {
   "title": "TerrainForge",
-  "description": "Make land from a real place or a node graph, as a level you can walk.",
+  "description": "Make land with rivers and lakes, give it real ground, and plant it.",
   "icon": "Mountain",
   "root": true,
   "pages": [
