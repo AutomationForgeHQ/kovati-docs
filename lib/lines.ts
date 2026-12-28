@@ -50,6 +50,8 @@ export type Family = Line & {
   engines?: Engine[]
   works?: Part[]
   videos?: LineVideo[]
+  /** The family's own page with all its videos, when it has one. */
+  videosPage?: string
   reference: Go[]
   /** The page about its tools for AI agents, when there is one. */
   agents?: string

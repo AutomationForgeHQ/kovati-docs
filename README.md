@@ -81,6 +81,7 @@ see [CONTENT_PLAN.md](CONTENT_PLAN.md) for why.
 ```bash
 npm run verify       # build
 npm run check        # links and #sections, every old address, sidebars
+npm run preview      # look at the build at http://127.0.0.1:4173
 ```
 
 ## The one rule

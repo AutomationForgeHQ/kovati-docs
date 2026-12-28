@@ -58,6 +58,15 @@ A family with a better start page of its own writes it in `index.mdx` instead of
 4. Write `install.mdx` and at least one page that gets somebody to a first result.
 5. Add its folder to `content/docs/meta.json`.
 
+## Look at it
+
+```bash
+npm run verify       # build
+npm run preview      # http://127.0.0.1:4173, from a copy, so a later build does not break it
+```
+
+Search and old addresses work there. They do not in `npm run dev`.
+
 ## Move or rename a page
 
 1. `git mv` the file, and fix the links to it. `npm run check` lists them.
@@ -76,20 +85,31 @@ Until December 2026 the families were in `content/docs/automation-forge/<family>
 from before that still writes there. `docs/terrain-rework` is the big one:
 
 ```bash
-git merge --no-commit --no-ff docs/terrain-rework
-node tools/move-lines.mjs --take docs/terrain-rework    # its TerrainForge pages, whole, in the new place
+B=docs/terrain-rework
+git merge --no-commit --no-ff $B
+node tools/move-lines.mjs --take $B     # its TerrainForge pages, whole, in the new place
 ```
 
-`--take` settles every conflict inside the TerrainForge pages: that branch owns them. Solve the
-others by hand:
+`--take` settles every conflict inside the TerrainForge pages: that branch owns them. These are
+left, tried out on 28 December 2026:
 
-| File | Keep |
-|---|---|
-| `app/docs/[...slug]/page.tsx` | this branch's. It already uses `MovedAnchors` |
-| `lib/llms-text.ts` | both. The text cleaning from `app/llms-full.txt/route.ts` lives here now |
-| `mdx-components.tsx` | both lists of components |
-| `data/moved-anchors.json`, `data/videos.json`, `lib/videos.ts` | the terrain branch's |
-| `CONTENT_PLAN.md` | both |
+```bash
+git checkout --ours   -- "app/docs/[...slug]/page.tsx" app/llms-full.txt/route.ts tools/check-links.mjs CONTENT_PLAN.md
+git checkout --theirs -- data/moved-anchors.json tools/gen-terrainforge-nodes.mjs
+# The cleaning of text for the llms files moved to lib/llms-text.ts, so its changes go there.
+git diff $(git merge-base HEAD $B) $B -- app/llms-full.txt/route.ts \
+  | sed 's#app/llms-full.txt/route.ts#lib/llms-text.ts#g' > llms.patch
+git add -A app lib data tools content CONTENT_PLAN.md
+git apply --3way llms.patch && rm llms.patch
+```
+
+`lib/llms-text.ts` then has one conflict in its imports: keep both sides, without the
+`dynamic` line. In `data/lines.json`, give TerrainForge the pages the rewrite made:
+
+- `"videosPage": "/docs/terrainforge/videos"`, and take `videos` out
+- `"install": "/docs/terrainforge/install"`
+- `steps`, `tasks` and `reference`: its own start page shows its own steps now, but the llms files
+  still read them. Point them at the new pages.
 
 Then:
 
@@ -97,8 +117,8 @@ Then:
 node tools/move-lines.mjs           # links in the files you just solved. Safe to run again
 node tools/redirects.mjs            # rules for firebase.json
 npm run verify && npm run check
+node tools/check-terrain-docs.mjs
 ```
 
-`npm run check` names what is left. Expect it to ask for new targets for TerrainForge pages that
-the rewrite split up: set them in `data/redirects.json`. Also check the TerrainForge entry in
-`data/lines.json`. Its steps and tasks point at the pages from before the rewrite.
+After the merge `public/shots/families/addon-material.jpg` can be cut from a final picture of
+TerrainForge Material.

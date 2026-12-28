@@ -28,7 +28,7 @@ export function LineHero({ id }: { id: string }) {
       </header>
     )
   }
-  const video = family.videos?.length ? '#videos' : undefined
+  const video = family.videosPage ?? (family.videos?.length ? '#videos' : undefined)
   return (
     <header className="kv-hero not-prose">
       <div className="kv-hero-in">
@@ -40,9 +40,9 @@ export function LineHero({ id }: { id: string }) {
               {family.action.title}
             </Link>
             {video ? (
-              <a href={video} className="kv-link">
-                Watch the video
-              </a>
+              <Link href={video} className="kv-link">
+                {family.videosPage ? 'All videos' : 'Watch the video'}
+              </Link>
             ) : (
               <Link href={family.install} className="kv-link">
                 Install it
