@@ -1,92 +1,208 @@
 ---
 title: My ground looks wrong
 description: The most common reasons, one after the other, and what each message of the window means.
-status: overview
+status: shipped
 plugins: [TerrainForgeMaterial]
 icon: LifeBuoy
 ---
 
-{/* BRIEF for writer B. Delete this comment when the page is written.
-  - Top: a checklist of five. Apply is grey. One surface everywhere. Two grounds mixed. Suggest finds nothing. No rock on the cliffs.
-  - Then the quoted messages. Search every one in the source: many changed in the current release.
-  - Keep the id troubleshooting.
-  - Video still to come: M17. No <Video> until it is in data/videos.json.
-*/}
+Check these five first. They are the most common.
 
-{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+| What you see | What to do |
+|---|---|
+| **Apply is grey** | Read the line at the bottom of the window. A layer has an error (click the line to go there), the chosen level is not open, or the landscape has no paint layers. While Apply runs, the button is grey too. |
+| **One surface everywhere** | Only one layer is painted. Where nothing is painted, the first layer shows. Paint the other layers, or import the level with its paint masks. |
+| **Two grounds are mixed into each other** | Press **Let painted layers replace each other** in the banner. Then paint again where they still mix. See [Use it on a landscape you made by hand](/docs/automation-forge/terrainforge/material/hand-made-landscape). |
+| **Suggest finds nothing** | The project has no surface with a fitting name. Choose **Suggest > Show all surfaces**, or pick one in the **Surface** column. |
+| **No rock on the cliffs** | Click **Steep slopes**, give it a surface, check that **Cover steep slopes** is ticked, lower **Starts at**, and press **Apply**. |
 
 ## Troubleshooting
 
-Messages are quoted from the window. `<name>` stands for the part it fills in.
+The titles in quotation marks are messages from the window. `<name>` stands for the part it fills in.
+
+### The ground does not look right
 
 <Accordions type="multiple">
 
 <Accordion title="The material is gone after reopening the level">
 
-The level was not saved. Apply saves the material, not the level. Press **Apply**
-again and then **Save level**, which appears beside the result.
+The level was not saved. Apply saves the material, not the level. Press **Apply** again and then **Save level**, which appears
+beside the result.
 
 </Accordion>
 
-<Accordion title="“The landscape has no paint layers. Add at least one in Landscape mode > Paint (Target Layers).”">
+<Accordion title="I changed a value and nothing happens">
 
-The window makes one row per paint layer, so it needs at least one. Add it in
-Landscape mode, then press the refresh button at the top right of the window.
-
-</Accordion>
-
-<Accordion title="“<name> holds no textures. Assign its textures directly instead.”">
-
-The material has no textures the tool can find. Three causes are common: it is
-fully procedural, its textures sit inside a material function without being
-parameters, or their names contain *Default*, which is treated as a placeholder.
-Select the textures in the Content Browser and press **Use selected textures**.
-
-</Accordion>
-
-<Accordion title="“The surface has no base colour texture. Assign one (_B, _BaseColor, _Albedo, _D) or clear the slot for a flat colour.”">
-
-This stops Apply. The surface has other maps, but none was recognised as the base
-colour. Give the texture the same name as the others, with one of the [recognised
-endings](/docs/automation-forge/terrainforge/material/own-textures#names-that-are-recognised) for a base colour. Then pick the surface again.
+The label at the bottom says **CHANGED**. The land gets new values only when you press **Apply**.
 
 </Accordion>
 
 <Accordion title="A surface looks too dark, washed out or too shiny">
 
-Look for a warning about sRGB on the row. A base colour needs sRGB **on**. Normal,
-roughness, occlusion and height textures need it **off**. Change it in the texture
-asset. The tool does not change your textures.
+Look for a warning about sRGB on the row. A base colour needs sRGB **on**. Normal, roughness, occlusion and height textures need
+it **off**. Change it in the texture asset. The tool does not change your textures.
 
 </Accordion>
 
-<Accordion title="Suggest does not list a surface I have">
+<Accordion title="Bumps look like dents">
 
-Suggest reads names and folders, not pictures. Check these:
-
-- **Maps.** The surface needs a base colour and a normal map with [recognised
-  endings](/docs/automation-forge/terrainforge/material/own-textures#names-that-are-recognised).
-- **A word that fits the layer's type**, such as *snow* or *gravel*. It has to be a
-  word of its own, set apart by an underscore or by capital letters:
-  `Fresh_Snow_BaseColor` and `FreshSnow_BaseColor` are both found,
-  `freshsnow_basecolor` is not.
-- **Words that Suggest leaves out**, such as *brick*, *concrete* or *wood*.
-  **Suggest → Show all surfaces** lists those surfaces too.
-- **The folder.** Suggest looks only in your project's Content folder. It skips
-  folders named *3D*, *Plants*, *Decals*, *Atlases*, *Characters* and
-  *Imperfections*, and folders whose names start with *MetaHuman*.
-
-Set the type to **Custom** to search without the type's words, or pick the surface
-in the **Surface** column.
+The normal map is probably made for OpenGL, with an ending such as `_NormalGL`. It is read as it is. Open the texture and tick
+**Flip Green Channel**, or use the DirectX version of the map.
 
 </Accordion>
 
 <Accordion title="Bare ground shows the first layer">
 
-Where nothing is painted, the material shows the first layer in the list instead
-of black. Paint the area, or fill the landscape with a base layer.
+Where nothing is painted, the material shows the first layer in the list instead of black. Paint the area, or fill the landscape
+with a base layer.
 
 </Accordion>
+
+<Accordion title="Painted rock looks smeared on a cliff">
+
+Painted layers are projected from above. Use [Steep slopes](/docs/automation-forge/terrainforge/material/steep-slopes) for cliffs;
+that surface is projected from three sides.
+
+</Accordion>
+
+<Accordion title="The ground has gaps">
+
+With Nanite on, a landscape can show gaps for some seconds after Apply, or when a level opens on a slow disk. Wait until Unreal has
+built the meshes.
+
+</Accordion>
+
+<Accordion title="I turned the plugin off and the ground broke">
+
+The material uses parts that are inside the plugin. Turn the plugin on again. To remove it for good, press **Restore previous** on every
+landscape first, and save each level.
+
+</Accordion>
+
+</Accordions>
+
+### Suggest and surfaces
+
+<Accordions type="multiple">
+
+<Accordion title="Suggest does not list a surface I have">
+
+Suggest reads names and folders. Check these:
+
+- **Maps.** The surface needs a base colour and a normal map with [recognised
+  endings](/docs/automation-forge/terrainforge/material/own-textures#names-that-are-recognised).
+- **A word that fits the layer's type**, such as *snow* or *gravel*. It has to be a word of its own, set apart by an underscore or by
+  capital letters: `Fresh_Snow_BaseColor` and `FreshSnow_BaseColor` are both found, `freshsnow_basecolor` is not.
+- **Words that Suggest leaves out**, such as *brick*, *concrete* or *wood*. **Suggest > Show all surfaces** lists those surfaces too.
+- **The folder.** Suggest looks only in your project's Content folder. It skips folders named *3D*, *Plants*, *Decals*, *Atlases*,
+  *Characters* and *Imperfections*, and folders whose names start with *MetaHuman*.
+
+Set the type to **Custom** to search without the type's words, or pick the surface in the **Surface** column.
+
+</Accordion>
+
+<Accordion title="“Give the layer a type first, then a surface can be suggested.”">
+
+The name of the layer does not say what kind of ground it is, so its type is Custom. Press **Cancel**, click the layer in the table and choose
+its **Type**.
+
+</Accordion>
+
+<Accordion title="“This ground lies under lakes and rivers. It can stay empty.”">
+
+This is not a problem. A layer such as Water lies under the water surface, where you hardly see it.
+
+</Accordion>
+
+<Accordion title="“<name> holds no textures. Assign its textures directly instead.”">
+
+The material has no textures the tool can find. Three causes are common: it is fully procedural, its textures sit inside a material function
+without being parameters, or their names contain *Default*, which is treated as a placeholder. Select the textures in the Content Browser and
+press **Use selected textures**.
+
+</Accordion>
+
+<Accordion title="“Select the surface's textures in the Content Browser first: …”">
+
+You pressed **Use selected textures** with no texture selected. Select the base colour and the other maps of one surface, then press it again.
+
+</Accordion>
+
+</Accordions>
+
+### Messages that stop Apply
+
+<Accordions type="multiple">
+
+<Accordion title="“The landscape has no paint layers. Add at least one in Landscape mode > Paint (Target Layers).”">
+
+The window makes one row per paint layer, so it needs at least one. Press **Open Paint in Landscape mode** and add it, then press the refresh button
+at the top right of the window.
+
+</Accordion>
+
+<Accordion title="“The landscape has <n> paint layers; at most 12 are supported.”">
+
+Delete layers you do not use under **Target Layers** in Landscape mode, or paint two similar ones as one.
+
+</Accordion>
+
+<Accordion title="“The surface has no base colour texture. Assign one (_B, _BaseColor, _Albedo, _D) or clear the slot for a flat colour.”">
+
+The surface has other maps, but none was recognised as the base colour. Give the texture the same name as the others, with one of the [recognised
+endings](/docs/automation-forge/terrainforge/material/own-textures#names-that-are-recognised) for a base colour. Then pick the surface again.
+
+</Accordion>
+
+<Accordion title="“The base colour <name> is compressed as a normal map.”">
+
+A normal map was taken as the colour. Pick the texture that ends in `_B` or `_BaseColor`.
+
+</Accordion>
+
+<Accordion title="“The height map is the AO channel.”">
+
+Ambient occlusion is not height: its dark cracks would tear the ground into shards. Give the surface a real height map, or none.
+
+</Accordion>
+
+<Accordion title="“The shipped function <name> is missing from <path>.”">
+
+Files of the plugin are missing. Install it again in the hub and restart the editor.
+
+</Accordion>
+
+</Accordions>
+
+### After Apply
+
+<Accordions type="multiple">
+
+<Accordion title="“Applied, but not saved: <names>.”">
+
+The ground is on the land, but Unreal could not write the files. They may be read-only, or checked out by someone else in your source control. Free
+them and use **File > Save All**.
+
+</Accordion>
+
+<Accordion title="“Stopped at step <n> of <n>. Apply again to finish.”">
+
+You pressed **Cancel**. Some parts of the landscape have the new material and some do not. Press **Apply** again to finish, or **Restore previous** to take
+it off everywhere.
+
+</Accordion>
+
+<Accordion title="“Another material is on the landscape now.”">
+
+Somebody, or another tool, gave the landscape a different material after your last Apply. Press **Apply** to put yours back. Your setup is still there.
+
+</Accordion>
+
+</Accordions>
+
+### Displacement
+
+<Accordions type="multiple">
 
 <Accordion title="“Nothing displaces yet: …”">
 
@@ -108,35 +224,48 @@ The rest of the sentence names the first condition that is missing:
 
 <Accordion title="“ENDS AT RESTART”">
 
-The ground displaces now, but the project's saved settings are not the ones the
-editor is running with. After the next start it would stop. Press
+The ground displaces now, but the project's saved settings are not the ones the editor is running with. After the next start it would stop. Press
 **Configure...** to write the missing lines.
 
 </Accordion>
 
 <Accordion title="“Nothing written: <name> is read-only (checked in to source control?). Check it out and try again.”">
 
-Configure could not write `Config/DefaultEngine.ini`. Check the file out in your
-source control, or clear its read-only flag, and try again.
+Configure could not write `Config/DefaultEngine.ini`. Check the file out in your source control, or clear its read-only flag, and try again.
 
-If the lines were written but the window still says the project is not set up, a
-`Config/Windows/WindowsEngine.ini` in your project may override them.
+If the lines were written but the window still says the project is not set up, a `Config/Windows/WindowsEngine.ini` in your project may override them.
 
 </Accordion>
 
-<Accordion title="River paint: “These folders have no river to read. Choose the Maps folder of a TerrainForge export: …”">
+</Accordions>
 
-One of the folders is not a take's folder, or the take lacks one of the two river
-images. The definition has to export named maps called `RiverBanks` and
+### River paint
+
+<Accordions type="multiple">
+
+<Accordion title="“These folders have no river to read. Choose the Maps folder of a TerrainForge export: …”">
+
+One of the folders is not a take's folder, or the take lacks one of the two river images. The definition has to export named maps called `RiverBanks` and
 `RiverChannel`, and the take has to be built after that.
 
 </Accordion>
 
-<Accordion title="River paint: “Requires a single unlocked base edit layer and Meadow, RiverBanks and RiverChannel paint.”">
+<Accordion title="“Requires a single unlocked base edit layer and Meadow, RiverBanks and RiverChannel paint.”">
 
-If the landscape has all of that, the two takes do not match. The old and the new
-take need the same size and the same resolution. The message also appears for a
+If the landscape has all of that, the two takes do not match. The old and the new take need the same size and the same resolution. The message also appears for a
 landscape with more than 17 million vertices.
+
+</Accordion>
+
+<Accordion title="“River paint works on a landscape with exactly one edit layer; this one has <n>, …”">
+
+The tool will not guess which edit layer holds the river. Merge the edit layers in Landscape mode, or paint the new course by hand.
+
+</Accordion>
+
+<Accordion title="“The landscape has changed since the preview. Press Preview changes again.”">
+
+Somebody painted or changed the ground after the preview. Make a new preview, so you see what will really be painted.
 
 </Accordion>
 

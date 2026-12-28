@@ -1,20 +1,28 @@
 ---
 title: Use your own textures
 description: Which files a surface needs, which names are recognised, and what happens when a map is missing.
-status: overview
+status: shipped
 plugins: [TerrainForgeMaterial]
 icon: Image
 ---
 
-{/* BRIEF for writer B. Delete this comment when the page is written.
-  - Task first: click a layer, select the textures in the Content Browser, Use selected textures.
-  - Then the reference: what you can give, names that are recognised, what a missing map does, the layer's type. Keep these four ids.
-  - Check the endings against TerrainMaterialSurfaces.cpp.
-  - sRGB settings in one line; the warning is on the troubleshooting page.
-  - Video still to come: M6. No <Video> until it is in data/videos.json.
-*/}
+You put your own textures on a paint layer, from any source. The base colour is the only
+one you must have.
 
-{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+<TaskInfo
+  need="A base colour texture in the project, better with a normal, roughness and height map"
+  get="Your textures on one paint layer"
+/>
+
+1. Choose **Tools > Landscape Material...** and click the layer.
+2. In the Content Browser, select all textures of **one** surface.
+3. Press **Use selected textures**.
+4. Read the line under the layer's name. It says which maps were found, for example
+   *ORM · height map*.
+5. Press **Apply to** your level, then **Save level**.
+
+If a map is missing in that line, its name was not recognised. The table below shows the
+names that work.
 
 ## Surfaces
 
@@ -24,17 +32,17 @@ icon: Image
 |---|---|
 | A material or material instance | The textures in its parameters, by texture name and then by parameter name. After that, the textures that feed Base Color, Normal, Roughness, Ambient Occlusion and Displacement. |
 | One texture | That texture and the rest of its set: textures in the same folder with the same name and another ending. |
-| Several textures | Select them in the Content Browser and press **Use selected textures**. Only the ones you selected are used, and they have to [belong to one set](/docs/automation-forge/terrainforge/material/own-textures#names-that-are-recognised). |
+| Several textures | Select them and press **Use selected textures**. Only the ones you selected are used, and they have to [belong to one set](/docs/automation-forge/terrainforge/material/own-textures#names-that-are-recognised). |
 
-**Suggest** lists up to 12 surfaces from your project that match the layer's
-type, with their resolution and whether they have a height map. It finds a
-surface by the words in its name and folder, and only when it has a base colour
-and a normal map.
+**Suggest** lists up to 12 surfaces from your project that match the layer's type, with
+their resolution and whether they have a height map. It finds a surface by the words in its
+name and folder, and only when it has a base colour and a normal map. For grass, moss and
+snow it also looks at the colour of the picture in the Content Browser.
 
-**Suggest for empty layers...** does this for every layer without a surface at once
-and shows the choices before it fills anything. **Suggest → Show all surfaces**
-lists every surface of the project, also those named concrete, wood or brick. Only
-folders for plants, 3D models, decals, characters and the like are left out.
+**Suggest for empty layers...** does this for every layer without a surface at once, and
+shows the choices before it fills anything. **Suggest > Show all surfaces** also lists
+surfaces named concrete, wood or brick, up to 60. Folders for plants, 3D models, decals,
+characters and the like are left out.
 
 **Clear** removes the surface. Undo brings it back.
 
@@ -42,8 +50,8 @@ folders for plants, 3D models, decals, characters and the like are left out.
 
 The end of a texture's name says what it is. Upper and lower case do not matter. A
 resolution such as `4K` or `2048` may stand anywhere **before** the ending, as in
-`T_Rock_4K_N`. After the ending, as in `rock_diff_4k`, it hides the ending, and
-the texture counts as one whose name says nothing.
+`T_Rock_4K_N`. After the ending, as in `rock_diff_4k`, it hides the ending, and the texture
+counts as one whose name says nothing.
 
 | Map | Endings |
 |---|---|
@@ -53,7 +61,10 @@ the texture counts as one whose name says nothing.
 | Ambient occlusion | `_AO`, `_Occ`, `_Occlusion`, `_AmbientOcclusion` |
 | Height | `_H`, `_Height`, `_Heightmap`, `_Disp`, `_Dsp`, `_Displacement`, `_Bump` |
 
-Packed textures are recognised as well:
+A hyphen or a space works like the underscore, and so do endings in two words, such as
+`_Base_Color`.
+
+Packed textures hold several maps in their colour channels. These are recognised:
 
 | Ending | Channels |
 |---|---|
@@ -62,34 +73,45 @@ Packed textures are recognised as well:
 | `_MR`, `_MetallicRoughness` | Roughness in green. Metallic is not used. |
 | `_BH` with `_NRA` | Base colour with height in alpha; normal in red and green, roughness in blue, occlusion in alpha. |
 
-**Textures with these endings have to belong to one set**: the same name with
-different endings. When a material or your selection mixes sets, such as
-`T_Rock_BaseColor` and `T_Detail_Normal`, only the set with a base colour and the
-most maps is used. The other textures are left out without a message. The line
-under the layer's name says which maps are missing. To use such textures together,
-give them the same name before the ending.
+**Textures with these endings have to belong to one set**: the same name with different
+endings. When a material or your selection mixes sets, such as `T_Rock_BaseColor` and
+`T_Detail_Normal`, only the set with a base colour and the most maps is used. The others are
+left out without a message. To use such textures together, give them the same name before the
+ending.
 
-- A texture whose name says nothing is judged by its settings: one compressed as
-  a normal map is the normal map, and one with sRGB on is the base colour.
-- When a material or a texture set has no height map, the tool looks in the
-  folders around it for a separate height map of the same surface, at any
-  resolution.
+- A texture whose name says nothing is judged by its settings: one compressed as a normal map
+  is the normal map, and one with sRGB on is the base colour.
+- When the same map is there in several sizes, the highest resolution is used.
+- When a surface has no height map, the tool looks in the folders around it for a height map
+  of the same surface, at any resolution.
 - Ambient occlusion is never used as height.
-- Metallic, translucency, opacity, cavity, gloss, specular and mask textures are
-  recognised and left out.
+- Metallic, translucency, opacity, cavity, gloss, specular and mask textures are recognised
+  and left out. So are Unreal's own textures and those with *Default* in their name.
+- The base colour needs **sRGB on**. All other maps need it **off**.
 
 ### What a missing map does
 
-**Only the base colour is required.** Without a normal map the surface is flat.
-Without roughness or ambient occlusion a constant is used. Without a height map
-the layer blends by paint weight only.
+| Missing | What you see |
+|---|---|
+| Base colour | Apply stops. This one is required. |
+| Normal | The surface looks flat. |
+| Roughness or ambient occlusion | A constant is used. |
+| Height | The edge of the layer is always soft, and it cannot displace the ground. |
 
 ### The layer's type
 
-Each layer starts with a type guessed from its name: Grass, Forest Floor, Soil,
-Sand, Rock, Gravel, Snow, Ice, Mud, Moss, or Custom when no word matches. The
-type decides a new layer's starting values, the flat colour of an empty layer
-and what **Suggest** offers.
+Each layer starts with a type guessed from its name: Grass, Forest Floor, Soil, Sand, Rock,
+Gravel, Snow, Ice, Mud, Moss, or Custom when no word matches. The type decides a layer's
+[start values](/docs/automation-forge/terrainforge/material/settings#start-values-per-type),
+the flat colour of an empty layer and what **Suggest** offers.
 
-Changing the type later takes over the new type's starting values. Every value you
-have set yourself stays as it is.
+Changing the type later takes over the new type's start values. Every value you have set
+yourself stays as it is.
+
+<AskAgent>
+  Use the textures in the folder I name for the layer Soil, and tell me which maps you found
+  and which are missing.
+</AskAgent>
+
+Next: [Tile size, colour and
+roughness](/docs/automation-forge/terrainforge/material/tile-size).

@@ -1,21 +1,109 @@
 ---
 title: The Landscape Material window
 description: What each part of the window is for, from the level at the top to Apply at the bottom.
-status: overview
+status: shipped
 plugins: [TerrainForgeMaterial]
 icon: AppWindow
 ---
 
-{/* BRIEF for writer B. Delete this comment when the page is written.
-  - Follow m4: level and landscape, Presets, Layers, the selected layer, Whole ground, Nanite displacement, Material options, the bottom bar with More.
-  - It is under Tools, not under Window; right-click on a landscape works too.
-  - One picture of the whole window, from the m4 takes.
-  - The Height column and what its words mean.
-  - Video on this page: m4. It is placed below; keep it above the steps.
-*/}
+This page goes through the window from top to bottom, so you know where to look.
 
 <Video id="m4" />
 
-{/* STUB */}
+Open it with **Tools > Landscape Material...** in the menu. It is in the Tools menu, not in the
+Window menu. You can also right-click a landscape: **Landscape Material...** is in that menu too.
+There is one window. It docks like any other panel, and opening it again brings it to
+the front.
 
-This page is being written.
+<Shot
+  src="/shots/terrainforge/material/window-whole.png"
+  width={1596}
+  height={1030}
+  alt="The whole Landscape Material window: Level and Landscape at the top, the Layers table on the left, the values of the Forest layer and Whole ground on the right, Apply at the bottom."
+  caption="Layers on the left, the clicked layer on the right. In a narrow window the values go under the table."
+/>
+
+## At the top
+
+- **Level** and **Landscape** say what you are working on. An asterisk marks a setup
+  that is not saved. You can also choose [a level that is not
+  open](/docs/automation-forge/terrainforge/material/presets#several-levels).
+- **Presets** saves a ground and loads it on [another
+  landscape](/docs/automation-forge/terrainforge/material/presets).
+- **The round arrow** reads the level, its landscapes and the project settings again.
+- The grey line below shows the name of the setup, the number of paint layers and the
+  folder. Before the first change it says that there is no setup asset yet.
+- **A banner** appears here when something needs you, such as [layers that mix half and
+  half](/docs/automation-forge/terrainforge/material/hand-made-landscape) or an editor
+  restart. After **Later**, the label *RESTART PENDING* stays; click it to get the
+  banner back.
+
+## Layers
+
+One row for each paint layer, and **Steep slopes** as the last row.
+
+| Column | What it shows |
+|---|---|
+| Icon | A problem with this layer. Click the row to read it. |
+| **Layer** | The name of the paint layer. |
+| **Surface** | A picture and the asset. Choose another one here, or press the small arrow to use what you selected in the Content Browser. |
+| **Height** | What the height map and the drifts do, see below. A very narrow window hides this column. |
+| **Tile (m)** | The tile size. Empty while the layer has no surface. |
+
+**Suggest for empty layers...** fills all rows without a surface. The round arrow beside
+it reads the paint layers again.
+
+If the asset name is only a code, the window shows a readable name too, made from the
+name of its folder.
+
+The words in the **Height** column:
+
+| Word | Meaning |
+|---|---|
+| *-* | The layer has no surface. |
+| *Off* | **Cover steep slopes** is not ticked. |
+| *No height map* | The edge of this layer is always soft. |
+| *Height blend* | High parts, such as stones, stick out at the edge. |
+| *Displaces 6 cm* | The height map really moves the ground, by this much. |
+| *Drifts 40 cm* | The layer has wind drifts. It can stand together with *Height blend*. |
+
+## The layer you clicked
+
+Its name, its maps and its picture are at the top. Then:
+
+- **Type** says what kind of ground it is. It decides what **Suggest** offers and the
+  [start values](/docs/automation-forge/terrainforge/material/settings#start-values-per-type).
+- **Suggest** lists surfaces from your project that fit.
+- **Use selected textures** takes the
+  [textures](/docs/automation-forge/terrainforge/material/own-textures) you selected in
+  the Content Browser.
+- **Clear** removes the surface.
+- **Values** copies, pastes or resets all values. A right-click on a row does the same.
+- Below are the values. The most used are [tile size, tint and
+  roughness](/docs/automation-forge/terrainforge/material/tile-size). A grey value has a
+  reason: hold the mouse over it.
+
+## The other groups
+
+- **Whole ground** changes all layers together.
+- **Nanite displacement** lets the height maps [move the
+  ground](/docs/automation-forge/terrainforge/material/displacement). It is folded and
+  off.
+- **Material options** holds
+  [anti-tiling](/docs/automation-forge/terrainforge/material/tiling), the wind direction
+  and the output folder. It is folded too. Click a title to open it.
+
+## At the bottom
+
+- The label says **NOT APPLIED**, **CHANGED** or **APPLIED**. See [Save your ground, or
+  take it off again](/docs/automation-forge/terrainforge/material/apply-and-restore).
+- The line beside it says what happened last. If it is an error in one layer, click it
+  to go there. **Show report** opens the details.
+- **Save level** appears after Apply, until the level is saved.
+- **More** holds [River paint](/docs/automation-forge/terrainforge/material/river-paint),
+  a tool that few landscapes need.
+- **Restore previous** takes the material off again.
+- **Apply to** puts your changes on the land. Nothing changes there before.
+
+Next: [Your first ground
+material](/docs/automation-forge/terrainforge/material/first-material).

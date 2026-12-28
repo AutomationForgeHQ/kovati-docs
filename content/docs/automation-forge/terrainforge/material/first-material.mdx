@@ -1,23 +1,25 @@
 ---
 title: Your first ground material
 description: Let the tool suggest a surface for every paint layer, check the pictures, and apply them to your land.
-status: overview
+status: shipped
 plugins: [TerrainForgeMaterial]
 icon: Rocket
 ---
 
-{/* BRIEF for writer B. Delete this comment when the page is written.
-  - Follow m3 and part3: Tools > Landscape Material..., Suggest for empty layers..., check, Fill, Apply, Save level.
-  - You need paint layers and a few surfaces in the project first. Where to get surfaces: Megascans through Fab, link to megascans.
-  - Swap one surface: click the layer, Suggest, Apply.
-  - Water gets no suggestion: that is fine.
-  - Restore previous brings the old look back.
-  - Video on this page: m3. It is placed below; keep it above the steps.
-*/}
+Your level has flat colours now. After this page it has real grass, rock and snow
+from your own surfaces.
+
+<TaskInfo
+  need="A level whose landscape has paint layers, and a few ground surfaces in the project"
+  get="One material on the landscape, with a surface for each layer"
+/>
 
 <Video id="m3" />
 
-{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+A level that you imported from TerrainForge has its paint layers already. For
+surfaces, see [Put a Megascans surface on a
+layer](/docs/automation-forge/terrainforge/material/megascans) or [Use your own
+textures](/docs/automation-forge/terrainforge/material/own-textures).
 
 ## Your first material
 
@@ -25,12 +27,20 @@ icon: Rocket
 
 <Step>
 
+### Open the window
+
+Choose **Tools > Landscape Material...** in the menu. Drag its tab beside the level, so you see
+the land while you work. Every paint layer has a row in the **Layers** table.
+
+</Step>
+
+<Step>
+
 ### Give each layer a surface
 
-Every paint layer has a row in the **Layers** table, whatever the layer is
-called. In the **Surface** column, pick a material, a material instance or a
-texture. A layer you leave empty shows a flat colour, which is a good way to
-check the paint first.
+Press **Suggest for empty layers...** above the table. The tool searches your project for a surface
+that fits the name of each layer, and shows what it found. Untick what you do not
+like, then press **Fill**. The button says how many layers it fills.
 
 </Step>
 
@@ -38,8 +48,9 @@ check the paint first.
 
 ### Check the rows
 
-An icon marks a row with a problem. Select the row to read the reason under its
-values. Only errors stop **Apply**; the rest are warnings.
+The surfaces are in the table now, but the land has not changed yet. An icon marks a
+row with a problem. Click the row to read the reason under its values. Only errors
+stop Apply; warnings do not.
 
 </Step>
 
@@ -47,9 +58,42 @@ values. Only errors stop **Apply**; the rest are warnings.
 
 ### Apply, then save the level
 
-Press **Apply to**, followed by the level's name. **Apply saves the material but
-not the level**, so save the level to keep it on the landscape.
+Press **Apply to**, followed by the name of your level. The first time takes a
+moment. Then press **Save level**. Apply saves the material, but not the level.
+
+</Step>
+
+<Step>
+
+### Swap one surface
+
+Click a layer, press **Suggest** and choose another surface. Press **Apply** again.
 
 </Step>
 
 </Steps>
+
+<Shot
+  src="/shots/terrainforge/material/first-material-table.png"
+  width={1002}
+  height={640}
+  alt="The Layers table with eight paint layers. Seven have a surface, Water has none, and the last row, Steep slopes, is off."
+  caption="Seven layers have a surface. Water can stay empty: it lies under the lakes and rivers."
+/>
+
+## If it does not work
+
+- **A layer gets no suggestion:** your project has no surface with a fitting name.
+  Choose one in the **Surface** column.
+- **A layer is not ticked in the list:** its only match is used by another layer.
+  Tick it to use the surface for both.
+- **You do not like the result:** press **Restore previous**. The old look comes back,
+  and your surfaces stay in the table.
+
+<AskAgent>
+  Give every paint layer of my landscape a fitting surface from this project. Tell me
+  what you chose, then apply it.
+</AskAgent>
+
+Next: [Tile size, colour and
+roughness](/docs/automation-forge/terrainforge/material/tile-size).

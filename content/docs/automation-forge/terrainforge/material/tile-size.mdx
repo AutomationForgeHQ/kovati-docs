@@ -1,22 +1,107 @@
 ---
 title: Tile size, colour and roughness
 description: The three values you change most, for one layer or for the whole ground.
-status: overview
+status: shipped
 plugins: [TerrainForgeMaterial]
 icon: SlidersHorizontal
 ---
 
-{/* BRIEF for writer B. Delete this comment when the page is written.
-  - Follow m7: Tile size, Tint, Roughness, Apply after each. The small arrow resets a value.
-  - Whole ground: Ground brightness, Ground tint, Ground roughness for all layers together (m4 shows it).
-  - Copy, paste and reset the values of a layer (Values button, right-click on a row).
-  - Pictures: before and after from the m7 takes, same camera.
-  - Video on this page: m7. It is placed below; keep it above the steps.
-  - Video still to come: M13 whole ground. No <Video> until it is in data/videos.json.
-*/}
+Bigger stones, a warmer colour, or rock that looks wet: each is one value of a layer.
+
+<TaskInfo
+  need="A landscape with your material on it, and at least one layer with a surface"
+  get="A layer with the size, the colour and the shine you want"
+/>
 
 <Video id="m7" />
 
-{/* STUB */}
+<Steps>
 
-This page is being written.
+<Step>
+
+### Click the layer
+
+In the Landscape Material window, click the layer you want to change. Its values are below
+the table, or on the right in a wide window. They change only this layer.
+
+</Step>
+
+<Step>
+
+### Set the size
+
+Type a number in **Tile size (m)** and press Enter. It says how many metres of ground the
+texture covers before it starts again. A bigger number means bigger stones.
+
+</Step>
+
+<Step>
+
+### Apply
+
+Press **Apply to** your level. The land does not change before you do. A new value takes only
+a moment.
+
+</Step>
+
+<Step>
+
+### Set the colour
+
+Click the bar beside **Tint**, pick a colour and press **OK**. White leaves the surface as it
+is. Every crack stays, because the tint only colours the texture.
+
+</Step>
+
+<Step>
+
+### Set the shine
+
+**Roughness** 1 leaves the surface as it is. Lower looks wet and shiny, higher looks dry. Try
+0.4 for rock after rain. Press **Apply** again, then **Save level**.
+
+</Step>
+
+</Steps>
+
+<Shot
+  src="/shots/terrainforge/material/tile-size-3-and-8.jpg"
+  width={1920}
+  height={742}
+  alt="The same rocky hill above a lake twice. On the left the stones are small, on the right they are more than twice as big."
+  caption="Tile size 3 on the left, 8 on the right. Nothing else changed."
+/>
+
+## Change all layers together
+
+Scroll down to **Whole ground**. **Ground brightness**, **Ground tint** and **Ground
+roughness** change every layer at once, steep slopes too, on top of the layer's own values.
+Use them when the whole land is too bright or too green.
+
+<Shot
+  src="/shots/terrainforge/material/tile-size-whole-ground.png"
+  width={1002}
+  height={200}
+  alt="The Whole ground group with Ground brightness at 0.4, Ground tint white and Ground roughness at 1. A small arrow stands beside the brightness."
+  caption="The small arrow beside a changed value brings back its start value."
+/>
+
+## Copy the values to another layer
+
+Right-click a row, or press **Values**. **Copy values** takes them, and in another layer
+**Paste values** puts them in. **Reset all values** brings back the start values. The surface,
+the type and the flat colour of the layer stay.
+
+## If it does not work
+
+- **Nothing changes on the land:** the label at the bottom says **CHANGED**. Press **Apply**.
+- **There is no Tint, only Flat colour:** the layer has no surface yet.
+- **The roughness is still not right:** open **More** under the values. **Roughness offset** is
+  added after the multiplication.
+
+<AskAgent>
+  Make the stones on the layer Rocks twice as big and a little warmer, and apply it.
+</AskAgent>
+
+Next: [Soft or hard edges between
+layers](/docs/automation-forge/terrainforge/material/edges).

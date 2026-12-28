@@ -1,70 +1,65 @@
 ---
 title: Move the paint of a river
 description: Bring the paint from an old river course to a new one. Only for landscapes prepared for it.
-status: overview
+status: shipped
 plugins: [TerrainForgeMaterial]
 icon: Route
 ---
 
-{/* BRIEF for writer B. Delete this comment when the page is written.
-  - Rarely needed: say in the first paragraph who it is for, and that levels from Import as new level use Update masks instead.
-  - It is in the More menu. Check the conditions against RiverPaint.cpp.
-*/}
+You rarely need this page. It is for landscapes with three paint layers named **Meadow**, **RiverBanks** and
+**RiverChannel**, whose river has moved in TerrainForge. **River paint** moves the paint from the old course to the
+new one. It changes only paint, not the ground or the water.
 
-{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+<Callout type="info">
+  **Did your level come from TerrainForge's *Import as new level*?** Then use [Update
+  masks](/docs/automation-forge/terrainforge/update-level#update-the-paint-masks-of-an-existing-level) on the
+  **Export** tab instead. Its river is in a layer called RiverGravel, which River paint does not know. If the river
+  itself moved, import the terrain as a new level.
+</Callout>
+
+<TaskInfo
+  need="A landscape prepared as listed below, and the folders of the old and the new take"
+  get="River paint that follows the new course"
+/>
 
 ## River paint
 
-When a river in your terrain moves, the paint on the landscape still follows the
-old course. **River paint** moves the paint from the old river to the new one. It
-changes only paint, not the ground or the water.
+1. Save the level. In the Landscape Material window, choose **More > River paint...** at the bottom.
+2. In the first box, choose the old take's folder with **Browse...**, or paste its path. Leave it empty if no river
+   has been painted yet.
+3. In the second box, choose the new take's folder.
+4. Press **Preview changes**. Green is meadow, orange is bank and blue is channel. Pink is paint that differs from
+   the old take, for example because you painted there by hand. Pink is kept.
+5. Press **Apply river paint**. It is one undo step. Look at the river, then save the level.
 
-**It works only on landscapes prepared for it.** It needs:
+## What the landscape needs
 
-- three paint layers named **Meadow**, **RiverBanks** and **RiverChannel**, each
-  with **Blend Method** set to **Advanced Weight Blending** in its layer info
-  asset. *Weight Blending (Legacy)* does not work;
-- exactly one edit layer on the landscape, visible and unlocked;
-- a landscape centred on the world origin, with at most 17 million vertices
-  (4033 × 4033 fits, 8129 × 8129 does not);
-- the folder of a TerrainForge take that holds `manifest.json`,
-  `graph_RiverBanks.png` and `graph_RiverChannel.png`. To move an existing river
-  you need the old take's folder as well, with the same size and resolution.
+- **Three paint layers** named Meadow, RiverBanks and RiverChannel. Each has **Blend Method** set to **Advanced
+  Weight Blending** in its layer info asset. *Weight Blending (Legacy)* does not work.
+- **Exactly one edit layer**, visible and unlocked.
+- **At most 17 million vertices.** 4033 × 4033 fits, 8129 × 8129 does not.
+- **Its centre on the world origin.** This is not checked. On any other landscape the river is painted in the wrong
+  place, without a message. Look at the preview before you apply.
 
-If a layer or the edit layer is not as it should be, the button is greyed out and
-its tooltip says why. It calls the blend method *weight-blended (premultiplied
-alpha)*. The size is checked when you press **Preview changes**. **The position is
-not checked**: on a landscape that is not centred on the world origin, the river is
-painted in the wrong place without a message. Look at the preview before you apply.
+## Which folder to choose
 
-[Takes](/docs/automation-forge/terrainforge/takes#takes) are in your project, under
-`Forge/Library/TerrainForge/`. The window calls a take's folder a *Maps folder*.
-A take has the two river images when its definition exports named maps called
-`RiverBanks` and `RiverChannel`. Definitions drawn in TerrainForge's
-[Sketch](/docs/automation-forge/terrainforge/sketch) window export both.
+[Takes](/docs/automation-forge/terrainforge/takes#takes) are in your project, under `Forge/Library/TerrainForge/`.
+The window calls a take's folder a *Maps folder*. It must hold `manifest.json`, `graph_RiverBanks.png` and
+`graph_RiverChannel.png`.
 
-<Callout type="info">
-  **A level from TerrainForge's *Import as new level* is not prepared for this.**
-  Its river is painted into a layer called RiverGravel. To bring in the paint of a
-  newer take, use [Update
-  masks](/docs/automation-forge/terrainforge/update-level#update-the-paint-masks-of-an-existing-level)
-  on TerrainForge's **Export** tab. That also changes only paint. If the river
-  itself moved, import the take as a new level.
-</Callout>
+A take has the two images when its terrain definition exports named maps called `RiverBanks` and `RiverChannel`.
+Definitions drawn in the [Sketch](/docs/automation-forge/terrainforge/sketch) window export both. The old and the new
+take need the same size and resolution.
 
-1. Open the **More** menu and choose **River paint**.
-2. Choose the old take's folder in the first box and the new one in the second,
-   with **Browse...** or by pasting the path. Leave the first box empty if no river has been painted yet.
-3. Press **Preview changes**. Green is meadow, orange is bank and blue is channel.
-   Pink is paint that differs from the old take, for example because you painted
-   there by hand. Pink is kept.
-4. Press **Apply river paint**. It is one undo step. Save the level afterwards.
+## If it does not work
 
-River paint never creates, renames or converts a layer, and leaves all other
-layers alone. **It only shares out the weight that Meadow, RiverBanks and
-RiverChannel already have.** Where the new course crosses ground painted entirely
-with other layers, such as rock or forest, nothing is painted and no message says
-so. Paint Meadow there first.
+- **The button is grey:** hold the mouse over it. The tooltip says which layer or edit layer is not right. It calls the
+  blend method *weight-blended (premultiplied alpha)*.
+- **Nothing is painted in some places:** the tool only shares out the weight that Meadow, RiverBanks and RiverChannel
+  already have there. Where the ground is all rock or forest, nothing happens and no message says so. Paint Meadow there
+  first.
+- **Part of the river did not change:** in a World Partition level, only the loaded parts are painted. Load the area
+  around the river first.
 
-In a World Partition level it changes only the loaded parts, so load the area
-around the river first.
+The tool never creates, renames or converts a layer, and leaves all other layers alone. Its messages are explained in [My
+ground looks wrong](/docs/automation-forge/terrainforge/material/troubleshooting).

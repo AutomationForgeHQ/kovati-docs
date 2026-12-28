@@ -1,62 +1,95 @@
 ---
 title: Every value and option
 description: All settings of the Landscape Material window with their range and what they do.
-status: overview
+status: shipped
 plugins: [TerrainForgeMaterial]
 icon: Settings
 ---
 
-{/* BRIEF for writer B. Delete this comment when the page is written.
-  - Reference: the layer values, Whole ground, Steep slopes, Material options, Nanite displacement. One table per group, in the order of the window.
-  - Columns: Setting, Start value, Range, What it does. Ranges from STerrainMaterialWizard.cpp and the setup asset header; start values per type where they differ.
-  - Edge hardness is not shown for Steep slopes any more (current release): the old text may say otherwise.
-  - Keep the ids whole-ground and material-options.
-*/}
-
-{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+The tables follow the window from top to bottom. A small arrow beside a changed value brings back its start value. Most
+sliders end earlier than the range; you can type the rest.
 
 ## The values of a layer
 
-Select a row to see its values. An arrow beside a changed value resets it.
+| Setting | Start value | Range | What it does |
+|---|---|---|---|
+| **Type** | from the layer's name | 11 types | What kind of ground it is. Decides what **Suggest** offers and the start values. |
+| **Tile size (m)** | by type | 0.1 to 200 | Metres of ground that one repeat of the textures covers. Also in the table. |
+| **Tint** | white | colour | Multiplies the base colour. White leaves it unchanged. |
+| **Flat colour** | by type | colour | In place of Tint while the layer has no surface. |
+| **Roughness** | 1 | 0 to 4 | Multiplies the roughness of the surface. Lower is wetter and shinier. |
+| **Large colour variation** | 0.15 | 0 to 1 | Large, soft changes in brightness and hue, so distant ground does not read as one repeat. |
+| **Edge hardness (0 to 16)** | by type | 0 to 32 | How hard this layer's high points win where layers overlap. 0 is a plain blend, 16 is a hard edge. Needs a height map. |
+| **Displacement (cm)** | by type | 0 to 100 | How far the height map moves the ground, from its mean to its extremes. Needs a height map and [displacement](/docs/automation-forge/terrainforge/material/displacement#nanite-displacement) on. |
+| **Drift height (cm)** | 0, Snow 40 | 0 to 200 | [Wind drifts](/docs/automation-forge/terrainforge/material/wind-drifts#wind-drifts), from hollow to crest. 0 means none. |
+| **Drift spacing (m)** | 8 | 2 to 200 | Distance from one drift to the next. |
+| **More > Roughness offset** | 0 | -1 to 1 | Added after the multiplication. |
 
-| Value | Range | What it does |
-|---|---|---|
-| **Tile size (m)** | 0.1 to 200 | Metres of ground that one repeat of the textures covers. Also in the table. |
-| **Tint** | colour | Multiplies the base colour. White leaves it unchanged. |
-| **Flat colour** | colour | In place of Tint while the layer has no surface. |
-| **Roughness** | 0 to 4 | Multiplies the roughness of the surface. **Roughness offset**, under **More**, is added afterwards. |
-| **Large colour variation** | 0 to 1 | Large, soft changes in brightness and hue, so distant ground does not read as one repeat. New layers start at 0.15. |
-| **Edge hardness (0 to 16)** | 0 to 32 | How hard this layer's high points win where layers overlap. 0 is a plain blend, 16 is a hard edge; larger values can be typed. Each type starts at its own value. Needs a height map. |
-| **Displacement (cm)** | 0 to 100 | How far the height map moves the ground, from its mean to its extremes. Needs a height map and [displacement](/docs/automation-forge/terrainforge/material/displacement#nanite-displacement) on. |
-| **Drift height (cm)** | 0 to 200 | [Wind drifts](/docs/automation-forge/terrainforge/material/wind-drifts#wind-drifts), from hollow to crest. 0 means none. |
-| **Drift spacing (m)** | 2 to 200 | Distance from one drift to the next. |
+On an empty layer only the flat colour and the drifts have an effect, so the window shows only those.
 
-On an empty layer only the flat colour and the drifts have an effect, so the window
-shows only those.
+**Values** (or a right-click on the row) holds **Copy values**, **Paste values** and **Reset all values**. The surface, the
+type and the flat colour stay with the layer.
 
-To carry values from one layer to another, right-click a row or press **Values**:
-you can copy, paste and reset all values. The surface, the type and the flat
-colour stay with the layer.
+## Start values per type
+
+| Type | Tile size (m) | Edge hardness | Displacement (cm) |
+|---|---|---|---|
+| Grass | 3 | 4 | 3 |
+| Forest Floor | 3 | 4 | 4 |
+| Soil | 3 | 4 | 3 |
+| Sand | 4 | 3 | 3 |
+| Rock | 6 | 6 | 12 |
+| Gravel | 2 | 5 | 4 |
+| Snow | 5 | 3 | 4 |
+| Ice | 6 | 3 | 2 |
+| Mud | 3 | 4 | 2 |
+| Moss | 2.5 | 4 | 3 |
+| Custom | 4 | 4 | 4 |
+
+The **Steep slopes** row starts as Rock with a tile size of 12.
+
+## Steep slopes
+
+These show when you click the **Steep slopes** row. It has the values of a layer too, but no edge hardness and no drifts.
+
+| Setting | Start value | Range | What it does |
+|---|---|---|---|
+| **Cover steep slopes** | off | on or off | Covers slopes steeper than the angle, whatever is painted there. Choosing a surface for this row ticks it. |
+| **Starts at (°)** | 50 | 5 to 85 | The middle of the change. 0 is flat ground, 90 is a wall. |
+| **Transition (± °)** | 5 | 0.5 to 30 | Half the width of the change. With 50 and 5 it begins at 45° and is complete at 55°. |
 
 ## Whole ground
 
-**Whole ground** changes the brightness, the tint and the roughness of all layers
-together, steep slopes too, on top of each layer's own values. Presets keep it.
+These change all layers together, steep slopes too, on top of each layer's own values. Presets keep them with the material
+options. A change here does not build the material again, so it is quick to apply.
 
-The **Height** column sums up what the height map and the drifts do, for example
-*Height blend*, *Displaces 6 cm*, *No height map* or *Drifts 40 cm*. A narrow
-window hides that column.
+| Setting | Start value | Range | What it does |
+|---|---|---|---|
+| **Ground brightness** | 1 | 0 to 4 | Makes the whole ground darker or brighter. |
+| **Ground tint** | white | colour | Colours the whole ground. |
+| **Ground roughness** | 1 | 0 to 4 | Makes the whole ground wetter or drier. |
+
+## Nanite displacement
+
+The group is folded until you open it. See [Real height with Nanite
+displacement](/docs/automation-forge/terrainforge/material/displacement).
+
+| Setting | Start value | Range | What it does |
+|---|---|---|---|
+| **Displace this material (experimental)** | off | on or off | Lets height maps and drifts move the ground of this landscape. |
+| **Fade starts at (px)** | 4 | 0.1 to 64 | Size on the screen at which a displaced shape begins to fade. Shows only while displacement is on. |
+| **Fade ends at (px)** | 1 | 0.01 to 32 | Size on the screen at which it is gone. Shows only while displacement is on. |
 
 ## Material options
 
 These apply to every layer. The group is folded until you open it.
 
-| Option | What it does |
-|---|---|
-| **Anti-tiling** | Breaks up the visible repeat of every textured layer. On by default. It costs three reads of each texture instead of one, and nine instead of three on the steep-slope surface. |
-| **Anti-tiling cell size** | The size of the pieces, in texture repeats. Smaller hides the repeat more; larger keeps more of the texture whole. |
-| **Size of colour variation (m)** | The size of the large colour variation. A smaller and a larger one are added to it. |
-| **Wind direction (°)** | Where the wind of the drifts blows to. |
-| **Output folder** | Where the setup is saved. To save the generated material elsewhere, set **Output Path** in the setup asset. Give each level its own folder. |
+| Setting | Start value | Range | What it does |
+|---|---|---|---|
+| **Anti-tiling** | on | on or off | Breaks up the visible repeat of every surface. It costs three reads of each texture instead of one, and nine instead of three on steep slopes. |
+| **Size of colour variation (m)** | 40 | 2 to 1000 | The size of the patches of **Large colour variation**. A smaller and a larger one are added to it. |
+| **Wind direction (°)** | 30 | -360 to 360 | Where the wind of the drifts blows to, from the landscape's +X towards +Y. |
+| **More > Anti-tiling cell size** | 2 | 0.1 to 8 | The size of the shuffled pieces, in texture repeats. Smaller hides the repeat more; larger keeps more of the texture whole. |
+| **More > Output folder** | beside the level | not editable here | Where the setup is saved. To save the generated material elsewhere, set **Output Path** in the setup asset. Give each level its own folder. |
 
 **Open setup asset** opens the asset that holds everything in the window.
