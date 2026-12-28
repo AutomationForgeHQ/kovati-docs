@@ -27,7 +27,7 @@ textures, and generates a landscape material that blends them.
 
 ## Install and open
 
-You need Windows, Unreal Engine 5.8 and a free Kovati account. [Getting
+You need Windows, Unreal Engine 5.8 or 5.9 and a free Kovati account. [Getting
 started](/docs/automation-forge/getting-started) covers the hub and the account.
 
 <Steps>
@@ -123,6 +123,11 @@ type, with their resolution and whether they have a height map. It finds a
 surface by the words in its name and folder, and only when it has a base colour
 and a normal map.
 
+**Suggest for empty layers...** does this for every layer without a surface at once
+and shows the choices before it fills anything. **Suggest → Show all surfaces**
+lists every surface of the project, also those named concrete, wood or brick. Only
+folders for plants, 3D models, decals, characters and the like are left out.
+
 **Clear** removes the surface. Undo brings it back.
 
 ### Names that are recognised
@@ -178,9 +183,8 @@ Sand, Rock, Gravel, Snow, Ice, Mud, Moss, or Custom when no word matches. The
 type decides a new layer's starting values, the flat colour of an empty layer
 and what **Suggest** offers.
 
-Changing the type later changes the flat colour, the suggestions and the constant
-used without a roughness map. The other values stay as they are; their reset
-arrows then go to the new type's values.
+Changing the type later takes over the new type's starting values. Every value you
+have set yourself stays as it is.
 
 ## The values of a layer
 
@@ -191,14 +195,24 @@ Select a row to see its values. An arrow beside a changed value resets it.
 | **Tile size (m)** | 0.1 to 200 | Metres of ground that one repeat of the textures covers. Also in the table. |
 | **Tint** | colour | Multiplies the base colour. White leaves it unchanged. |
 | **Flat colour** | colour | In place of Tint while the layer has no surface. |
-| **Roughness scale**, **Roughness offset** | 0 to 4, -1 to 1 | Roughness is multiplied by the scale, then the offset is added. |
-| **Macro variation** | 0 to 1 | Large, soft changes in brightness and hue, so distant ground does not read as one repeat. New layers start at 0.15. |
-| **Height-blend sharpness** | 0 to 32 | How hard this layer's high points win where layers overlap. 0 is a plain blend, 4 is typical, 16 is a hard edge. Needs a height map. |
+| **Roughness** | 0 to 4 | Multiplies the roughness of the surface. **Roughness offset**, under **More**, is added afterwards. |
+| **Large colour variation** | 0 to 1 | Large, soft changes in brightness and hue, so distant ground does not read as one repeat. New layers start at 0.15. |
+| **Edge hardness (0 to 16)** | 0 to 32 | How hard this layer's high points win where layers overlap. 0 is a plain blend, 16 is a hard edge; larger values can be typed. Each type starts at its own value. Needs a height map. |
 | **Displacement (cm)** | 0 to 100 | How far the height map moves the ground, from its mean to its extremes. Needs a height map and [displacement](#nanite-displacement) on. |
 | **Drift height (cm)** | 0 to 200 | [Wind drifts](#wind-drifts), from hollow to crest. 0 means none. |
 | **Drift spacing (m)** | 2 to 200 | Distance from one drift to the next. |
 
-On an empty layer only the flat colour and the drifts have an effect.
+On an empty layer only the flat colour and the drifts have an effect, so the window
+shows only those.
+
+To carry values from one layer to another, right-click a row or press **Values**:
+you can copy, paste and reset all values. The surface, the type and the flat
+colour stay with the layer.
+
+### Whole ground
+
+**Whole ground** changes the brightness, the tint and the roughness of all layers
+together, steep slopes too, on top of each layer's own values. Presets keep it.
 
 The **Height** column sums up what the height map and the drifts do, for example
 *Height blend*, *Displaces 6 cm*, *No height map* or *Drifts 40 cm*. A narrow
@@ -223,7 +237,7 @@ These apply to every layer. The group is folded until you open it.
 |---|---|
 | **Anti-tiling** | Breaks up the visible repeat of every textured layer. On by default. It costs three reads of each texture instead of one, and nine instead of three on the steep-slope surface. |
 | **Anti-tiling cell size** | The size of the pieces, in texture repeats. Smaller hides the repeat more; larger keeps more of the texture whole. |
-| **Macro variation size (m)** | The size of the main macro variation. A smaller and a larger one are added to it. |
+| **Size of colour variation (m)** | The size of the large colour variation. A smaller and a larger one are added to it. |
 | **Wind direction (°)** | Where the wind of the drifts blows to. |
 | **Output folder** | Where the setup is saved. To save the generated material elsewhere, set **Output Path** in the setup asset. Give each level its own folder. |
 
@@ -326,8 +340,12 @@ textures; it does not copy them.
 To load one, choose it in the **Presets** menu. Nothing changes before you have
 seen the list of what would:
 
-- Layers are matched **by name**. Layers the preset does not have come first.
-  Leave them as they are, or choose one of the preset's other layers.
+- Layers are matched **by name**, then **by type** when exactly one layer of that
+  type is left on each side.
+- Layers without a match come first in the list. Leave them as they are, or choose
+  one of the preset's other layers.
+- Layers matched by type come next, and their result starts with *Same type*.
+  Check those, and choose another layer if the match is wrong.
 - A surface whose textures are not in this project is marked, and the layer
   keeps the surface it has.
 - **Also load the material options** can be turned off. Here the options include
@@ -466,9 +484,9 @@ A take has the two river images when its definition exports named maps called
   itself moved, import the take as a new level.
 </Callout>
 
-1. Press **River paint** in the bottom bar.
-2. Paste the full path of the old take's folder in the first box and of the new
-   one in the second. Leave the first box empty if no river has been painted yet.
+1. Open the **More** menu and choose **River paint**.
+2. Choose the old take's folder in the first box and the new one in the second,
+   with **Browse...** or by pasting the path. Leave the first box empty if no river has been painted yet.
 3. Press **Preview changes**. Green is meadow, orange is bank and blue is channel.
    Pink is paint that differs from the old take, for example because you painted
    there by hand. Pink is kept.
@@ -603,9 +621,12 @@ Suggest reads names and folders, not pictures. Check these:
 
 - **Maps.** The surface needs a base colour and a normal map with [recognised
   endings](#names-that-are-recognised).
-- **A word that fits the layer's type**, such as *snow* or *gravel*, standing on
-  its own: `Fresh_Snow_BaseColor` is found, `FreshSnow_BaseColor` is not.
-- **Words that are always left out**, such as *brick*, *concrete* or *wood*.
+- **A word that fits the layer's type**, such as *snow* or *gravel*. It has to be a
+  word of its own, set apart by an underscore or by capital letters:
+  `Fresh_Snow_BaseColor` and `FreshSnow_BaseColor` are both found,
+  `freshsnow_basecolor` is not.
+- **Words that Suggest leaves out**, such as *brick*, *concrete* or *wood*.
+  **Suggest → Show all surfaces** lists those surfaces too.
 - **The folder.** Suggest looks only in your project's Content folder. It skips
   folders named *3D*, *Plants*, *Decals*, *Atlases*, *Characters* and
   *Imperfections*, and folders whose names start with *MetaHuman*.
@@ -658,7 +679,7 @@ If the lines were written but the window still says the project is not set up, a
 
 </Accordion>
 
-<Accordion title="River paint: “Choose Maps folders containing both 16-bit river masks.”">
+<Accordion title="River paint: “These folders have no river to read. Choose the Maps folder of a TerrainForge export: …”">
 
 One of the folders is not a take's folder, or the take lacks one of the two river
 images. The definition has to export named maps called `RiverBanks` and

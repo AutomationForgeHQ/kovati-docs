@@ -1,0 +1,153 @@
+---
+title: TerrainForge Biomes
+description: Plant any landscape with trees, rocks and ground cover that follow its paint layers, shape the biome on a test ground, and put your own meshes in place of the placeholders.
+status: overview
+plugins: [TerrainForgeBiomes]
+icon: Trees
+---
+
+**TerrainForge Biomes** plants a landscape. The plants, rocks, deadwood and
+ground cover follow the paint layers of the landscape. You shape a biome in the
+Biome panel or the Biome Workshop, and the plugin builds it as an ordinary PCG
+graph that you can open and read. Make your changes in the Workshop: the next
+build resets the nodes it made in the graph.
+
+- **It works on any landscape**, not only on landscapes made with TerrainForge.
+- **It comes with one template**, alpine forest and meadow, in a realistic and a
+  stylized look, and with 21 ready-made layers to add.
+- **Its plants are placeholders**: simple meshes at real size. You replace them
+  with your own.
+- **It is a paid plugin** without a free version.
+
+<Callout type="warn">
+  **Experimental.** File formats, settings and saved data may change between
+  versions. Try it on a level that is backed up or under source control.
+</Callout>
+
+## Install and open
+
+You need Windows and Unreal Engine 5.9, or 5.8.4 or later. [Getting
+started](/docs/automation-forge/getting-started) covers the hub and the account.
+
+<Steps>
+
+<Step>
+
+### Install the plugin
+
+In the hub's **Plugins** tab, open the **TerrainForge** set and install
+**TerrainForgeBiomes** with the account you bought it with.
+
+</Step>
+
+<Step>
+
+### Turn it on in the project
+
+In Unreal, open the **Automation Forge** toolbar menu, tick
+**TerrainForgeBiomes** under **Installed**, and restart the editor. The engine
+plugins it needs, **PCG** and **PCG Geometry Script Interop**, turn on with it.
+
+</Step>
+
+<Step>
+
+### Open the panel
+
+Choose **Window → Biome**. The panel lists the biomes of the open level and
+starts a new one.
+
+</Step>
+
+</Steps>
+
+## Plant your first biome
+
+1. Open a level with a landscape. In a World Partition level, load the land you
+   want to plant first: open **Window → World Partition → World Partition
+   Editor**, select the area, right-click and choose **Load Region From
+   Selection**. Turn the view to the place.
+2. In the Biome panel, click **New biome from template...**.
+3. Choose the template and a style.
+4. On the **Place** page keep **An area where the camera looks**. 150 m is a good
+   start.
+5. Choose **Follow the ground paint on my landscape**, or let the biome grow
+   everywhere. The page names the layers that will not grow because their paint
+   is missing.
+6. Give it a name and click **Create**.
+7. Save the level. The plants are saved with it.
+
+## Change what grows
+
+Select the biome in the panel. It shows its layers with pictures, amounts and
+the number of plants in the level. **Overview**, **Tune** and **Author** show
+more step by step.
+
+- **Amount** gives a layer more or fewer plants.
+- **Edge** breaks up the sides of the biome into groups, gaps and single trees.
+  At 0 the biome is planted right up to its straight sides.
+- **Clearings** opens a part of the inside for grass and flowers.
+- **Reroll** gives another arrangement with the same rules.
+- **Paint the ground...** opens Landscape mode. The panel stays on your biome
+  while you paint.
+
+A layer that grew nothing says why, often with a button that fixes it.
+
+### The Biome Workshop
+
+**Edit in Workshop** opens the biome on a test ground of 50 x 50 m, with a live
+preview. Your level is not touched while you work there.
+
+- The layers are on the left. **+ Add layer** shows the ready-made layers with
+  pictures.
+- **Growth** has one bar for each rule: paint, slope, height, sun, water, roads
+  and other layers. Click the ground to read why a plant grows there or not.
+- **Plants** sets the share, the size and the spacing of each mesh.
+- **Ground** changes the test ground: rolling, hillside, river, flat, or one
+  stripe for each ground paint.
+- **Before** compares with the start, and every step can be undone.
+
+**Save** writes your own recipe and palette to `/Game/Biomes/Workshop`. **Plant
+in level** puts them on the selected biome or on a new one.
+
+## Use your own meshes
+
+Click **Use my own meshes...** in the Biome panel and choose the folder with your
+plants and rocks, for example from Fab or Megascans. The window matches them with
+the placeholders, and you check and change the matches. The plants stay where
+they are, and no mesh of yours is changed.
+
+When a mesh would be grey because its material needs a plugin that is off, the
+window names the plugin.
+
+## Rivers, lakes and roads
+
+Plants stay out of every river and lake that has the actor tag `Biome.Water`.
+Lakes and rivers that TerrainForge imports have the tag already. For others,
+click **Keep plants out of rivers...** in the Biome panel. When it finds no
+water, it offers to mark the river you select.
+
+When you add, move or delete a river, a road or a box that keeps plants out, only
+the biomes it touches are planted again. **Stop** finishes the biome that is
+being planted and leaves the others as they are.
+
+## Shipping a game
+
+Plants are placed in the editor and saved with the level. Nothing is planted when
+a level opens or a game starts. Two small runtime modules go into the packaged
+game: the biome volume and the PCG nodes its graphs use. Keep the plugin on in
+the project you package. Levels with a biome can be packaged for Windows only.
+
+## Good to know
+
+- Planting works on the part of the level you have loaded.
+- For large biomes the plugin raises Unreal's PCG editor cache limit at start, to
+  a third of your memory and at most 12 GB, unless your project sets it. After
+  planting it frees that cache. You can turn both off in **Project Settings →
+  Plugins → TerrainForge Biomes**.
+- Unreal Engine 5.8 cannot open what you saved with 5.9.
+- There are no agent tools yet.
+
+## Release notes
+
+<ReleaseNotes plugin="TerrainForgeBiomes" />

@@ -156,7 +156,7 @@ build again.
 
 </Accordion>
 
-<Accordion title="“Generation deadline exceeded. Increase Job Timeout in Editor Preferences > Plugins > TerrainForge, then build again.”">
+<Accordion title="“The build took longer than the time limit and was stopped. Raise Job Timeout in Editor Preferences > Plugins > TerrainForge, then press Build terrain again.”">
 
 The build ran longer than **Job Timeout** (an hour by default) and was
 stopped. A large take on the CPU can need longer; set Compute to Auto if a GPU
@@ -164,11 +164,10 @@ is available, or raise the timeout.
 
 </Accordion>
 
-<Accordion title="“The editor restarted during this build. Call Recover Generation to clean it up, then build again.”">
+<Accordion title="“The editor closed during this build, so it did not finish. Press Build terrain to build it again.”">
 
-A build runs inside the editor process. When the editor closes, the build
-stops: *"A build cannot be reconnected after an editor restart. Build again."*
-Finished takes are kept.
+A build runs inside the editor process. When the editor closes, the build stops
+and cannot go on. Finished takes are kept.
 
 </Accordion>
 
@@ -196,17 +195,16 @@ range close to the data.
 
 <Accordions type="multiple">
 
-<Accordion title="“Not enough free memory to import a <N> take with <L> layers in the editor: …”">
+<Accordion title="“Not enough free memory to import this terrain (<N> samples, <L> paint layers). …”">
 
-The memory guard estimated the import's peak and it does not fit:
+When a landscape does not fit in free memory in one piece, the import makes it
+part by part. If memory is short for that too, it makes the landscape without
+Nanite. This message appears only when that does not fit either:
 
-> Not enough free memory to import a `<N>` take with `<L>` layers in the editor:
-> it needs about `<size>` plus a `<size>` reserve, `<size>` is free. Close other
-> applications, or import it headless with the TerrainForgeImport commandlet
-> (it may use the page file).
-
-The headless import builds one streaming proxy at a time and needs far less.
-See [bigger takes](/docs/automation-forge/terrainforge/getting-started#bigger-takes).
+> Not enough free memory to import this terrain (`<N>` samples, `<L>` paint
+> layers). Even made part by part it needs about `<size>`, and `<size>` must stay
+> free for the computer; `<size>` is free now. Close other programs and import
+> again, or choose a smaller Output grid in World & biomes and build again.
 
 </Accordion>
 
@@ -226,16 +224,25 @@ A 16321 take imports headless only. The command is in
 
 Each refusal names what to fix:
 
-- *"The open map has unsaved changes. Save it deliberately or open a clean map
-  before Import New Level."*
-- *"Import New Level requires an unused /Game/ package path. Existing maps are
-  never replaced."*
-- *"Editor is unavailable or playing. Stop PIE before Import New Level."*
-- *"A current completed take is required. Call Generate Terrain through Maps
-  and inspect its preview before Import New Level."*
-- *"Paint weights do not sum to 255. Call Generate Terrain through Maps."*
-- *"Water editor actor factories are unavailable. Enable Water and restart
-  before Import New Level."*
+- *"The level that is open has unsaved changes. Save it, or open another level,
+  then import again."*
+- *"The new level needs a path that starts with /Game/ and has no spaces or dots,
+  for example /Game/TerrainForge/L_Terrain."*
+- *"`<path>` exists already, and an import never replaces a level. Use a free
+  name, for example `<path>`."*
+- *"The game is playing in the editor. Stop it, then import again."*
+- *"This terrain changed since the last build. Press Build terrain, then import
+  again."* Without a build it reads *"This terrain has no build yet. Press Build
+  terrain, look at the result, then import."* After a build that failed or was
+  cancelled it reads *"The last build did not finish. Press Build terrain, then
+  import again."*
+- *"The paint layers of the last build do not add up to 100 %. Press Build
+  terrain, then import again."*
+
+When Unreal's Water plugin is not ready, the import goes on without water, and
+the **Export** tab says: *"The level has no lakes, rivers or sea, because the
+Water plugin is not ready: turn on Water in Edit > Plugins, restart the editor,
+then import again."*
 
 </Accordion>
 
@@ -272,8 +279,8 @@ terrain again as a new level. New imports turn it on by themselves.
 - *"No Terrain Forge lake or river is labelled `<name>` in the open level.
   Nothing was changed."* One name in your list is wrong, so none was changed.
   Copy the names from the Outliner.
-- *"The open level has no Terrain Forge lakes or rivers. Open a level made by
-  Import New Level."* Bodies you placed by hand are left alone.
+- *"The open level has no Terrain Forge lakes or rivers. Open a level made with
+  Import as new level."* Bodies you placed by hand are left alone.
 - *"Unknown water look '`<name>`'. Looks: Alpine, Glacial, Clear, Peat,
   Engine."*
 - *"Editor is unavailable or playing. Stop PIE before Apply Water Look."*
@@ -332,7 +339,7 @@ The edit layer that the import filled is locked. Unlock it in Landscape mode and
 try again.
 
 If that edit layer was deleted, the message starts *"The Landscape edit layer
-that Import New Level filled is gone or can no longer be painted"*. Then only a
+that the import filled is gone or can no longer be painted"*. Then only a
 new import helps.
 
 </Accordion>
@@ -473,10 +480,12 @@ being applied. **Open project** on a new definition can load it.
 
 </Accordion>
 
-<Accordion title="“To merge GIS sources, match the definition's physical extent first or choose Replace Graph. …”">
+<Accordion title="“This terrain is <a> m wide and the import is <b> m wide, so the import cannot be added to this graph. …”">
 
-> To merge GIS sources, match the definition's physical extent first or choose
-> Replace Graph. No automatic geographic alignment is inferred.
+> This terrain is `<a>` m wide and the import is `<b>` m wide, so the import
+> cannot be added to this graph. Tick "Replace graph and world settings" to use
+> the import instead of this graph (Undo brings the graph back), or set Size (m)
+> to `<a>`. Then import again.
 
 With **Replace graph and world settings** off, the square must be the same
 size as the definition's world. TerrainForge does not guess where an earlier

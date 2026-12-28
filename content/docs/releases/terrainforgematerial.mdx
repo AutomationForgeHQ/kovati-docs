@@ -1,6 +1,6 @@
 ---
 title: TerrainForgeMaterial
-description: Every released version of TerrainForgeMaterial, newest first. Latest 0.1.0.
+description: Every released version of TerrainForgeMaterial, newest first. Latest 0.2.0.
 plugins: [TerrainForgeMaterial]
 icon: ScrollText
 ---
@@ -11,8 +11,86 @@ icon: ScrollText
 |---|---|
 | **Set** | TerrainForge |
 | **Role** | addon |
-| **Latest** | `0.1.0` — 22 December 2026 |
-| **Versions here** | 2 |
+| **Latest** | `0.2.0` — 28 December 2026 |
+| **Versions here** | 3 |
+
+## 0.2.x
+
+### 0.2.0
+
+*28 December 2026* · [Download for UE 5.9 (1.2 MB)](https://github.com/AutomationForgeHQ/releases/releases/download/terrainforgematerial-v0.2.0/TerrainForgeMaterial-0.2.0-UE5.9-Win64.zip) · [Download for UE 5.8 (1.2 MB)](https://github.com/AutomationForgeHQ/releases/releases/download/terrainforgematerial-v0.2.0/TerrainForgeMaterial-0.2.0-UE5.8-Win64.zip) · [Release on GitHub](https://github.com/AutomationForgeHQ/releases/releases/tag/terrainforgematerial-v0.2.0)
+
+**Less to set up by hand.** The window notices new paint layers, finds surfaces for all empty layers at once, and lets
+you copy values from layer to layer. Landscapes applied with 0.1.0 stay as they are and still say APPLIED.
+
+#### Added
+- **Suggest for empty layers...** finds a surface in the project for every layer that has none and shows the choices
+  before it fills anything. A surface that another layer already uses is named as such and starts unticked,
+  also when its textures exist in several resolutions.
+- **Whole ground**: brightness, tint and roughness of all layers together, steep slopes too, on top of each layer's own
+  values. Presets keep them. Applying them does not rebuild the material.
+- **Copy, paste and reset all values** of a layer, with a right-click on its row or the **Values** button. The surface,
+  the type and the flat colour stay with the layer.
+- **Let painted layers replace each other.** On a landscape made by hand, new paint layers mix half and half instead of
+  covering each other. The window says so and puts it right with one button, which you can undo. Where two layers were
+  already painted over each other, paint that place once more.
+- **A landscape without paint layers** no longer opens an empty window: it says how to make the first layers and has a
+  button that opens Unreal's Landscape mode on the Paint tab.
+- **Suggest > Show all surfaces** lists every surface of the project for any layer, also those named concrete, wood or
+  brick. A list that is too long for the menu says how many there are. **Suggest** also takes the textures selected in
+  the Content Browser.
+
+#### Changed
+- Presets match layers by name, then by type when exactly one layer of that type is left on each side. The review says
+  which matches were made by type, and you can change them. This also holds for presets loaded by the agent tools.
+- Changing a layer's type takes over the new type's default values and keeps every value you have set.
+- Plainer labels: "Edge hardness (0 to 16)" was "Height-blend sharpness", "Large colour variation" was "Macro variation",
+  "Roughness" was "Roughness scale". Sliders end at useful values; larger ones can still be typed. Roughness offset and
+  the anti-tiling cell size are under **More**.
+- **River paint** moved into a **More** menu, has **Browse...** buttons and explains itself in plain words.
+- Layers named talus, riverbank or riverchannel start as Gravel.
+- A layer without a surface shows only the settings that work on it: its flat colour, and drift height and spacing.
+- The documentation link of the plugin opens the page of this plugin.
+- Suggestions fit the layer better: a Meadow gets green grass and a Grassland dry or wild grass, no layer gets snow or
+  tyre tracks by accident, and two layers rather get two surfaces that look different. The names decide, and for grass,
+  moss and snow also the colour of the picture in the Content Browser.
+- Layers named prairie, steppe, savanna, plains, heath, clover, woodland, jungle, riverbed, trail, track, farm, loam,
+  shore, coast, mountain, granite, basalt or slate start with a type.
+- A surface whose files are named by a code, as Megascans from Fab are, is shown with the words of its folder:
+  "Fresh Snow" beside `T_ugkieimdy_4K_B`.
+- The same words now also stand in messages, in the status line of a layer and in the review of a preset, and they are
+  found when the folder does not repeat the code, as in `Rocky_Ground/T_sinqacoa_4K_B`.
+
+- Tooltips stand beside or above what they explain, no longer over it. They are shorter, and there is none where the
+  window says the same already, as for **Cover steep slopes** and **Apply**.
+- **Steep slopes** no longer shows **Edge hardness**, which the material never used there. Its edge is set with
+  **Starts at** and **Transition**.
+
+#### Fixed
+- The list of **Suggest > Show all surfaces** opened with black pictures. A picture that is not drawn yet now shows the
+  colour of its kind of ground, the top of the list is drawn first, and a picture once drawn stays.
+- The tooltip of **Edge hardness** called 4 usual, but Rock starts at 6 and Sand at 3. It now says that each type starts
+  at its own value.
+- **Steep slopes** took a surface while **Cover steep slopes** was off, and nothing happened on the landscape. Choosing a
+  surface now also switches it on and says so; one undo takes both back.
+- A preset loaded while **Cover steep slopes** is off counted **Steep slopes** as a changed layer and sent you to
+  **Apply**, which showed nothing. The review and the bottom line now say that they are switched off. A preset still
+  switches the cover on or off only together with its material options.
+- A paint layer added to the landscape while the window was open had no row, and the window went on saying APPLIED. It now
+  gets a row that asks for a surface, and the status says CHANGED until you apply.
+- **Suggest** did not find textures with joined names such as `T_ForestFloor_BaseColor`, nor wetland, marsh and bog
+  surfaces for Mud.
+- **Suggest for empty layers...** asked for a type on the Water layer. It now says that this ground lies under lakes and
+  rivers and can stay empty. For a layer whose name says nothing it tells where to choose the type.
+- After **Apply** the line at the bottom says whether everything is saved: "Applied and saved", the level still has to be
+  saved, or which files could not be written. It also names paint layer assets with unsaved changes, for example after
+  **Let painted layers replace each other**. It follows when you save or change something.
+- A level that gets its name only after **Apply** (a new level, saved for the first time) no longer leaves the window on
+  the old name with **Apply** switched off.
+
+#### Compatibility
+- Unreal Engine 5.8 and 5.9, one download for each.
+- Update **TerrainForge Material Toolset** to 0.0.3 together with this version.
 
 ## 0.1.x
 

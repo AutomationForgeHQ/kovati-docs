@@ -6,7 +6,7 @@
    "type": "HeightfieldFile",
    "label": "Imported heightfield",
    "category": "Generate",
-   "description": "Load a local grayscale PNG/TIFF or square little-endian R16. Explicit decoding preserves elevations. Sources are embedded in saved projects and exports.",
+   "description": "Load a height image from disk: a grayscale PNG or TIFF, or a square 16-bit raw file (R16). Height decoding says which elevations its values stand for. The image is stored with saved projects and exports.",
    "inputs": {},
    "params": {
     "asset": {
@@ -78,7 +78,7 @@
    "type": "MaskFile",
    "label": "Imported mask",
    "category": "Select",
-   "description": "Read a grayscale selection image. Integer samples map to 0–1; float samples are clamped. Range mode stretches the source minimum/maximum. Row zero is north.",
+   "description": "Load a grayscale image as a mask: black is 0, white is 1. The decoding Range stretches the darkest and the brightest value to black and white. The first row of the image is north.",
    "inputs": {},
    "params": {
     "asset": {
@@ -132,7 +132,7 @@
    "type": "Noise",
    "label": "Fractal noise",
    "category": "Generate",
-   "description": "FastNoise Lite noise in world metres. Seed offset adds to the world seed.",
+   "description": "Hills and ridges from random noise: large shapes first, finer ones on top. Feature size and relief are in metres. Ridged gives sharp ridges, fbm rolling ground and billow round humps. Seed offset is added to the seed of the world.",
    "inputs": {},
    "params": {
     "algorithm": {
@@ -220,7 +220,7 @@
    "type": "Layout",
    "label": "Authored landforms",
    "category": "Generate",
-   "description": "Existing ranges, peaks and basins from the recipe. Edit their coordinates in the project JSON.",
+   "description": "The ranges, peaks, basins and valleys stored in the settings of this terrain. Edit them under All recipe settings on the World & biomes page. Older terrains use this node; for a new one Mountain range or Mountain is easier.",
    "inputs": {},
    "params": {},
    "outputs": {
@@ -231,7 +231,7 @@
    "type": "Warp",
    "label": "Domain warp",
    "category": "Shape",
-   "description": "Bend terrain coordinates with two coherent noise fields; amplitude is measured in metres.",
+   "description": "Bend the shapes of the terrain with noise, so straight lines wander. The amplitude is in metres.",
    "inputs": {
     "terrain": "terrain",
     "mask": "mask?"
@@ -270,7 +270,7 @@
    "type": "Combine",
    "label": "Combine terrain",
    "category": "Layer",
-   "description": "Blend two heightfields with 24 mathematical modes. Nonlinear modes use the reference elevation as 1.0; mix/add/subtract/min/max preserve metres. Separation identifies the top layer's contribution.",
+   "description": "Combine two terrains with one of 24 blend modes. Mix, add, subtract, min and max work in metres; the other modes count the reference elevation as 1. Separation shows how much the top terrain adds.",
    "inputs": {
     "a": "terrain",
     "b": "terrain",
@@ -474,7 +474,7 @@
    "type": "Erosion",
    "label": "Stream erosion",
    "category": "Simulate",
-   "description": "Stream-power incision and hillslope diffusion. Wear is removed height, normalized to a mask.",
+   "description": "Rivers cut valleys into the terrain, and slopes soften over the years. Use this one for a quick start with four numbers; use Stream power erosion when valleys should also fill with sediment, or when the land rises or has hard rock. Wear is the height taken away, as a mask.",
    "inputs": {
     "terrain": "terrain",
     "mask": "mask?"
@@ -598,7 +598,7 @@
    "type": "Hydraulic",
    "label": "Hydraulic erosion",
    "category": "Simulate",
-   "description": "Continuous droplet paths erode and transport sediment. Closed boundaries return all carried material; open boundaries report discharged load. Mask limits mobility; rainfall controls droplet origins. White resistance blocks erosion while still permitting deposition.",
+   "description": "Rain drops run down the terrain, wear it and carry the material downhill. With a closed boundary all of it stays on the map; with an open one the build report says how much left. The mask limits where the ground can move; rainfall sets where drops start. White in resistance stops the wear, but sediment can still settle there.",
    "inputs": {
     "terrain": "terrain",
     "mask": "mask?",
@@ -815,7 +815,7 @@
    "type": "SlopeMask",
    "label": "Slope selector",
    "category": "Select",
-   "description": "Select a slope band in degrees, measured at this graph's sampling resolution.",
+   "description": "Select the slopes between two angles in degrees. The angle is measured from sample to sample, so it can change a little with the resolution.",
    "inputs": {
     "terrain": "terrain"
    },
@@ -1510,7 +1510,7 @@
    "type": "DrawRange",
    "label": "Drawn range",
    "category": "Landforms",
-   "description": "Draw a ridgeline in the layout view. Point coordinates are world metres; centre and rotation transform the path.",
+   "description": "A mountain range along a ridgeline you set. The points are in world metres; centre and rotation move and turn the whole path.",
    "inputs": {
     "upliftMask": "mask?",
     "erodibility": "mask?",
@@ -1894,7 +1894,7 @@
    "type": "Canyon",
    "label": "Canyon",
    "category": "Landforms",
-   "description": "An authored canyon path with a graded floor. Geologic walls add irregular alcoves, buttresses and sampling-aware strata. Layered preserves the original profile. Points run upstream to downstream.",
+   "description": "A canyon along a path you set, with a floor that falls evenly. Geologic walls add alcoves, buttresses and uneven rock layers; Layered walls are simple and regular. The points run from upstream to downstream.",
    "inputs": {},
    "params": {
     "x": {
@@ -2464,6 +2464,7 @@
     "height": {
      "label": "Relief (m)",
      "default": 100,
+     "createDefault": 60,
      "min": 0,
      "max": 10000,
      "step": 10,
@@ -2496,9 +2497,19 @@
     "sharpness": {
      "label": "Slip-face bias",
      "default": 0.7,
+     "createDefault": 0.8,
      "min": 0.1,
      "max": 0.95,
      "step": 0.05,
+     "type": "number"
+    },
+    "maxSlope": {
+     "label": "Steepest slope (°)",
+     "default": 90,
+     "createDefault": 33,
+     "min": 5,
+     "max": 90,
+     "step": 1,
      "type": "number"
     }
    },
@@ -2763,7 +2774,7 @@
    "type": "CarvePath",
    "label": "River path",
    "category": "Water",
-   "description": "Graded preserves the original spline trench. Alluvial adds bounded bend migration, terrain confinement, pool cross sections and sediment-limited inner bars. It is a kinematic model, not 2D hydraulics. Guides pin the bankfull course; tributary joins and lake shores also pin the wet course. End at a world edge, lake or another river within Junction snap. Cutoffs and braiding are not simulated. In Alluvial, waterWidth(s) controls the channel; width and slot apply only to Graded.",
+   "description": "A river along a path you set, cut into the terrain. Graded cuts an even bed and even banks. Alluvial adds bends that wander, pools and bars of sediment inside the bends; its width comes from the water width, not from the bed and bank widths. Let the river end at the edge of the world, in the sea, in a lake or within the Junction snap distance of another river. The node shapes the ground, it does not simulate the water, and it makes no river that splits.",
    "inputs": {
     "terrain": "terrain",
     "mask": "mask?"
@@ -3063,7 +3074,7 @@
    "type": "Rivers",
    "label": "River network",
    "category": "Water",
-   "description": "Route drainage through the terrain and carve connected channels. Headwaters confines source regions while retaining their downstream flow.",
+   "description": "Find where water runs and carve a connected network of channels. The headwaters mask limits where rivers start; they still run on downstream.",
    "inputs": {
     "terrain": "terrain",
     "headwaters": "mask?"
@@ -3112,7 +3123,7 @@
    "type": "Lake",
    "label": "Positioned lake",
    "category": "Water",
-   "description": "Choose a source inside a contained basin and an absolute water level. Exports coverage, depth and exterior shore masks. Authored water mode preserves enabled lake surfaces from this node's terrain; downstream transforms do not move them.",
+   "description": "A lake at a place and a water level you choose. The source must lie inside a hollow that can hold the water. Gives the lake area, its depth and the shore as masks. With the Authored water mode a build keeps the lakes whose water surface is exported here; nodes after this one do not move them.",
    "inputs": {
     "terrain": "terrain"
    },
@@ -3182,7 +3193,7 @@
    "type": "Lakes",
    "label": "Lakes",
    "category": "Water",
-   "description": "Find enclosed depressions using priority-flood routing. Exposes lake coverage, depth and shore selections without inventing uphill water.",
+   "description": "Find closed hollows and fill them with water up to the rim. Gives the lake area, the depth and the shore as masks.",
    "inputs": {
     "terrain": "terrain"
    },
@@ -3292,7 +3303,7 @@
    "type": "Layers",
    "label": "Layer stack",
    "category": "Layer",
-   "description": "Seven ordered terrain layers, each with a blend mode, opacity and optional mask. Reorder layers in the inspector; unconnected layers are skipped.",
+   "description": "Up to seven terrain layers in order, each with a blend mode, an opacity and an optional mask. Change the order in the Node panel; layers without a wire are skipped.",
    "inputs": {
     "terrain": "terrain",
     "layer1": "terrain?",
@@ -3815,7 +3826,7 @@
    "type": "Median",
    "label": "Median filter",
    "category": "Shape",
-   "description": "Remove isolated spikes with a bounded median kernel. Radius is measured in world metres; the kernel is capped at 51 samples.",
+   "description": "Remove single spikes and pits. The radius is in metres; the filter looks at no more than 51 samples across.",
    "inputs": {
     "terrain": "terrain",
     "mask": "mask?"
@@ -3838,7 +3849,7 @@
    "type": "Sharpen",
    "label": "Sharpen terrain",
    "category": "Shape",
-   "description": "Unsharp masking adds local relief relative to a smoothed surface.",
+   "description": "Make small shapes stand out more. The difference to a smoothed copy of the terrain is added to it.",
    "inputs": {
     "terrain": "terrain",
     "mask": "mask?"
@@ -3869,7 +3880,7 @@
    "type": "Equalize",
    "label": "Equalize heights",
    "category": "Shape",
-   "description": "Redistribute the elevation histogram while preserving its endpoints. Blend strength controls contrast.",
+   "description": "Spread the heights evenly between the lowest and the highest point. Strength sets how much.",
    "inputs": {
     "terrain": "terrain",
     "mask": "mask?"
@@ -3892,7 +3903,7 @@
    "type": "Curve",
    "label": "Profile curve",
    "category": "Shape",
-   "description": "Shape elevation using five control values and monotone cubic interpolation between them. Input can be relative to the terrain or a fixed range.",
+   "description": "Shape the heights with a smooth curve through five values. The curve can cover the heights of the terrain or a fixed range.",
    "inputs": {
     "terrain": "terrain",
     "mask": "mask?"
@@ -3972,7 +3983,7 @@
    "type": "VariableBlur",
    "label": "Variable blur",
    "category": "Shape",
-   "description": "A guide mask interpolates four Gaussian scales: black preserves detail, white applies the full radius.",
+   "description": "Blur the terrain by a mask: black keeps the detail, white blurs with the full radius.",
    "inputs": {
     "terrain": "terrain",
     "mask": "mask?",
@@ -3996,7 +4007,7 @@
    "type": "DirectionalWarp",
    "label": "Directional warp",
    "category": "Shape",
-   "description": "A height guide displaces sampling along one direction. Guide elevation / reference controls signed displacement.",
+   "description": "Shift the terrain along one direction, by the height of a guide terrain. Where the guide is as high as the reference, the shift is the full displacement; below zero it goes the other way.",
    "inputs": {
     "terrain": "terrain",
     "mask": "mask?",
@@ -4036,7 +4047,7 @@
    "type": "SlopeWarp",
    "label": "Slope warp",
    "category": "Shape",
-   "description": "Move terrain sampling along the guide gradient. The displacement is bounded and measured in metres.",
+   "description": "Shift the terrain along the slope of a guide terrain. The distance is in metres and never more than the displacement.",
    "inputs": {
     "terrain": "terrain",
     "mask": "mask?",
@@ -4068,7 +4079,7 @@
    "type": "Morphology",
    "label": "Expand / contract",
    "category": "Shape",
-   "description": "A local maximum expands high ground; a local minimum contracts it. Uses a square footprint capped at 101 samples.",
+   "description": "Expand high ground, or shrink it. The node looks at a square of no more than 101 samples across.",
    "inputs": {
     "terrain": "terrain",
     "mask": "mask?"
@@ -4140,7 +4151,7 @@
    "type": "CurvatureMask",
    "label": "Curvature selector",
    "category": "Select",
-   "description": "Convex ridges and concave hollows from the Laplacian of a smoothed heightfield. This uses mean curvature response, not separate plan/profile modes.",
+   "description": "Select ridges that bulge out and hollows that curve in. The terrain is smoothed first, so the radius sets the size of the shapes it finds.",
    "inputs": {
     "terrain": "terrain"
    },
@@ -4301,7 +4312,7 @@
    "type": "Seamless",
    "label": "Match tile edges",
    "category": "Shape",
-   "description": "Blend opposite borders to matching elevations for repeating tiles. Border values match; matching derivatives is not guaranteed.",
+   "description": "Blend opposite borders to the same heights, for a tile that repeats. The heights match at the border; the slopes may differ a little.",
    "inputs": {
     "terrain": "terrain",
     "mask": "mask?"
@@ -4324,7 +4335,7 @@
    "type": "Switch",
    "label": "Switch terrain",
    "category": "Layer",
-   "description": "Choose one of two heightfields. Both branches are validated; cached evaluations are reused.",
+   "description": "Choose one of two terrains, for example to compare two versions. Both inputs must be connected and valid, also the one that is not used.",
    "inputs": {
     "a": "terrain",
     "b": "terrain"
@@ -4385,7 +4396,7 @@
    "type": "DrainageFill",
    "label": "Fill depressions",
    "category": "Water",
-   "description": "Priority-flood depression filling with a minimum routing gradient. Changes terrain by raising pits, rather than cutting outlets.",
+   "description": "Fill every closed hollow, so water can run out of it. The ground is only raised: the node cuts no outlets. Filled areas keep a small slope.",
    "inputs": {
     "terrain": "terrain"
    },
@@ -4516,7 +4527,7 @@
    "type": "Tint",
    "label": "Two-color tint",
    "category": "Color",
-   "description": "Map a mask between two sRGB colors. Input enhancement is explicit and off by default.",
+   "description": "Color a mask: one color for black, one for white. The mask can be enhanced first; this is off by default.",
    "inputs": {
     "mask": "mask"
    },
@@ -4606,7 +4617,7 @@
    "type": "ColorAdjust",
    "label": "Adjust color",
    "category": "Color",
-   "description": "Hue rotation, saturation, lightness and gamma for sRGB colors. A mask limits adjustments; packed data is a separate type.",
+   "description": "Change the hue, saturation, lightness and gamma of a color. A mask limits where. Takes a color only, not RGB data.",
    "inputs": {
     "color": "color",
     "mask": "mask?"
@@ -4653,7 +4664,7 @@
    "type": "RGBMerge",
    "label": "Pack RGB masks",
    "category": "Color",
-   "description": "Pack R/G/B masks as linear data. No gamma conversion. Each channel can optionally be enhanced; leave None for calibrated masks.",
+   "description": "Pack three masks into the red, green and blue of one RGB data image. The values are stored as they are. Each channel can be enhanced; none keeps the mask unchanged.",
    "inputs": {
     "r": "mask",
     "g": "mask",
@@ -4699,7 +4710,7 @@
    "type": "RGBSplit",
    "label": "Unpack RGB masks",
    "category": "Color",
-   "description": "Recover the exact R/G/B masks from packed linear data. The average output is an arithmetic mean. Color textures are a distinct type.",
+   "description": "Get the three masks back from RGB data. Average is the mean of the three. A color does not fit here.",
    "inputs": {
     "packed": "rgb"
    },
@@ -4715,7 +4726,7 @@
    "type": "Sediment",
    "label": "Bedrock & alluvium",
    "category": "Simulate",
-   "description": "Stream power with alluvium (SPACE) transports loose sediment, erodes exposed bedrock and deposits material downstream. Optional soil creep and conversion share the same soil layer. White resistance protects bedrock, while existing soil remains mobile. A shared incision floor limits entrainment and creep without restoring removed material. Fixed outer heights with reported outlet sediment loss. Uncalibrated geological time, D8 routing.",
+   "description": "Rivers carry loose sediment, cut into bare rock and lay the material down further downstream. Use this one when soil and rock should be two layers. Soil can also creep down the slopes and form from rock. White in resistance protects the rock, while soil on it still moves. The heights at the outer border stay fixed, and the build report says how much sediment left. Made for the look, not for a measured age.",
    "inputs": {
     "terrain": "terrain",
     "resistance": "mask?",
@@ -4859,7 +4870,7 @@
    "type": "Hillslope",
    "label": "Soil & hillslope transport",
    "category": "Simulate",
-   "description": "Weather bedrock into mobile soil, then move only that soil downhill. Depth-dependent creep rounds soil-covered divides and fills hollows while bare resistant rock stays exposed. Closed, paired fluxes conserve volume. White resistance prevents rock conversion, not transport of existing soil; black mask protects both layers. Art-directed process, not calibrated geological time.",
+   "description": "Turn rock into loose soil, and let only the soil creep downhill. Crests covered by soil get rounder and hollows fill, while hard, bare rock stays. No material is lost. White in resistance stops rock from turning into soil, but soil on it still moves; black in the mask protects both. Made for the look, not for a measured age.",
    "inputs": {
     "terrain": "terrain",
     "mask": "mask?",
@@ -4972,7 +4983,7 @@
    "type": "Weathering",
    "label": "Geologic weathering",
    "category": "Simulate",
-   "description": "Carve broad valleys, then gullies and fine channels. Transfers only erosion/deposition changes back to the original surface, preserving existing fine detail. Optional native-resolution protection and rainfall masks; bounded total incision and conservative material accounting. CPU art-directed model, not calibrated geophysics.",
+   "description": "Carve broad valleys, then gullies and fine channels. Fine detail that is already there stays. The mask limits where, rainfall sets where the drops start, and the total cut has a limit you set. Made for the look, not for a measured age.",
    "inputs": {
     "terrain": "terrain",
     "mask": "mask?",
@@ -5108,7 +5119,7 @@
    "type": "Talus",
    "label": "Talus breakdown",
    "category": "Simulate",
-   "description": "Eight-neighbour slope transport with bedrock, seeded talus variation, directional bias and optional sediment loss. Mask blocks transport across protected cells. Wear/deposition masks use an explicit metre reference; diagnostics account for removed material.",
+   "description": "Loose rock slides down until no slope is steeper than the talus angle. The angle can vary over the map, rock can slide more in one direction, and part of the sediment can be removed. Black in the mask protects an area. The wear and deposition masks are white at the depth you set.",
    "inputs": {
     "terrain": "terrain",
     "mask": "mask?",
@@ -5248,7 +5259,7 @@
    "type": "Wind",
    "label": "Wind erosion",
    "category": "Simulate",
-   "description": "Directional surface abrasion and conservative airborne sediment advection. Exposed ground supplies material; sheltered ground settles it. Closed edges return carried load, open edges report export. This is a grid-based artistic model, not atmospheric CFD.",
+   "description": "Wind wears exposed ground and lays the material down where it is sheltered. With a closed boundary all of it stays on the map; with an open one the build report says how much left. Made for the look: the air itself is not simulated. Add Thermal erosion after it to let steep sand slide.",
    "inputs": {
     "terrain": "terrain",
     "mask": "mask?"
@@ -5342,6 +5353,15 @@
       "open"
      ],
      "type": "select"
+    },
+    "detail": {
+     "label": "Smallest form (m)",
+     "default": 0,
+     "createDefault": 30,
+     "min": 0,
+     "max": 1000,
+     "step": 5,
+     "type": "number"
     }
    },
    "outputs": {
@@ -5354,7 +5374,7 @@
    "type": "Channels",
    "label": "River channels",
    "category": "Water",
-   "description": "Carve rivers sized by their discharge: width w = a·Q^b and depth d = c·Q^f (Leopold & Maddock), with Q from the upstream area. Beds fall strictly downstream and only cut. Reaches meander on gentle slopes, braid where the slope is steep for the discharge, and run straight in steep or narrow valleys. Exports water depth, the wetted river, braid bars and channel width.",
+   "description": "Carve rivers that get wider and deeper the more water they collect. The width is a·Q^b and the depth c·Q^f, where Q is the water from all land upstream. Beds always fall downstream, and the node only cuts. Rivers meander on gentle slopes, braid where the slope is steep for their water, and run straight in steep or narrow valleys. Gives water depth, the wet river, braid bars and the river width.",
    "inputs": {
     "terrain": "terrain",
     "rainfall": "mask?"
@@ -5520,7 +5540,7 @@
    "type": "Erode",
    "label": "Erode (particles + sediment)",
    "category": "Simulate",
-   "description": "Rain drops run down the terrain, erode where they carry less than they could and settle where they carry more: channels and gullies cut in, fans, filled hollows and floodplains build up. Runs coarse to fine (valley-scale channels, then gully-scale rills); fresh sediment relaxes to its angle of repose. White resistance erodes no rock; rainfall scales the number of drops.",
+   "description": "Rain drops run down the terrain, cut channels and gullies, and lay the material down as fans and valley floors. Use this one to wear a whole landscape (some presets name it Gullies); use Gullies (fine incision) to add small gullies to a finished shape. It works from large valleys to small rills, and fresh sediment settles at its own angle. White in resistance erodes no rock; rainfall sets the number of drops.",
    "inputs": {
     "terrain": "terrain",
     "resistance": "mask?",
@@ -5784,7 +5804,7 @@
    "type": "ErosionDetail",
    "label": "Erosion detail",
    "category": "Simulate",
-   "description": "Carve branching, flow-aligned gullies into slopes without a simulation. Stripes run downhill and each finer octave follows the walls of the coarser gullies, so they branch like tributaries. No detail on flats or in channels; deeper in hollows, shallower on hard rock. Strata and joint sets act as resistance, not as added height. Gullies start only where enough area drains down a steep enough slope (channel heads), never point into closed depressions, and leave a ring around small lakes. Outputs the gully and ridge masks and the resistance used.",
+   "description": "Carve branching gullies into slopes without a simulation. Use this one to add detail at every size at once; use Gullies (fine incision) for gullies cut by water. Gullies run downhill and branch like streams. Flats, channels and a ring around small lakes stay smooth; hollows are cut deeper and hard rock less. Rock layers and joints make the rock harder or weaker, they add no height. Gives the gullies, the ridges and the resistance it used as masks.",
    "inputs": {
     "terrain": "terrain",
     "flow": "mask?",
@@ -5956,7 +5976,7 @@
    "type": "Floodplain",
    "label": "Floodplain and terraces",
    "category": "Water",
-   "description": "Flatten valley floors next to rivers into floodplains at the bankfull level, with natural levees and back-swamp wetlands, and cut river terraces above them. Everything is measured as height above the nearest channel (HAND) along the flow, so the shapes follow the drainage instead of absolute contours.",
+   "description": "Flatten the valley floors beside rivers into floodplains, with natural levees and wetlands, and cut river terraces above them. Heights are measured from the nearest river along the way the water takes, so the shapes follow the valleys and not the absolute elevation.",
    "inputs": {
     "terrain": "terrain",
     "rainfall": "mask?"
@@ -6110,7 +6130,7 @@
    "type": "FlowRoute",
    "label": "Flow routing",
    "category": "Water",
-   "description": "Analyse drainage without changing the terrain. Routes water with D8, random D8, multiple flow directions or D-infinity over filled, carved or basin-linked depressions, and exports flow, channels, height above drainage, wetness, lake depth, drainage basins and stream order. Every mask is scaled by an explicit area or height, not by its own maximum.",
+   "description": "Find where water runs, without changing the terrain. Gives flow, channels, the height above the nearest channel, wetness, lake depth, drainage basins and stream order. Closed hollows can be filled, cut open or linked to the next basin. Every mask is scaled by an area or a height you set, not by its own maximum.",
    "inputs": {
     "terrain": "terrain",
     "rainfall": "mask?"
@@ -6486,7 +6506,7 @@
    "type": "Glaciate",
    "label": "Glaciate",
    "category": "Simulate",
-   "description": "Carve the terrain with glaciers at their maximum extent: steady-state balance-flux ice above an equilibrium-line altitude, abrasion that scales with sliding speed (U-shaped troughs, hanging tributary valleys, overdeepenings), cirques with tarns at glacier heads, lateral and terminal moraines, then a post-glacial river pass. Physical units: metres and years. Large-scale work runs on an internal ice grid; fine detail outside the ice is kept.",
+   "description": "Carve the terrain with glaciers at their largest extent: U-shaped valleys, hanging side valleys, bowls with small lakes at the glacier heads, and moraines. Rivers run over it after the ice. Ice gathers above the equilibrium line, and faster ice cuts deeper. Lengths are in metres, time in years. The ice is computed on its own coarser grid; fine detail outside the ice is kept.",
    "inputs": {
     "terrain": "terrain",
     "mask": "mask?"
@@ -6748,7 +6768,7 @@
    "type": "Gullies",
    "label": "Gullies (fine incision)",
    "category": "Simulate",
-   "description": "Cut real gullies at full resolution: water is routed locally, channels incise where enough area drains down a steep enough slope (the channel head sets the gully spacing, tens of metres), and hillslopes between them are rounded by soil creep that speeds up towards the critical slope while cliffs stay sharp. Gives the 8-64 m relief of real mountains instead of uniform noise. Runs tile by tile on big terrains. Optional resistance (hard rock incises and creeps less) and mask. Outputs the terrain, the channel mask and the incision depth.",
+   "description": "Cut small, real gullies into the slopes at full resolution. Use this one late, to add detail to a finished shape; use Erode (particles + sediment) to wear a whole landscape. A gully starts where enough water gathers on a steep slope. The ground between gullies gets rounder, while cliffs stay sharp. White in resistance is cut less. Gives the terrain, the channels and the depth of the cut.",
    "inputs": {
     "terrain": "terrain",
     "resistance": "mask?",
@@ -6886,7 +6906,7 @@
    "type": "HydroFix",
    "label": "Hydro fix",
    "category": "Water",
-   "description": "Make the terrain drain: cut outlets through the barriers of closed depressions (least-cost breaching), up to a maximum cut depth and length, and fill whatever is left. Every cell then drains to the map edge. Breach and fill masks show the changes.",
+   "description": "Make the terrain drain: cut outlets through the rims of closed hollows, up to a maximum depth and length, and fill whatever is left. Water then finds a way to the map edge from every point. Breach and fill masks show the changes.",
    "inputs": {
     "terrain": "terrain"
    },
@@ -6936,7 +6956,7 @@
    "type": "LakeShore",
    "label": "Lake shore",
    "category": "Water",
-   "description": "Shape lake shores without changing lake levels: sandy beaches with a Dean equilibrium profile under water and a berm above it, rocky shores with a wave-cut bench and notch, reed shelves in sheltered bays. Fetch (open water upwind) scales the closure depth, berm and bench. Lakes come from FlowRoute, Lakes or Lake, or are found when the input is not connected.",
+   "description": "Shape the shores of lakes without changing their water level: sandy beaches with a low bank above the water, rocky shores with a bench and a notch, and reeds in sheltered bays. The more open water lies upwind, the larger the beach and the bench. The lakes come from Flow routing, Lakes or Positioned lake, or are found when that input is not connected.",
    "inputs": {
     "terrain": "terrain",
     "lakes": "mask?"
@@ -7083,7 +7103,7 @@
    "type": "Landform",
    "label": "Landform (uplift and rivers)",
    "category": "Simulate",
-   "description": "Grow mountains from an uplift map: rivers cut into rising rock until erosion balances uplift, which forms dendritic valleys, spurs, cols and varying crest heights. Implicit stream power with deposition, lakes that trap sediment and hillslope diffusion, in metres and years. White uplift rises at the given rate; white resistance erodes less.",
+   "description": "Grow mountains from an uplift map: rivers cut into the rising rock until both balance. This forms branching valleys, spurs, passes and crests of different height. Sediment settles in valleys and lakes, and slopes soften. Lengths are in metres, time in years. White in uplift rises at the rate you set; white in resistance erodes less.",
    "inputs": {
     "terrain": "terrain?",
     "uplift": "mask",
@@ -7492,7 +7512,7 @@
    "type": "RainShadow",
    "label": "Rain shadow",
    "category": "Water",
-   "description": "Rain from a prevailing wind: wet on the slopes the wind climbs, dry in the lee of every range, recovering with distance. Connect rainfall to the rainfall input of Erode or Hydraulic. Humidity is 1 where the air is saturated and falls in the lee, for biomes and vegetation.",
+   "description": "Rain from a prevailing wind: wet on the slopes the wind climbs, dry in the lee of every range, recovering with distance. Connect rainfall to the rainfall input of an erosion node. Humidity is 1 where the air is full of water and falls in the lee, for biomes and vegetation.",
    "inputs": {
     "terrain": "terrain"
    },
@@ -7715,7 +7735,7 @@
    "type": "Scree",
    "label": "Rockfall & scree",
    "category": "Simulate",
-   "description": "Rock faces steeper than the release angle shed debris. It runs down the steepest path, stops where the slope eases below the scree angle or its energy line flattens below the run-out angle, and settles into talus cones under gullies and aprons along cliff feet. White resistance keeps rock from releasing (parallel: resistant rock stands up to the resistant release angle and its debris rests at the coarse scree angle); black mask protects cells. Closed edges conserve volume. Resolution independent. Parallel execution moves every column at once (GPU-capable) and settles the fresh debris at its angle of repose.",
+   "description": "Rock breaks from steep faces and piles up below them as scree. It runs down the steepest way, stops where the slope eases, and forms cones under gullies and aprons along the feet of cliffs. White in resistance keeps rock from breaking off; black in the mask protects an area. No material leaves the map. The parallel execution moves all rock at once, can use the graphics card, and lets resistant rock stand and rest at steeper angles.",
    "inputs": {
     "terrain": "terrain",
     "resistance": "mask?",
@@ -7868,7 +7888,7 @@
    "type": "Sea",
    "label": "Sea and coast",
    "category": "Water",
-   "description": "Floods the terrain below a sea level from the map edge and shapes the coast. Exposed rocky shores retreat into wave-cut platforms below cliffs; gentle shores get Dean equilibrium beaches out to the closure depth with a berm above the waterline. Exposure comes from the open-water fetch towards the swell. All lengths are in metres, so the coast keeps its size at every resolution.",
+   "description": "Flood the land below a sea level from the map edge, and shape the coast. Exposed rocky shores become cliffs with a flat platform at their foot; gentle shores get beaches with a low bank above the water. A shore is more exposed the more open water lies towards the swell. All lengths are in metres, so the coast keeps its size at every resolution.",
    "inputs": {
     "terrain": "terrain",
     "hardness": "mask?"
@@ -8359,7 +8379,7 @@
    "type": "Strata",
    "label": "Strata (rock layers)",
    "category": "Landforms",
-   "description": "Layered rock: a dipping, folded stack of beds with an erodibility and a critical slope per layer. Feed resistance into Landform or StreamPower (set their resistance contrast to 1), or connect any output to Plateau (canyonlands) so the layers are re-evaluated as the rock is cut: hard beds stand as cliffs and ledges, soft beds as slopes. Flat beds give mesas and stepped canyons, 5-30 degrees cuestas, steeper hogbacks.",
+   "description": "Rock in layers: a tilted, folded stack of hard and soft beds. Connect resistance to Landform or Stream power erosion and set their resistance contrast to 1, or connect any output to Plateau (canyonlands). The layers are then read again as the rock is cut: hard beds stand as cliffs and ledges, soft beds as slopes. Flat beds give mesas and stepped canyons, 5 to 30 degrees cuestas, steeper ones hogbacks.",
    "inputs": {
     "terrain": "terrain?"
    },
@@ -8484,7 +8504,7 @@
    "type": "StreamPower",
    "label": "Stream power erosion",
    "category": "Simulate",
-   "description": "Rivers erode the terrain for a duration: implicit stream power with random receivers, deposition that fills valleys and builds fans, lakes that trap sediment as deltas, and hillslope diffusion, in metres and years. Optional uplift and resistance (white resists). Wear and deposit masks are white at a stated thickness.",
+   "description": "Rivers cut the terrain for a time you set, and lay the material down as valley floors, fans and deltas. Use this one when you want that sediment, rising land or hard rock; use Stream erosion for a quick start with four numbers. Lakes trap sediment, and slopes soften. Lengths are in metres, time in years. White in resistance wears less. The wear and deposit masks are white at the thickness you set.",
    "inputs": {
     "terrain": "terrain",
     "mask": "mask?",
@@ -8678,7 +8698,7 @@
    "type": "Upscale",
    "label": "Upscale detail",
    "category": "Shape",
-   "description": "Make a coarse simulation or a coarse imported heightfield look detailed at the graph resolution. Re-samples the input at its source spacing, rebuilds a smooth surface through those samples (no bilinear facets or grid), then adds flow-aligned gullies and roughness below twice the source spacing, down to the target spacing. Detail follows slope and curvature and stays off flats, lakes and the ring around small lakes; gullies start only at channel heads.",
+   "description": "Make a coarse simulation or a coarse imported heightfield look detailed at the graph resolution. The node reads the input at its source spacing, rebuilds a smooth surface, and adds gullies and roughness smaller than twice that spacing, down to the target spacing. Detail follows slope and curvature and stays off flats, lakes and the ring around small lakes.",
    "inputs": {
     "terrain": "terrain",
     "mask": "mask?"
