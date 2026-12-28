@@ -22,6 +22,8 @@ export type VideoEntry = {
   summary: string
   /** The docs page with the same steps as text. */
   page: string
+  /** When it shows the steps of more than one page: the others. */
+  also?: Array<{ title: string; href: string }>
   poster: string
   /** Which of the two addresses below is used. */
   host: 'vimeo' | 'youtube'

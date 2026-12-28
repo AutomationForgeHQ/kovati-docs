@@ -81,6 +81,10 @@
       "seconds": 142,
       "summary": "Start from a preset, make the hills softer, try another seed and build the terrain.",
       "page": "/docs/terrainforge/getting-started",
+      "also": [
+        { "title": "Pin the finished land", "href": "/docs/terrainforge/viewer" },
+        { "title": "Change a node", "href": "/docs/terrainforge/change-a-node" }
+      ],
       "poster": "/shots/terrainforge/videos/part1.jpg",
       "host": "vimeo",
       "vimeo": {
@@ -115,6 +119,10 @@
       "seconds": 121,
       "summary": "Give every paint layer a surface, put rock on the steep slopes and make the whole ground darker.",
       "page": "/docs/terrainforge/material/first-material",
+      "also": [
+        { "title": "Rock on steep cliffs", "href": "/docs/terrainforge/material/steep-slopes" },
+        { "title": "Make the whole ground darker", "href": "/docs/terrainforge/material/tile-size#change-all-layers-together" }
+      ],
       "poster": "/shots/terrainforge/videos/part3.jpg",
       "host": "vimeo",
       "vimeo": {
@@ -132,6 +140,7 @@
       "seconds": 134,
       "summary": "Plant the ready biome so that it follows the ground paint and stays out of the river.",
       "page": "/docs/terrainforge/biomes/first-biome",
+      "also": [{ "title": "More or fewer plants", "href": "/docs/terrainforge/biomes/amount" }],
       "poster": "/shots/terrainforge/videos/part4.jpg",
       "host": "vimeo",
       "vimeo": {
@@ -166,6 +175,7 @@
       "seconds": 137,
       "summary": "Swap the placeholders for real plants, set the light and save the level.",
       "page": "/docs/terrainforge/biomes/own-plants",
+      "also": [{ "title": "Set the light", "href": "/docs/terrainforge/biomes/own-plants#finish-the-level" }],
       "poster": "/shots/terrainforge/videos/part6.jpg",
       "host": "vimeo",
       "vimeo": {

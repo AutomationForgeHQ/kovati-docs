@@ -102,6 +102,9 @@ for (const v of videos) {
   if (!existsSync(poster)) errors.push(`videos.json ${v.id}: poster ${v.poster} is missing`)
   else if (statSync(poster).size > 151_000) errors.push(`videos.json ${v.id}: poster is over 150 KB`)
   if (!groups.some((g) => g.id === v.group)) errors.push(`videos.json ${v.id}: unknown group ${v.group}`)
+  for (const a of v.also ?? []) {
+    if (!urls.has(a.href.split('#')[0])) errors.push(`videos.json ${v.id}: ${a.href} does not exist`)
+  }
   const page = urls.get(v.page)
   if (!page) errors.push(`videos.json ${v.id}: page ${v.page} does not exist`)
   else if (v.group !== 'workflow' && !text.get(page).includes(`<Video id="${v.id}"`)) {

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Fragment } from 'react'
 import { clock, embedUrl, video, videoGroups, videosIn, type VideoEntry } from '@/lib/videos'
 import { VideoPlayer } from '@/components/VideoPlayer'
 
@@ -93,6 +94,22 @@ export function VideoCourse({
                   >
                     Read the steps
                   </Link>
+                  {v.also?.length ? (
+                    <>
+                      {'. Also: '}
+                      {v.also.map((a, i) => (
+                        <Fragment key={a.href}>
+                          {i ? ', ' : null}
+                          <Link
+                            href={a.href}
+                            className="underline decoration-dotted underline-offset-4 hover:text-fd-primary"
+                          >
+                            {a.title}
+                          </Link>
+                        </Fragment>
+                      ))}
+                    </>
+                  ) : null}
                 </p>
               </li>
             ))}
