@@ -1,41 +1,88 @@
 ---
 title: Make builds faster
 description: "The graphics card, the grids, memory and the cache: what costs time and what to change first."
-status: overview
+status: shipped
 plugins: [TerrainForge]
 icon: Gauge
 ---
 
-{/* BRIEF for writer A. Delete this comment when the page is written.
-  - What to change first: a smaller output grid while you work, the simulation grid, Bypass on slow nodes, preview size.
-  - GPU compute: keep the id gpu-compute (the node reference links to it). Lite computes on the CPU.
-  - The Build monitor: which node took how long, which device it ran on, past builds.
-  - build-monitor.png fits here. The one measured number stays labelled as one measurement.
-  - Video still to come: T28. No <Video> until it is in data/videos.json.
-*/}
+Find out what makes a build slow, and what to change first.
 
-{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+<TaskInfo
+  need="A terrain that takes too long to build"
+  get="Shorter builds while you work, and full quality at the end"
+  lite="Builds always run on the CPU, up to 1009 points."
+/>
 
-## GPU compute
+## What to change first
 
-The **Compute** setting decides where nodes with a GPU kernel run:
+1. **Build small while you work.** On **World & biomes**, choose a smaller
+   **Output grid**. Set the large one for the last build.
+2. **Use a coarser simulation grid.** Erosion and water run on the **Simulation
+   grid**. It costs more time than anything else. See
+   [world size](/docs/automation-forge/terrainforge/world-size#simulation-grid).
+3. **Switch off what you do not need now.** Tick **Bypass** on slow nodes, and
+   take the tick away for the last build.
+4. **Make the preview smaller.** Choose **Draft 129²** or 257² above the
+   picture.
+5. **Close other programs** that use the graphics card or much memory.
 
-| Policy | Behaviour |
+A second build is often much faster than the first, because parts that did not
+change are used again.
+
+## See which node is slow
+
+Open the **Build monitor** tab.
+
+<Shot
+  src="/shots/terrainforge/build-monitor.png"
+  width={495}
+  height={895}
+  alt="The Build monitor during a build, at 38 percent. At the top stand the elapsed time, the time left, the pass, the finished nodes, the memory and one warning. Below, a table lists each node with its state, progress, time, time left, the device it ran on and its memory. Six nodes are done, Rain erosion is running at 42 percent, and nine nodes are waiting."
+  caption="Here one node, Rain erosion, takes most of the time. Ran on says if a node used the processor or the graphics card. The picture comes from a test of the plugin, not from a live build."
+/>
+
+- **Time**, **Ran on** and **Memory** show what each node costs.
+- **Maps written and warnings** lists the files and everything the build wants to
+  tell you.
+- **Past builds** keeps the last twelve builds of a terrain. Click one to see it
+  again. **Follow latest** goes back to the newest.
+- **Previews**, at the top, shows the same for your previews.
+- **Cancel** stops the build. Finished builds are kept.
+
+## GPU compute [#gpu-compute]
+
+With Full, some nodes run on the graphics card. The setting is **Compute**, under
+**Editor Preferences > Plugins > TerrainForge Native Engine**:
+
+| Choice | What it does |
 |---|---|
-| **Auto** (default) | The GPU where a node has a kernel, the device is available and the grid is large enough to gain. The CPU otherwise. |
-| **CPU Only** | The CPU everywhere. A node set to `gpu` runs on the CPU with a warning. |
-| **Prefer GPU** | The GPU wherever a kernel exists, at every size. |
-| **Reference** | The CPU everywhere, in each kernel's most precise mode. Slower. |
+| **Auto** | The graphics card where it helps, the processor for the rest. This is the start value. |
+| **Cpu Only** | Everything on the processor. |
+| **Prefer Gpu** | The graphics card wherever a node can use it, also for small grids. |
+| **Reference** | Everything on the processor, as exact as possible. Slower. |
 
-GPU kernels exist for Erode (with Geology connected too), Scree in parallel
-mode, Hydraulic's parallel droplets, Weathering's droplet stages, Gaussian blur
-and flow accumulation. **A GPU kernel that cannot run falls back to the CPU
-by itself**, and the build monitor says which device ran each node. A node's
-own `compute` parameter can still ask for the CPU.
+These can use the card: Erode, also with Geology connected, Rockfall & scree in
+parallel mode, Hydraulic erosion with parallel droplets, some steps of Geologic
+weathering, blur, and the flow of water. If the card cannot do it, the node runs
+on the processor by itself. The land looks the same on both.
 
-Each GPU kernel is tested against its CPU version, so a graph keeps its look
-when the device changes. A pass whose inputs have not changed is reused from
-the cache whichever device made it.
+One measurement on one fast laptop: a 4033 build of the 4 km alpine preset took 79
+seconds with **Auto** and 233 seconds with **Cpu Only**. Your computer will give
+other numbers.
 
-One measurement, on one high-end laptop GPU: a full 4033 take of the alpine
-preset took about 79 s with Auto and 233 s with CPU Only. Other cards differ.
+## When memory is short
+
+- The line under **Output grid** says how much memory a build needs.
+- **Spill To Disk**, on the same settings page, writes waiting results to the disk
+  when the memory is full. It is on by default.
+- If Unreal's viewport runs out of video memory, set a lower **GPU Memory Budget
+  (MiB)**.
+
+All settings of the page are in
+[Settings](/docs/automation-forge/terrainforge/settings#settings).
+
+<AskAgent>
+  Build TD_FirstTerrain, then tell me which three nodes took the longest and what
+  I could change to make it faster.
+</AskAgent>

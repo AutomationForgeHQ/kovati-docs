@@ -1,21 +1,82 @@
 ---
 title: Add erosion
 description: See what rivers, rain and falling rock do to your mountains, and which erosion node to use when.
-status: overview
+status: shipped
 plugins: [TerrainForge]
 icon: CloudRain
 ---
 
-{/* BRIEF for writer A. Delete this comment when the page is written.
-  - Follow t9: preset Alpine ridges, pin Thermal erosion, Bypass one after the other, change Duration.
-  - A 'which one when' table: Stream erosion, Stream power erosion, Erode, Gullies, Thermal erosion, Hydraulic erosion, Glaciate. Take the wording from the node descriptions in data/terrainforge-nodes.json.
-  - Erosion is the slowest part of a build: link to faster-builds. The simulation grid (link to world-size).
-  - erosion-before-after.jpg fits here.
-  - Video on this page: t9. It is placed below; keep it above the steps.
-*/}
+Rain, rivers and falling rock make mountains look real. Here you see what each of
+them does, and which node to use.
+
+<TaskInfo
+  need="A terrain made from the preset Alpine ridges"
+  get="Land with valleys, gullies and softer edges"
+  lite="All erosion nodes work. They compute on the CPU."
+/>
 
 <Video id="t9" />
 
-{/* STUB */}
+1. Click **Thermal erosion**, the last of the three erosion nodes, and tick the
+   box beside **Pin**. Scroll in to one ridge.
+2. Switch the erosion off: click **Stream erosion**, **Gullies** and **Thermal
+   erosion** one after the other and tick **Bypass** on each. A rough shape is
+   left.
+3. Take the tick away from **Stream erosion**. These are the rivers. They cut
+   valleys and leave ridges between them.
+4. Do the same with **Gullies**. This is the rain. It washes channels into the
+   slopes and fills the bottom of the valley.
+5. Do the same with **Thermal erosion**. This is falling rock. Slopes that are
+   too steep slide down, and sharp edges get softer.
+6. Click **Stream erosion** and change **Duration (years)**. More years make
+   lower mountains and wider valleys.
+7. Press **Build terrain**.
 
-This page is being written.
+<Shot
+  src="/shots/terrainforge/erosion-before-after.jpg"
+  width={1920}
+  height={476}
+  alt="Two pictures of the same mountain range from the same side. On the left, broad smooth slopes with a few wide gullies and many small lakes on the plain. On the right, the same ridges cut by many fine branching gullies, with flatter valley floors and fewer lakes."
+  caption="Left without erosion, right with it. Look at the lakes too: water finds a way out of most small hollows."
+/>
+
+## Which one when
+
+| Node | Use it for |
+|---|---|
+| **Stream erosion** | A quick start. Rivers cut valleys, with four numbers. |
+| **Stream power erosion** | Rivers that also lay material down as valley floors, fans and deltas. Also for rising land or hard rock. |
+| **Erode (particles + sediment)** | Wearing a whole landscape with rain, from large valleys to small channels. In some presets it has the name *Gullies*. |
+| **Gullies (fine incision)** | Small gullies on a finished shape. Put it late in the graph. |
+| **Erosion detail** | The look of branching gullies, without a simulation. |
+| **Hydraulic erosion** | Rain that carries material downhill. |
+| **Thermal erosion** | Slopes that are too steep, and piles of loose rock. |
+| **Rockfall & scree** | Rock that breaks from cliffs and lies below them. |
+| **Glaciate** | Valleys shaped like a U, bowls and small lakes, made by ice. |
+| **Wind erosion** | Sand and dry land. |
+
+All of them stand in the
+[node reference](/docs/automation-forge/terrainforge/nodes#simulate).
+
+## Good to know
+
+- **Shape first, erosion after.** Erosion wears down what is there. It does not
+  make mountains.
+- **It is often the slowest part of a build.** See
+  [Make builds faster](/docs/automation-forge/terrainforge/faster-builds).
+- **Its detail comes from the simulation grid.** If your slopes look soft, raise
+  it. See [world size](/docs/automation-forge/terrainforge/world-size#simulation-grid).
+- **It also gives masks.** Use *wear* or *deposition* to say where another effect
+  happens.
+
+## If it does not work
+
+- **Nothing changes.** **Bypass** is still ticked, or the node is not on the way
+  to **Terrain output**.
+- **The preview and the build differ.** The build is finer. Look at it with
+  **Inspect take**.
+
+<AskAgent>
+  Add stronger river erosion to TD_FirstTerrain, so the valleys get wider, and
+  show me a preview before you build.
+</AskAgent>

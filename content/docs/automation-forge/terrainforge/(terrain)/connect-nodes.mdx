@@ -1,21 +1,90 @@
 ---
 title: Add and connect nodes
 description: Three ways to add a node, how wires work, and why a new node does nothing at first.
-status: overview
+status: shipped
 plugins: [TerrainForge]
 icon: Workflow
 ---
 
-{/* BRIEF for writer A. Delete this comment when the page is written.
-  - Follow t7: Library, right-click menu, drag a wire into an empty spot. Terrace as the example.
-  - The wire has to lead to Terrain output. A new wire replaces the old one on an input.
-  - The four kinds of data and their colours (elevation, mask, colour, RGB data) in a table; the message when a wire does not fit.
-  - Remove a wire: right-click the pin > Break This Link. At most 64 nodes (check in source). New nodes fit the size of your map.
-  - Video on this page: t7. It is placed below; keep it above the steps.
-*/}
+Add a node to your graph and connect it, so that it changes your land. The
+example gives the mountains steps.
+
+<TaskInfo
+  need="A terrain with a few nodes, for example from a preset"
+  get="A new node in the right place in the graph"
+/>
 
 <Video id="t7" />
 
-{/* STUB */}
+1. Click **Terrain output** and tick the box beside **Pin**, so that you see the
+   finished land.
+2. Type *terrace* in the search field of the **Library** and click **Terrace**.
+   The node is in the graph now, but the land is still the same.
+3. Drag from **terrain** on the right side of **Thermal erosion** to **terrain**
+   on the left side of **Terrace**.
+4. Drag from **terrain** on the right side of **Terrace** to **terrain** on
+   **Terrain output**. This wire takes the place of the old one, and there are
+   the steps.
+5. For steps only on steep ground, drag from **mask** on **Cliff selection** to
+   **mask** on **Terrace**.
 
-This page is being written.
+**A new node does nothing until its wire leads to Terrain output.** That is the
+first thing to look at when nothing happens.
+
+<Shot
+  src="/shots/terrainforge/terrain/connect-nodes-mask-wire.png"
+  width={1468}
+  height={504}
+  alt="The Flow graph. Stream erosion, Gullies and Thermal erosion are connected in a row. From Thermal erosion a wire goes to the terrain input of Terrace, and from Cliff selection a wire goes to the mask input of Terrace. Terrace is connected to Terrain output."
+  caption="Terrace has two wires coming in: the land, and a mask that says where the steps appear."
+/>
+
+## Three ways to add a node
+
+- Click it in the **Library**.
+- Right-click an empty spot in the graph and choose it from the list.
+- Drag a wire from an output into an empty spot, let go, and type the name. The
+  first wire is already connected.
+
+New nodes come with numbers that fit the size of your map.
+
+## Which wires fit
+
+Inputs are on the left of a node, outputs on the right. Only the same kind of
+data fits together, and the colour of the point shows the kind.
+
+| Colour | Kind | What it is |
+|---|---|---|
+| Blue | Elevation | The height of the land. |
+| Violet | Mask | Where something happens: white is full effect, black is none. |
+| Orange | Color | A colour picture of the land. |
+| Green | RGB data | Three values per point, such as a normal map. |
+
+If a wire does not fit, a line beside the mouse says why. An input that is
+optional can stay empty.
+
+You can also choose the source of an input in the **Connections** group on the
+**Node** tab.
+
+## Remove a wire or a node
+
+Right-click the point where the wire ends and choose **Break This Link**. To
+remove a node, select it and press **Delete**.
+
+## If it does not work
+
+- **The land did not change.** Follow the wires: they have to lead to **Terrain
+  output**.
+- **A wire would make a loop.** Land goes one way through the graph, from left to
+  right.
+- **You cannot find a mistake.** Press **Validate** above the graph. It names the
+  node with the problem.
+
+A graph can hold 64 nodes.
+
+<AskAgent>
+  Add a Terrace node before the terrain output of TD_FirstTerrain, with steps of
+  60 m, only on steep ground. Preview the result.
+</AskAgent>
+
+Next: [build your own landform, and use a mask](/docs/automation-forge/terrainforge/landforms-and-masks).

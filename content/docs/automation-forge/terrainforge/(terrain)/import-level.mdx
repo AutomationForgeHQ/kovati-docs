@@ -1,67 +1,133 @@
 ---
 title: Turn your terrain into a level
 description: Import a finished terrain as a new World Partition level with a landscape, paint layers, lakes and rivers.
-status: overview
+status: shipped
 plugins: [TerrainForge]
 icon: MapPinned
 ---
 
-{/* BRIEF for writer A. Delete this comment when the page is written.
-  - Task: from a finished build to walking in the level. Follow t3 and part2.
-  - Steps: check 'Last build is current', Save All, Export, Suggest bindings (say what it does: one paint layer per biome), name, water look, Import as new level.
-  - When you open the level again it can look empty: World Partition Editor > Load Region From Selection. Far land missing in Play.
-  - The flat colours are normal; link to material/first-material. Then plants: biomes/first-biome.
-  - What the import makes (short list), what it refuses (link to troubleshooting). The Shader Model 6 question: one sentence and a link to large-landscapes#nanite-needs-shader-model-6.
-  - export-tab.png shows an earlier version of the tab: replace it with a frame from the t3 takes.
-  - Video on this page: t3. It is placed below; keep it above the steps.
-*/}
+At the end of this page you walk through your terrain in a new level, with a
+landscape, paint layers, lakes and rivers.
+
+<TaskInfo
+  need="A terrain with a finished build"
+  get="A new World Partition level. Nothing you have is overwritten."
+/>
 
 <Video id="t3" />
 
-{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+## Import it [#import-it-as-a-world-partition-landscape]
 
-## Import it as a World Partition landscape
+<Steps>
+<Step>
 
-On the **Export** tab, find the **Level** group.
+### Check the build, then save
 
-1. Check the path of the new level. TerrainForge suggests one named after the
-   terrain, such as `/Game/TerrainForge/L_Alps` for `TD_Alps`, and adds a number
-   when that name is taken. Type another path if you want one.
-2. Choose the look of the lakes and rivers in the list beside it. It starts on
-   **Water: Alpine**. See [water looks](/docs/automation-forge/terrainforge/water-looks#choose-or-change-the-water-look).
-3. Press **Import as new level**. If the project does not target Shader Model 6
-   yet, a window asks about it first. See
-   [Nanite needs Shader Model 6](/docs/automation-forge/terrainforge/large-landscapes#nanite-needs-shader-model-6).
+The line above the picture must say *"Last build is current."* If not, press
+**Build terrain**. Then choose **File > Save All**. The import does not start
+while the level you have open has unsaved changes.
+
+</Step>
+<Step>
+
+### Press Suggest bindings
+
+Open the **Export** tab and press **Suggest bindings**. A binding says which map
+goes into which paint layer. Now each of your biomes gets a paint layer with its
+own name: Forest, Grassland, Meadow and so on. A line under **Level** lists them.
+
+</Step>
+<Step>
+
+### Check the name and the water
+
+Under **Level** stands the path of the new level. It comes from the name of your
+terrain, and gets a number when that name is taken. You can type another path.
+The list beside it sets the
+[look of the water](/docs/automation-forge/terrainforge/water-looks).
+
+</Step>
+<Step>
+
+### Press Import as new level
+
+If a window asks about Shader Model 6, choose **Enable SM6 and import**. It is
+needed once per project. See
+[what it changes](/docs/automation-forge/terrainforge/large-landscapes#nanite-needs-shader-model-6).
+
+When it is done, a line says how many paint layers, lakes and rivers were made.
+The level is saved already.
+
+</Step>
+<Step>
+
+### Fly through it
+
+Click the tab of your level. Hold the right mouse button and use **W**, **A**,
+**S** and **D**.
+
+</Step>
+</Steps>
 
 <Shot
-  src="/shots/terrainforge/export-tab.png"
-  width={1470}
-  height={775}
-  alt="The Export tab of the TerrainForge editor. Under 'Export to Unreal assets', a line explains that the take's files bind to Landscape layers, PCG masks, textures and water geometry, followed by the full list of files in the current take: biome masks, data maps such as data_slope.png and data_flow.png, height.png and height.r16, pcg masks per biome, preview.png, recipe.json, validation.json, water geometry and waterlines. Below are a search box, collapsed Export Settings and Last Export sections, and the buttons Suggest bindings, Validate and Export assets. At the bottom, the New level section reads 'Import the current take as a new World Partition level with its landscape, layers and water', with the path /Game/TerrainForge/L_Terrain and the button Import as new level."
-  caption="This picture shows an earlier version. The list of files in the current take now stands folded at the foot of the tab, as Files in the current take, and a line above the path says which paint layers the next import uses. The export above the level row is the other route, binding the same files into an existing landscape or PCG setup instead of a new map. The group called New level in this picture is now called Level, and also holds the water look, the levels you imported earlier, Show build recipe and Update masks."
+  src="/shots/terrainforge/terrain/import-level-export-tab.png"
+  width={1452}
+  height={500}
+  alt="The lower part of the Export tab. At the top, the buttons Suggest bindings, Validate and Export assets. Below, the group Level says that the next import paints 8 layers: Forest, Grassland, Meadow, Rocks, Snow, Soil, Water, Wetland. Then the path of the new level, the list Water: Alpine, the button Import as new level, the list of imported levels, and the buttons Show build recipe and Update masks. The last line reports 8 paint layers, 10 lakes and 66 rivers."
+  caption="Read the line under Level before you import: it names the paint layers you will get. The last line is the result."
 />
 
-The importer creates a new World Partition map with:
+The ground has only flat colours. That is normal: they show the paint layers. To
+get real ground, continue with
+[TerrainForge Material](/docs/automation-forge/terrainforge/material/first-material).
 
-- the landscape, at the take's resolution, with the paint layers of the recipe:
-  Meadow, ForestFloor, Rock, Scree, Snow, Wetland, RiverGravel and Soil, unless
-  you changed them. Their weights sum to 255 everywhere. To paint from the
-  biome rules instead, see
-  [paint the landscape from the biomes](/docs/automation-forge/terrainforge/biome-rules#paint-the-landscape-from-the-biomes);
-- a landscape material that paints each layer a flat colour, for inspection;
-- the take's lakes and rivers as engine water bodies in the look you chose,
-  their beds already carved. Both ends of a river reach into the lakes it
-  joins, and the river body ends under its banks. They carry the actor tag
-  `Biome.Water`, and rivers also `Biome.WaterWidthCm=<number>`, their widest
-  water in centimetres, so your own PCG graphs and scripts can find them;
-- a directional light, a sky light and a sky atmosphere;
-- a provenance record on the landscape, tagged `TerrainForge`.
+## When you open the level again
 
-It refuses, before it creates anything, when there is no current completed
-take, the path exists, the open map has unsaved changes, or Play In Editor is
-running.
+The level can look empty. Nothing is lost. Unreal loads a World Partition level
+in regions, and you choose which ones.
 
-The layers are flat colours at this point. To give the landscape a material
-made from your own surfaces, use
-[TerrainForge Material](/docs/automation-forge/terrainforge/material), a
-separate, free plugin.
+1. Choose **Window > World Partition > World Partition Editor**.
+2. Drag a box over the whole map.
+3. Right-click and choose **Load Region From Selection**.
+
+<Shot
+  src="/shots/terrainforge/terrain/import-level-load-region.png"
+  width={516}
+  height={896}
+  alt="Unreal's World Partition window with a white box around the whole map and its right-click menu open. Load Region From Selection is highlighted at the top of the menu."
+  caption="The white box is the selection. It has to cover the part of the map you want to see."
+/>
+
+When you press **Play**, far mountains can be missing, because the game loads
+only the land around you. **Build > Build HLODs** makes a simple version of the
+far land.
+
+## What the new level holds
+
+- The landscape, with its paint layers and a material that shows each layer in
+  one colour.
+- The lakes and rivers as Unreal water bodies, with their beds already carved
+  into the ground. The sea too, if your terrain has one.
+- A sun, a sky light and a sky.
+
+For your own PCG graphs and scripts, every water body has the tag `Biome.Water`.
+Rivers also have `Biome.WaterWidthCm=<number>`, their widest water in
+centimetres. The landscape has the tag `TerrainForge`.
+
+Without **Suggest bindings**, you get eight standard layers instead: Meadow,
+ForestFloor, Rock, Scree, Snow, Wetland, RiverGravel and Soil. They follow fixed
+rules for height and slope, not your biomes.
+
+## If it does not work
+
+- **The import does not start.** Save the open level, stop Play, and choose a
+  path that is not used yet.
+- **It says memory is short.** See
+  [very large landscapes](/docs/automation-forge/terrainforge/large-landscapes#bigger-takes).
+- **Another message.** Look it up in
+  [Troubleshooting](/docs/automation-forge/terrainforge/troubleshooting#importing-a-landscape).
+
+<AskAgent>
+  Import the last build of TD_FirstTerrain as a new level at
+  /Game/Maps/L_FirstTerrain, with one paint layer for each biome.
+</AskAgent>

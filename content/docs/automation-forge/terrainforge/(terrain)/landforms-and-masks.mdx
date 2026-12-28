@@ -1,20 +1,105 @@
 ---
 title: Build your own landform, and use a mask
 description: Put shapes together without a preset, and say where an effect happens.
-status: overview
+status: shipped
 plugins: [TerrainForge]
 icon: MountainSnow
 ---
 
-{/* BRIEF for writer A. Delete this comment when the page is written.
-  - Follow t8: Terrain Definition without a preset, the four starter nodes, swap the range for a Volcano, add Terrace, limit it with a Slope selector.
-  - What a mask is: white full effect, black none. Which nodes make masks (link to nodes#select).
-  - A short list of the landforms in the Library with a link to nodes#landforms. A picture from the terrain gallery.
-  - Video on this page: t8. It is placed below; keep it above the steps.
-*/}
+Put a few shapes together without a preset, and add an effect only where you want
+it. The example is a volcano in the hills, with steps on its steep sides.
+
+<TaskInfo
+  need="TerrainForge, turned on in your project"
+  get="A landform of your own, and an effect that a mask limits"
+/>
 
 <Video id="t8" />
 
-{/* STUB */}
+<Steps>
+<Step>
 
-This page is being written.
+### Make an empty start
+
+In the Content Drawer, choose **Add > Automation Forge > TerrainForge > Terrain
+Definition**. Name it and double-click it. It starts with four nodes: **Mountain
+range** and **Rolling hills** make the shapes, **Range on hills** adds them
+together, and **Terrain output** is the finished land.
+
+</Step>
+<Step>
+
+### Swap a shape
+
+In the **Library**, under **Landforms**, click **Volcano**. **Relief** is how
+high it is, **Radius** is how wide. Then drag from **terrain** on **Volcano** to
+**b** on **Range on hills**. It takes the place of the mountains.
+
+</Step>
+<Step>
+
+### Add an effect
+
+Add **Terrace**. Connect **Range on hills** to **Terrace**, and **Terrace** to
+**Terrain output**. Set **Step height** to 60. Now the whole land has steps.
+
+</Step>
+<Step>
+
+### Make a mask
+
+Add **Slope selector** and connect **Range on hills** to it. The picture turns
+black and white: white where the land is steep.
+
+</Step>
+<Step>
+
+### Use the mask
+
+Drag from **mask** on **Slope selector** to **mask** on **Terrace**, and click
+**Terrain output**. The volcano keeps its steps, and the hills are smooth again.
+
+</Step>
+</Steps>
+
+<Shot
+  src="/shots/terrainforge/terrain/landforms-and-masks-slope.jpg"
+  width={1470}
+  height={1264}
+  alt="The viewer shows a square of land in black and white: the cone of a volcano is white, the plain around it is black with small white marks. Below, the graph: Volcano and Rolling hills go into Range on hills, which goes to Terrace and Terrain output. A branch goes up to the selected node, Slope selector."
+  caption="This is what a mask looks like: white is full effect, black is none. Everything white will get steps."
+/>
+
+## Which landforms there are
+
+Mountain, Mountain range, Drawn range, Canyon, Volcano, Impact crater, Island,
+Dune field, Plateau, Lava flows, and Strata (rock layers). Each one has a place,
+a size and a height. They are described in the
+[node reference](/docs/automation-forge/terrainforge/nodes#landforms).
+
+To add two shapes together, use **Combine terrain**. For more than two, use
+**Layer stack**.
+
+## Where masks come from
+
+- **From the shape of the land.** The nodes under
+  [Select](/docs/automation-forge/terrainforge/nodes#select) choose by height,
+  slope, direction, distance and more.
+- **From another node.** Many nodes give masks beside the land. **Thermal
+  erosion**, for example, gives *wear* and *deposition*.
+- **From a picture.** **Imported mask** reads one of your own. See
+  [Use your own heightmap](/docs/automation-forge/terrainforge/heightmap#a-picture-as-a-mask).
+
+**Combine masks** and **Invert mask** change a mask before you use it.
+
+## If it does not work
+
+- **The volcano is bigger than the map.** Make **Radius** and **Relief** smaller.
+- **The effect is everywhere.** The mask is not connected to the **mask** input.
+- **You see only black and white.** You are looking at the mask. Click **Terrain
+  output**.
+
+<AskAgent>
+  Make a new terrain with a volcano in gentle hills. Add steps of 60 m only where
+  the slope is steeper than 25 degrees, and preview it.
+</AskAgent>
