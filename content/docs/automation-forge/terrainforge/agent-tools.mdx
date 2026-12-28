@@ -1,20 +1,21 @@
 ---
 title: "Agent tools: reference"
 description: Every tool of TerrainForgeToolset and TerrainForgeMaterialToolset, the rules for long operations and graph edits, and the agent skills.
-status: overview
+status: shipped
 plugins: [TerrainForgeToolset, TerrainForgeMaterialToolset]
 icon: Wrench
 ---
 
-{/* BRIEF for writer A. Delete this comment when the page is written.
-  - Reference only. Check the tool lists against the UFUNCTIONs of TerrainForgeToolset and TerrainForgeMaterialToolset in forge-release, not against the old page.
-  - Keep the ids the-tools, long-operations-return-an-async-result, graph-edits-are-revision-checked, skills and agent-tools.
-  - Two h2: the tools of TerrainForge, the tools of TerrainForge Material. One line at the end: TerrainForge Biomes has none yet.
-*/}
+For people who set up or write agents. If you only want to ask one, see
+[Work with an AI agent](/docs/automation-forge/terrainforge/agents).
 
-{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+Every input and every answer has a type that the agent can read. The tools in your
+installed version are what counts, so let the agent read them before it calls one.
 
-## The tools
+## The tools of TerrainForge [#the-tools]
+
+`TerrainForgeToolset.TerrainForgeToolset`, in the plugin **TerrainForgeToolset**. It
+is open source (Apache-2.0).
 
 | Group | Tools |
 |---|---|
@@ -30,7 +31,24 @@ icon: Wrench
 | **GIS** | `DiscoverGIS`, `ImportGIS`, `GetGISStatus`, `CancelGIS`, `AssessGIS`, `CreateLevelProject`, `ListGISProfiles` |
 | **Export** | `ListArtifacts`, `GetExportSettings`, `SetExportSettings`, `ValidateExport`, `ExportAssets` |
 
-<SetMembers set="terrainforge" />
+The two mask tools, both import tools and all export tools use the last build. They
+work only while the nodes and the settings are still the ones it was built from.
+
+`SetExportSettings` does the work of the button **Suggest bindings**: the agent writes
+one Landscape layer binding for each `biome_...` file. `ListArtifacts` lists the files.
+
+There is no tool for the Sketch window, for **Show build recipe**, or for deleting
+anything.
+
+### A first session
+
+1. `ListPresets`, then `CreateDefinitionFromPreset`.
+2. `GetGraph` for the nodes and the revision. Change them with `SetNode`, `AddNode`
+   and `ConnectNodes`, and look with `PreviewNode`.
+3. `GenerateTerrain`, then `GetStatus` until the build is finished.
+4. `SetExportSettings`, so that each biome gets its own paint layer.
+5. `ImportNewLevel`. Show the picture of the build to the person first.
+6. Later, after a new build: `PreviewLevelMasks`, then `UpdateLevelMasks`.
 
 ### Long operations return an async result
 
@@ -107,7 +125,7 @@ for the same rules in the editor's window.
 
 ## Skills
 
-The toolset ships eight agent skills. Each says when to load it.
+The toolset brings eight agent skills. Each says when to load it.
 
 | Skill | Load when |
 |---|---|
@@ -120,30 +138,18 @@ The toolset ships eight agent skills. Each says when to load it.
 | GIS | Georeferenced elevation, OpenStreetMap and mask imports |
 | Troubleshooting | Failed jobs, stale passes or import problems |
 
-They carry the rules a person learns the hard way: coordinates are metres
-from the centre with X east and Y south; height decodes as
-`min + code / 65536 × (max − min)`, not division by 65535; biome masks add up
-while PCG masks overlap; *"unmapped is different from absent"*; a GIS merge
-needs matching extents and infers no alignment. They also tell an agent to
-inspect a take's preview before importing it; nothing enforces that, so say
-so in the request if you want to see it first.
+They hold the rules an agent has to know: positions are metres from the middle, X east
+and Y south; a height is `min + code / 65536 × (max − min)`; biome masks add up, plant
+masks overlap; *"unmapped is different from absent"*; an added real-world import needs
+the same size as the terrain. They also tell the agent to look at the preview before an
+import. Nothing forces it to, so say so if you want to see it first.
 
 ## The tools of TerrainForge Material [#agent-tools]
 
-**TerrainForgeMaterialToolset** gives an agent the same functions as the window,
-on the same setup asset. It is free and open source (Apache-2.0), and needs
-TerrainForgeMaterial. Enable Unreal's **Model Context Protocol** plugin to
-connect a client.
-
-```powershell
-forge install TerrainForgeMaterialToolset
-```
-
-**Update both plugins together.** The first version of the toolset does not load
-beside the current TerrainForge Material.
-
-The tools are in `TerrainForgeMaterialToolset.TerrainMaterialToolset`. The agent
-skill `TerrainMaterialSkill` tells an agent how to use them.
+`TerrainForgeMaterialToolset.TerrainMaterialToolset`, in the plugin
+**TerrainForgeMaterialToolset**. It is open source (Apache-2.0), needs TerrainForge
+Material, and works on the same setup as the window. Update both together. The skill
+`TerrainMaterialSkill` tells an agent how to use the tools.
 
 | Group | Tools |
 |---|---|
@@ -164,12 +170,6 @@ skill `TerrainMaterialSkill` tells an agent how to use them.
   in it.
 - River paint has no agent tool.
 
-Requests that fit the tools:
+## TerrainForge Biomes
 
-> List the paint layers of the landscape in this level and suggest a surface from
-> my project for each. Do not assign anything yet.
-
-> Save the landscape material of L_Valley as a preset called Alpine. Then show me
-> what loading it onto the landscape in the open level would change.
-
-> Tell me why nothing displaces on this landscape. Do not change any settings.
+There are no agent tools for TerrainForge Biomes yet.

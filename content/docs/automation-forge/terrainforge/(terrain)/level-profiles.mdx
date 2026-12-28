@@ -1,22 +1,36 @@
 ---
 title: Level profile files
 description: The JSON file that says what a level needs from real data and how the build turns it into a project.
-status: overview
+status: shipped
 plugins: [TerrainForge]
 icon: FileBraces
 ---
 
-{/* BRIEF for writer A. Delete this comment when the page is written.
-  - Reference for technical users, moved from the old levels page. Check the fields against the profile reader in TerrainForgeGIS.
-  - One sentence at the top: most people never need this, the profile that ships is enough.
-*/}
+**Most people never need this page.** The profile that comes with TerrainForge is
+enough for a game level. Read on if your project needs other masks, other biomes or
+other rules when it [makes a level from a real
+place](/docs/automation-forge/terrainforge/levels).
 
-{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+## Make your own profile
+
+1. Copy `game_level.json` from the folder `Resources/GISProfiles/` of the plugin into
+   `<Project>/Config/TerrainForge/GISProfiles/`.
+2. Give it a new name. **The file name is the id of the profile.** It starts with a
+   letter and has at most 48 letters, digits and underscores.
+3. Change it, with the tables below.
+4. Choose it under **Level profile** on the **World & biomes** tab.
+
+TerrainForge reads the folder of the plugin first, then the one of the project, then
+the folders under **Additional profile folders** in **Editor Preferences > Plugins >
+TerrainForge GIS**. A file with the same id replaces the earlier one, so a project
+can also change `game_level`.
+
+A file with a mistake is left out. The log says *"Skipped a GIS profile."* with the
+reason, and the earlier profile with that id still works.
 
 ## The profile file
 
-Everything above is data in the profile; the logic that reads it is fixed.
-This is the schema, from `game_level.json` and the validator.
+One JSON file is one profile.
 
 ### Top level
 
@@ -141,6 +155,3 @@ C"*. An unknown id passed to the check or the build is refused with the list of
 ids that exist:
 
 > Unknown requirement profile 'my_level'. Choose one of: game_level.
-
-Start a new profile by copying `game_level.json` from the plugin's
-`Resources/GISProfiles/` into your project's folder under a new name.

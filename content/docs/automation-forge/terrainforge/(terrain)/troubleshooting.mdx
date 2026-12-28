@@ -6,129 +6,90 @@ plugins: [TerrainForge, TerrainForgeToolset]
 icon: LifeBuoy
 ---
 
-{/* BRIEF for writer A. Delete this comment when the page is written.
-  - Existing page, kept at its address. Put the five common problems first: the level looks empty; the import says something is not saved; the land does not fit the heights; the terrain changed since the last build; my river has no water.
-  - Messages changed in the current release (no script names in brackets any more, buttons are named). Check every quoted message with a search in the source.
-  - Link to the troubleshooting pages of Material and Biomes at the top.
-  - Video still to come: T26 the most common problems. No <Video> until it is in data/videos.json.
-*/}
+The five most common problems first, then the messages of TerrainForge, each with
+what to do. Words in `<brackets>` stand for a name or a number.
 
-Every message below is quoted from the plugin. Placeholders such as `<node>`
-stand for the part the message fills in. Start with the **Build monitor** tab:
-it shows each node's state, device, memory and warnings, and the last failure
-in full.
+The ground of your level looks wrong? See
+[My ground looks wrong](/docs/automation-forge/terrainforge/material/troubleshooting).
+Nothing grows? See
+[Nothing grows](/docs/automation-forge/terrainforge/biomes/troubleshooting).
 
-## Modules and engine
+## The most common problems
 
-<Accordions type="multiple">
+### My level is empty when I open it again [#level-looks-empty]
 
-<Accordion title="“TerrainForge GIS is not loaded.”">
+Nothing is lost. Unreal loads a World Partition level in regions. Open **Window >
+World Partition > World Partition Editor**, drag a box over the map, right-click and
+choose **Load Region From Selection**.
 
-The `TerrainForgeGIS` module of the plugin is disabled or failed to start. The
-definition is not broken. The Output Log says why the module did not start.
+### The import does not start [#import-does-not-start]
 
-On the map the same cause reads *"TerrainForge GIS is not loaded, so no
-datasets can be listed. Search, tiles and Quick 3D work without it."* Those
-three are the map's own and keep working.
+The message says why. Most often the level that is open has unsaved changes. Choose
+**File > Save All**, stop Play, and press **Import as new level** again.
 
-</Accordion>
+### The land does not fit the heights [#land-does-not-fit]
 
-<Accordion title="“The TerrainForge native engine is not loaded.”">
+> Terrain [`<min>`, `<max>`]m is outside recipe vertical range; widen it before
+> Generate.
 
-The `TerrainForgeNative` module did not start, so nothing can be previewed or
-built. Check the Output Log, then restart the editor with the plugin enabled.
+Your land is higher than **Highest height** or lower than **Lowest height**. The two
+numbers in the message are the real lowest and highest place. On **World & biomes**,
+set the range a little wider and build again. TerrainForge stops here on purpose,
+because it would have to cut off the mountains.
 
-In the node library it reads *"The native node catalog is not loaded. Refresh
-nodes in the toolbar loads it again."*
+### This terrain changed since the last build [#changed-since-the-last-build]
 
-</Accordion>
+You changed a node or a setting after the build. Press **Build terrain**, wait for
+*"Last build is current."*, then import or update again.
 
-<Accordion title="“This terrain used the retired recipe pipeline and was converted to a graph.”">
+### My river has no water [#river-without-water]
 
-The definition was saved by an early version as a recipe without a node graph.
-It was converted the moment you opened or built it, in one undoable step.
-
-The converted graph runs on the native engine, with the native Stream erosion
-node in place of the old erosion passes. **The result can look different from
-the old one.** Undo restores the recipe, but opening or building the
-definition converts it again: only a graph can be built. **Convert to graph**
-in the toolbar does the same conversion on purpose.
-
-</Accordion>
-
-</Accordions>
-
-## Sketch
-
-The line under the buttons of the
-[Sketch](/docs/automation-forge/terrainforge/sketch) window says why a preview
-or an apply did not happen.
-
-<Accordions type="multiple">
-
-<Accordion title="“… extend the downstream endpoint to a world edge, lake shore or another river centreline within Junction snap.”">
-
-The river ends inside the map. Drag its last point out past the edge of the
-map and release: it stops exactly on the edge.
-
-The same message appears for a *River path* node in any graph that takes its
-water from river and lake nodes. There the river can also end on a lake shore
-or on another river. **Junction snap** on the node says how near is near
-enough.
-
-</Accordion>
-
-<Accordion title="“A sketch starts in a new Terrain Definition. This one has edits, or was made before the licence changed. Create a new one.”">
-
-A first sketch replaces the starter graph, so it needs a definition that nobody
-has changed. Make a new one with **Add → Automation Forge → TerrainForge →
-Terrain Definition** and press **Sketch** before anything else.
-
-You also see this on an untouched definition that you made in Lite before you
-got Full, or the other way round. The two start at different sizes.
-
-</Accordion>
-
-<Accordion title="“Recipe change blocked by graph edits. Keep this profile and edit River path in the graph.”">
-
-You pressed another style or another river after the graph was edited by hand.
-A switch rebuilds the whole graph and would delete that work. Press **Undo
-stroke** to return to the applied style, and shape the ridge and the river in
-the graph. Moving points in the sketch still works.
-
-</Accordion>
-
-<Accordion title="“World or grid changed. Restore the sketch grid before applying.”">
-
-The map size is no longer 1008 m, or one of the grids is no longer 1009.
-Building with **Native 2K** or **Native 4K** changes the grids. On the **World &
-biomes** tab, set the map size to 1008, then **Output grid** to 1009 × 1009,
-then **Simulation grid** to 1009 × 1009.
-
-</Accordion>
-
-<Accordion title="Other messages of the Sketch window">
-
-| Message | What to do |
-|---|---|
-| *"Place 2 to 64 points on both lines."* | Draw both the ridge and the river. |
-| *"Separate adjacent points by at least 1 m."* | Two neighbouring points are too close. Drag one away. |
-| *"Points edited in graph (River path). …"* or *"… (the ridge node). …"* | A point was moved in the graph. Put it back there, or go on shaping that line in the graph. |
-| *"A sketch source was removed, bypassed or replaced."* | The ridge or river node of the sketch is gone or bypassed. Undo that in the graph. |
-| *"Reset node transforms before editing the sketch."* | Set the X, Y and rotation of the ridge and river nodes back to 0. |
-| *"Blocked: height changes inside the protected circle. Undo or unlock."* | The change reaches the protected ground. Press **Undo stroke** or **Unlock**. |
-| *"Apply first. Unlock to move a protection circle."* | Apply the sketch before you protect a place. To move a circle, press **Unlock**, then **Protect**. |
-| *"Definition changed. Reopen Sketch."* | The sketch was changed elsewhere, by an undo for example. Close the window and press **Sketch** again. |
-| *"Graph changed. Preview again before applying."* | Press **Preview**, then **Apply to graph**. |
-| *"Wait for the build to finish."* | Apply again when the build has ended. |
-
-</Accordion>
-
-</Accordions>
+- Tick **Export water surface** on the **River path** node.
+- On **World & biomes**, set **Water** to **River and lake nodes**.
+- After a real-world import, water is off. Set **Water** to **Terrain drainage**.
 
 ## Building
 
+Look at the **Build monitor** tab first. It shows each node with its state and its
+memory, and the last error in full.
+
 <Accordions type="multiple">
+
+<Accordion title="A placed lake or river stops the build">
+
+| Message | What to do |
+|---|---|
+| *"The lake source is above its water level. Move the source into a basin or raise the level."* | The point is not in a hollow, or the water is too low. |
+| *"This lake spills across the world boundary. Lower its water level or enclose the basin."* | The water would run off the map. Lower the level. |
+| *"The lake is smaller than four grid samples. Raise preview/simulation resolution or its water level."* | The lake is too small for the grid. |
+| *"… a lake with islands or touching shoreline loops is not supported for surface export yet."* | Raise or lower the water by a few metres, so that no island is left. |
+| *"… extend the downstream endpoint to a world edge, lake shore or another river centreline within Junction snap."* | The river ends in the middle of the land. Move its last point to the edge of the map, into a lake or onto another river. |
+| *"… ambiguous outlet; multiple receiving paths are within Junction snap. …"* | Two rivers are near the end. Move the end closer to one, or make **Junction snap** smaller. |
+
+</Accordion>
+
+<Accordion title="The preview was fine, but the build looks different or fails">
+
+The build is finer than the preview. A small lake or a narrow river can come out
+another way. Set the preview to 1025² and look again, or press **Inspect take** to see
+the real result. Move the lake a little, or change its water level by a few metres.
+
+</Accordion>
+
+<Accordion title="My slopes and river banks look soft">
+
+The **Simulation grid** is much coarser than the **Output grid**. On **World &
+biomes**, press **Simulate on ...** under the notice, or choose a finer simulation
+grid. The build takes longer.
+
+</Accordion>
+
+<Accordion title="Long streaks in forest and meadow near the edge of the map">
+
+Open **All recipe settings > Biomes**, set **Moisture Wetness** to `mfd` and build
+again.
+
+</Accordion>
 
 <Accordion title="A dry strip, a step or a bare ramp where a river leaves a lake">
 
@@ -149,17 +110,8 @@ working memory budget (by default 40 % of the computer's memory) and, with
 **Spill To Disk** on, writes waiting node results to disk before giving up.
 
 Build at 2017 before 4033, close other applications, or raise **Working Memory
-Budget** under **Editor Preferences → Plugins → TerrainForge Native Engine**.
+Budget** under **Editor Preferences > Plugins > TerrainForge Native Engine**.
 The World & biomes tab estimates a build's peak memory before you start.
-
-</Accordion>
-
-<Accordion title="“Terrain [<min>, <max>]m is outside recipe vertical range; widen it before Generate.”">
-
-The terrain rose above **Highest height** or fell below **Lowest height**.
-TerrainForge fails the build rather than clip the peaks, because a clipped
-heightmap looks almost right. Widen the range on the World & biomes tab and
-build again.
 
 </Accordion>
 
@@ -222,8 +174,8 @@ Nanite. This message appears only when that does not fit either:
 > about `<size>`. Import it headless: UnrealEditor-Cmd.exe `<project>`
 > -run=TerrainForgeImport -TakeDir=`<take folder>` -Level=/Game/`<new map>`.
 
-A 16321 take imports headless only. The command is in
-[getting started](/docs/automation-forge/terrainforge/large-landscapes#bigger-takes).
+A build of 16321 imports only with a command. It is in
+[very large landscapes](/docs/automation-forge/terrainforge/large-landscapes#bigger-takes).
 
 </Accordion>
 
@@ -267,9 +219,45 @@ restart."*, restart the editor.
   `DefaultEngine.ini` out and try again.
 - *"… but a later config file removes it again (Config/Windows/WindowsEngine.ini?).
   …"* Another config file of the project removes the format. Set it under
-  **Project Settings → Platforms → Windows**.
+  **Project Settings > Platforms > Windows**.
 
 A take over 4033 samples imports with Nanite off, whatever this setting says.
+
+</Accordion>
+
+<Accordion title="“The paint layers with Weight Blended do not add up to 100 % …”">
+
+**Weight Blended** is ticked on some bindings, but not on a complete set. Under
+**Export Settings**, clear it on all of them, or tick it on every biome layer. Then
+import again.
+
+</Accordion>
+
+<Accordion title="Far mountains are missing in Play">
+
+The game loads only the land around you. Choose **Build > Build HLODs** to get simple
+copies of the far land.
+
+</Accordion>
+
+<Accordion title="Rivers and lakes take very long to import">
+
+Unreal saves each one on its own, and one can take from 3 to 70 seconds. For fewer,
+raise **River starts at (km²)** and **Smallest lake (m²)** on **World & biomes** and
+build again.
+
+</Accordion>
+
+<Accordion title="Unreal says that landscape physical materials need to be rebuilt">
+
+This can come after an import. Press **Rebuild** and save the level.
+
+</Accordion>
+
+<Accordion title="Noon light in an older level">
+
+Levels from an older version have the sun almost overhead. Select the
+**DirectionalLight** and set its pitch to -38. New levels have it already.
 
 </Accordion>
 
@@ -295,6 +283,22 @@ terrain again as a new level. New imports turn it on by themselves.
 </Accordion>
 
 </Accordions>
+
+### Thin gaps far away [#thin-gaps-far-away]
+
+Light dots or thin lines far away, where two parts of a Nanite landscape meet, come
+from an import with an older version. Import the terrain again as a new level. That is
+the safe way.
+
+By hand it needs much memory, because Unreal makes the Nanite meshes of all loaded
+parts at once:
+
+1. In the World Partition window, unload the parts of the landscape.
+2. Select the landscape and set **Nanite Skirt Depth** in the Details panel. The number
+   is the depth in centimetres divided by the Z scale of the landscape. About 25 m is
+   right for steep land of 8 km.
+3. Load about four parts, choose **Build > Build Landscape**, wait, and save all.
+4. Unload them and go on with the next ones.
 
 ## Updating masks
 
@@ -535,6 +539,127 @@ square towards the equator. Polar terrain is not supported.
 A square across the 180th meridian reads *"The square crosses the
 antimeridian; this product is tiled per hemisphere."* for the sources tiled
 that way.
+
+</Accordion>
+
+</Accordions>
+
+## Sketch
+
+The line under the buttons of the
+[Sketch](/docs/automation-forge/terrainforge/sketch) window says why a preview
+or an apply did not happen.
+
+<Accordions type="multiple">
+
+<Accordion title="“… extend the downstream endpoint to a world edge, lake shore or another river centreline within Junction snap.”">
+
+The river ends inside the map. Drag its last point out past the edge of the
+map and release: it stops exactly on the edge.
+
+The same message appears for a *River path* node in any graph that takes its
+water from river and lake nodes. There the river can also end on a lake shore
+or on another river. **Junction snap** on the node says how near is near
+enough.
+
+</Accordion>
+
+<Accordion title="“A sketch starts in a new Terrain Definition. This one has edits, or was made before the licence changed. Create a new one.”">
+
+A first sketch replaces the starter graph, so it needs a definition that nobody
+has changed. Make a new one with **Add > Automation Forge > TerrainForge >
+Terrain Definition** and press **Sketch** before anything else.
+
+You also see this on an untouched definition that you made in Lite before you
+got Full, or the other way round. The two start at different sizes.
+
+</Accordion>
+
+<Accordion title="“Recipe change blocked by graph edits. Keep this profile and edit River path in the graph.”">
+
+You pressed another style or another river after the graph was edited by hand.
+A switch rebuilds the whole graph and would delete that work. Press **Undo
+stroke** to return to the applied style, and shape the ridge and the river in
+the graph. Moving points in the sketch still works.
+
+</Accordion>
+
+<Accordion title="“World or grid changed. Restore the sketch grid before applying.”">
+
+The map size is no longer 1008 m, or one of the grids is no longer 1009.
+Building with **Native 2K** or **Native 4K** changes the grids. On the **World &
+biomes** tab, set the map size to 1008, then **Output grid** to 1009 × 1009,
+then **Simulation grid** to 1009 × 1009.
+
+</Accordion>
+
+<Accordion title="Other messages of the Sketch window">
+
+| Message | What to do |
+|---|---|
+| *"Place 2 to 64 points on both lines."* | Draw both the ridge and the river. |
+| *"Separate adjacent points by at least 1 m."* | Two neighbouring points are too close. Drag one away. |
+| *"Points edited in graph (River path). …"* or *"… (the ridge node). …"* | A point was moved in the graph. Put it back there, or go on shaping that line in the graph. |
+| *"A sketch source was removed, bypassed or replaced."* | The ridge or river node of the sketch is gone or bypassed. Undo that in the graph. |
+| *"Reset node transforms before editing the sketch."* | Set the X, Y and rotation of the ridge and river nodes back to 0. |
+| *"Blocked: height changes inside the protected circle. Undo or unlock."* | The change reaches the protected ground. Press **Undo stroke** or **Unlock**. |
+| *"Apply first. Unlock to move a protection circle."* | Apply the sketch before you protect a place. To move a circle, press **Unlock**, then **Protect**. |
+| *"Definition changed. Reopen Sketch."* | The sketch was changed elsewhere, by an undo for example. Close the window and press **Sketch** again. |
+| *"Graph changed. Preview again before applying."* | Press **Preview**, then **Apply to graph**. |
+| *"Wait for the build to finish."* | Apply again when the build has ended. |
+
+</Accordion>
+
+</Accordions>
+
+## Modules and engine
+
+<Accordions type="multiple">
+
+<Accordion title="“TerrainForge GIS is not loaded.”">
+
+The `TerrainForgeGIS` module of the plugin is disabled or failed to start. The
+definition is not broken. The Output Log says why the module did not start.
+
+On the map the same cause reads *"TerrainForge GIS is not loaded, so no
+datasets can be listed. Search, tiles and Quick 3D work without it."* Those
+three are the map's own and keep working.
+
+</Accordion>
+
+<Accordion title="“The TerrainForge native engine is not loaded.”">
+
+The `TerrainForgeNative` module did not start, so nothing can be previewed or
+built. Check the Output Log, then restart the editor with the plugin enabled.
+
+In the node library it reads *"The native node catalog is not loaded. Refresh
+nodes in the toolbar loads it again."*
+
+</Accordion>
+
+<Accordion title="“This terrain used the retired recipe pipeline and was converted to a graph.”">
+
+The definition was saved by an early version as a recipe without a node graph.
+It was converted the moment you opened or built it, in one undoable step.
+
+The converted graph runs on the native engine, with the native Stream erosion
+node in place of the old erosion passes. **The result can look different from
+the old one.** Undo restores the recipe, but opening or building the
+definition converts it again: only a graph can be built. **Convert to graph**
+in the toolbar does the same conversion on purpose.
+
+</Accordion>
+
+<Accordion title="A project opens in one version of Unreal, but not in the other">
+
+A project you saved with Unreal Engine 5.9 does not open in 5.8. This is a rule of
+Unreal, not of TerrainForge. Keep a copy before you change the engine.
+
+</Accordion>
+
+<Accordion title="The editor crashes when an agent uses TerrainForge">
+
+TerrainForgeToolset is older than TerrainForge. Update both together in the hub.
 
 </Accordion>
 

@@ -1,23 +1,47 @@
 ---
 title: Map sources, licences and internet access
 description: Which elevation, land cover and OpenStreetMap data TerrainForge can read, what is cached, how to credit it, and what goes online.
-status: overview
+status: shipped
 plugins: [TerrainForge]
 icon: Map
 ---
 
-{/* BRIEF for writer A. Delete this comment when the page is written.
-  - Reference, moved from the old GIS page. Check the source table against TerrainForgeGIS in the plugin source.
-  - Keep every id of the old page: elevation-sources, land-cover, openstreetmap-features, what-is-cached, attribution-and-licences, internet-access.
-  - The credits people have to give come first after the tables, not last.
-*/}
+Where the real heights and masks come from, how to name the sources in your game,
+and what TerrainForge sends over the internet. To import a place, see
+[Choose your own map data](/docs/automation-forge/terrainforge/gis).
 
-{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+## Attribution and licences
+
+Most sources ask you to name them wherever you show the terrain.
+
+- **The text for your credits** is on the **GIS import** tab. After an import, it
+  stands under **Datasets**, after *Map credits*. **Copy** copies all of it. An
+  export also writes it beside the files.
+- **You have to name** IGN, swisstopo, Kartverket, the Environment Agency,
+  Copernicus DEM, ESA WorldCover, Terrain Tiles and OpenStreetMap. The list for
+  Terrain Tiles is long. It is in `Resources/GIS/terrain-attribution.txt` of the
+  plugin.
+- **You do not have to name** USGS 3DEP, AHN and Geobasis NRW. It is still good
+  practice.
+- **OpenStreetMap** data is © OpenStreetMap contributors, under the Open Database
+  Licence (ODbL) 1.0. Masks and terrain made from it need the credit
+  "© OpenStreetMap contributors".
+
+All the listed sources allow commercial use.
+
+### The OpenStreetMap vectors are a database [#the-openstreetmap-vectors-are-a-database]
+
+An export can write the outlines from OpenStreetMap as `gis_vectors.geojson`. That
+file is a database made from OpenStreetMap. If you give it to others, or a
+database made from it, you have to offer it under the ODbL. TerrainForge writes the
+notice beside it, in a file that ends in `.ODbL.txt`. Keep the two together. If the
+notice cannot be written, the export stops.
+
+The masks are different. A picture made from the data needs only the credit.
 
 ## Elevation sources
 
-Read from the plugin's `Resources/GIS/sources.json`, in the order ties are
-broken:
+The list that comes with the plugin, in `Resources/GIS/sources.json`:
 
 | Source | Covers | Resolution | Kind | Licence | Credit required |
 |---|---|---|---|---|---|
@@ -32,24 +56,25 @@ broken:
 | Copernicus DEM GLO-30 | Worldwide, land only | 30 m | **Surface**: includes forest canopy and buildings | Copernicus DEM licence | Yes |
 | Terrain Tiles (Terrarium) | Worldwide, within 80° latitude; last resort | about 30 m | Mixed sources | Mixed open sources, listed in `terrain-attribution.txt` | Yes |
 
-**Every listed source allows commercial use.**
+**The best available heights** use them in this order: national and worldwide surveys
+before the last-resort tiles, finer data before coarser, more coverage before less.
+Holes in one source are filled from the next.
 
 <Callout type="warn">
-  **Copernicus is not bare earth.** It is a surface model: forest canopy reads as
-  raised ground, and a town as blocks. Where a national
-  bare-earth survey covers the square, it ranks above Copernicus.
+  **Copernicus measures the top of things.** A forest looks like raised ground, and a
+  town like blocks. Where a national survey of the bare ground covers the square, it
+  is used first.
 </Callout>
 
 - **Datum accuracy.** Elevation and OpenStreetMap are aligned to about 1 m,
   and to about 2 m in Great Britain, where the national grid-shift files are
   not used. Masks can sit that far off the terrain.
-- Where a service answers with zeros or an error outside its survey (Norway,
-  England), those samples count as voids, not as sea level.
-- A forced single source that does not cover the whole square says so:
+- Places outside a survey count as holes, not as sea level.
+- One source you chose yourself may not cover the whole square. Then it says so:
   *"… cover only x % of the square. Choose "elevation" (best available) to
   fill the rest from other sources."*
-- Voids left after every source are filled from the nearest measured sample,
-  and the import notes how many: *"… void pixels (…) were filled from the
+- Holes that no source fills get the height of the nearest point,
+  and the import tells you how many: *"… void pixels (…) were filled from the
   nearest measured sample."*
 
 ## Land cover
@@ -123,36 +148,6 @@ cached on disk. A second import of the same square downloads them again.
 **Clear GIS caches** in **Editor Preferences → Plugins → TerrainForge GIS**
 (or the console command `TerrainForge.GIS.ClearCaches`) deletes the tiles on
 disk and the results in memory.
-
-## Attribution and licences
-
-Every import and level build records, for each dataset, **its source, its
-licence and its attribution** in the definition's GIS provenance. An export
-copies it into the export bundle. Use it to credit the data owners when you
-ship.
-
-- **Credit is required** for IGN, swisstopo, Kartverket, the Environment
-  Agency, Copernicus DEM, ESA WorldCover, Terrain Tiles (the list in
-  `Resources/GIS/terrain-attribution.txt`) and OpenStreetMap.
-- **No credit is required** for USGS 3DEP (public domain), AHN (CC0) and
-  Geobasis NRW (dl-de/zero-2.0). Giving it is good practice.
-- **OpenStreetMap** data is © OpenStreetMap contributors, under the Open
-  Database Licence (ODbL) 1.0. Masks and terrain made from it carry the credit
-  "© OpenStreetMap contributors".
-
-### The OpenStreetMap vectors are a database
-
-An export can write the imported OpenStreetMap features as
-`gis_vectors.geojson`. **That file is a database derived from OpenStreetMap.**
-If you ship it, or a database made from it, you must offer it under the ODbL.
-
-TerrainForge writes the notice and the attribution beside it, in a file with
-the same name ending in `.ODbL.txt`. Keep the two together. If the notice
-cannot be written, the export stops and says *"The vectors may only be shared
-with it (ODbL)"*.
-
-The masks are a different case: an image made from the data is a produced
-work, which needs the credit, not the licence.
 
 ## Internet access
 
