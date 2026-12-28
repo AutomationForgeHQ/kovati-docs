@@ -74,7 +74,7 @@ export function VideoCourse({
             </h2>
           ) : null}
           <p className="mt-1 text-sm text-fd-muted-foreground">{g.intro}</p>
-          <ol className={wide ? 'kv-course' : 'mt-4 grid list-none gap-x-4 gap-y-6 p-0 sm:grid-cols-2'}>
+          <ol className={wide ? 'kv-course kv-play' : 'kv-play mt-4 grid list-none gap-x-4 gap-y-6 p-0 sm:grid-cols-2'}>
             {g.list.map((v) => (
               <li key={v.id}>
                 <VideoPlayer

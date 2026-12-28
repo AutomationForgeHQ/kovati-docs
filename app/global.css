@@ -819,10 +819,19 @@
       li p span {
         display: none;
       }
-      /* A player needs the whole width. */
-      li:has(iframe) {
-        grid-column: 1 / -1;
-      }
+    }
+  }
+  /* The video somebody plays gets the whole width, the others close the gap. */
+  .kv-play {
+    grid-auto-flow: dense;
+    li:has(iframe) {
+      grid-column: 1 / -1;
+    }
+  }
+  /* On a phone the names of all three levels would be cut. The first two are enough. */
+  #nd-page > div:first-child:has(> .lucide-chevron-right) > :nth-child(n + 4) {
+    @media (width < 640px) {
+      display: none;
     }
   }
   .kv-shelf-title {

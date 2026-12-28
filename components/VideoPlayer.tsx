@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /**
  * The poster and the play button; the player itself only after a click.
@@ -26,9 +26,15 @@ export function VideoPlayer({
   compact?: boolean
 }) {
   const [playing, setPlaying] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+
+  // In a grid the player grows to the whole width (`.kv-play`), and may move.
+  useEffect(() => {
+    if (playing && compact) box.current?.scrollIntoView({ block: 'center' })
+  }, [playing, compact])
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-fd-border bg-black">
+    <div ref={box} className="relative aspect-video w-full overflow-hidden rounded-lg border border-fd-border bg-black">
       {playing && src ? (
         <iframe
           className="absolute inset-0 h-full w-full"
