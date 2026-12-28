@@ -28,7 +28,7 @@ export function VideoPlayer({
   const [playing, setPlaying] = useState(false)
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-fd-border bg-fd-muted">
+    <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-fd-border bg-black">
       {playing && src ? (
         <iframe
           className="absolute inset-0 h-full w-full"
@@ -37,6 +37,9 @@ export function VideoPlayer({
           allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
+          // On a dark page a frame of the other colour scheme gets an opaque white canvas,
+          // which shows as a thin line beside the picture.
+          style={{ colorScheme: 'light' }}
         />
       ) : (
         <button

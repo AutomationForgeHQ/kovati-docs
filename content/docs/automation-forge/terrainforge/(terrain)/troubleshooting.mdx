@@ -106,8 +106,9 @@ Ridges like the teeth of a comb on a lakebed or a beach, in a terrain with a
 <Accordion title="“Not enough memory to evaluate <node> at <N>x<N>. Lower the resolution or close other applications.”">
 
 One node could not get the memory it needs at that grid. Each build has a
-working memory budget (by default 40 % of the computer's memory) and, with
-**Spill To Disk** on, writes waiting node results to disk before giving up.
+working memory budget (by default 40 % of the computer's memory, with the whole
+editor under 40 GB) and, with **Spill To Disk** on, writes waiting node results to
+disk before giving up.
 
 Build at 2017 before 4033, close other applications, or raise **Working Memory
 Budget** under **Editor Preferences > Plugins > TerrainForge Native Engine**.
@@ -117,8 +118,8 @@ The World & biomes tab estimates a build's peak memory before you start.
 
 <Accordion title="“The build took longer than the time limit and was stopped. Raise Job Timeout in Editor Preferences > Plugins > TerrainForge, then press Build terrain again.”">
 
-The build ran longer than **Job Timeout** (an hour by default) and was
-stopped. A large take on the CPU can need longer; set Compute to Auto if a GPU
+The build ran longer than **Job Timeout Seconds** (3600, an hour, by default) and
+was stopped. A large take on the CPU can need longer; set Compute to Auto if a GPU
 is available, or raise the timeout.
 
 </Accordion>

@@ -8,7 +8,7 @@ icon: ListTree
 
 Every control of the Biome Workshop. To learn it step by step, start with [Change a biome in the Workshop](/docs/automation-forge/terrainforge/biomes/workshop).
 
-Open it with **Window → Biome Workshop**, with **Edit in Workshop** in the Biome panel, or with a double-click on a recipe or a palette.
+Open it with **Window > Biome Workshop**, with **Edit in Workshop** in the Biome panel, or with a double-click on a recipe or a palette.
 
 ## The start page
 
@@ -137,6 +137,21 @@ Click the ground to open it. It shows one bar for each rule, and the buttons tha
 | **Switched off in this recipe** | Rules that do not count now. **Switch on** is for every layer. |
 | **Stays out of blocked areas** | Keeps this layer out of actors with the tag `Biome.Exclude`. |
 | **Connected layers** | Which layers this one looks at, and which look at it. |
+
+### Rules you can meet in a ready-made layer
+
+**+ Add a rule** does not offer these. A ready-made or imported recipe can have them.
+
+| Rule | What it does |
+| --- | --- |
+| **Height above water** | Grows between two heights above the water level of the biome. |
+| **Ground mask: ...** | Follows another layer of your landscape, for example a wetness mask. A landscape without that layer counts as 0 %. |
+| **Not under low branches of ...** | Keeps the space under the low branches of that plant free. |
+| **Not in the shade of ...** | Nothing grows in the shadow of that plant. |
+| **Not on ...**, **Not in ...** | Nothing grows inside that plant, or inside the actors marked with that name. |
+| **Leaves room for other layers** | Never inside the plants of the layers it names. |
+| **Grows in natural patches** | Patches with gaps between them. |
+| **Takes turns with other layers** | Shares the patches: where one layer grows, the other leaves room. |
 
 ## Plants: one layer
 

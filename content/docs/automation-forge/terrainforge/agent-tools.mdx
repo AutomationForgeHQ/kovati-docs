@@ -31,11 +31,13 @@ is open source (Apache-2.0).
 | **GIS** | `DiscoverGIS`, `ImportGIS`, `GetGISStatus`, `CancelGIS`, `AssessGIS`, `CreateLevelProject`, `ListGISProfiles` |
 | **Export** | `ListArtifacts`, `GetExportSettings`, `SetExportSettings`, `ValidateExport`, `ExportAssets` |
 
-The two mask tools, both import tools and all export tools use the last build. They
-work only while the nodes and the settings are still the ones it was built from.
+The two mask tools, both import tools and `ExportAssets` need a last build that still
+fits the nodes and the settings. `ValidateExport` tells you when it does not.
+`ListArtifacts` lists the files of the last build, also when it is out of date.
+`GetExportSettings` and `SetExportSettings` work without a build.
 
 `SetExportSettings` does the work of the button **Suggest bindings**: the agent writes
-one Landscape layer binding for each `biome_...` file. `ListArtifacts` lists the files.
+one Landscape layer binding for each `biome_...` file.
 
 There is no tool for the Sketch window, for **Show build recipe**, or for deleting
 anything.
@@ -172,4 +174,4 @@ Material, and works on the same setup as the window. Update both together. The s
 
 ## TerrainForge Biomes
 
-There are no agent tools for TerrainForge Biomes yet.
+There are no agent tools for TerrainForge Biomes.

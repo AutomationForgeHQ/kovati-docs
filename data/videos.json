@@ -62,6 +62,13 @@
       "tool": "biomes",
       "intro": "Change what grows where on a test ground, then plant it in your level.",
       "href": "/docs/automation-forge/terrainforge/biomes/workshop"
+    },
+    {
+      "id": "terrain-overview",
+      "title": "TerrainForge: the longer look",
+      "tool": "terrainforge",
+      "intro": "One older video about TerrainForge alone.",
+      "href": "/docs/automation-forge/terrainforge/overview"
     }
   ],
   "videos": [
@@ -557,6 +564,20 @@
         "hash": "2ffa5deed0"
       },
       "youtube": null
+    },
+    {
+      "id": "overview",
+      "title": "I Made Unreal Engine Generate Any Terrain, Real or Imaginary",
+      "tool": "terrainforge",
+      "group": "terrain-overview",
+      "order": 1,
+      "seconds": 407,
+      "summary": "A mountain range from an empty graph, the presets, a real place, the build, the import, and an agent doing the same. Some windows look different now.",
+      "page": "/docs/automation-forge/terrainforge/overview",
+      "poster": "/shots/terrainforge/videos/overview.jpg",
+      "host": "youtube",
+      "vimeo": null,
+      "youtube": "CfemxyIAgSA"
     }
   ]
 }

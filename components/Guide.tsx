@@ -133,22 +133,31 @@ export function TaskInfo({
   )
 }
 
-/** The same task as a request to an AI agent. Not on Biomes pages: no tools there yet. */
-export function AskAgent({ children }: { children: ReactNode }) {
+/** The same task as a request to an AI agent. Not on Biomes pages: there are no tools. */
+export function AskAgent({
+  children,
+  howTo = true,
+}: {
+  children: ReactNode
+  /** Off on the page that the link leads to. */
+  howTo?: boolean
+}) {
   return (
     <aside className="not-prose my-6 rounded-lg border border-fd-border bg-fd-card p-4 text-sm">
       <p className="font-semibold">With an AI agent</p>
       <blockquote className="mt-2 border-s-2 border-fd-border ps-3 text-fd-muted-foreground">
         {children}
       </blockquote>
-      <p className="mt-2">
-        <Link
-          href="/docs/automation-forge/terrainforge/agents"
-          className="text-fd-muted-foreground underline decoration-dotted underline-offset-4 hover:text-fd-primary"
-        >
-          How to connect an agent
-        </Link>
-      </p>
+      {howTo ? (
+        <p className="mt-2">
+          <Link
+            href="/docs/automation-forge/terrainforge/agents#connect-an-agent"
+            className="text-fd-muted-foreground underline decoration-dotted underline-offset-4 hover:text-fd-primary"
+          >
+            How to connect an agent
+          </Link>
+        </p>
+      ) : null}
     </aside>
   )
 }

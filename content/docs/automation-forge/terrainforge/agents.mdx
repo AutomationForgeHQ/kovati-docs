@@ -1,6 +1,6 @@
 ---
 title: Work with an AI agent
-description: What an AI agent can do with TerrainForge and TerrainForge Material, how to connect one, requests that work, and what it cannot do. Biomes has no agent tools yet.
+description: What an AI agent can do with TerrainForge and TerrainForge Material, how to connect one, requests that work, and what it cannot do. Biomes has no agent tools.
 status: shipped
 plugins: [TerrainForgeToolset, TerrainForgeMaterialToolset]
 icon: Bot
@@ -8,7 +8,7 @@ icon: Bot
 
 You can do everything on these pages by hand. For **TerrainForge** and
 **TerrainForge Material** you can also ask an AI agent, such as Claude, in your own
-words. **TerrainForge Biomes has no agent tools yet.**
+words. **TerrainForge Biomes has no agent tools.**
 
 The agent uses the same functions as the buttons in the editor. You see every
 change in the window, and you can go on by hand at any time.
@@ -18,20 +18,40 @@ change in the window, and you can go on by hand at any time.
 1. In the hub, install **TerrainForgeToolset** for the land and
    **TerrainForgeMaterialToolset** for the ground. Both are free. **Install set**
    brings them with TerrainForge.
-2. In Unreal, open **Edit > Plugins** and turn on both, and also Unreal's own **Model
-   Context Protocol** plugin. Restart the editor.
-3. Connect your AI program to the editor, the way Unreal's plugin and your program
-   describe it.
-4. Try it with a harmless question:
+2. In Unreal, open **Edit > Plugins** and turn on both, and also Unreal's own plugin
+   **Unreal MCP**. Restart the editor.
+3. Open **Edit > Editor Preferences**, search for **Model Context Protocol** and tick
+   **Auto Start Server**. From the next start on, the editor waits for an agent at
+   `http://127.0.0.1:8000/mcp`. To start it now, type this in the Unreal console:
 
-<AskAgent>
+   ```text
+   ModelContextProtocol.StartServer
+   ```
+
+4. Connect your AI program. For **Claude Code**, type this in the Unreal console:
+
+   ```text
+   ModelContextProtocol.GenerateClientConfig ClaudeCode
+   ```
+
+   It writes the address into the file `.mcp.json` in your project folder. Open a
+   terminal in that folder, start `claude`, and allow the server **unreal-mcp** when it
+   asks. For another program, write `Cursor`, `VSCode`, `Gemini` or `Codex` instead of
+   `ClaudeCode`, or give it the address from step 3.
+5. Try it with a harmless question:
+
+<AskAgent howTo={false}>
   Which terrain presets are there?
 </AskAgent>
+
+**The agent finds no server?** The editor has to be open. If another program uses port
+8000, change **Server Port Number** on the page from step 3, restart the editor and do
+step 4 again.
 
 **Update a toolset together with its plugin.** A toolset for an older TerrainForge can
 crash the editor.
 
-## What you can ask
+## What you can ask [#example-requests]
 
 Say which terrain or level you mean. If you want to look first, say so: *"Do not
 change anything yet."*

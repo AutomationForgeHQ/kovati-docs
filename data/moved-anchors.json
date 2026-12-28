@@ -13,7 +13,8 @@
     "requirements": "/docs/automation-forge/terrainforge/install#requirements",
     "settings": "/docs/automation-forge/terrainforge/settings#settings",
     "known-limits": "/docs/automation-forge/terrainforge/overview#known-limits",
-    "release-notes": "/docs/automation-forge/terrainforge/overview#release-notes"
+    "release-notes": "/docs/automation-forge/terrainforge/overview#release-notes",
+    "where-to-go-next": "/docs/automation-forge/terrainforge#where-do-you-start"
   },
   "/docs/automation-forge/terrainforge/getting-started": {
     "install-through-the-hub": "/docs/automation-forge/terrainforge/install#install-through-the-hub",
@@ -41,7 +42,9 @@
     "attribution-and-licences": "/docs/automation-forge/terrainforge/gis-sources#attribution-and-licences",
     "the-openstreetmap-vectors-are-a-database": "/docs/automation-forge/terrainforge/gis-sources#the-openstreetmap-vectors-are-a-database",
     "internet-access": "/docs/automation-forge/terrainforge/gis-sources#internet-access",
-    "when-the-public-openstreetmap-server-is-busy": "/docs/automation-forge/terrainforge/gis-sources#when-the-public-openstreetmap-server-is-busy"
+    "when-the-public-openstreetmap-server-is-busy": "/docs/automation-forge/terrainforge/gis-sources#when-the-public-openstreetmap-server-is-busy",
+    "elevation-ranked": "/docs/automation-forge/terrainforge/gis-sources#elevation-sources",
+    "land-cover-and-openstreetmap": "/docs/automation-forge/terrainforge/gis-sources#land-cover"
   },
   "/docs/automation-forge/terrainforge/levels": {
     "the-profile-file": "/docs/automation-forge/terrainforge/level-profiles#the-profile-file",
@@ -52,7 +55,8 @@
     "climate": "/docs/automation-forge/terrainforge/level-profiles#climate",
     "build": "/docs/automation-forge/terrainforge/level-profiles#build",
     "buildrules": "/docs/automation-forge/terrainforge/level-profiles#buildrules",
-    "when-a-profile-is-refused": "/docs/automation-forge/terrainforge/level-profiles#when-a-profile-is-refused"
+    "when-a-profile-is-refused": "/docs/automation-forge/terrainforge/level-profiles#when-a-profile-is-refused",
+    "the-fills-game_level-uses": "/docs/automation-forge/terrainforge/levels#what-is-real-and-what-is-made-up"
   },
   "/docs/automation-forge/terrainforge/material": {
     "your-first-material": "/docs/automation-forge/terrainforge/material/first-material#your-first-material",
@@ -80,7 +84,10 @@
     "what-configure-writes-to-your-project": "/docs/automation-forge/terrainforge/material/displacement#what-configure-writes-to-your-project",
     "river-paint": "/docs/automation-forge/terrainforge/material/river-paint#river-paint",
     "agent-tools": "/docs/automation-forge/terrainforge/agent-tools#agent-tools",
-    "troubleshooting": "/docs/automation-forge/terrainforge/material/troubleshooting#troubleshooting"
+    "troubleshooting": "/docs/automation-forge/terrainforge/material/troubleshooting#troubleshooting",
+    "install-the-plugin": "/docs/automation-forge/terrainforge/install#install-the-plugins",
+    "turn-it-on-in-the-project": "/docs/automation-forge/terrainforge/install#turn-them-on",
+    "open-the-window": "/docs/automation-forge/terrainforge/material/window"
   },
   "/docs/automation-forge/terrainforge/biomes": {
     "plant-your-first-biome": "/docs/automation-forge/terrainforge/biomes/first-biome#plant-your-first-biome",
@@ -88,7 +95,10 @@
     "the-biome-workshop": "/docs/automation-forge/terrainforge/biomes/workshop#the-biome-workshop",
     "use-your-own-meshes": "/docs/automation-forge/terrainforge/biomes/own-plants#use-your-own-meshes",
     "rivers-lakes-and-roads": "/docs/automation-forge/terrainforge/biomes/water-and-roads#rivers-lakes-and-roads",
-    "shipping-a-game": "/docs/automation-forge/terrainforge/biomes/save-and-ship#shipping-a-game"
+    "shipping-a-game": "/docs/automation-forge/terrainforge/biomes/save-and-ship#shipping-a-game",
+    "install-the-plugin": "/docs/automation-forge/terrainforge/install#install-the-plugins",
+    "turn-it-on-in-the-project": "/docs/automation-forge/terrainforge/install#turn-them-on",
+    "open-the-panel": "/docs/automation-forge/terrainforge/biomes/panel"
   },
   "/docs/automation-forge/terrainforge/agents": {
     "the-tools": "/docs/automation-forge/terrainforge/agent-tools#the-tools",
@@ -99,5 +109,9 @@
     "water-looks": "/docs/automation-forge/terrainforge/agent-tools#water-looks",
     "masks-of-an-imported-level": "/docs/automation-forge/terrainforge/agent-tools#masks-of-an-imported-level",
     "skills": "/docs/automation-forge/terrainforge/agent-tools#skills"
+  },
+  "/docs/automation-forge/terrainforge/sketch": {
+    "shape-one-reach": "/docs/automation-forge/terrainforge/sketch#rivers-with-reaches-and-riffles",
+    "shape-the-whole-river": "/docs/automation-forge/terrainforge/sketch#rivers-with-reaches-and-riffles"
   }
 }

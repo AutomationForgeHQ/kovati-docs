@@ -52,6 +52,7 @@ const WORDS = [
   [/\b(simply|just|easily)\b/i, 'a word the house voice avoids'],
   [/\b(coming soon|roadmap|in a future version|will be added)\b/i, 'a promise'],
   [/[€$]\s?\d/, 'a price'],
+  [/→/, 'an arrow: menu paths are written with >'],
   [/\bTerrainForge(?: Material| Biomes)? v?\d+\.\d+/, 'a typed version number: use <PluginVersion>'],
 ]
 
@@ -106,6 +107,12 @@ for (const v of videos) {
   else if (v.group !== 'workflow' && !text.get(page).includes(`<Video id="${v.id}"`)) {
     errors.push(`videos.json ${v.id}: ${nameOf(page)} has no <Video id="${v.id}" />`)
   }
+}
+
+// The Videos page has one heading per group, so a new group has to be added there.
+const videosPage = readFileSync(join(base, 'videos.mdx'), 'utf8')
+for (const g of groups) {
+  if (!videosPage.includes(`<VideoCourse group="${g.id}"`)) errors.push(`videos.mdx: group ${g.id} is missing`)
 }
 
 // Old deep links must still lead to a page. (Their ids are checked by check-links after a build.)

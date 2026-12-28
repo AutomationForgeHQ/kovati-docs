@@ -87,9 +87,9 @@ All of these are registered. No imports.
 | Component | Use |
 |---|---|
 | `<Video id="t2" />` | One tutorial, by id in `data/videos.json`. Optional `caption="..."`. Shows **nothing** on the live site until the video has an address, so never write "see the video above". |
-| `<VideoCourse />` | All videos, grouped. Only on `videos.mdx`. `group="workflow"` shows one group (landing page). |
+| `<VideoCourse group="workflow" heading={false} />` | One group of videos, under a heading of the page. `videos.mdx` has one heading per group, the landing page shows `workflow`. |
 | `<TaskInfo need="..." get="..." lite="..." />` | The box at the top of a task page. `lite` only when Lite and Full differ for this task. |
-| `<AskAgent>Make me a ...</AskAgent>` | The same task as a sentence to an agent. Not on Biomes pages: there are no agent tools for Biomes yet. |
+| `<AskAgent>Make me a ...</AskAgent>` | The same task as a sentence to an agent. Not on Biomes pages: there are no agent tools for Biomes. |
 | `<Pipeline>` with `<PipelineStep step title tool tag href image>` | The four picture cards. Landing page only. |
 | `<StartHere>` with `<StartRow have="..." href="..." go="..." />` | "I have this: go there" rows. Landing and the three overview pages. |
 | `<Shot src width height alt caption />` | A picture. `width` and `height` are the file's real pixels. |
@@ -108,6 +108,7 @@ For artists and level designers. English is a second language for many of them.
 - Explain a special word once where it first matters, or link to `/docs/automation-forge/terrainforge/words`.
 - Say what the tool does **not** do where a reader would expect it.
 - No "simply", "just", "easily". No superlatives. No dashes as punctuation: use a full stop, a comma or a colon.
+- Menu paths with `>`: **File > Save All**. The check refuses arrows.
 - No prices, no version numbers, no dates, no promises about later versions, no comparison with other products.
 - Sketch is **experimental**: say so. Real places are one way to start, not the headline. No tool here makes roads.
 - Free and paid: name it where it changes what the reader can do, once, without selling.
@@ -163,6 +164,8 @@ Only real captures of the tools. Nothing generated, nothing drawn over.
 
 Nothing else changes: the page, the Videos page and the landing page show it after the next build. Replacing the file on Vimeo
 keeps the address. To move a video to YouTube later, set `"host": "youtube"` and `"youtube": "<id>"`.
+
+A new group also needs its heading and `<VideoCourse group="..." heading={false} />` on `videos.mdx`.
 
 To add a new video: a new entry (`page` is the page it stands on, `group` and `order` its place in the course, `seconds` its length),
 a poster at `public/shots/terrainforge/videos/<id>.jpg` (1280 x 720, under 150 KB, a frame from the video itself),

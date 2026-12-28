@@ -38,7 +38,10 @@ export function VideoCourse({
 }: {
   /** A group id from data/videos.json. Leave it out for all of them. */
   group?: string
-  /** Off when the page already has a heading above it. */
+  /**
+   * Off when the page has a heading above it. Prefer that: a heading in the MDX
+   * is in "On this page", one drawn here is not.
+   */
   heading?: boolean
 }) {
   const groups = videoGroups
@@ -58,15 +61,13 @@ export function VideoCourse({
   return (
     <>
       {groups.map((g) => (
-        <section key={g.id} className="not-prose my-10 first:mt-6">
+        <section key={g.id} className={heading ? 'not-prose my-10 first:mt-6' : 'not-prose mb-10'}>
           {heading ? (
-            <>
-              <h2 id={g.id} className="scroll-mt-24 text-xl font-semibold tracking-tight">
-                {g.title}
-              </h2>
-              <p className="mt-1 text-sm text-fd-muted-foreground">{g.intro}</p>
-            </>
+            <h2 id={g.id} className="scroll-mt-24 text-xl font-semibold tracking-tight">
+              {g.title}
+            </h2>
           ) : null}
+          <p className="mt-1 text-sm text-fd-muted-foreground">{g.intro}</p>
           <ol className="mt-4 grid list-none gap-x-4 gap-y-6 p-0 sm:grid-cols-2">
             {g.list.map((v) => (
               <li key={v.id}>

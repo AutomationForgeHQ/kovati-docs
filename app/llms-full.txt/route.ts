@@ -80,7 +80,7 @@ function clean(mdx: string): string {
       .filter(([, k]) => attr(a, k))
       .map(([label, k]) => `- ${label}: ${attr(a, k)}`)
       .join('\n') + '\n')
-  out = out.replace(/<AskAgent>([\s\S]*?)<\/AskAgent>/g, (_m, body) =>
+  out = out.replace(/<AskAgent[^>]*>([\s\S]*?)<\/AskAgent>/g, (_m, body) =>
     `\nWith an AI agent, ask:\n\n> ${flat(body)}\n`)
   out = out.replace(/<\/?(Pipeline|StartHere)>/g, '')
 

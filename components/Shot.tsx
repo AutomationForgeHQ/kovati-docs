@@ -43,7 +43,9 @@ export function Shot({
         alt={alt}
         width={width}
         height={height}
-        className="w-full rounded-lg border border-fd-border bg-fd-muted"
+        className="h-auto w-full rounded-lg border border-fd-border bg-fd-muted"
+        // Never wider than its own pixels (plus the border): a stretched panel is a blurred one.
+        style={{ maxWidth: width + 2 }}
       />
       {caption ? (
         <figcaption className="mt-2 text-sm text-fd-muted-foreground">

@@ -19,6 +19,9 @@ inside the editor.
 
 ## The four steps
 
+First, [install the plugins and turn them on](/docs/automation-forge/terrainforge/install).
+Then go from the land to the plants:
+
 <Pipeline>
   <PipelineStep
     step={1}
@@ -26,7 +29,7 @@ inside the editor.
     tool="TerrainForge"
     tag="Lite is free"
     href="/docs/automation-forge/terrainforge/getting-started"
-    image="/shots/terrainforge/videos/part1.jpg"
+    image="/shots/terrainforge/terrain/index-land.jpg"
   >
     Start from a preset, change a few numbers and build the terrain with its rivers and lakes.
   </PipelineStep>
@@ -36,7 +39,7 @@ inside the editor.
     tool="TerrainForge"
     tag="Lite is free"
     href="/docs/automation-forge/terrainforge/import-level"
-    image="/shots/terrainforge/videos/part2.jpg"
+    image="/shots/terrainforge/terrain/import-level-result.jpg"
   >
     One button makes a new level with a landscape, water and paint layers. The colours are still flat.
   </PipelineStep>
@@ -46,7 +49,7 @@ inside the editor.
     tool="TerrainForge Material"
     tag="Free"
     href="/docs/automation-forge/terrainforge/material/first-material"
-    image="/shots/terrainforge/videos/part3.jpg"
+    image="/shots/terrainforge/material/index-ground.jpg"
   >
     Every paint layer gets a surface from your project. The tool suggests them, you decide.
   </PipelineStep>
@@ -56,7 +59,7 @@ inside the editor.
     tool="TerrainForge Biomes"
     tag="Paid"
     href="/docs/automation-forge/terrainforge/biomes/first-biome"
-    image="/shots/terrainforge/videos/part6.jpg"
+    image="/shots/terrainforge/biomes/index-planted-level.jpg"
   >
     Forest grows where forest is painted and stays out of the river. First with placeholders, then with your own plants.
   </PipelineStep>
@@ -67,7 +70,9 @@ Material covers each one with a surface, and Biomes reads them to know what
 grows where. That is why one small click matters: press **Suggest bindings**
 before you import, and the paint layers get the names of your biomes.
 
-<VideoCourse group="workflow" />
+## The whole way, in six videos [#workflow]
+
+<VideoCourse group="workflow" heading={false} />
 
 ## Where do you start?
 
@@ -75,12 +80,12 @@ You do not need all three. Material and Biomes work on any Unreal landscape, als
 on one you made by hand.
 
 <StartHere>
+  <StartRow have="Nothing is installed yet" href="/docs/automation-forge/terrainforge/install" go="Install and turn on" />
   <StartRow have="I have no landscape yet" href="/docs/automation-forge/terrainforge/getting-started" go="Make your first terrain" />
   <StartRow have="I have a landscape and want better ground" href="/docs/automation-forge/terrainforge/material/hand-made-landscape" go="Use Material on your landscape" />
   <StartRow have="I have a landscape and want plants" href="/docs/automation-forge/terrainforge/biomes/first-biome" go="Plant your first biome" />
   <StartRow have="I have a heightmap from another program" href="/docs/automation-forge/terrainforge/heightmap" go="Use your own heightmap" />
   <StartRow have="I want a real place" href="/docs/automation-forge/terrainforge/levels" go="Make a level from a real place" />
-  <StartRow have="Nothing is installed yet" href="/docs/automation-forge/terrainforge/install" go="Install and turn on" />
 </StartHere>
 
 ## Free and paid
@@ -99,7 +104,7 @@ is watermarked. See
 
 Everything on these pages can be done by hand in the editor. For TerrainForge and
 TerrainForge Material you can also ask an AI agent, because both have tools for
-it. TerrainForge Biomes has no agent tools yet. See
+it. TerrainForge Biomes has no agent tools. See
 [Work with an AI agent](/docs/automation-forge/terrainforge/agents).
 
 ## Looking for one answer?
