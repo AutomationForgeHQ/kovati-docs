@@ -1,6 +1,7 @@
 import './global.css'
 import { RootProvider } from 'fumadocs-ui/provider/next'
 import KovatiSearchDialog from '@/components/SearchDialog'
+import { families } from '@/lib/lines'
 import { Analytics } from '@/components/Analytics'
 import { ConsentBanner } from '@/components/ConsentBanner'
 import { site } from '@/lib/site'
@@ -17,6 +18,8 @@ const archivo = Archivo({
   subsets: ['latin'],
   variable: '--font-archivo',
   display: 'swap',
+  // Headings use the wide cut, as on kovati.dev. See `.kv-wide`.
+  axes: ['wdth'],
 })
 
 const plexMono = IBM_Plex_Mono({
@@ -33,7 +36,7 @@ export const metadata: Metadata = {
     template: '%s · Kovati Docs',
   },
   description:
-    'Documentation for Automation Forge, the Kovati tools, and the PlayableOps discipline behind them.',
+    'Documentation for the Kovati plugins for Unreal Engine: TerrainForge, MeshForge, MotionForge and the rest of the Forge families, and Automation Forge, which connects them.',
   openGraph: {
     siteName: 'Kovati Docs',
     type: 'website',
@@ -51,6 +54,9 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   robots: { index: true, follow: true },
 }
+
+/** For the search dialog, which runs in the browser and must not carry the manifest there. */
+const familyLinks = families.map((f): [string, string] => [f.name, f.href])
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
@@ -81,7 +87,7 @@ gtag('consent','default',{analytics_storage:c,ad_storage:c,ad_user_data:c,ad_per
           The dialog is ours because the index is static — see
           components/SearchDialog.tsx for why the built-in one cannot serve it.
         */}
-        <RootProvider search={{ SearchDialog: KovatiSearchDialog }}>
+        <RootProvider search={{ SearchDialog: KovatiSearchDialog, options: { links: familyLinks } }}>
           {children}
         </RootProvider>
         <Analytics />

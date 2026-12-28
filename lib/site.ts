@@ -35,7 +35,7 @@ export const site = {
   repo: 'https://github.com/AutomationForgeHQ/kovati-docs',
 
   description:
-    'Documentation for Automation Forge, the Kovati tools, and the PlayableOps discipline behind them.',
+    'Documentation for the Kovati plugins for Unreal Engine: TerrainForge, MeshForge, MotionForge and the rest of the Forge families, and Automation Forge, which connects them.',
 
   /** What the share card says. Short enough to read at card size. */
   claim: 'Written against the source, not from memory.',

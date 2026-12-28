@@ -2,19 +2,32 @@ import { docs } from '@/.source/server'
 import { loader } from 'fumadocs-core/source'
 import { icons } from 'lucide-react'
 import { createElement } from 'react'
+import { lineOf } from '@/lib/lines'
 
 /**
  * The whole wiki is one collection under `/docs`, split into *roots* — a
  * `meta.json` carrying `"root": true` marks a product line, and Fumadocs then
  * gives that line its own sidebar tree with a switcher above it.
  *
- * That keeps the product-line split a content decision. Adding Kovati Pro or
- * Kovati Studio later is a folder and a `meta.json`, not a route or a build
- * change — which matters, because both are reserved and neither is written.
+ * What a line is called, its picture and its place on the start page are in
+ * `data/lines.json`. See "Product lines" in README.md.
  */
 export const source = loader({
   baseUrl: '/docs',
   source: docs.toFumadocsSource(),
+  pageTree: {
+    transformers: [
+      {
+        // The first page of a line carries the line's name as its title. In the
+        // line's own sidebar, right under that same name, it says what it is.
+        file(node, filePath) {
+          return filePath && /^[\w-]+\/index\.mdx$/.test(filePath) && lineOf(filePath.split('/')[0])?.steps
+            ? { ...node, name: 'Start here' }
+            : node
+        },
+      },
+    ],
+  },
   /**
    * Resolve a frontmatter or `meta.json` icon name against lucide.
    *

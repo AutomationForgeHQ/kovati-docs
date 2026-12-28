@@ -1,0 +1,53 @@
+---
+title: Engines
+description: The two engines behind SurfaceForge. One runs on your graphics card, one in the cloud.
+status: overview
+plugins: [SurfaceForgeLocal, SurfaceForgePatina]
+icon: Cpu
+---
+
+You need an engine to make a material from words or from an example picture. You do not
+need one for [a photo](/docs/surfaceforge/make-a-material#from-a-photo) or
+[your own maps](/docs/surfaceforge/make-a-material#from-maps-you-have).
+
+| | SurfaceForge Local | SurfaceForge PATINA |
+|---|---|---|
+| Runs | On your own NVIDIA graphics card | In the cloud, on fal.ai |
+| Needs | 12 GB of video memory, Docker Desktop | A fal.ai key and credit on that account |
+| Each generation | Costs nothing | Is paid to fal.ai. The panel shows the price first |
+| Size | 512 pixels | Up to 2048 pixels, and it can enlarge to 8192 |
+| An example picture | Is used instead of your words | Is used together with your words |
+
+**Try Local first if your graphics card can run it.** Choose PATINA if it cannot, or if
+you need larger textures.
+
+## SurfaceForge Local [#surfaceforge-local]
+
+It runs in a container on your computer, so you need Docker Desktop with NVIDIA support.
+The first start downloads about 22 GB. After that you need no account and no
+connection. [Keys and runners](/docs/automation-forge/keys) explains how to start and stop
+a runner.
+
+It has two models:
+
+| Model | Makes | Good to know |
+|---|---|---|
+| **StableMaterials** | Base colour, normal, height, roughness, metallic, at 512 pixels | The usual choice. It is weak at fixed layouts such as rows of rivets. Its licence, OpenRAIL, limits some uses, so read it before you ship |
+| **MatFuse** | Base colour, normal, roughness, specular, at 256 pixels | Has no metallic map, and SurfaceForge uses a master material that fits. MIT licence |
+
+The runner is only needed to generate. Your finished materials do not depend on it.
+
+## SurfaceForge PATINA [#surfaceforge-patina]
+
+1. Make an account at [fal.ai](https://fal.ai), create a key, and put credit on the
+   account.
+2. In Unreal, open **Tools**, and under **Automation Forge** choose **Keys**. Enter the
+   key for SurfaceForge PATINA.
+
+**Test Connection** only says that there is a key. The first generation shows whether it
+works. *"User is locked. Reason: Exhausted balance."* means that the account has no
+credit.
+
+It makes base colour, normal, roughness, metallic and height. Making a small texture and
+enlarging it costs much less than making a large one. The panel shows both prices before
+you press.

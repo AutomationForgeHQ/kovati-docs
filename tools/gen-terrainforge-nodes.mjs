@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Write content/docs/automation-forge/terrainforge/nodes.mdx from
+ * Write content/docs/terrainforge/nodes.mdx from
  * data/terrainforge-nodes.json.
  *
  *   node tools/export-terrainforge-nodes.mjs <TerrainForge plugin folder>   # source -> JSON
@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const data = JSON.parse(readFileSync(join(root, 'data', 'terrainforge-nodes.json'), 'utf8'))
-const target = join(root, 'content', 'docs', 'automation-forge', 'terrainforge', 'nodes.mdx')
+const target = join(root, 'content', 'docs', 'terrainforge', 'nodes.mdx')
 
 /** The categories in the order the editor's node library shows them. */
 const CATEGORY_ORDER = ['Generate', 'Landforms', 'Layer', 'Shape', 'Simulate', 'Water', 'Select', 'Color', 'Export']
@@ -173,7 +173,7 @@ second writes this page from that file.
   **Every node runs natively.** There is no node that needs another program or
   a service. Where a node has a GPU kernel and the Compute setting allows it,
   part of it runs on the graphics card; the result is checked against the CPU
-  version. See [GPU compute](/docs/automation-forge/terrainforge#gpu-compute).
+  version. See [GPU compute](/docs/terrainforge/overview#gpu-compute).
 </Callout>
 
 ## Reading the tables

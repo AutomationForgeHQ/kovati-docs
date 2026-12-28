@@ -1,0 +1,28 @@
+{
+  "title": "TerrainForge",
+  "description": "Make land from a real place or a node graph, as a level you can walk.",
+  "icon": "Mountain",
+  "root": true,
+  "pages": [
+    "index",
+    "getting-started",
+    "overview",
+    "---Make a terrain---",
+    "sketch",
+    "levels",
+    "gis",
+    "nodes",
+    "---Add-ons---",
+    "material",
+    "biomes",
+    "---Look something up---",
+    "agents",
+    "troubleshooting",
+    "whats-new",
+    "---Automation Forge---",
+    "[The hub](/docs/automation-forge/hub)",
+    "[Account](/docs/automation-forge/accounts)",
+    "[Keys and runners](/docs/automation-forge/keys)",
+    "[Install and sign-in problems](/docs/automation-forge/troubleshooting)"
+  ]
+}

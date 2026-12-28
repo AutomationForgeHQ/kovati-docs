@@ -1,0 +1,31 @@
+---
+title: Install FaceForge
+description: Get FaceForge from the hub, turn it on in your project, and find it in Unreal.
+icon: Download
+---
+
+You need Windows 10 or 11 and Unreal Engine. The table below says which Unreal
+versions each plugin runs in.
+
+<InstallLine line="faceforge" />
+
+## Where to find it in Unreal
+
+Open **Tools**, and under **Automation Forge** choose **Face Bank**. Then
+[solve a voice line](/docs/faceforge/overview#solve-and-bake-are-separate-deliberately).
+
+## What you need besides it
+
+An engine turns the voice into face movement. **FaceForge MetaHuman** uses the solver
+that is inside Unreal, so it needs no key. **FaceForge ACE** uses NVIDIA
+Audio2Face-3D on your graphics card or a rented one.
+[Compare the engines](/docs/faceforge/providers).
+
+A plugin that works in the cloud needs a key from that service, and one that works on your graphics card needs its runner started. [Keys and runners](/docs/automation-forge/keys) explains both.
+
+## What is in the set
+
+<LinePlugins line="faceforge" />
+
+If something does not install or does not show up, look at
+[install and sign-in problems](/docs/automation-forge/troubleshooting).

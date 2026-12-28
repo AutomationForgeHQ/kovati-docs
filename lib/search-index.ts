@@ -1,4 +1,5 @@
 import { source } from '@/lib/source'
+import { families, familyOf, top } from '@/lib/lines'
 
 /**
  * Two search indexes, because one of them grows without limit.
@@ -14,6 +15,10 @@ import { source } from '@/lib/source'
  * holds the release notes. The dialog fetches the second one only when the
  * reader asks for it, which most never will.
  *
+ * The prose index also knows families. A family's pages carry its id as a tag,
+ * and the Automation Forge pages carry every id: somebody searching inside
+ * MeshForge for "key" or "install" needs the page about keys, and it is there.
+ *
  * The split is by URL rather than by a frontmatter flag on purpose: the
  * changelog pages are generated, and a generator that has to remember to set a
  * flag is a generator that will one day forget.
@@ -27,6 +32,14 @@ export type IndexEntry = {
   description?: string
   url: string
   structuredData: unknown
+  tag: string[]
+}
+
+const everyFamily = families.map((f) => f.id)
+
+function tagsOf(slugs: string[]): string[] {
+  if (slugs[0] === top.id) return everyFamily
+  return familyOf(slugs[0]) ? [slugs[0]] : []
 }
 
 function entriesWhere(keep: (slugs: string[]) => boolean): IndexEntry[] {
@@ -38,6 +51,7 @@ function entriesWhere(keep: (slugs: string[]) => boolean): IndexEntry[] {
       description: page.data.description,
       url: page.url,
       structuredData: page.data.structuredData,
+      tag: tagsOf(page.slugs),
     })
     return acc
   }, [])

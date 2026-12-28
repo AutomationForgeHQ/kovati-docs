@@ -1,0 +1,25 @@
+{
+  "title": "SpeechForge",
+  "description": "Cast voices, write lines and voice them in other languages.",
+  "icon": "AudioLines",
+  "root": true,
+  "pages": [
+    "index",
+    "install",
+    "overview",
+    "concepts",
+    "---Guides---",
+    "casting",
+    "localisation",
+    "[The dialogue pipeline](/docs/automation-forge/dialogue-pipeline)",
+    "---Look something up---",
+    "providers",
+    "agent-tools",
+    "whats-new",
+    "---Automation Forge---",
+    "[The hub](/docs/automation-forge/hub)",
+    "[Account](/docs/automation-forge/accounts)",
+    "[Keys and runners](/docs/automation-forge/keys)",
+    "[Install and sign-in problems](/docs/automation-forge/troubleshooting)"
+  ]
+}

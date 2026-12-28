@@ -5,6 +5,9 @@ import { site } from '@/lib/site'
 export const dynamic = 'force-static'
 
 /**
+ * `/docs/` is not listed: it is the start page again and names `/` as the
+ * canonical address.
+ *
  * Every page, from the same loader the sidebar is built from.
  *
  * Listing routes by hand would mean a file that is wrong the first time
@@ -14,7 +17,7 @@ export const dynamic = 'force-static'
  * GitHub release.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = source.getPages().map((page) => ({
+  const pages = source.getPages().filter((page) => page.slugs.length > 0).map((page) => ({
     url: `${site.url}${page.url}`,
     changeFrequency: 'weekly' as const,
     // A changelog page moves when its plugin releases; a prose page when it is

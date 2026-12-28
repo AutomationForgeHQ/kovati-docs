@@ -1,0 +1,76 @@
+---
+title: Stamp your first mark
+description: Put a scar or a tattoo on a character, change it, bake it into a version and put it on.
+status: overview
+plugins: [SkinForge]
+icon: Stamp
+---
+
+At the end of this page your character wears a mark, and its original textures and
+materials are still there.
+
+You need SkinForge [installed and turned on](/docs/skinforge/install), and a
+character: any skeletal mesh, or an assembled MetaHuman.
+
+## Make a skin set [#make-a-skin-set]
+
+A skin set remembers the meshes of one character, its marks and its versions.
+
+1. In the Content Browser, select the character's skeletal meshes. For a MetaHuman,
+   select its face mesh and its body mesh.
+2. Open **Tools**, and under **Automation Forge** choose **SkinForge**.
+3. Press **New set**.
+
+You now see the character in the window. Drag on an empty place to turn it, scroll to
+zoom, and press **F** to see all of it.
+
+## Stamp it [#stamp-it]
+
+1. In **Decals**, press **Add starter decals**. You get scars, tattoos and implants to
+   try.
+2. Click one of them, then click on the skin. Keep the button down to slide the mark
+   to its place.
+3. Change it in **Layer**: size, turn, tint, opacity, how much colour, and relief. You
+   see every change at once.
+
+With the mouse you can work faster:
+
+| Do | Get |
+|---|---|
+| Click a mark on the skin | Select it. Drag to move it along the skin |
+| **Ctrl** and scroll | Make it larger or smaller |
+| **Shift** and scroll | Turn it |
+| **Delete** | Remove it |
+| **Esc** | Stop stamping, or select nothing |
+
+Every step can be undone.
+
+## Bake a version [#bake-a-version]
+
+1. In **Bake and versions**, press **Bake new version**. SkinForge writes copies of the
+   textures with your visible layers in them, and new materials that use them.
+2. Choose the **Baked** view and look at the mark closely. This view shows the new
+   textures, not the preview.
+3. In **Apply**, press **Find users**. The list shows what uses the original materials,
+   such as the character's Blueprint.
+4. Press **Apply** beside the ones that should wear the mark, then **Save**.
+
+To take it off again, press **Revert**. To change it, press **Edit layers**, change the
+layers and bake again.
+
+Check the result in your level, with the character moving, before you count on it.
+
+## Use your own image [#use-your-own-image]
+
+In **Decals**, press **Import image...** and choose a PNG with a transparent
+background. The picture is the colour, and what is not transparent is the mark.
+
+If your mark has more than one map, name the files the way painting programs export
+them: `Scar_BaseColor`, `Scar_Normal`, `Scar_Roughness`, `Scar_Height`. Choose them
+together and they become one mark. Normal maps are read the way Unreal reads them
+(DirectX); if yours was made for OpenGL, flip it on the mark.
+
+## Next
+
+- [Versions, Wrap and Planar, Lite and Full](/docs/skinforge/overview)
+- [Let an AI agent do it](/docs/skinforge/agent-tools)

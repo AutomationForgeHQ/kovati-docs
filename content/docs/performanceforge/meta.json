@@ -1,0 +1,22 @@
+{
+  "title": "PerformanceForge",
+  "description": "Record your voice and face with a webcam, take by take.",
+  "icon": "Mic",
+  "root": true,
+  "pages": [
+    "index",
+    "install",
+    "overview",
+    "---Guides---",
+    "sessions-and-takes",
+    "[The dialogue pipeline](/docs/automation-forge/dialogue-pipeline)",
+    "---Look something up---",
+    "agent-tools",
+    "whats-new",
+    "---Automation Forge---",
+    "[The hub](/docs/automation-forge/hub)",
+    "[Account](/docs/automation-forge/accounts)",
+    "[Keys and runners](/docs/automation-forge/keys)",
+    "[Install and sign-in problems](/docs/automation-forge/troubleshooting)"
+  ]
+}

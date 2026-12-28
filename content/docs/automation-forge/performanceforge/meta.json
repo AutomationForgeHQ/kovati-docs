@@ -1,9 +1,0 @@
-{
-  "title": "PerformanceForge",
-  "description": "Record performances as sessions and takes",
-  "icon": "Mic",
-  "pages": [
-    "sessions-and-takes",
-    "toolset"
-  ]
-}

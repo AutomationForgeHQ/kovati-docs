@@ -1,0 +1,28 @@
+{
+  "title": "MotionForge",
+  "description": "Describe a motion and get it as a clip on your own character.",
+  "icon": "PersonStanding",
+  "root": true,
+  "pages": [
+    "index",
+    "install",
+    "overview",
+    "concepts",
+    "---Guides---",
+    "retargeting",
+    "sequencer",
+    "---Add-ons---",
+    "quality",
+    "montageforge",
+    "---Look something up---",
+    "providers",
+    "agent-tools",
+    "troubleshooting",
+    "whats-new",
+    "---Automation Forge---",
+    "[The hub](/docs/automation-forge/hub)",
+    "[Account](/docs/automation-forge/accounts)",
+    "[Keys and runners](/docs/automation-forge/keys)",
+    "[Install and sign-in problems](/docs/automation-forge/troubleshooting)"
+  ]
+}

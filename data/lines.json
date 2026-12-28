@@ -1,0 +1,896 @@
+{
+  "top": {
+    "id": "automation-forge",
+    "name": "Automation Forge",
+    "line": "The line that connects everything below: one app, one account, one place for keys and agents.",
+    "short": "Account, hub, keys and agents",
+    "icon": "Hammer",
+    "sets": [
+      "automationforge"
+    ],
+    "doors": [
+      {
+        "title": "Install",
+        "text": "From nothing to your first plugin",
+        "href": "/docs/automation-forge/getting-started"
+      },
+      {
+        "title": "The hub",
+        "text": "Install, update and run",
+        "href": "/docs/automation-forge/hub"
+      },
+      {
+        "title": "Account and keys",
+        "text": "Sign in, and keys for paid services",
+        "href": "/docs/automation-forge/accounts"
+      },
+      {
+        "title": "AI agents",
+        "text": "Let an agent work in your editor",
+        "href": "/docs/automation-forge/agents"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Get the hub",
+        "text": "One small Windows app that installs and updates every plugin.",
+        "href": "/docs/automation-forge/getting-started#get-the-hub"
+      },
+      {
+        "title": "Sign in",
+        "text": "One free account for the website, the hub and the command line.",
+        "href": "/docs/automation-forge/getting-started#create-an-account-and-sign-in"
+      },
+      {
+        "title": "Add a family",
+        "text": "Pick one below, install it, then turn it on in your project.",
+        "href": "/docs/automation-forge/getting-started#add-a-forge-set"
+      }
+    ],
+    "tasks": [
+      {
+        "want": "I want to run several steps in one go",
+        "go": "Build a pipeline",
+        "href": "/docs/automation-forge/pipelines"
+      },
+      {
+        "want": "I want voices, recordings and faces to work together",
+        "go": "The dialogue pipeline",
+        "href": "/docs/automation-forge/dialogue-pipeline"
+      },
+      {
+        "want": "A plugin asks me for a key",
+        "go": "Keys, settings and runners",
+        "href": "/docs/automation-forge/keys"
+      },
+      {
+        "want": "I want to know which services the plugins can use",
+        "go": "Integrations",
+        "href": "/docs/automation-forge/integrations"
+      },
+      {
+        "want": "I would rather type commands",
+        "go": "The forge command line",
+        "href": "/docs/automation-forge/cli"
+      },
+      {
+        "want": "Something does not install or sign in",
+        "go": "Troubleshooting",
+        "href": "/docs/automation-forge/troubleshooting"
+      }
+    ],
+    "reference": [
+      {
+        "title": "What Automation Forge is",
+        "href": "/docs/automation-forge/overview"
+      },
+      {
+        "title": "Ideas every family shares",
+        "href": "/docs/automation-forge/concepts"
+      },
+      {
+        "title": "Open, free and paid",
+        "href": "/docs/automation-forge/distribution"
+      },
+      {
+        "title": "All plugins and versions",
+        "href": "/docs/releases"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "id": "world",
+      "title": "Build the world and what is in it"
+    },
+    {
+      "id": "characters",
+      "title": "Make characters move and speak"
+    }
+  ],
+  "families": [
+    {
+      "id": "terrainforge",
+      "name": "TerrainForge",
+      "group": "world",
+      "line": "Make land from a real place or a node graph, as a level you can walk.",
+      "short": "Land, ground and plants",
+      "icon": "Mountain",
+      "sets": [
+        "terrainforge"
+      ],
+      "belongs": "Material, Biomes",
+      "imageAlt": "A mountain lake in Unreal Engine with reeds on the near shore, green slopes and a rocky peak behind.",
+      "action": {
+        "title": "Make your first terrain",
+        "href": "/docs/terrainforge/getting-started"
+      },
+      "install": "/docs/terrainforge/getting-started",
+      "steps": [
+        {
+          "title": "Build a terrain",
+          "text": "Start from a preset, change a few numbers and build.",
+          "href": "/docs/terrainforge/getting-started#create-a-terrain-definition-from-a-preset"
+        },
+        {
+          "title": "Turn it into a level",
+          "text": "The import makes a level with a landscape, water and paint layers.",
+          "href": "/docs/terrainforge/getting-started#import-it-as-a-world-partition-landscape"
+        }
+      ],
+      "tasks": [
+        {
+          "want": "I want a real place",
+          "go": "Make a level from a real place",
+          "href": "/docs/terrainforge/levels"
+        },
+        {
+          "want": "I want to draw the ridges and rivers myself",
+          "go": "Draw a sketch",
+          "href": "/docs/terrainforge/sketch"
+        },
+        {
+          "want": "I have a landscape and want better ground",
+          "go": "Use Material on your landscape",
+          "href": "/docs/terrainforge/material"
+        },
+        {
+          "want": "I have a landscape and want plants",
+          "go": "Plant it with Biomes",
+          "href": "/docs/terrainforge/biomes"
+        },
+        {
+          "want": "I changed the terrain and want to update my level",
+          "go": "Update the paint masks",
+          "href": "/docs/terrainforge/getting-started#update-the-paint-masks-of-an-existing-level"
+        }
+      ],
+      "addons": [
+        {
+          "name": "TerrainForge Material",
+          "text": "Gives any landscape real ground from your own surfaces. Works without TerrainForge.",
+          "href": "/docs/terrainforge/material",
+          "image": "/shots/families/addon-material.jpg"
+        },
+        {
+          "name": "TerrainForge Biomes",
+          "text": "Plants any landscape with trees, rocks and ground cover. Works without TerrainForge.",
+          "href": "/docs/terrainforge/biomes",
+          "image": "/shots/families/addon-biomes.jpg"
+        }
+      ],
+      "videos": [
+        {
+          "youtube": "CfemxyIAgSA",
+          "title": "Make any terrain, real or imaginary"
+        }
+      ],
+      "reference": [
+        {
+          "title": "Overview, Lite and Full",
+          "href": "/docs/terrainforge/overview"
+        },
+        {
+          "title": "Node reference",
+          "href": "/docs/terrainforge/nodes"
+        },
+        {
+          "title": "Map data and its sources",
+          "href": "/docs/terrainforge/gis"
+        },
+        {
+          "title": "Tools for AI agents",
+          "href": "/docs/terrainforge/agents"
+        },
+        {
+          "title": "Problems and fixes",
+          "href": "/docs/terrainforge/troubleshooting"
+        }
+      ],
+      "agents": "/docs/terrainforge/agents",
+      "lite": true
+    },
+    {
+      "id": "meshforge",
+      "name": "MeshForge",
+      "group": "world",
+      "line": "Turn a picture or a sentence into a prop, and fit outfits to a body.",
+      "short": "Props, parts and garments",
+      "icon": "Box",
+      "sets": [
+        "meshforge"
+      ],
+      "belongs": "Garment, Cloud, TRELLIS",
+      "imageAlt": "A white and orange off-road buggy parked in a flowering forest meadow in Unreal Engine.",
+      "action": {
+        "title": "Make your first prop",
+        "href": "/docs/meshforge/overview#five-stages"
+      },
+      "steps": [
+        {
+          "title": "Describe a prop",
+          "text": "Write what it is, or bring your own picture.",
+          "href": "/docs/meshforge/overview#concept"
+        },
+        {
+          "title": "Check it and import it",
+          "text": "Look at the takes, set size, pivot and collision, then import.",
+          "href": "/docs/meshforge/overview#import"
+        }
+      ],
+      "tasks": [
+        {
+          "want": "I do not know which engine to choose",
+          "go": "Compare the engines",
+          "href": "/docs/meshforge/providers#choosing"
+        },
+        {
+          "want": "I want the lid separate from the crate",
+          "go": "Split into Parts",
+          "href": "/docs/meshforge/split-into-parts"
+        },
+        {
+          "want": "I want a part to turn on its hinge",
+          "go": "Part Pivots",
+          "href": "/docs/meshforge/part-pivots"
+        },
+        {
+          "want": "I want to change the mesh in Blender",
+          "go": "The Blender round trip",
+          "href": "/docs/meshforge/post-processing#edit-in-blender--the-round-trip"
+        },
+        {
+          "want": "I have an outfit and a character",
+          "go": "Fit a garment",
+          "href": "/docs/meshforge/garment"
+        },
+        {
+          "want": "I want to know where my files are",
+          "go": "Where things land",
+          "href": "/docs/meshforge/concepts#where-things-land"
+        }
+      ],
+      "addons": [
+        {
+          "name": "MeshForge Garment",
+          "text": "Fits an outfit to a body and skins it, so it moves with the character. Needs MeshForge.",
+          "href": "/docs/meshforge/garment",
+          "image": "/shots/families/addon-garment.jpg"
+        }
+      ],
+      "engines": [
+        {
+          "name": "MeshForge Cloud",
+          "runs": "In the cloud, with your Meshy, Tripo or Aholo account",
+          "href": "/docs/meshforge/providers#meshy--hosted"
+        },
+        {
+          "name": "MeshForge TRELLIS",
+          "runs": "On your graphics card, or on a rented one",
+          "href": "/docs/meshforge/providers#trellis2--local-and-reproducible"
+        }
+      ],
+      "videos": [
+        {
+          "youtube": "pdUPMhlScu4",
+          "title": "From a prompt to a finished mesh in Unreal"
+        }
+      ],
+      "reference": [
+        {
+          "title": "Overview",
+          "href": "/docs/meshforge/overview"
+        },
+        {
+          "title": "Concepts: definitions and takes",
+          "href": "/docs/meshforge/concepts"
+        },
+        {
+          "title": "Engines and their settings",
+          "href": "/docs/meshforge/providers"
+        },
+        {
+          "title": "Tools for AI agents",
+          "href": "/docs/meshforge/agent-tools"
+        }
+      ],
+      "agents": "/docs/meshforge/agent-tools"
+    },
+    {
+      "id": "surfaceforge",
+      "name": "SurfaceForge",
+      "group": "world",
+      "line": "Make a tiling material from a sentence or a photo.",
+      "short": "Materials",
+      "icon": "Palette",
+      "sets": [
+        "surfaceforge"
+      ],
+      "belongs": "Local, PATINA",
+      "imageAlt": "A mossy red brick material made with SurfaceForge, beside two of its maps: the normal map and a greyscale map.",
+      "action": {
+        "title": "Make your first material",
+        "href": "/docs/surfaceforge/make-a-material"
+      },
+      "steps": [
+        {
+          "title": "Describe a surface",
+          "text": "Write it in words, or start from a photo or your own maps.",
+          "href": "/docs/surfaceforge/make-a-material#choose-where-to-start"
+        },
+        {
+          "title": "Keep the one you like",
+          "text": "Compare the previews, choose one and turn it into a material.",
+          "href": "/docs/surfaceforge/make-a-material#from-a-description"
+        }
+      ],
+      "tasks": [
+        {
+          "want": "I have a photo of a surface",
+          "go": "Start from a photo",
+          "href": "/docs/surfaceforge/make-a-material#from-a-photo"
+        },
+        {
+          "want": "I already have texture maps",
+          "go": "Start from your maps",
+          "href": "/docs/surfaceforge/make-a-material#from-maps-you-have"
+        },
+        {
+          "want": "The pattern is too big or too small",
+          "go": "Set the scale and placement",
+          "href": "/docs/surfaceforge/make-a-material#set-the-scale-and-placement"
+        },
+        {
+          "want": "I do not know which engine to choose",
+          "go": "Compare the engines",
+          "href": "/docs/surfaceforge/providers"
+        }
+      ],
+      "engines": [
+        {
+          "name": "SurfaceForge Local",
+          "runs": "On your graphics card, with no account",
+          "href": "/docs/surfaceforge/providers#surfaceforge-local"
+        },
+        {
+          "name": "SurfaceForge PATINA",
+          "runs": "In the cloud, with your own fal.ai key",
+          "href": "/docs/surfaceforge/providers#surfaceforge-patina"
+        }
+      ],
+      "reference": [
+        {
+          "title": "Overview",
+          "href": "/docs/surfaceforge/overview"
+        },
+        {
+          "title": "Engines",
+          "href": "/docs/surfaceforge/providers"
+        },
+        {
+          "title": "Known limits",
+          "href": "/docs/surfaceforge/make-a-material#known-limits"
+        }
+      ]
+    },
+    {
+      "id": "skinforge",
+      "name": "SkinForge",
+      "group": "world",
+      "line": "Stamp scars, tattoos and marks onto a character, then bake them.",
+      "short": "Scars, tattoos and marks",
+      "icon": "FingerprintPattern",
+      "sets": [
+        "skinforge"
+      ],
+      "belongs": "Works on its own",
+      "imageAlt": "A man's head from the side in Unreal Engine, with a glowing blue circuit on the temple and a round metal port in the neck.",
+      "action": {
+        "title": "Stamp your first mark",
+        "href": "/docs/skinforge/first-mark"
+      },
+      "steps": [
+        {
+          "title": "Stamp a mark",
+          "text": "Pick a decal, click on the skin, then change its size and strength.",
+          "href": "/docs/skinforge/first-mark#stamp-it"
+        },
+        {
+          "title": "Bake it and put it on",
+          "text": "Bake a new version and apply it to your character.",
+          "href": "/docs/skinforge/first-mark#bake-a-version"
+        }
+      ],
+      "tasks": [
+        {
+          "want": "I want my own tattoo or scar",
+          "go": "Import your own image",
+          "href": "/docs/skinforge/first-mark#use-your-own-image"
+        },
+        {
+          "want": "I want a clean and a scarred version",
+          "go": "Versions, Apply and Revert",
+          "href": "/docs/skinforge/overview#versions-and-apply"
+        },
+        {
+          "want": "The mark goes round an arm or a neck",
+          "go": "Wrap or Planar",
+          "href": "/docs/skinforge/overview#wrap-or-planar"
+        },
+        {
+          "want": "I want to know what Lite can do",
+          "go": "Lite and Full",
+          "href": "/docs/skinforge/overview#lite-and-full"
+        }
+      ],
+      "reference": [
+        {
+          "title": "Overview",
+          "href": "/docs/skinforge/overview"
+        },
+        {
+          "title": "Known limits",
+          "href": "/docs/skinforge/overview#known-limits"
+        },
+        {
+          "title": "Tools for AI agents",
+          "href": "/docs/skinforge/agent-tools"
+        }
+      ],
+      "agents": "/docs/skinforge/agent-tools",
+      "lite": true
+    },
+    {
+      "id": "motionforge",
+      "name": "MotionForge",
+      "group": "characters",
+      "line": "Describe a motion and get it as a clip on your own character.",
+      "short": "Motion and montages",
+      "icon": "PersonStanding",
+      "sets": [
+        "motionforge",
+        "montageforge"
+      ],
+      "belongs": "Quality, MontageForge, Kimodo, Uthana, Meshy",
+      "imageAlt": "Three different characters in Unreal Engine walking side by side with the same motion.",
+      "action": {
+        "title": "Make your first motion",
+        "href": "/docs/motionforge/overview#the-loop"
+      },
+      "steps": [
+        {
+          "title": "Pair your character",
+          "text": "Tell MotionForge which character should move.",
+          "href": "/docs/motionforge/overview#pair-a-character"
+        },
+        {
+          "title": "Generate, watch and import",
+          "text": "Compare the takes on your character and keep one.",
+          "href": "/docs/motionforge/overview#generate-and-stop-for-review"
+        }
+      ],
+      "tasks": [
+        {
+          "want": "I do not know which engine to choose",
+          "go": "Compare the engines",
+          "href": "/docs/motionforge/providers#which-to-use"
+        },
+        {
+          "want": "My character has a different skeleton",
+          "go": "Retargeting",
+          "href": "/docs/motionforge/retargeting"
+        },
+        {
+          "want": "A hand goes through the body",
+          "go": "Check and repair a clip",
+          "href": "/docs/motionforge/quality"
+        },
+        {
+          "want": "I want to play the clip in my game",
+          "go": "Turn it into a montage",
+          "href": "/docs/motionforge/montageforge"
+        },
+        {
+          "want": "I want motion in a cutscene",
+          "go": "Work in Sequencer",
+          "href": "/docs/motionforge/sequencer"
+        },
+        {
+          "want": "The result looks wrong",
+          "go": "Problems and fixes",
+          "href": "/docs/motionforge/troubleshooting"
+        }
+      ],
+      "addons": [
+        {
+          "name": "MotionForge Quality",
+          "text": "Finds feet that slide and hands that go through the body, and repairs them. Needs MotionForge.",
+          "href": "/docs/motionforge/quality"
+        },
+        {
+          "name": "MontageForge",
+          "text": "Turns any animation clip into a montage your gameplay can play. Works without MotionForge.",
+          "href": "/docs/motionforge/montageforge"
+        }
+      ],
+      "engines": [
+        {
+          "name": "MotionForge Kimodo",
+          "runs": "On your graphics card, or on a rented one",
+          "href": "/docs/motionforge/providers#kimodo--local-and-reproducible"
+        },
+        {
+          "name": "MotionForge Uthana",
+          "runs": "In the cloud, with your Uthana account",
+          "href": "/docs/motionforge/providers#uthana--hosted"
+        },
+        {
+          "name": "MotionForge Meshy",
+          "runs": "In the cloud, with your Meshy account",
+          "href": "/docs/motionforge/providers#meshy--hosted"
+        }
+      ],
+      "reference": [
+        {
+          "title": "Overview",
+          "href": "/docs/motionforge/overview"
+        },
+        {
+          "title": "Concepts: characters, takes and beats",
+          "href": "/docs/motionforge/concepts"
+        },
+        {
+          "title": "Tools for AI agents",
+          "href": "/docs/motionforge/agent-tools"
+        },
+        {
+          "title": "Problems and fixes",
+          "href": "/docs/motionforge/troubleshooting"
+        }
+      ],
+      "agents": "/docs/motionforge/agent-tools"
+    },
+    {
+      "id": "performanceforge",
+      "name": "PerformanceForge",
+      "group": "characters",
+      "line": "Record your voice and face with a webcam, take by take.",
+      "short": "Voice and face recording",
+      "icon": "Mic",
+      "sets": [
+        "performanceforge"
+      ],
+      "belongs": "Goes with SpeechForge and FaceForge",
+      "imageAlt": "A man in a striped top with a red collar speaking to someone out of frame, in Unreal Engine.",
+      "action": {
+        "title": "Record your first take",
+        "href": "/docs/performanceforge/overview#recording"
+      },
+      "steps": [
+        {
+          "title": "Choose microphone and camera",
+          "text": "No camera means voice only. The panel tells you which it is.",
+          "href": "/docs/performanceforge/overview#the-panel"
+        },
+        {
+          "title": "Record a take",
+          "text": "Read the line from the screen. Every take is kept.",
+          "href": "/docs/performanceforge/overview#recording"
+        }
+      ],
+      "tasks": [
+        {
+          "want": "I have many lines to record",
+          "go": "Record a session",
+          "href": "/docs/performanceforge/sessions-and-takes"
+        },
+        {
+          "want": "I want to choose the best take",
+          "go": "The Session page",
+          "href": "/docs/performanceforge/sessions-and-takes#the-session-page--the-ledger"
+        },
+        {
+          "want": "I want my performance on a character",
+          "go": "The dialogue pipeline",
+          "href": "/docs/automation-forge/dialogue-pipeline"
+        },
+        {
+          "want": "I only want the voice",
+          "go": "Voice only, or voice and video",
+          "href": "/docs/performanceforge/overview#two-modes-decided-by-one-choice"
+        }
+      ],
+      "works": [
+        {
+          "name": "SpeechForge",
+          "text": "Gives the lines to read, and keeps the takes.",
+          "href": "/docs/speechforge"
+        },
+        {
+          "name": "FaceForge",
+          "text": "Turns the recorded video into facial animation.",
+          "href": "/docs/faceforge"
+        }
+      ],
+      "videos": [
+        {
+          "youtube": "inOefpBHXcA",
+          "title": "SpeechForge, PerformanceForge and FaceForge together"
+        }
+      ],
+      "reference": [
+        {
+          "title": "Overview",
+          "href": "/docs/performanceforge/overview"
+        },
+        {
+          "title": "Take folders",
+          "href": "/docs/performanceforge/sessions-and-takes#take-folders"
+        },
+        {
+          "title": "Tools for AI agents",
+          "href": "/docs/performanceforge/agent-tools"
+        }
+      ],
+      "agents": "/docs/performanceforge/agent-tools"
+    },
+    {
+      "id": "speechforge",
+      "name": "SpeechForge",
+      "group": "characters",
+      "line": "Cast voices, write lines and voice them in other languages.",
+      "short": "Voices, lines and languages",
+      "icon": "AudioLines",
+      "sets": [
+        "speechforge"
+      ],
+      "belongs": "ElevenLabs, DeepL",
+      "imageAlt": "A bearded man with tied-up hair speaking at dusk, in Unreal Engine.",
+      "action": {
+        "title": "Voice your first line",
+        "href": "/docs/speechforge/overview#the-screenwriter-model"
+      },
+      "steps": [
+        {
+          "title": "Cast a voice",
+          "text": "Make a speaker and choose the voice it speaks with.",
+          "href": "/docs/speechforge/casting"
+        },
+        {
+          "title": "Write a line and produce it",
+          "text": "See the price first, then generate the audio.",
+          "href": "/docs/speechforge/overview#produce"
+        }
+      ],
+      "tasks": [
+        {
+          "want": "I want my game in another language",
+          "go": "Localisation",
+          "href": "/docs/speechforge/localisation"
+        },
+        {
+          "want": "One line needs a different voice",
+          "go": "Change a single line",
+          "href": "/docs/speechforge/casting#per-line-overrides"
+        },
+        {
+          "want": "I want to record the line myself",
+          "go": "Record it with PerformanceForge",
+          "href": "/docs/performanceforge"
+        },
+        {
+          "want": "I want the face to move with the voice",
+          "go": "The dialogue pipeline",
+          "href": "/docs/automation-forge/dialogue-pipeline"
+        },
+        {
+          "want": "I want to know what the panel does",
+          "go": "The Speech Library",
+          "href": "/docs/speechforge/concepts#the-speech-library"
+        }
+      ],
+      "addons": [
+        {
+          "name": "SpeechForge DeepL",
+          "text": "Translates your lines with DeepL, on your own DeepL key. Needs SpeechForge.",
+          "href": "/docs/speechforge/localisation"
+        }
+      ],
+      "engines": [
+        {
+          "name": "SpeechForge ElevenLabs",
+          "runs": "In the cloud, with your ElevenLabs account",
+          "href": "/docs/speechforge/providers#elevenlabs"
+        }
+      ],
+      "works": [
+        {
+          "name": "PerformanceForge",
+          "text": "Records a line in your own voice instead of generating it.",
+          "href": "/docs/performanceforge"
+        },
+        {
+          "name": "FaceForge",
+          "text": "Moves the face to match the finished line.",
+          "href": "/docs/faceforge"
+        }
+      ],
+      "videos": [
+        {
+          "youtube": "inOefpBHXcA",
+          "title": "SpeechForge, PerformanceForge and FaceForge together"
+        }
+      ],
+      "reference": [
+        {
+          "title": "Overview",
+          "href": "/docs/speechforge/overview"
+        },
+        {
+          "title": "Concepts: banks, lines and takes",
+          "href": "/docs/speechforge/concepts"
+        },
+        {
+          "title": "Engines",
+          "href": "/docs/speechforge/providers"
+        },
+        {
+          "title": "Tools for AI agents",
+          "href": "/docs/speechforge/agent-tools"
+        }
+      ],
+      "agents": "/docs/speechforge/agent-tools"
+    },
+    {
+      "id": "faceforge",
+      "name": "FaceForge",
+      "group": "characters",
+      "line": "Lip sync and emotion for a face, solved from the voice.",
+      "short": "Lip sync and emotion",
+      "icon": "FaceSlightlySmiling",
+      "sets": [
+        "faceforge"
+      ],
+      "belongs": "MetaHuman, ACE",
+      "imageAlt": "A dark-haired woman smiling as she speaks, in Unreal Engine.",
+      "action": {
+        "title": "Solve your first line",
+        "href": "/docs/faceforge/overview#solve-and-bake-are-separate-deliberately"
+      },
+      "steps": [
+        {
+          "title": "Solve a voice line",
+          "text": "Turn the audio into face movement, then bake it for your character.",
+          "href": "/docs/faceforge/overview#solve-and-bake-are-separate-deliberately"
+        },
+        {
+          "title": "Correct it by hand",
+          "text": "Fix a mouth or a brow. Your fix stays when you solve again.",
+          "href": "/docs/faceforge/correction"
+        }
+      ],
+      "tasks": [
+        {
+          "want": "My character is not a MetaHuman",
+          "go": "Vocabularies: which faces work",
+          "href": "/docs/faceforge/vocabularies"
+        },
+        {
+          "want": "I do not know which engine to choose",
+          "go": "Compare the engines",
+          "href": "/docs/faceforge/providers"
+        },
+        {
+          "want": "I want to mix a video take with the voice",
+          "go": "Layers",
+          "href": "/docs/faceforge/overview#layers"
+        },
+        {
+          "want": "I want to know what the panel does",
+          "go": "The Face Bank panel",
+          "href": "/docs/faceforge/concepts#the-face-bank-panel"
+        }
+      ],
+      "engines": [
+        {
+          "name": "FaceForge MetaHuman",
+          "runs": "Inside Unreal, on any machine",
+          "href": "/docs/faceforge/providers#the-engines-own-solver"
+        },
+        {
+          "name": "FaceForge ACE",
+          "runs": "On your graphics card, or on a rented one",
+          "href": "/docs/faceforge/providers#nvidia-audio2face-3d"
+        }
+      ],
+      "works": [
+        {
+          "name": "SpeechForge",
+          "text": "Makes the voice line the face is solved from.",
+          "href": "/docs/speechforge"
+        },
+        {
+          "name": "PerformanceForge",
+          "text": "Records you on webcam, as another source for the face.",
+          "href": "/docs/performanceforge"
+        }
+      ],
+      "videos": [
+        {
+          "youtube": "inOefpBHXcA",
+          "title": "SpeechForge, PerformanceForge and FaceForge together"
+        }
+      ],
+      "reference": [
+        {
+          "title": "Overview",
+          "href": "/docs/faceforge/overview"
+        },
+        {
+          "title": "Concepts: banks, clips and layers",
+          "href": "/docs/faceforge/concepts"
+        },
+        {
+          "title": "Vocabularies",
+          "href": "/docs/faceforge/vocabularies"
+        },
+        {
+          "title": "Tools for AI agents",
+          "href": "/docs/faceforge/agent-tools"
+        }
+      ],
+      "agents": "/docs/faceforge/agent-tools"
+    }
+  ],
+  "more": [
+    {
+      "id": "tools",
+      "name": "Tools",
+      "short": "Small helpers and add-ons",
+      "icon": "Wrench",
+      "href": "/docs/tools",
+      "sets": [
+        "tools"
+      ],
+      "line": "Small helpers outside the families: move skin weights between meshes, and the Narrative Pro add-ons."
+    },
+    {
+      "id": "releases",
+      "name": "Changelogs",
+      "short": "Every version of every plugin",
+      "icon": "ScrollText",
+      "href": "/docs/releases",
+      "sets": [],
+      "line": "Every released version of every plugin, one page per plugin."
+    },
+    {
+      "id": "company",
+      "name": "Company",
+      "short": "What Kovati is for",
+      "icon": "Building",
+      "href": "/docs/company",
+      "sets": [],
+      "line": "What Kovati is for, how we work, and who is behind it."
+    }
+  ]
+}

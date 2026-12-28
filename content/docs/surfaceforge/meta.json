@@ -1,0 +1,20 @@
+{
+  "title": "SurfaceForge",
+  "description": "Make a tiling material from a sentence or a photo.",
+  "icon": "Palette",
+  "root": true,
+  "pages": [
+    "index",
+    "install",
+    "make-a-material",
+    "overview",
+    "---Look something up---",
+    "providers",
+    "whats-new",
+    "---Automation Forge---",
+    "[The hub](/docs/automation-forge/hub)",
+    "[Account](/docs/automation-forge/accounts)",
+    "[Keys and runners](/docs/automation-forge/keys)",
+    "[Install and sign-in problems](/docs/automation-forge/troubleshooting)"
+  ]
+}

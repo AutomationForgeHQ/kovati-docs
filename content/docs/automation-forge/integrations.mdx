@@ -14,8 +14,9 @@ page is the current list; the principle is on that page.
 |---|---|---|---|
 | **Kimodo** (NVIDIA) | Docker on your GPU, another machine, or a rented one | Free locally · per hour rented | Docker, a Hugging Face token, **and granted access to a gated Llama 3 model** |
 | **Uthana** | Hosted, your account | Metered — per generated or downloaded second | An API key |
+| **Meshy** | Hosted, your account | Metered, credits per take | An API key |
 
-Detail: [MotionForge providers](/docs/automation-forge/motionforge/providers).
+Detail: [MotionForge providers](/docs/motionforge/providers).
 
 ## Speech
 
@@ -25,7 +26,7 @@ Detail: [MotionForge providers](/docs/automation-forge/motionforge/providers).
 | **DeepL** (translation) | Hosted, your account | Metered | An API key. **Paid plugin** |
 | **Pseudo** (translation) | Locally | Free | Nothing — it exists so the pipeline is exercisable with no account |
 
-Detail: [SpeechForge providers](/docs/automation-forge/speechforge/providers).
+Detail: [SpeechForge providers](/docs/speechforge/providers).
 
 ## Face
 
@@ -34,7 +35,7 @@ Detail: [SpeechForge providers](/docs/automation-forge/speechforge/providers).
 | **The engine's own solver** | In-process, CPU | Free | Nothing. Models ship with UE 5.8 |
 | **NVIDIA Audio2Face-3D** | A container on your GPU, or a rented one | Free beyond hardware | Docker. **The lip-sync models are ungated**; only the optional emotion detector is gated |
 
-Detail: [FaceForge providers](/docs/automation-forge/faceforge/providers).
+Detail: [FaceForge providers](/docs/faceforge/providers).
 
 ## Mesh
 
@@ -45,7 +46,16 @@ Detail: [FaceForge providers](/docs/automation-forge/faceforge/providers).
 | **Tripo** | Hosted, your account | Metered, credits | An API key |
 | **Aholo Lux3D** | Hosted, your account | Metered, credits | An API key |
 
-Detail: [MeshForge providers](/docs/automation-forge/meshforge/providers).
+Detail: [MeshForge providers](/docs/meshforge/providers).
+
+## Surface
+
+| Provider | Where it runs | Cost | Needs |
+|---|---|---|---|
+| **StableMaterials**, **MatFuse** | Docker on your GPU | Free locally | Docker, and an NVIDIA card with 12 GB of memory |
+| **PATINA** | Hosted on fal.ai, your account | Metered | An API key, and credit on the account |
+
+Detail: [SurfaceForge engines](/docs/surfaceforge/providers).
 
 ## Compute
 

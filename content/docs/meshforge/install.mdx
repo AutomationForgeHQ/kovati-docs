@@ -1,0 +1,33 @@
+---
+title: Install MeshForge
+description: Get MeshForge from the hub, turn it on in your project, and find it in Unreal.
+icon: Download
+---
+
+You need Windows 10 or 11 and Unreal Engine. The table below says which Unreal
+versions each plugin runs in.
+
+<InstallLine line="meshforge" />
+
+## Where to find it in Unreal
+
+MeshForge works from assets, so there is no window to open first. In the Content
+Browser, right-click and choose **Automation Forge**, then **MeshForge**, and
+make a definition. Double-click it to open it. The
+[overview](/docs/meshforge/overview) goes on from there.
+
+## What you need besides it
+
+MeshForge itself does not make a mesh. An engine does: **MeshForge Cloud** sends
+the work to Meshy, Tripo or Aholo on your own account, and **MeshForge TRELLIS**
+does it on your graphics card or a rented one. One of them is enough.
+[Compare the engines](/docs/meshforge/providers#choosing).
+
+A plugin that works in the cloud needs a key from that service, and one that works on your graphics card needs its runner started. [Keys and runners](/docs/automation-forge/keys) explains both.
+
+## What is in the set
+
+<LinePlugins line="meshforge" />
+
+If something does not install or does not show up, look at
+[install and sign-in problems](/docs/automation-forge/troubleshooting).

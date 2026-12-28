@@ -1,0 +1,20 @@
+{
+  "title": "SkinForge",
+  "description": "Stamp scars, tattoos and marks onto a character, then bake them.",
+  "icon": "FingerprintPattern",
+  "root": true,
+  "pages": [
+    "index",
+    "install",
+    "first-mark",
+    "overview",
+    "---Look something up---",
+    "agent-tools",
+    "whats-new",
+    "---Automation Forge---",
+    "[The hub](/docs/automation-forge/hub)",
+    "[Account](/docs/automation-forge/accounts)",
+    "[Keys and runners](/docs/automation-forge/keys)",
+    "[Install and sign-in problems](/docs/automation-forge/troubleshooting)"
+  ]
+}

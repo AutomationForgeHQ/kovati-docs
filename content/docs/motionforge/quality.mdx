@@ -1,0 +1,177 @@
+---
+title: MotionForge Quality
+description: Find what is wrong with a clip, whatever made it, and repair it on the body that will wear it.
+status: shipped
+plugins: [MotionForgeQuality]
+icon: Ruler
+---
+
+MotionForge Quality finds defects in an animation clip, **whoever or whatever made
+it**, and repairs them: a hand that goes through the body, feet that slide, raised
+shoulders, jitter.
+
+It knows nothing about providers, motion definitions or generation. A limb
+inside a torso is a property of a clip, and a retarget onto different
+proportions produces the same defect with no generative model involved
+anywhere.
+
+It is a paid add-on for MotionForge. Removing it changes nothing about MotionForge
+itself.
+
+## Repair a take
+
+You can repair a take you generated, or any animation you imported.
+
+1. Open the motion definition, choose the take, and open **Repair**. For an imported
+   animation, choose it in **Clip**.
+2. Choose the character that will wear the animation. The repair is checked against its
+   real surface, clothes included.
+3. Turn on what you want repaired:
+
+| Repair | What it does |
+|---|---|
+| **Clearance** | Moves the arms so that hands and forearms stay out of the body and legs |
+| **Repair Foot Sliding** | Finds the moments a foot is on the ground and holds it there |
+| **Relax Shoulders**, **Relax Head**, **Relax Arms** | Eases raised shoulders, a bent head and stiff elbows. Each has a strength |
+| **Smooth Jitter** | Calms shaking. Too much of it also softens quick moves |
+
+4. Press **Preview repair**. The original and the repaired version play side by side, on
+   the same clock.
+5. In **Contact timeline** you can move, trim or mute a foot hold. **Find hand contacts**
+   suggests places where a hand rests on the body, and you can keep them, so the repair
+   does not pull that hand away.
+6. Choose a new name and press **Save candidate**. The repair is saved as a new animation,
+   listed under its source on **Takes**, with its settings. The original stays.
+
+If a repair does not pass its own check, nothing is saved and the panel says why.
+
+<Callout type="info">
+  Look at an outfit first. If a sleeve or a trouser leg stretches, the problem is how the
+  outfit is bound, not the motion. [Mesh Weight Remap](/docs/tools/mesh-weight-remap)
+  fixes that.
+</Callout>
+
+**Where it works best:** level ground, and characters built like a human. Uneven ground
+and cloth simulation are not part of the check, so watch those yourself.
+
+## Measure many clips
+
+The usual way to check a generated clip is to watch it. That does not scale
+past about twenty clips, and it does not give a pipeline anything to gate on.
+
+So: one number a gate can test. These functions are separate from the Repair tab. They
+measure against a physics asset, and are made for pipelines and scripts.
+
+All take asset paths, all Blueprint- and Python-callable.
+
+### CreateMeasurementProxy
+
+Builds a physics asset **dense enough to measure against**, fitted to a
+character's own vertices, with a configurable minimum bone size — default 1 cm
+against the engine's own 20 cm default, which produces a palm with no fingers.
+
+**It is never assigned to the mesh.** The character keeps its gameplay
+ragdoll; the proxy exists purely to be measured against.
+
+Measured on our own character: **114 bodies, 100% surface coverage** — versus
+the shipped gameplay ragdoll's 21 bodies and 38.8%.
+
+<Callout type="info">
+  That gap is the whole reason this function exists. Measuring penetration
+  against a gameplay ragdoll measures almost nothing, and reports that as
+  clean.
+</Callout>
+
+### MeasurePenetration
+
+Measures how far one shape's **axis** is inside another's surface.
+
+Not surface overlap — which scores a hand resting on a shoulder the same as a
+hand buried in a chest, and is therefore useless as a defect measure.
+
+Calibrated against each body pair's **own rest-pose overlap**, so a
+hand-authored idle reads 2.4 cm instead of 11.9 cm. Without that calibration
+every clip fails, including correct ones.
+
+- Joint-separation filter (default 3), so adjacent bones do not report
+  themselves.
+- The physics asset's own collision-disable table is **ignored by default** —
+  honouring it tests nothing on a ragdoll that disables all 210 pairs.
+- **Reports `SurfaceCoveredPercent` first.** Under 90%, everything else is
+  advertised as *unmeasured* rather than clean.
+
+That last rule is the discipline: a measurement that could not see most of the
+body reports that it could not see, instead of reporting a low number.
+
+### MeasurePenetrationDepth
+
+The same measurement reduced to the deepest overlap in centimetres — "the one
+number a gate can test".
+
+Returns `UnmeasurableCm` (9999) when nothing could be measured, **so an
+unreadable clip fails a `less than` threshold** rather than passing it.
+
+### ListMotionClips
+
+Every animation in a content folder, one row each — path, name, skeleton —
+read from the asset registry rather than from motion definitions, **so it
+finds clips nothing generated**.
+
+### CorrectPenetration
+
+Implemented, writes a new corrected clip, and **refuses outright rather than
+writing anything when the correction does not improve the measurement**.
+
+<Callout type="warn">
+  **Use the Repair tab instead.** This older function only swings a limb, and it is
+  not developed further.
+
+  On the clips it was built for it reaches 11.6 cm → 10.1 cm and 12.5 cm →
+  8.5 cm. Even a 40-degree turn only reaches 7.2 cm.
+
+  The limiting factor is the *method* — swinging a limb — not the budget. The
+  defect being corrected is a provider's fixed relaxed hand pose intersecting
+  the thighs on every frame, which no limb-swing solution actually fixes.
+</Callout>
+
+A correction stamps `physics.depenetrate` in the clip's MotionForge
+provenance record with the before and after numbers, so a corrected clip is
+distinguishable from the clip it was corrected from.
+
+## As pipeline nodes
+
+Four of the five appear in the
+[pipeline graph](/docs/automation-forge/pipelines) with no extra
+registration, through the
+[node library](/docs/automation-forge/concepts#the-node-library):
+
+| Function | Node category |
+|---|---|
+| `ListMotionClips` | `Source/Motion` |
+| `MeasurePenetration` | `Report/Motion` |
+| `MeasurePenetrationDepth` | `Report/Motion` |
+| `CorrectPenetration` | `Refine/Motion` |
+
+The proxy generator has no node.
+
+## Surfaces
+
+Repairing is in the **Repair** tab of a motion definition. The five functions above
+have no panel of their own: they are pipeline nodes, and Blueprint and Python can
+call them.
+
+The [toolset](/docs/motionforge/agent-tools) exposes three of the
+five as MCP tools: `MeasureMotionPenetration`, `CorrectMotionPenetration` and
+`CreateMotionMeasurementProxy`. `ListMotionClips` and
+`MeasurePenetrationDepth` have no tool — an agent reaches them through Python
+or a pipeline.
+
+## Validating the oracle
+
+One practice worth stealing: **validate a measurement by running it on
+something you already know the answer for.**
+
+Running the penetration measure on a hand-authored idle — content a human
+made, approved and shipped — is what surfaced the need for rest-pose
+calibration. An oracle that fails known-good content is not detecting a
+defect; it is a defect.

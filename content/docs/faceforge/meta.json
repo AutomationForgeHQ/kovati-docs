@@ -1,0 +1,25 @@
+{
+  "title": "FaceForge",
+  "description": "Lip sync and emotion for a face, solved from the voice.",
+  "icon": "FaceSlightlySmiling",
+  "root": true,
+  "pages": [
+    "index",
+    "install",
+    "overview",
+    "concepts",
+    "---Guides---",
+    "vocabularies",
+    "correction",
+    "[The dialogue pipeline](/docs/automation-forge/dialogue-pipeline)",
+    "---Look something up---",
+    "providers",
+    "agent-tools",
+    "whats-new",
+    "---Automation Forge---",
+    "[The hub](/docs/automation-forge/hub)",
+    "[Account](/docs/automation-forge/accounts)",
+    "[Keys and runners](/docs/automation-forge/keys)",
+    "[Install and sign-in problems](/docs/automation-forge/troubleshooting)"
+  ]
+}

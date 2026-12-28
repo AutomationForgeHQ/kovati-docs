@@ -5,6 +5,26 @@ promises documentation, and delivers a placeholder — because a reader who
 follows a link to nothing stops trusting the links. So this file tracks
 intent, and the site only carries what is actually written.
 
+## The lines, 28 December 2026
+
+Every family is a line of its own at `/docs/<family>/`, and Automation Forge is the
+top line that connects them (README, "Product lines"). Every family has a start page,
+an install page, an overview and "What is new". What is still thin or missing, so that
+nobody mistakes a start page for coverage:
+
+| Family | Still missing |
+|---|---|
+| TerrainForge | Its rewrite, with Material and Biomes, is on its own branch and is merged into this structure |
+| MeshForge | A first prop from start to finish as one page. The overview explains the stages |
+| SurfaceForge | Pictures of the panel, a page for its agent tools, a video |
+| SkinForge | Pictures of each step, a page about making marks with more than one map, a video |
+| MotionForge | Pictures of the Repair tab, a video of a repair |
+| MontageForge | More than one page: recipes, slots, using it without MotionForge |
+| PerformanceForge | A page about cameras and light, a short video of one take |
+| SpeechForge | A first line from start to finish as one page |
+| FaceForge | A first solve from start to finish as one page, a page on faces that are not MetaHumans |
+| Automation Forge | A tested walkthrough of connecting an agent, client by client |
+
 ## Depth, decided 2026-09-23
 
 Five sets are documented in depth, because five sets have been built,
@@ -19,7 +39,8 @@ released and used to finish real work in Colony Origins:
 | PerformanceForge | Deep | index, sessions and takes, toolset |
 | AutomationForge | Deep | it is the spine — concepts, pipelines, hub, CLI, keys |
 | MontageForge | Overview | one page |
-| SurfaceForge | Overview | one page |
+| SurfaceForge | Overview | make a material, engines, overview |
+| SkinForge | Overview | first mark, overview, agent tools |
 | TerrainForge | Deep (in preview) | index, getting started, nodes (generated), GIS, levels, agents, troubleshooting |
 | Tools (MeshWeightRemap, NP_ add-ons) | Overview | one page each |
 

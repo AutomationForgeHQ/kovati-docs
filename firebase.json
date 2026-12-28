@@ -10,6 +10,273 @@
       ],
       "cleanUrls": true,
       "trailingSlash": true,
+      "redirects": [
+        {
+          "regex": "^/docs/automation-forge/faceforge/?$",
+          "destination": "/docs/faceforge/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/faceforge/concepts/?$",
+          "destination": "/docs/faceforge/concepts/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/faceforge/correction/?$",
+          "destination": "/docs/faceforge/correction/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/faceforge/providers/?$",
+          "destination": "/docs/faceforge/providers/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/faceforge/toolset/?$",
+          "destination": "/docs/faceforge/agent-tools/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/faceforge/vocabularies/?$",
+          "destination": "/docs/faceforge/vocabularies/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/meshforge/?$",
+          "destination": "/docs/meshforge/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/meshforge/concepts/?$",
+          "destination": "/docs/meshforge/concepts/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/meshforge/garment/?$",
+          "destination": "/docs/meshforge/garment/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/meshforge/part-pivots/?$",
+          "destination": "/docs/meshforge/part-pivots/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/meshforge/post-processing/?$",
+          "destination": "/docs/meshforge/post-processing/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/meshforge/providers/?$",
+          "destination": "/docs/meshforge/providers/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/meshforge/split-into-parts/?$",
+          "destination": "/docs/meshforge/split-into-parts/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/meshforge/toolset/?$",
+          "destination": "/docs/meshforge/agent-tools/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/montageforge/?$",
+          "destination": "/docs/motionforge/montageforge/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/motionforge/?$",
+          "destination": "/docs/motionforge/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/motionforge/concepts/?$",
+          "destination": "/docs/motionforge/concepts/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/motionforge/providers/?$",
+          "destination": "/docs/motionforge/providers/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/motionforge/quality/?$",
+          "destination": "/docs/motionforge/quality/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/motionforge/retargeting/?$",
+          "destination": "/docs/motionforge/retargeting/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/motionforge/sequencer/?$",
+          "destination": "/docs/motionforge/sequencer/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/motionforge/toolset/?$",
+          "destination": "/docs/motionforge/agent-tools/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/motionforge/troubleshooting/?$",
+          "destination": "/docs/motionforge/troubleshooting/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/performanceforge/?$",
+          "destination": "/docs/performanceforge/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/performanceforge/sessions-and-takes/?$",
+          "destination": "/docs/performanceforge/sessions-and-takes/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/performanceforge/toolset/?$",
+          "destination": "/docs/performanceforge/agent-tools/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/speechforge/?$",
+          "destination": "/docs/speechforge/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/speechforge/casting/?$",
+          "destination": "/docs/speechforge/casting/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/speechforge/concepts/?$",
+          "destination": "/docs/speechforge/concepts/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/speechforge/localisation/?$",
+          "destination": "/docs/speechforge/localisation/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/speechforge/providers/?$",
+          "destination": "/docs/speechforge/providers/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/speechforge/toolset/?$",
+          "destination": "/docs/speechforge/agent-tools/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/surfaceforge/?$",
+          "destination": "/docs/surfaceforge/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/terrainforge/?$",
+          "destination": "/docs/terrainforge/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/terrainforge/agents/?$",
+          "destination": "/docs/terrainforge/agents/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/terrainforge/biomes/?$",
+          "destination": "/docs/terrainforge/biomes/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/terrainforge/getting-started/?$",
+          "destination": "/docs/terrainforge/getting-started/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/terrainforge/gis/?$",
+          "destination": "/docs/terrainforge/gis/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/terrainforge/levels/?$",
+          "destination": "/docs/terrainforge/levels/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/terrainforge/material/?$",
+          "destination": "/docs/terrainforge/material/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/terrainforge/nodes/?$",
+          "destination": "/docs/terrainforge/nodes/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/terrainforge/sketch/?$",
+          "destination": "/docs/terrainforge/sketch/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/terrainforge/troubleshooting/?$",
+          "destination": "/docs/terrainforge/troubleshooting/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/automation-forge/skinforge/?$",
+          "destination": "/docs/skinforge/",
+          "type": 301
+        },
+        {
+          "regex": "^/docs/montageforge/?$",
+          "destination": "/docs/motionforge/montageforge/",
+          "type": 301
+        },
+        {
+          "regex": "^/terrainforge/?$",
+          "destination": "/docs/terrainforge/",
+          "type": 301
+        },
+        {
+          "regex": "^/meshforge/?$",
+          "destination": "/docs/meshforge/",
+          "type": 301
+        },
+        {
+          "regex": "^/surfaceforge/?$",
+          "destination": "/docs/surfaceforge/",
+          "type": 301
+        },
+        {
+          "regex": "^/skinforge/?$",
+          "destination": "/docs/skinforge/",
+          "type": 301
+        },
+        {
+          "regex": "^/motionforge/?$",
+          "destination": "/docs/motionforge/",
+          "type": 301
+        },
+        {
+          "regex": "^/performanceforge/?$",
+          "destination": "/docs/performanceforge/",
+          "type": 301
+        },
+        {
+          "regex": "^/speechforge/?$",
+          "destination": "/docs/speechforge/",
+          "type": 301
+        },
+        {
+          "regex": "^/faceforge/?$",
+          "destination": "/docs/faceforge/",
+          "type": 301
+        }
+      ],
       "headers": [
         {
           "source": "/_next/static/**",

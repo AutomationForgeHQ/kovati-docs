@@ -5,7 +5,7 @@
 # a build recipe that will one day differ between them. This family has lost
 # days to exactly that shape of mistake.
 #
-# The link check is a gate, not a report. A wiki whose internal links rot is
+# The checks are a gate, not a report. A wiki whose internal links rot is
 # worse than one that is a day out of date, and this is the only thing that
 # would notice.
 name: Publish
@@ -49,8 +49,9 @@ jobs:
       # first, so a manifest change becomes pages without anyone remembering.
       - run: npm run build
 
-      - name: Check internal links
-        run: node tools/check-links.mjs
+      # Links and #sections, old addresses, and pages left at an old place.
+      - name: Check links and old addresses
+        run: npm run check
 
       # No key exists: the deploy trades this run's OIDC token for short-lived
       # Google credentials as github-deploy@kovatidev (website repo,
