@@ -1,0 +1,104 @@
+---
+title: Make your first terrain
+description: Start from a preset, look at the land, and build it. No drawing needed.
+status: overview
+plugins: [TerrainForge]
+icon: Rocket
+---
+
+{/* BRIEF for writer A. Delete this comment when the page is written.
+  - Task: from an empty Content Drawer to a finished build. Follow the steps of t2 (script vo/d1.txt) and part1.
+  - Steps: Add > Automation Forge > TerrainForge > Terrain Definition (from preset); Alpine ridges; size 2 km or As designed; Create; name; double-click; Build terrain; 'Last build is current'.
+  - Say what the preview is and what the build adds (rivers, colours).
+  - Start from preset replaces the graph; Ctrl+Z brings it back. Lite: which presets are locked (STerrainPresetPicker.cpp).
+  - The picture preset-picker.png is old (the quick presets come first now): take a new one from the t2 takes.
+  - End: next is import-level.
+  - Video on this page: t2. It is placed below; keep it above the steps.
+*/}
+
+<Video id="t2" />
+
+{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+
+## Create a Terrain Definition from a preset
+
+In the Content Browser: **Add → Automation Forge → TerrainForge → Terrain
+Definition (from preset)**.
+
+<Shot
+  src="/shots/terrainforge/create-menu.png"
+  width={671}
+  height={191}
+  alt="The Content Browser's Add menu cascading three levels. Automation Forge is highlighted among engine categories such as Animation, Artificial Intelligence, Audio, Blueprint, Cinematics and Data. The second column lists TerrainForge, highlighted. The third column, headed TERRAINFORGE, offers Terrain Definition and Terrain Definition (from preset), with the second highlighted."
+  caption="Two entries for the same asset. From preset is the one to start with; the plain Terrain Definition opens on a starter mountain graph. With other Automation Forge sets installed, they are listed beside TerrainForge in the middle column."
+/>
+
+The picker lists every preset with a small hillshade of its output, drawn by
+the native engine in the background and cached. The quick presets come first. The
+two eroded alpine ones stand at the end, because they take minutes to build.
+
+- With Full, choose **Alpine valleys (eroded)** for a 4 km eroded mountain range.
+- A quick preset made for more than 2 km opens at **2 km**, with its heights made
+  smaller to match. With Full, pick **As designed** beside **Size** to get its
+  full width.
+- In Lite the two eroded presets are locked and marked *Full only*, and the quick
+  ones always open at 2 km.
+
+Press **Create**. The asset opens in the TerrainForge editor.
+
+<Shot
+  src="/shots/terrainforge/preset-picker.png"
+  width={999}
+  height={1080}
+  alt="The New Terrain Definition from Preset dialog. A Presets heading reads 'Start from a ready graph and its world settings. Everything stays editable; Undo restores the previous graph.' Below a search box, a list of presets, each with a small green and grey hillshade: Alpine valleys (eroded), selected, described as uplifted ranges, glaciers, rain and channel erosion over jointed crystalline rock and scree aprons, laid out for 4 km, 'alpine biomes · 16 nodes · 4.0 km, 4033² · own world settings'; Alpine valleys (eroded, 8 km), 20 nodes at 8.1 km and 8129²; then Alpine ridges, Layered canyon, Coastal island and Placed mountains, each 8.0 km at 1009². Cancel and Create buttons sit at the bottom right."
+  caption="The grey line under each preset is what you are committing to: node count, size and output grid. The two eroded alpine presets build at 4033 and 8129 samples and the classic ones at 1009, so their first builds take very different times."
+/>
+
+**Terrain Definition**, without "from preset", opens with a starter mountain
+graph instead. It is also where a
+[sketch](/docs/automation-forge/terrainforge/sketch) starts: a ridge and a
+river you draw on a map.
+
+On a definition you already have, **Start from preset** in the toolbar
+replaces the graph and world settings in one undoable step. It keeps the
+definition's embedded sources and clears its GIS provenance. It is disabled
+while a build runs.
+
+
+
+## Build a take
+
+**World & biomes** holds the world every build uses: map size, output grid,
+simulation grid, lowest and highest height, seed, which map edges water may
+leave by, and the water mode. It shows an estimate of the build's peak memory
+before you start.
+
+<Shot
+  src="/shots/terrainforge/world-biomes.png"
+  width={453}
+  height={1160}
+  alt="The World & biomes tab for a real place, TD_R_Geiranger. World: map size 4032 m, output grid 4033 × 4033 with 'Estimated build memory: about 1.9 GB (a planning figure; the build reports what it really used)', simulation grid 2049 × 2049, lowest height -37 m, highest 1332 m, seed 42, map edges open on all sides. Water: terrain drainage, rivers start at 0.4 km², river width at 1 km² 4 m, smallest lake 20000 m², snow line 1450 m. Named maps: GIS_water, GIS_forest and GIS_glacier, each a mapped mask, with a row to add another. Real location (1 m level): latitude 62.101, longitude 7.095, level grid 4033 × 4033 (4032 m), level profile Game level, and the buttons Check location, Pick on map and a greyed-out Proceed (create level project). Viewer: display mesh 513 × 513."
+  caption="Every number a build reads is on this one tab, and a change here marks the last build out of date. Named maps are the outputs every take writes as 16-bit maps; here they are the masks a real-place import brought in."
+/>
+
+Press **Build terrain**. The resolution beside it is **World settings**,
+**Native 2K · 2017²** or **Native 4K · 4033²**. With Full, start at 2017; 4033
+is several minutes on the CPU. In Lite the two native sizes are locked: leave it
+on **World settings**, which builds up to 1009 × 1009 samples over 2 km.
+
+<Shot
+  src="/shots/terrainforge/build-monitor.png"
+  width={495}
+  height={895}
+  alt="The Build monitor tab during a take build of TD_AlpineEroded, marked RUNNING at 38 percent. A summary row reads elapsed 2 min 43 s, time left at least 4 min 28 s, pass Base, nodes 6 of 16, memory 13 GB and VRAM 3.6 GB, one warning, and 'Base: Erode (level 3 of 4)'. Below, a table lists every node with its state, progress, time, time left, the device it ran on and its memory: Main range, South-east massif, Rolling hills, Ranges, Ranges on hills and Glaciers are DONE on the CPU; Rain erosion is RUNNING at 42 percent; nine more nodes are QUEUED with estimated start times. Collapsed sections for maps written and warnings, and past builds, sit at the bottom."
+  caption="Read the Ran on and Memory columns: they say which device each node used and what it held, which is where a slow or failed build is diagnosed. Time left is the engine's own estimate over the nodes still to run. Rendered by the plugin's UI test, not captured from a live build."
+/>
+
+The **Build monitor** tab follows the build node by node and keeps the last
+twelve builds of each definition. **Cancel** stops the running build; takes
+that finished are kept.
+
+The result is a new [take](/docs/automation-forge/terrainforge/takes#takes). A
+changed graph or world setting marks the last take out of date; the take
+itself stays. Updating TerrainForge does not make a take out of date. See
+[after an update](/docs/automation-forge/terrainforge/takes#after-an-update).

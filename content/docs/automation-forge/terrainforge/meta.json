@@ -1,16 +1,17 @@
 {
   "title": "TerrainForge",
-  "description": "Node-based and real-world terrain, built inside the editor",
+  "description": "From an empty project to a planted level: the land, the ground and the plants",
   "icon": "Mountain",
   "pages": [
-    "getting-started",
-    "sketch",
-    "nodes",
-    "gis",
-    "levels",
+    "install",
+    "words",
+    "videos",
+    "---The three tools---",
+    "(terrain)",
     "material",
     "biomes",
+    "---AI agents---",
     "agents",
-    "troubleshooting"
+    "agent-tools"
   ]
 }

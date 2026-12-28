@@ -13,6 +13,15 @@ import { ReleaseNotes } from '@/components/ReleaseNotes'
 import { DistributionTable } from '@/components/DistributionTable'
 import { Shot } from '@/components/Shot'
 import { YouTube } from '@/components/YouTube'
+import { Video, VideoCourse } from '@/components/Video'
+import {
+  AskAgent,
+  Pipeline,
+  PipelineStep,
+  StartHere,
+  StartRow,
+  TaskInfo,
+} from '@/components/Guide'
 
 /**
  * Components every page can use without importing them.
@@ -46,6 +55,14 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     DistributionTable,
     Shot,
     YouTube,
+    Video,
+    VideoCourse,
+    Pipeline,
+    PipelineStep,
+    StartHere,
+    StartRow,
+    TaskInfo,
+    AskAgent,
     ...components,
   }
 }

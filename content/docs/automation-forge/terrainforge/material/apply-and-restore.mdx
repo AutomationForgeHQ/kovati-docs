@@ -1,0 +1,40 @@
+---
+title: Save your ground, or take it off again
+description: What NOT APPLIED, CHANGED and APPLIED mean, how to undo, and what to do before you turn the plugin off.
+status: overview
+plugins: [TerrainForgeMaterial]
+icon: Undo2
+---
+
+{/* BRIEF for writer B. Delete this comment when the page is written.
+  - Follow the script m15: the three labels, Apply, Save level, Ctrl+Z, Restore previous.
+  - Restore previous goes back to before the first Apply, not one step.
+  - Before you turn the plugin off: press it on every landscape and save.
+  - Video still to come: m15 (script exists: vo/m15.txt). No <Video> until it is in data/videos.json.
+*/}
+
+{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+
+## Apply and restore
+
+The bar at the bottom says whether the landscape has what you see:
+
+| Label | Meaning |
+|---|---|
+| **NOT APPLIED** | The material is not on the landscape, or another material has replaced it. |
+| **CHANGED** | You changed something since the last Apply. |
+| **APPLIED** | The landscape uses this material as the window shows it. |
+
+**The Apply button names the level it changes**, and the landscape too when the
+level has several.
+
+A progress window shows the current step. **Cancel** stops at the next safe
+point. Press Apply again to finish the rest, even if the bar already says
+*APPLIED*. **Stop waiting** ends only the wait: Unreal finishes its shaders and
+meshes in the background.
+
+## Restore previous
+
+**Restore previous** puts back the material the landscape had before the
+**first** Apply, however often you applied since. It asks for confirmation. Save
+the level afterwards. Your setup is kept, so you can apply it again.

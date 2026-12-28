@@ -9,6 +9,8 @@ import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/page
 import { notFound } from 'next/navigation'
 import { getMDXComponents } from '@/mdx-components'
 import { Status, type StatusKind } from '@/components/Status'
+import { MovedAnchors } from '@/components/MovedAnchors'
+import movedAnchors from '@/data/moved-anchors.json'
 import type { Metadata } from 'next'
 
 export default async function Page(props: {
@@ -19,6 +21,7 @@ export default async function Page(props: {
   if (!page) notFound()
 
   const MDX = page.data.body
+  const moved = (movedAnchors as Record<string, Record<string, string>>)[page.url]
   const data = page.data as typeof page.data & {
     status?: StatusKind
     plugins?: string[]
@@ -41,6 +44,7 @@ export default async function Page(props: {
         <DocsDescription>{page.data.description}</DocsDescription>
       ) : null}
       <Status kind={data.status} plugins={data.plugins} />
+      {moved ? <MovedAnchors moved={moved} /> : null}
       <DocsBody>
         <MDX components={getMDXComponents()} />
       </DocsBody>

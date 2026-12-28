@@ -1,10 +1,21 @@
 ---
-title: Agents
-description: The TerrainForgeToolset MCP tools and agent skills — what an agent can do with TerrainForge, what it cannot, and requests that work.
-status: shipped
-plugins: [TerrainForgeToolset]
+title: Work with an AI agent
+description: What an AI agent can do with TerrainForge and TerrainForge Material, how to connect one, requests that work, and what it cannot do. Biomes has no agent tools yet.
+status: overview
+plugins: [TerrainForgeToolset, TerrainForgeMaterialToolset]
 icon: Bot
 ---
+
+{/* BRIEF for writer A. Delete this comment when the page is written.
+  - Open with: everything on these pages can be done by hand or, for TerrainForge and TerrainForge Material, by asking an agent. TerrainForge Biomes has no agent tools yet; say it in the first screen.
+  - Connect an agent: install the two toolsets, turn on Unreal's Model Context Protocol plugin, connect the client. Check the steps in TerrainForgeToolset/README.md (A first session) and TerrainForgeMaterialToolset/README.md.
+  - Example requests, grouped by the same steps as the landing page (land, level, ground). Every request must fit tools that exist in the released source.
+  - What an agent cannot do, for both toolsets.
+  - Move everything that lists tool names to agent-tools.mdx.
+  - Video still to come: T27 let an AI agent work on your terrain. No <Video> until it is in data/videos.json.
+*/}
+
+{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
 
 **TerrainForgeToolset** exposes TerrainForge to an agent through Unreal
 Engine's MCP toolset registry, as `TerrainForgeToolset.TerrainForgeToolset`.
@@ -18,97 +29,6 @@ older TerrainForge can crash the editor.
 
 Every recipe, graph and result is a typed, reflected struct. Read a tool's
 live schema before building a call; the installed build is the authority.
-
-## The tools
-
-| Group | Tools |
-|---|---|
-| **Definitions** | `ListDefinitions`, `CreateDefinition`, `SaveDefinition`, `OpenDefinition` |
-| **Presets** | `ListPresets`, `CreateDefinitionFromPreset`, `ApplyPreset` |
-| **Recipe** | `GetRecipe`, `SetRecipe`, `ValidateRecipe` |
-| **Graph** | `GetGraph`, `ListNodeTypes`, `RefreshNodeCatalog`, `ValidateGraph`, `ReplaceGraph`, `AddNode`, `SetNode`, `RemoveNode`, `ConnectNodes`, `DisconnectNodes`, `SetGraphOutput`, `PreviewNode` |
-| **Sources** | `ListSources`, `ImportRaster`, `ImportProject`, `SaveProject` |
-| **Generation** | `GenerateTerrain`, `GetStatus`, `CancelGeneration`, `RecoverGeneration`, `ListTakes` |
-| **Landscape** | `ImportNewLevel`, `ImportNewLevelWithWaterLook`, `EnableNaniteShaderModel` |
-| **Water looks** | `ListWaterLooks`, `ApplyWaterLook` |
-| **Masks of an imported level** | `PreviewLevelMasks`, `UpdateLevelMasks` |
-| **GIS** | `DiscoverGIS`, `ImportGIS`, `GetGISStatus`, `CancelGIS`, `AssessGIS`, `CreateLevelProject`, `ListGISProfiles` |
-| **Export** | `ListArtifacts`, `GetExportSettings`, `SetExportSettings`, `ValidateExport`, `ExportAssets` |
-
-<SetMembers set="terrainforge" />
-
-### Long operations return an async result
-
-`GenerateTerrain`, `ImportNewLevel`, `ImportNewLevelWithWaterLook`,
-`PreviewLevelMasks`, `UpdateLevelMasks`, `PreviewNode`, `RefreshNodeCatalog`,
-`ImportRaster`, `ImportProject`, `DiscoverGIS`, `ImportGIS`, `AssessGIS` and
-`CreateLevelProject` return a typed asynchronous result. The builds, previews
-and GIS tools wait a bounded time for their answer: about three minutes for
-Discover and the site check, 25 minutes for a GIS import or level build, and
-about four hours for a build ("Generation wait expired. Call Get Status.").
-When a graph or GIS wait runs out:
-
-> Operation wait expired. Inspect terrain/GIS status before retrying; an
-> accepted job may still finish.
-
-That is not a failure. `GetStatus` and `GetGISStatus` read the job, which
-keeps running in the editor.
-
-### Graph edits are revision-checked
-
-`GetGraph` returns the graph **and its revision**. Every edit
-(`ReplaceGraph`, `AddNode`, `SetNode`, `RemoveNode`, `ConnectNodes`,
-`DisconnectNodes`, `SetGraphOutput`, `ApplyPreset`, `SetExportSettings`) takes
-that revision and is refused if the definition changed since. A person editing
-the same graph in the editor is never overwritten; the agent rereads and tries
-again.
-
-### Profiles
-
-`AssessGIS` and `CreateLevelProject` take a profile id, `game_level` by
-default. `ListGISProfiles` lists the ids, their labels and requirement ids,
-and every profile file that failed to load with its error. See
-[level projects](/docs/automation-forge/terrainforge/levels#profiles).
-
-### Nanite needs Shader Model 6
-
-On Windows, both import tools refuse `bNanite` when the project does not target
-Shader Model 6, and say what to do. The agent can call
-`EnableNaniteShaderModel`, which adds the format to the project's
-`Config/DefaultEngine.ini` and keeps the others, or import with `bNanite`
-false. The tool does not restart the editor. A person does that, and Nanite
-shows after it. See
-[Nanite needs Shader Model 6](/docs/automation-forge/terrainforge/getting-started#nanite-needs-shader-model-6).
-
-### Water looks
-
-`ListWaterLooks` returns each look with a sentence about it.
-`ImportNewLevelWithWaterLook` imports with the one you name;
-`ImportNewLevel` uses the default, Alpine. `ApplyWaterLook` gives the lakes and
-rivers of the open level another look: the ones named by their actor labels, or
-all of them when the list is empty. It saves what it changes. See
-[water looks](/docs/automation-forge/terrainforge/getting-started#choose-or-change-the-water-look).
-
-### Masks of an imported level
-
-`PreviewLevelMasks` without a level lists the levels imported from a
-definition. With one, it opens that level and shows, per paint layer, the cover
-now and after and the layers painted by hand. It warns when the ground differs
-and when painting by hand cannot be recognised. The figures are for updating
-every layer that can be updated, not for a selection of them. It writes
-nothing, and it is refused while another open level has unsaved changes.
-
-`UpdateLevelMasks` replaces the layers the agent names. **A named layer that was
-painted by hand is refused unless `bOverwritePainted` is true.** So is a named
-layer where painting cannot be recognised, because the take the level was
-imported from is gone. The tool's own description tells the agent to ask you
-first.
-
-A painted layer that is not named can still give way to the named ones. The
-result lists it under `Adjusted`. The change is one undo step, unless it is
-larger than Unreal's undo buffer, and it is saved only with `bSave`. See
-[Update masks](/docs/automation-forge/terrainforge/getting-started#update-the-paint-masks-of-an-existing-level)
-for the same rules in the editor's window.
 
 ## What an agent cannot do
 
@@ -124,30 +44,7 @@ for the same rules in the editor's window.
 - **Touch a credential.** The toolset has no credential tools. GIS needs none.
 
 TerrainForge Material has its own toolset, **TerrainForgeMaterialToolset**. See
-[TerrainForge Material](/docs/automation-forge/terrainforge/material#agent-tools).
-
-## Skills
-
-The toolset ships eight agent skills. Each says when to load it.
-
-| Skill | Load when |
-|---|---|
-| Authoring | Translating a terrain description into an authored layout |
-| Graph | Authoring the node graph alongside people in the editor |
-| Generation | Generating or resuming passes |
-| Water | Inspecting rivers, lake junctions or water artifacts |
-| Import | Importing a take into a new level |
-| Export | Binding outputs to Landscape layers or PCG |
-| GIS | Georeferenced elevation, OpenStreetMap and mask imports |
-| Troubleshooting | Failed jobs, stale passes or import problems |
-
-They carry the rules a person learns the hard way: coordinates are metres
-from the centre with X east and Y south; height decodes as
-`min + code / 65536 × (max − min)`, not division by 65535; biome masks add up
-while PCG masks overlap; *"unmapped is different from absent"*; a GIS merge
-needs matching extents and infers no alignment. They also tell an agent to
-inspect a take's preview before importing it; nothing enforces that, so say
-so in the request if you want to see it first.
+[TerrainForge Material](/docs/automation-forge/terrainforge/agent-tools#agent-tools).
 
 ## Example requests
 

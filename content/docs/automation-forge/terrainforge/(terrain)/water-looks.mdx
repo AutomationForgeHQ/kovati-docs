@@ -1,0 +1,63 @@
+---
+title: Choose a look for your water
+description: Five looks for lakes and rivers, and how to change one later.
+status: overview
+plugins: [TerrainForge]
+icon: Droplet
+---
+
+{/* BRIEF for writer A. Delete this comment when the page is written.
+  - Pick a look beside Import as new level; adjust it later in the level's Water folder.
+  - The table of looks. A picture per look if a real capture exists; do not invent one.
+  - Changing the look later has no button: Python or an agent. Put the Python under a fold, AskAgent first.
+  - Video still to come: T19. No <Video> until it is in data/videos.json.
+*/}
+
+{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+
+## Choose or change the water look
+
+A water look sets the materials of the lakes and rivers in one level. Every look
+except **Engine** is a set of material instances you can edit.
+
+| Look | What it is like |
+|---|---|
+| **Alpine** (default) | Clear green-blue mountain water. |
+| **Glacial** | Milky turquoise meltwater. The bed fades within a few metres. |
+| **Clear** | Very clear water. The bed and the stones stay visible through several metres. |
+| **Peat** | Dark tea-brown moorland water. Deep water reads almost black. |
+| **Engine** | The Water plugin's own lake and river materials, unchanged. |
+
+**For a new level**, choose the look beside **Import as new level**.
+
+**To adjust a look**, open the folder `<level>_Terrain/Water` beside the level.
+It holds the look's material instances, with names such as
+`MI_TF_Alpine_Lake` and `MI_TF_Alpine_River`. Edit them like any material
+instance. Every lake and river of that level with the same look follows.
+
+**To give a level another look later**, there is no button. Use the function
+**Apply Water Look** of the TerrainForge subsystem, from Blueprint, from Python
+or through an [agent](/docs/automation-forge/terrainforge/agents). Python needs
+Unreal's **Python Editor Script Plugin**. With the level open and Play In Editor
+stopped:
+
+```python
+import unreal
+
+terrain = unreal.get_editor_subsystem(unreal.TerrainForgeSubsystem)
+
+# The names you can use.
+print(terrain.list_water_looks())
+
+# One lake and one river, by their names in the Outliner.
+terrain.apply_water_look("Glacial", ["Lake_6", "River_11"])
+
+# Every TerrainForge lake and river in the open level.
+terrain.apply_water_look("Peat", [])
+```
+
+It returns how many lakes and rivers changed, and saves them and the new
+material instances at once. It adds no undo step: to go back, apply the earlier
+look. If one of the names does not exist, nothing is changed. It works on
+levels you imported with an earlier version too, and it never touches the paint
+layer of the lakebed.

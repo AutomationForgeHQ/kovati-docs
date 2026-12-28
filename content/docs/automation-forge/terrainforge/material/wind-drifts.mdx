@@ -1,0 +1,38 @@
+---
+title: Snow drifts and wind
+description: Give snow or sand larger shapes that lie across the wind.
+status: overview
+plugins: [TerrainForgeMaterial]
+icon: Wind
+---
+
+{/* BRIEF for writer B. Delete this comment when the page is written.
+  - Task: Drift height, Drift spacing, Wind direction, Apply.
+  - Without displacement they are only shading. Collision does not follow.
+  - A low sun shows them best.
+  - Video still to come: M14. No <Video> until it is in data/videos.json.
+*/}
+
+{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+
+## Wind drifts
+
+Scanned snow has only a few centimetres of relief, too little to see from a
+distance. **Drifts give a layer larger shapes**: drifts that lie across the wind
+with a steep side downwind, and small ridges that run along it. They are
+calculated, so they need no texture.
+
+1. Select the layer and set **Drift height (cm)**. 20 to 60 suits snow.
+2. Set **Drift spacing (m)**. It starts at 8.
+3. Set **Wind direction (°)** in **Material options**. It is the direction the
+   wind blows to, from the landscape's +X towards +Y.
+4. Press **Apply**.
+
+- **New snow layers start at 40 cm.** Other layers start without drifts, and so
+  does a setup made before the plugin had them.
+- Drifts follow the paint: thin paint gets lower drifts. They fade on steep
+  ground, and the steep-slope surface has none.
+- **Without displacement they are only shading.** With displacement on they also
+  move the ground.
+- **They only rise, and collision does not follow.** With displacement on, a
+  character stands in the snow, up to the drift height deep.

@@ -1,0 +1,58 @@
+---
+title: Rivers, lakes and the sea
+description: Let the land decide where water runs, make more or fewer rivers, and put a sea around an island.
+status: overview
+plugins: [TerrainForge]
+icon: WavesHorizontal
+---
+
+{/* BRIEF for writer A. Delete this comment when the page is written.
+  - Task first: Water = Terrain drainage, River starts at, River width, Smallest lake, Build terrain.
+  - Sea around the land and Sea level: new in the current release, see CHANGELOG.md and STerrainWorldPanel.cpp. Import adds Unreal's ocean.
+  - The table of the three water modes. Own rivers and lakes: link to place-water.
+  - How outlets, gorges and river mouths are shaped: keep as background, shorter, at the end. Keep the id where-a-river-leaves-or-enters-a-lake.
+  - Video still to come: T13. No <Video> until it is in data/videos.json.
+*/}
+
+{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+
+## Lakes and rivers
+
+**Water** on the **World & biomes** tab says where lakes and rivers come from:
+
+| Water | Lakes and rivers |
+|---|---|
+| **Terrain drainage** | Routed from the shape of the ground. Hollows fill and become lakes. |
+| **River and lake nodes** | Only those you place as nodes, or draw in [Sketch](/docs/automation-forge/terrainforge/sketch). |
+| **No water** | None. |
+
+### Where a river leaves or enters a lake
+
+With **Terrain drainage**, the build shapes the ground and the water together
+at every lake a river touches:
+
+- **An ordinary outlet.** The arm the lake drains through is opened, so no dry
+  strip is left between the lake and the river. The mouth is up to twice as
+  wide as the channel, and the surface falls gradually over 20 to 60 m of
+  river.
+- **A steep outlet becomes a gorge.** Where the river right below the lake is
+  steeper than 1 in 4 on average over 20 m, it cuts down through the rock:
+  falls of different heights, plunge pools under them, steep chutes between,
+  and a low fan of boulders where the slope ends. A coarse grid gets a plain
+  chute. `water.json` lists the falls under the river's `lake_outlet`.
+- **A short river between two lakes**, under 50 m and not steep, falls evenly
+  from one to the other.
+- **A river that enters a lake** always holds water at its mouth.
+
+A reach where the take already marks a waterfall keeps its surface. So do the
+rivers you draw yourself.
+
+### The banks of a river you draw
+
+A drawn river is cut as one continuous profile: a flat bed, a ramp up to the
+water's edge, and a dry bank that blends into the ground over 6 m. It only
+lowers the terrain. Ground beside the river that is already lower stays as it
+is.
+
+[Rivers with reaches and riffles](/docs/automation-forge/terrainforge/sketch#rivers-with-reaches-and-riffles)
+shows how to shape one.

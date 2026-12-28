@@ -1,0 +1,27 @@
+---
+title: World, biome and editor settings
+description: Every setting of the World & biomes tab, the Export tab and Editor Preferences, with its range.
+status: overview
+plugins: [TerrainForge]
+icon: Settings
+---
+
+{/* BRIEF for writer A. Delete this comment when the page is written.
+  - Reference: one table per group, in the order of the panel. World, Water, Biomes, Named maps, Real location, Viewer (STerrainWorldPanel.cpp); Export (STerrainExportPanel.cpp); All recipe settings (TerrainDef.h).
+  - Columns: Setting, Default, Range, What it does. Read defaults and ranges in the source, do not copy them from a picture: presets have other values.
+  - Editor Preferences: the four TerrainForge pages. Keep the id settings.
+  - No tasks here: each group links to its task page.
+*/}
+
+{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+
+## Settings
+
+Under **Editor Preferences → Plugins**, all per user:
+
+| Page | Holds |
+|---|---|
+| **TerrainForge Native Engine** | Cache budget (8 GiB), progressive preview (a 257 × 257 preview first), drainage water in previews, Compute, GPU memory budget, concurrent nodes, working memory budget per build, and spilling waiting results to disk. |
+| **TerrainForge** | Job timeout: the longest a build may run (an hour by default) before it is stopped and reported as failed. |
+| **TerrainForge GIS** | Overpass servers, extra profile folders, the elevation tile cache limit, and **Clear GIS caches**. |
+| **TerrainForge Map** | Default basemap, relief overlay, keys for keyed basemaps and place search, and the tile cache. |

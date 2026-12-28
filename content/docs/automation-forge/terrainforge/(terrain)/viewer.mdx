@@ -1,0 +1,46 @@
+---
+title: Look around and pin the finished land
+description: Turn, move and zoom the preview, choose how fine it is, and keep one node in view while you work on another.
+status: overview
+plugins: [TerrainForge]
+icon: Eye
+---
+
+{/* BRIEF for writer A. Delete this comment when the page is written.
+  - Follow t5: left drag, right drag, wheel, double-click, F / Frame. W, A, S, D do nothing here.
+  - The preview grid menu (Draft to 1025) and what it does not change: the build.
+  - Pin: why and how. Live preview. Inspect take and Display mesh in two sentences.
+  - Controls as a small table.
+  - Video on this page: t5. It is placed below; keep it above the steps.
+*/}
+
+<Video id="t5" />
+
+{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+
+## Preview
+
+Select a node in the **Flow graph** and the **Terrain viewer** shows it, with
+**Live preview** on. Double-clicking a node previews it too.
+
+- The preview grid is 129, 257, 513 or 1025 samples. *"Preview grid. Builds
+  use the toolbar's resolution."* A 257 × 257 preview comes first, then the
+  size you asked for.
+- **Pin** keeps previewing one node while you select and edit the nodes that
+  feed it.
+- In drainage water mode, the preview of the graph output also draws its lakes
+  and rivers.
+- The viewer draws at most a set number of vertices per side; it says so under
+  the view. A full 4033 mesh needs a lot of memory, so raise it on purpose.
+
+Previews are quick looks on a reduced grid. A build computes the take at its
+own resolution, so a graph that previews well at 513 is still worth checking
+at 2017 before a 4033 build.
+
+<Shot
+  src="/shots/terrainforge/erosion-before-after.jpg"
+  width={1920}
+  height={476}
+  alt="Two previews of the same 4 km Alpine graph from the same camera. Left: the node Ranges on hills, two mountain ranges added to rolling hills, with smooth broad slopes, wide dark gullies and many small blue lakes scattered in hollows on the plain. Right: the graph's final output after glaciers, rain erosion, rock, channel erosion, valley floors, scree and fine detail: the same ridges now cut by dense branching gullies, valley floors flattened, and only a few larger lakes left."
+  caption="Before and after the simulation, in one graph. The left is a copy of the definition with its output moved to Ranges on hills, so the viewer draws drainage water for it too; the right is the original output. Compare the lakes as well as the slopes: once erosion has cut outlets, most of the small hollows drain and only the larger basins keep water."
+/>

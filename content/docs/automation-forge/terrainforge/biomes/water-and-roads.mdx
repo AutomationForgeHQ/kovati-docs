@@ -1,0 +1,29 @@
+---
+title: Keep plants out of water, roads and buildings
+description: Mark rivers, lakes, roads and areas, so that nothing grows there.
+status: overview
+plugins: [TerrainForgeBiomes]
+icon: Droplets
+---
+
+{/* BRIEF for writer C. Delete this comment when the page is written.
+  - Rivers: Keep plants out of rivers..., Mark the selected actors as water, Keep plants out. TerrainForge rivers have the tag already.
+  - An area: Keep an area free of plants... exists in the panel now (the video plan still says there is no button). Read STFBBiomePanel.cpp and TFBAreaWatch.cpp.
+  - Roads: only what the source does with an existing road (tag Biome.Road, the rule). The plan says this was never tested from start to end: describe the rule, promise nothing.
+  - The table of actor tags: Biome.Water, Biome.WaterWidthCm=<number>, Biome.Exclude, Biome.Road, each with who sets it and what it does. Give it the id actor-tags.
+  - Only the biomes that touch the change are planted again. Stop.
+  - Video still to come: B7, B8, B9. No <Video> until it is in data/videos.json.
+*/}
+
+{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+
+## Rivers, lakes and roads
+
+Plants stay out of every river and lake that has the actor tag `Biome.Water`.
+Lakes and rivers that TerrainForge imports have the tag already. For others,
+click **Keep plants out of rivers...** in the Biome panel. When it finds no
+water, it offers to mark the river you select.
+
+When you add, move or delete a river, a road or a box that keeps plants out, only
+the biomes it touches are planted again. **Stop** finishes the biome that is
+being planted and leaves the others as they are.

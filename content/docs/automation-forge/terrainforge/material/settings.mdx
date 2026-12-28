@@ -1,0 +1,62 @@
+---
+title: Every value and option
+description: All settings of the Landscape Material window with their range and what they do.
+status: overview
+plugins: [TerrainForgeMaterial]
+icon: Settings
+---
+
+{/* BRIEF for writer B. Delete this comment when the page is written.
+  - Reference: the layer values, Whole ground, Steep slopes, Material options, Nanite displacement. One table per group, in the order of the window.
+  - Columns: Setting, Start value, Range, What it does. Ranges from STerrainMaterialWizard.cpp and the setup asset header; start values per type where they differ.
+  - Edge hardness is not shown for Steep slopes any more (current release): the old text may say otherwise.
+  - Keep the ids whole-ground and material-options.
+*/}
+
+{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+
+## The values of a layer
+
+Select a row to see its values. An arrow beside a changed value resets it.
+
+| Value | Range | What it does |
+|---|---|---|
+| **Tile size (m)** | 0.1 to 200 | Metres of ground that one repeat of the textures covers. Also in the table. |
+| **Tint** | colour | Multiplies the base colour. White leaves it unchanged. |
+| **Flat colour** | colour | In place of Tint while the layer has no surface. |
+| **Roughness** | 0 to 4 | Multiplies the roughness of the surface. **Roughness offset**, under **More**, is added afterwards. |
+| **Large colour variation** | 0 to 1 | Large, soft changes in brightness and hue, so distant ground does not read as one repeat. New layers start at 0.15. |
+| **Edge hardness (0 to 16)** | 0 to 32 | How hard this layer's high points win where layers overlap. 0 is a plain blend, 16 is a hard edge; larger values can be typed. Each type starts at its own value. Needs a height map. |
+| **Displacement (cm)** | 0 to 100 | How far the height map moves the ground, from its mean to its extremes. Needs a height map and [displacement](/docs/automation-forge/terrainforge/material/displacement#nanite-displacement) on. |
+| **Drift height (cm)** | 0 to 200 | [Wind drifts](/docs/automation-forge/terrainforge/material/wind-drifts#wind-drifts), from hollow to crest. 0 means none. |
+| **Drift spacing (m)** | 2 to 200 | Distance from one drift to the next. |
+
+On an empty layer only the flat colour and the drifts have an effect, so the window
+shows only those.
+
+To carry values from one layer to another, right-click a row or press **Values**:
+you can copy, paste and reset all values. The surface, the type and the flat
+colour stay with the layer.
+
+## Whole ground
+
+**Whole ground** changes the brightness, the tint and the roughness of all layers
+together, steep slopes too, on top of each layer's own values. Presets keep it.
+
+The **Height** column sums up what the height map and the drifts do, for example
+*Height blend*, *Displaces 6 cm*, *No height map* or *Drifts 40 cm*. A narrow
+window hides that column.
+
+## Material options
+
+These apply to every layer. The group is folded until you open it.
+
+| Option | What it does |
+|---|---|
+| **Anti-tiling** | Breaks up the visible repeat of every textured layer. On by default. It costs three reads of each texture instead of one, and nine instead of three on the steep-slope surface. |
+| **Anti-tiling cell size** | The size of the pieces, in texture repeats. Smaller hides the repeat more; larger keeps more of the texture whole. |
+| **Size of colour variation (m)** | The size of the large colour variation. A smaller and a larger one are added to it. |
+| **Wind direction (°)** | Where the wind of the drifts blows to. |
+| **Output folder** | Where the setup is saved. To save the generated material elsewhere, set **Output Path** in the setup asset. Give each level its own folder. |
+
+**Open setup asset** opens the asset that holds everything in the window.

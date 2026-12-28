@@ -1,0 +1,76 @@
+---
+title: Takes, files and other programs
+description: What a build writes to disk, how to use the height and mask files elsewhere, and what an update of the plugin changes.
+status: overview
+plugins: [TerrainForge]
+icon: FolderOpen
+---
+
+{/* BRIEF for writer A. Delete this comment when the page is written.
+  - What a take is, where it is, the file table. Keep the ids takes and after-an-update.
+  - Task: use height.png or height.r16 and the masks in another program. Decoding formula. North, west, size.
+  - Export assets against Import as new level: when you need which.
+  - After an update of TerrainForge.
+  - Video still to come: T21. No <Video> until it is in data/videos.json.
+*/}
+
+{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+
+## Takes
+
+A build writes a **take** to
+`Forge/Library/TerrainForge/<definition>/<job id>/` in the project. A take is
+never overwritten. It holds:
+
+| File | What it is |
+|---|---|
+| `height.png`, `height.r16` | The heightmap, 16-bit. Row 0 is north, column 0 west. |
+| `<Layer>.png` | One 8-bit weight map per paint layer. At every pixel they sum to exactly 255. |
+| `biome_<rule>.png` | Normalised coverage of each biome rule. These add up. |
+| `pcg_<rule>.png` | Independent suitability of each rule, for PCG. These overlap. |
+| `data_*.png` | Slope, aspect, flow, wetness, deposition, distance to water, snow, water, moisture. Masks, not calibrated measurements. |
+| `graph_<name>.png` | Any node output you asked for as a named 16-bit map. |
+| `water.json`, `water_surface.obj`, `water_bottom.obj` | Lakes and rivers as outlines and meshes. |
+| `preview.png`, `validation.json`, `manifest.json` | A hillshade, the checks the build ran, and every file with its hash. |
+
+Heights decode as `min + code / 65536 × (max − min)`, with `min` and `max`
+from the world settings. **A build fails rather than clip** a height outside
+that range, so leave room in it.
+
+Waterfalls in `water.json` are candidate locations, not simulated falls.
+
+## Export without a level
+
+The **Export** tab can also bind a take's files to Landscape layers, PCG
+masks, textures and water geometry, and write them as assets without creating
+a level. **Suggest bindings** binds biome layers, PCG masks and water files by
+name; **Validate** checks them; **Export assets** creates a new Terrain Export
+Bundle with the textures and layer infos it names. No level is switched.
+
+The bindings for Landscape layers also decide the paint layers of the next
+import. See [paint the landscape from the
+biomes](/docs/automation-forge/terrainforge/biome-rules#paint-the-landscape-from-the-biomes).
+
+Biome masks add up; PCG masks overlap. Weight-blend only a complete,
+normalised group of layers.
+
+## After an update
+
+An update of TerrainForge changes what the **next** build makes. It never
+changes a take or a level you already have. A take built before the update
+stays valid: you can import it, export it and use it for **Update masks**.
+
+If you use TerrainForgeToolset, update both together. A toolset built for an
+older TerrainForge can crash the editor.
+
+An older take keeps the ground it was built with. To get new ground around its
+lakes and rivers:
+
+1. Open the definition and press **Build terrain**. The first build after an
+   update can take longer, because it may have to compute every pass again.
+2. Look at the lakes and their outlets in the **Terrain viewer**.
+3. On the **Export** tab, import the new take as a new level.
+
+Water looks need no new build. You can
+[change them](/docs/automation-forge/terrainforge/water-looks#choose-or-change-the-water-look)
+in a level you imported earlier.

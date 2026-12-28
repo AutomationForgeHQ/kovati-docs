@@ -6,6 +6,13 @@ plugins: [TerrainForge, TerrainForgeToolset]
 icon: LifeBuoy
 ---
 
+{/* BRIEF for writer A. Delete this comment when the page is written.
+  - Existing page, kept at its address. Put the five common problems first: the level looks empty; the import says something is not saved; the land does not fit the heights; the terrain changed since the last build; my river has no water.
+  - Messages changed in the current release (no script names in brackets any more, buttons are named). Check every quoted message with a search in the source.
+  - Link to the troubleshooting pages of Material and Biomes at the top.
+  - Video still to come: T26 the most common problems. No <Video> until it is in data/videos.json.
+*/}
+
 Every message below is quoted from the plugin. Placeholders such as `<node>`
 stand for the part the message fills in. Start with the **Build monitor** tab:
 it shows each node's state, device, memory and warnings, and the last failure
@@ -128,7 +135,7 @@ then **Simulation grid** to 1009 × 1009.
 The take was built by an earlier version of TerrainForge. It is still valid,
 but it keeps its ground. To get the new ground, build the terrain again and
 import the new take as a new level. See
-[lakes and rivers](/docs/automation-forge/terrainforge#where-a-river-leaves-or-enters-a-lake).
+[lakes and rivers](/docs/automation-forge/terrainforge/rivers-and-lakes#where-a-river-leaves-or-enters-a-lake).
 
 Ridges like the teeth of a comb on a lakebed or a beach, in a terrain with a
 *Lake shore* node, go away the same way.
@@ -216,7 +223,7 @@ Nanite. This message appears only when that does not fit either:
 > -run=TerrainForgeImport -TakeDir=`<take folder>` -Level=/Game/`<new map>`.
 
 A 16321 take imports headless only. The command is in
-[getting started](/docs/automation-forge/terrainforge/getting-started#bigger-takes).
+[getting started](/docs/automation-forge/terrainforge/large-landscapes#bigger-takes).
 
 </Accordion>
 
@@ -250,7 +257,7 @@ then import again."*
 
 The project does not target DirectX 12 with Shader Model 6, which Unreal needs
 for Nanite on Windows. The choices are explained in
-[Nanite needs Shader Model 6](/docs/automation-forge/terrainforge/getting-started#nanite-needs-shader-model-6).
+[Nanite needs Shader Model 6](/docs/automation-forge/terrainforge/large-landscapes#nanite-needs-shader-model-6).
 
 If the **Export** tab says *"Shader Model 6 is on in the D3D12 targeted shader
 formats; the editor started without it. Nanite terrain shows after a
@@ -348,7 +355,7 @@ new import helps.
 
 A warning. The definition changed the terrain itself since the import, the level
 was sculpted, or the new take was built after an update of TerrainForge that
-[shapes lakes and rivers differently](/docs/automation-forge/terrainforge#after-an-update).
+[shapes lakes and rivers differently](/docs/automation-forge/terrainforge/takes#after-an-update).
 You can still update: the level keeps its ground, and the masks do not fit
 exactly where it differs. To get the new ground, import the take as a new level.
 
@@ -407,7 +414,7 @@ notes which server answered. When every server is busy:
 > OpenStreetMap (Overpass) is busy on every configured endpoint (…). Wait a
 > minute and import again.
 
-See [internet access](/docs/automation-forge/terrainforge/gis#internet-access).
+See [internet access](/docs/automation-forge/terrainforge/gis-sources#internet-access).
 
 </Accordion>
 

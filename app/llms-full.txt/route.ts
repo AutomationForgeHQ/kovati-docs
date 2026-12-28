@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { source } from '@/lib/source'
 import { site } from '@/lib/site'
+import { video, videosIn, videoGroups, watchUrl } from '@/lib/videos'
 
 export const dynamic = 'force-static'
 
@@ -21,6 +22,15 @@ export const dynamic = 'force-static'
  * careful description of a screenshot somebody cannot see, which is exactly
  * what a model wants and exactly what a naive JSX strip would throw away.
  */
+
+const attr = (tag: string, name: string) => new RegExp(`\\b${name}="([^"]*)"`).exec(tag)?.[1] ?? ''
+const flat = (body: string) => body.replace(/\s+/g, ' ').trim()
+
+function videoLine(id: string): string {
+  const v = video(id)
+  const url = watchUrl(v)
+  return url ? `\n> Video: ${v.title}: ${v.summary} ${url}\n` : ''
+}
 
 /** Turn one MDX file into something worth reading as plain text. */
 function clean(mdx: string): string {
@@ -47,6 +57,32 @@ function clean(mdx: string): string {
     const title = /title="([^"]*)"/.exec(tag)?.[1]
     return id ? `\n> Video: ${title ?? id} — https://youtu.be/${id}\n` : ''
   })
+
+  // The same for a video from the registry, once it is published.
+  out = out.replace(/<Video\s+id="([^"]*)"[^>]*\/>/g, (_m, id) => videoLine(id))
+  out = out.replace(/<VideoCourse\b[^>]*\/>/g, (tag) => {
+    const only = /group="([^"]*)"/.exec(tag)?.[1]
+    return videoGroups
+      .filter((g) => !only || g.id === only)
+      .flatMap((g) => videosIn(g.id).map((v) => videoLine(v.id)))
+      .join('')
+  })
+
+  // The guide components: keep what they say, drop the boxes.
+  out = out.replace(/<PipelineStep\b([\s\S]*?)>([\s\S]*?)<\/PipelineStep>/g, (_m, a, body) =>
+    `- [${attr(a, 'title')}](${site.url}${attr(a, 'href')}) (${attr(a, 'tool')}): ${flat(body)}\n`)
+  out = out.replace(/<StartRow\b([^>]*?)\/>/g, (_m, a) =>
+    `- ${attr(a, 'have')}: [${attr(a, 'go')}](${site.url}${attr(a, 'href')})\n`)
+  out = out.replace(/<StartRow\b([^>]*?)>([\s\S]*?)<\/StartRow>/g, (_m, a, body) =>
+    `- ${attr(a, 'have')}: [${attr(a, 'go')}](${site.url}${attr(a, 'href')}). ${flat(body)}\n`)
+  out = out.replace(/<TaskInfo\b([\s\S]*?)\/>/g, (_m, a) =>
+    [['You need', 'need'], ['You get', 'get'], ['In Lite', 'lite']]
+      .filter(([, k]) => attr(a, k))
+      .map(([label, k]) => `- ${label}: ${attr(a, k)}`)
+      .join('\n') + '\n')
+  out = out.replace(/<AskAgent>([\s\S]*?)<\/AskAgent>/g, (_m, body) =>
+    `\nWith an AI agent, ask:\n\n> ${flat(body)}\n`)
+  out = out.replace(/<\/?(Pipeline|StartHere)>/g, '')
 
   // Callouts are prose with an emphasis. Keep the prose, mark the emphasis.
   out = out.replace(/<Callout\s+type="warn"[^>]*>/g, '\n**Warning:**\n')
@@ -102,9 +138,9 @@ export function GET() {
   for (const page of pages) {
     let body = ''
     try {
-      // `page.absolutePath` is the MDX this route was generated from.
-      const file = (page.data as { _file?: { absolutePath?: string } })._file?.absolutePath
-      const path = file ?? join(process.cwd(), 'content', 'docs', `${page.slugs.join('/') || 'index'}.mdx`)
+      // `page.path` is the file, relative to the collection. The slugs are not
+      // enough: `index.mdx` and `(group)` folders do not appear in them.
+      const path = join(process.cwd(), 'content', 'docs', page.path)
       body = clean(readFileSync(path, 'utf8'))
     } catch {
       // A page whose source cannot be read still belongs in the index, with

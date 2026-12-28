@@ -1,0 +1,86 @@
+---
+title: TerrainForge Biomes
+description: Forest, meadow, rocks and ground cover that follow the paint of any landscape. Start from a template, change it on a test ground, use your own plants.
+status: overview
+plugins: [TerrainForgeBiomes]
+icon: Trees
+---
+
+{/* BRIEF for writer C. Delete this comment when the page is written.
+  - Entry page of the section: what it does in three sentences, one real picture of a planted level, what comes with it (one template in two styles, 21 ready-made layers, placeholder plants), where to start.
+  - It is a paid plugin without a free version: one sentence, no price. It works on any landscape.
+  - Experimental callout. No agent tools yet: one sentence.
+  - The hub and the website open this page: use Cards for first-biome, panel, own-plants, workshop, settings, troubleshooting.
+  - Install in three lines and a link to /install. Keep the ids install-and-open and good-to-know.
+*/}
+
+{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+
+**TerrainForge Biomes** plants a landscape. The plants, rocks, deadwood and
+ground cover follow the paint layers of the landscape. You shape a biome in the
+Biome panel or the Biome Workshop, and the plugin builds it as an ordinary PCG
+graph that you can open and read. Make your changes in the Workshop: the next
+build resets the nodes it made in the graph.
+
+- **It works on any landscape**, not only on landscapes made with TerrainForge.
+- **It comes with one template**, alpine forest and meadow, in a realistic and a
+  stylized look, and with 21 ready-made layers to add.
+- **Its plants are placeholders**: simple meshes at real size. You replace them
+  with your own.
+- **It is a paid plugin** without a free version.
+
+<Callout type="warn">
+  **Experimental.** File formats, settings and saved data may change between
+  versions. Try it on a level that is backed up or under source control.
+</Callout>
+
+## Install and open
+
+You need Windows and Unreal Engine 5.9, or 5.8.4 or later. [Getting
+started](/docs/automation-forge/getting-started) covers the hub and the account.
+
+<Steps>
+
+<Step>
+
+### Install the plugin
+
+In the hub's **Plugins** tab, open the **TerrainForge** set and install
+**TerrainForgeBiomes** with the account you bought it with.
+
+</Step>
+
+<Step>
+
+### Turn it on in the project
+
+In Unreal, open the **Automation Forge** toolbar menu, tick
+**TerrainForgeBiomes** under **Installed**, and restart the editor. The engine
+plugins it needs, **PCG** and **PCG Geometry Script Interop**, turn on with it.
+
+</Step>
+
+<Step>
+
+### Open the panel
+
+Choose **Window → Biome**. The panel lists the biomes of the open level and
+starts a new one.
+
+</Step>
+
+</Steps>
+
+## Good to know
+
+- Planting works on the part of the level you have loaded.
+- For large biomes the plugin raises Unreal's PCG editor cache limit at start, to
+  a third of your memory and at most 12 GB, unless your project sets it. After
+  planting it frees that cache. You can turn both off in **Project Settings →
+  Plugins → TerrainForge Biomes**.
+- Unreal Engine 5.8 cannot open what you saved with 5.9.
+- There are no agent tools yet.
+
+## Release notes
+
+<ReleaseNotes plugin="TerrainForgeBiomes" />

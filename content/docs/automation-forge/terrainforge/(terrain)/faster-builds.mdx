@@ -1,0 +1,41 @@
+---
+title: Make builds faster
+description: "The graphics card, the grids, memory and the cache: what costs time and what to change first."
+status: overview
+plugins: [TerrainForge]
+icon: Gauge
+---
+
+{/* BRIEF for writer A. Delete this comment when the page is written.
+  - What to change first: a smaller output grid while you work, the simulation grid, Bypass on slow nodes, preview size.
+  - GPU compute: keep the id gpu-compute (the node reference links to it). Lite computes on the CPU.
+  - The Build monitor: which node took how long, which device it ran on, past builds.
+  - build-monitor.png fits here. The one measured number stays labelled as one measurement.
+  - Video still to come: T28. No <Video> until it is in data/videos.json.
+*/}
+
+{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+
+## GPU compute
+
+The **Compute** setting decides where nodes with a GPU kernel run:
+
+| Policy | Behaviour |
+|---|---|
+| **Auto** (default) | The GPU where a node has a kernel, the device is available and the grid is large enough to gain. The CPU otherwise. |
+| **CPU Only** | The CPU everywhere. A node set to `gpu` runs on the CPU with a warning. |
+| **Prefer GPU** | The GPU wherever a kernel exists, at every size. |
+| **Reference** | The CPU everywhere, in each kernel's most precise mode. Slower. |
+
+GPU kernels exist for Erode (with Geology connected too), Scree in parallel
+mode, Hydraulic's parallel droplets, Weathering's droplet stages, Gaussian blur
+and flow accumulation. **A GPU kernel that cannot run falls back to the CPU
+by itself**, and the build monitor says which device ran each node. A node's
+own `compute` parameter can still ask for the CPU.
+
+Each GPU kernel is tested against its CPU version, so a graph keeps its look
+when the device changes. A pass whose inputs have not changed is reused from
+the cache whichever device made it.
+
+One measurement, on one high-end laptop GPU: a full 4033 take of the alpine
+preset took about 79 s with Auto and 233 s with CPU Only. Other cards differ.

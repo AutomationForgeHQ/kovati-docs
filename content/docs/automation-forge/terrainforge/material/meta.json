@@ -1,0 +1,30 @@
+{
+  "title": "Material: the ground",
+  "description": "A landscape material from your own surfaces",
+  "icon": "Layers",
+  "pages": [
+    "---Get started---",
+    "first-material",
+    "hand-made-landscape",
+    "window",
+    "---Choose surfaces---",
+    "megascans",
+    "own-textures",
+    "---Make it look good---",
+    "tile-size",
+    "edges",
+    "tiling",
+    "steep-slopes",
+    "wind-drifts",
+    "displacement",
+    "---Save and reuse---",
+    "apply-and-restore",
+    "presets",
+    "river-paint",
+    "---Reference---",
+    "settings",
+    "files",
+    "---Help---",
+    "troubleshooting"
+  ]
+}

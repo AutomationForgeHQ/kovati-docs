@@ -1,0 +1,71 @@
+---
+title: Decide where forest, meadow, rock and snow belong
+description: Change the biome rules, soften their edges, and let them paint the landscape.
+status: overview
+plugins: [TerrainForge]
+icon: Trees
+---
+
+{/* BRIEF for writer A. Delete this comment when the page is written.
+  - A biome here is a kind of ground. The rules make maps for paint and plants, not textures.
+  - The Biomes group: Edge softness, Edge breakup, Breakup size, Moisture, Moisture patch size, Wet ground near water, Edit biome rules. The old text below still sends people to All recipe settings: the settings are on the page now.
+  - One worked example: move the snow line, or give forest a lower limit, then Build terrain.
+  - Paint the landscape from the biomes: Suggest bindings is the short way. Check what the button does about Weight Blended in the current source (TerrainForgeExport.cpp, STerrainExportPanel.cpp) before keeping the old steps.
+  - Named maps and Guide: a mask of your own for a biome.
+  - Video still to come: T15, T17 use your own mask. No <Video> until it is in data/videos.json.
+*/}
+
+{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+
+## Soften the edges between biomes
+
+Where one biome ends and the next begins, the biome masks can stop from one
+sample to the next, in hard, pixel-shaped fingers. Three biome settings soften
+that. They are **off by default**, so a graph gives the same masks until you
+use them.
+
+On the **World & biomes** tab, open **All recipe settings** at the bottom, then
+**Recipe → Biomes**. **Edit biome settings** in the
+[build recipe](/docs/automation-forge/terrainforge/update-level#see-what-a-level-was-built-from) window goes to the same place.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Edge Softness M** | 0 (off), up to 500 | Blurs the transitions by this many metres. A biome keeps its place and its cover; only its edge widens. |
+| **Edge Breakup M** | 0 (off), up to 500 | Pushes the transitions around by up to this many metres of smooth noise, so they do not follow the sample grid. |
+| **Edge Breakup Scale M** | 40, from 2 to 5000 | The size of that noise in metres. It does nothing while **Edge Breakup M** is 0. |
+
+Press **Build terrain** to get the new masks.
+
+- They change the biome masks (`biome_<rule>.png`). Every pixel still adds up
+  to 255. They change the paint on the landscape only when it is
+  [painted from the biomes](/docs/automation-forge/terrainforge/biome-rules#paint-the-landscape-from-the-biomes).
+- Water and water rules stay sharp.
+- The PCG masks (`pcg_<rule>.png`) do not change.
+- A softness much smaller than the distance between two samples has no visible
+  effect. On a 4 km map at 1009 samples, that distance is about 4 m.
+
+## Paint the landscape from the biomes
+
+**By default, the biome rules do not paint the landscape.** Its eight paint
+layers follow their own height and slope rules. A change to a biome rule or to
+the edge settings changes the masks in the take, but not the paint in the level.
+
+To paint from the biome masks:
+
+1. Build the terrain. On the **Export** tab, press **Suggest bindings**. It adds
+   a binding with the role *Landscape Layer* for each biome mask.
+2. Under **Export Settings → Bindings**, tick **Weight Blended** on every one of
+   those bindings. Together, the biome masks add up to 255, which weight
+   blending needs.
+3. Press **Import as new level**. The landscape has one paint layer per biome
+   rule. In the inspection material, a layer with one of the eight standard
+   names, such as Meadow or Snow, keeps its usual colour, and every other layer
+   has the colour of its biome.
+
+**Import as new level** and **Update masks** use these bindings while they are
+enabled. Delete them, or clear **Enabled**, to go back to the eight layers.
+
+There is a second way, and the only one for the
+[headless import](/docs/automation-forge/terrainforge/large-landscapes#bigger-takes), which does not read bindings. Under **All
+recipe settings → Recipe → Layers**, give the layers exactly the names of the
+biome rules, capitals included, one layer for each rule. Then build again.

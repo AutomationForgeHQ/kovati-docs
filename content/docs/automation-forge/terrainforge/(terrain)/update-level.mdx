@@ -1,0 +1,130 @@
+---
+title: Update the paint of a finished level
+description: Bring new paint layers into a level you imported earlier, without importing it again.
+status: overview
+plugins: [TerrainForge]
+icon: RefreshCw
+---
+
+{/* BRIEF for writer A. Delete this comment when the page is written.
+  - Say first what can be updated (paint) and what needs a new level (heights, water).
+  - Steps: change the rules, Build terrain, Export, choose the level, Update masks..., tick, Update layers, save.
+  - The result table and the painted-by-hand notes stay, shorter.
+  - Show build recipe: keep the id see-what-a-level-was-built-from.
+  - Video still to come: T18. No <Video> until it is in data/videos.json.
+*/}
+
+{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+
+## Update the paint masks of an existing level
+
+When you change only the paint, such as the snow line, you do not have to
+import the level again. **Update masks** brings the paint layers of a newer
+take into a level you imported earlier. The heights, the actors, the water and
+the material of the level stay as they are. It never adds a paint layer.
+
+<Steps>
+
+<Step>
+
+### Build the new take
+
+Change the definition and press **Build terrain**. Keep the map size and the
+output grid of the level, or the masks do not fit.
+
+</Step>
+
+<Step>
+
+### Pick the level
+
+On the **Export** tab, under **Level**, the second row lists the levels made
+from this definition, each with the take it was *"imported from"*. Pick one and
+press **Update masks...**.
+
+TerrainForge opens that level if another one is open, and asks about unsaved
+changes first. Then it compares the level with the take. Nothing is written
+yet.
+
+</Step>
+
+<Step>
+
+### Choose the layers
+
+The window *"Update paint masks of `<level>`"* has one row per paint layer.
+**Now** and **New** are the layer's average weight over the level. **Result**
+says what happens to it, with the ticks as they are:
+
+| Result | Means |
+|---|---|
+| *"Replaced by the take's mask: `<x>` % of the level changes"* | The layer is ticked. |
+| *"Not ticked, but it changes: `<x>` % of the level gives way to the ticked layers so every vertex still adds up to 100 %"* | Weight-blended layers share one total, so this one moves with the ticked ones. |
+| *"Kept: the take differs on `<x>` % of the level"* | Not ticked, and not changed. |
+| *"Same in the take"* | Nothing to bring over. |
+| *"Only in the level: kept"* | The take has no such layer. |
+| *"Only in the take: not brought over"* | The level's landscape has no such layer, and none is added. |
+| *"Painted by hand on `<x>` % of the level: lost when ticked"* | Somebody painted this layer after the import. |
+
+Layers that differ are ticked when the window opens. A layer painted by hand is
+not.
+
+**Leaving a painted layer unticked does not always keep the painting.** The
+layers share one total, so where a ticked layer grows, the painted one gives
+way. Its **Result** then starts with *"Not ticked, but it changes"*. To keep the
+painting, untick other layers until that line is gone, or cancel. Painting on
+another landscape edit layer is not touched.
+
+**TerrainForge finds painting by comparing the level with the take it was
+imported from.** If that take was deleted, or is on another computer, it cannot
+tell your painting from its own masks. A line under the table says so, and
+those layers are not ticked. Tick the ones you want to replace.
+
+Read the lines under the table as well. One of them warns when the ground of
+the level is not the ground of the take: *"The level keeps its heights, so the
+new masks do not fit the ground exactly there."* Expect it when you built the
+new take after an update of TerrainForge, which can
+[shape lakes and rivers differently](/docs/automation-forge/terrainforge/takes#after-an-update).
+If the ground differs in many places, import the take as a new level instead.
+
+</Step>
+
+<Step>
+
+### Update, look, save
+
+Press **Update `<n>` layers**. The weights go into the landscape edit layer that
+the import filled. Your other edit layers are not touched.
+
+It is **one undo step, and it is not saved**. Look at the landscape, then save
+the level or undo. If the change is larger than Unreal's undo buffer, the
+**Export** tab says so. In that case, reopen the level without saving to get the
+old weights back.
+
+</Step>
+
+</Steps>
+
+The Lite limits apply here too. A level or a take that Update masks refuses is
+explained in
+[troubleshooting](/docs/automation-forge/terrainforge/troubleshooting#updating-masks).
+
+## See what a level was built from
+
+**Show build recipe**, in the same row, opens *"Build recipe of take `<id>`
+(read-only)"* for the level you picked. If no level was imported yet, it shows
+the last take.
+
+- The recipe is the world settings, the biome rules and the paint layers as
+  they were when the take was built. It is a record and cannot be edited.
+- Above it, *"Changed in the definition since (then -> now)"* lists what is
+  different in the definition today, up to twelve entries, then how many more.
+- It is always the take the level was imported from. If you ran **Update masks**
+  since, the paint is from a newer take, and changes you already brought over
+  are still listed.
+- **Edit biome settings** closes the window and opens the biome settings of the
+  definition.
+
+It compares settings only. **Changes to the node graph are not listed.** The
+recipe is read from the take's folder, so it is gone when that folder is
+deleted.

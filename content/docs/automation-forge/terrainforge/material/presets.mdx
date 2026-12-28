@@ -1,0 +1,59 @@
+---
+title: Use the same ground on another level
+description: Save a ground as a preset, load it on another landscape, and work with several levels.
+status: overview
+plugins: [TerrainForgeMaterial]
+icon: Copy
+---
+
+{/* BRIEF for writer B. Delete this comment when the page is written.
+  - Task: Presets > Save preset..., then in the other level choose it, check the list, Load, Apply.
+  - Layers match by name, then by type. A preset points to your textures, it does not contain them.
+  - Several levels in one window: keep the id several-levels.
+  - Video still to come: M16. No <Video> until it is in data/videos.json.
+*/}
+
+{/* STUB: old text, moved here unchanged as raw material. Rewrite it, keep the heading ids. */}
+
+## Presets
+
+A preset carries a material from one landscape to another, for example to a new
+import of the same terrain.
+
+**Presets → Save preset...** keeps the surfaces, every value and the material
+options as an asset in `/Game/TerrainMaterial/Presets`. It refers to your
+textures; it does not copy them.
+
+To load one, choose it in the **Presets** menu. Nothing changes before you have
+seen the list of what would:
+
+- Layers are matched **by name**, then **by type** when exactly one layer of that
+  type is left on each side.
+- Layers without a match come first in the list. Leave them as they are, or choose
+  one of the preset's other layers.
+- Layers matched by type come next, and their result starts with *Same type*.
+  Check those, and choose another layer if the match is wrong.
+- A surface whose textures are not in this project is marked, and the layer
+  keeps the surface it has.
+- **Also load the material options** can be turned off. Here the options include
+  the displacement switch with its fade, and **Cover steep slopes** with its angle
+  and transition. The output folder is never loaded.
+
+Loading is one undo step. Press **Apply** to put the result on the landscape.
+
+## Several levels
+
+**Level** and **Landscape** at the top choose what the window shows. Choosing a
+level that is not open shows its saved setup without opening the level. You can
+edit it there and save it as a preset. To apply it, press **Open** in the banner;
+the editor asks about unsaved work first.
+
+- Your changes go into the setup asset. *not saved* in the line under the
+  selectors, or an asterisk in the list, means the asset still has to be saved.
+- A duplicated level starts with a copy of the original's setup. Editing it does
+  not change the original.
+- If a paint layer disappears from the landscape, its surface and values are
+  kept, and return with the layer.
+- A level that is not open is listed when Unreal stores its landscape in its own
+  file, as World Partition does. Any other level is listed once its landscape has
+  a setup.
