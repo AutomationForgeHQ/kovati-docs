@@ -1,8 +1,8 @@
 ---
 title: "Agent tools: reference"
-description: Every tool of TerrainForgeToolset and TerrainForgeMaterialToolset, the rules for long operations and graph edits, and the agent skills.
+description: Every tool of TerrainForgeToolset, TerrainForgeMaterialToolset and TerrainForgeBiomesToolset, the rules for long operations and graph edits, and the agent skills.
 status: shipped
-plugins: [TerrainForgeToolset, TerrainForgeMaterialToolset]
+plugins: [TerrainForgeToolset, TerrainForgeMaterialToolset, TerrainForgeBiomesToolset]
 icon: Wrench
 ---
 
@@ -174,4 +174,28 @@ Material, and works on the same setup as the window. Update both together. The s
 
 ## TerrainForge Biomes
 
-There are no agent tools for TerrainForge Biomes.
+`TerrainForgeBiomesToolset.TerrainForgeBiomesToolset`, in the plugin
+**TerrainForgeBiomesToolset**. It is open source (Apache-2.0) and needs the paid plugin
+TerrainForge Biomes, 0.1.1 or later. TerrainForge itself is not needed.
+
+| Group | Tools |
+|---|---|
+| **Look** | `ListBiomes`, `GetBiome`, `GetLayer`, `ListTemplates`, `ListReadyMadeLayers`, `SurveyGround` |
+| **Make** | `PlanBiome`, `CreateBiome`, `CopyBiome`, `MoveBiome` |
+| **Change** | `SetBiome`, `SetLayers`, `RerollBiome`, `AddReadyMadeLayer`, `SetLayerRule`, `RemoveLayerRule` |
+| **Ground and water** | `MapGroundPaint`, `CreateGroundPaint`, `PlanKeepOutOfWater`, `KeepOutOfWater`, `MarkActors`, `KeepAreaFree` |
+| **Own meshes** | `PlanOwnMeshes`, `UseOwnMeshes` |
+| **Plant** | `PlantBiome`, `CancelPlanting`, `ShowBiome`, `UndoMyChanges` |
+
+- **Changes are not planted by themselves.** Make them all, then call `PlantBiome` once. It
+  returns when every plant stands, with the number of each layer and the reason for each
+  empty one.
+- **Mark water before you make the biome.** A new biome gets its rules about the water by
+  itself. For a biome that is there already, `KeepOutOfWater` sets them after the mark.
+- A change that reaches other biomes with the same recipe is refused until
+  `bAlsoOtherBiomes` says that the person agreed. An area above 250 x 250 m needs
+  `bLargeAreaConfirmed` in the same way.
+- Every change is one step of the editor's **Undo**. `UndoMyChanges` refuses when somebody
+  did something else after it.
+- Nothing is saved. The result of `PlantBiome` lists every asset that waits to be saved, and
+  the level. No tool deletes an asset, a level or a mesh.
