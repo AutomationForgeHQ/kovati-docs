@@ -1,6 +1,6 @@
 ---
 title: TerrainForgeBiomes
-description: Every released version of TerrainForgeBiomes, newest first. Latest 0.1.0.
+description: Every released version of TerrainForgeBiomes, newest first. Latest 0.1.1.
 plugins: [TerrainForgeBiomes]
 icon: ScrollText
 ---
@@ -11,10 +11,75 @@ icon: ScrollText
 |---|---|
 | **Set** | TerrainForge |
 | **Role** | addon |
-| **Latest** | `0.1.0` — 28 December 2026 |
-| **Versions here** | 1 |
+| **Latest** | `0.1.1` — 29 December 2026 |
+| **Versions here** | 2 |
 
 ## 0.1.x
+
+### 0.1.1
+
+*29 December 2026* · Installed through [the account app](https://app.kovati.dev)
+
+**Four new biomes, and repairs for biomes that you move or that lie on a road.** Your recipes, palettes and planted levels stay as
+they are.
+
+#### Added
+- **Four new biome templates**, each with simple placeholder plants you can recognise and that you can replace with your own
+  through **Use my own meshes**:
+  - **Tropical Coast**: from the water inwards, wet sand, a line of driftwood, creeping vines, dune grass, screw pines, leaning
+    palms, then broadleaf trees with banana and hibiscus. Black lava rocks lie in groups.
+  - **Rainforest**: a few giant trees above a closed canopy, with tree ferns, very large leaves, red flowers and young trees in the
+    gaps and along streams. Bamboo stands in patches; mossy logs, boulders and fallen leaves cover the ground.
+  - **Desert in Bloom**: dry washes lined with trees and shrubs, tall cactus on the gravel slopes, Joshua trees on the flats, evenly
+    spaced bushes, and flowers in patches as after rain. Rock breaks down from ledges to chips.
+  - **Tundra and Ice**: red dwarf birch and gold willow in the hollows, cottongrass on wet ground, pale lichen on dry ridges, stones
+    in stripes on the slopes, and ice and snow drifts where you paint them.
+- The biomes bring plants and rocks. The ground material and the water are your own. The four new biomes have one look, Realistic.
+- **Tropical Coast** is laid out by the height above the sea. On the **Place** page of **New Biome** set the water to the height of
+  your sea. The page shows the lowest and the highest ground there, and warns when most layers would find no place to grow.
+- All four keep clear of roads and water that you mark in the level, as Alpine does. Fallen logs and driftwood keep clear with
+  their whole length, not only with their middle.
+- **Stretch down the slope**, a setting of a layer's patches: on a hillside the patches become stripes that run downhill. The new
+  ready-made layer **Stone Stripes** uses it.
+- **Use my own meshes** knows 35 more kinds of plants, rocks and deadwood, for example palms, cactus, bamboo, tree ferns, driftwood
+  and ice. The colour of a rock no longer makes it a flower, lichen goes to a lichen layer when the biome has one, and a tall tree
+  is not suggested for a dwarf shrub.
+- Functions with which another plugin can read, change and plant a biome. They use the code of the Biome panel, so an open panel
+  shows the change, and every change is a step of the editor's undo.
+
+#### Changed
+- The recipe says at **Mirror Probability** (under **Vary**) when to set it to 0: for trees and plants whose material looks dark
+  or black on mirrored copies. Rocks are fine. The value itself is as before.
+- **New Biome** follows your ground paint by itself only when one of the template's first two grounds is painted, for example forest
+  or meadow. With a side paint only, such as rock, the biome now fills the whole area, because most layers would not grow. You can
+  still choose to follow the paint; the window then says how many layers can grow.
+- The Biome panel's note that plants are older than your last changes is now the same after the panel was closed, and for a
+  biome that was changed while another one was selected.
+
+#### Fixed
+- A biome made with **New Biome** keeps clear of the roads you mark in the level: actors with the actor tag `Biome.Road`. Until now
+  it ignored them. In our templates trees start 3 m from the edge of the road, and smaller plants and stones at the edge. In Alpine
+  the end of a fallen log can still reach over the edge of a road or a stream.
+  - A road with a spline, also a landscape spline, is measured along it, so the ground inside a bend stays planted. When it does
+    not say how wide it is, 6 m is taken; the actor tag `Biome.RoadWidthCm=800` sets 8 m. When the biome has several such roads,
+    all of them are kept as free as the widest one.
+  - A road without a spline is the box around its mesh, and nothing grows in or below that box. When the box covers the whole
+    biome, the plants ignore the road, and New Biome says so. As soon as one road in the biome has a spline, roads without one are
+    not seen; New Biome and the Biome panel name them.
+- A biome you made earlier stays as it is. When a marked road lies in it and its road rules are off, the Biome panel says so and has
+  the button **Keep plants off roads...**: it shows what would change, asks, and Undo takes it back. Then press **Build & Generate**
+  to plant again.
+- A biome that was moved, turned or resized after a planting could be planted in its old place, or only where the old and the new
+  box overlap. It fills its new box now. If that happened to one of yours, plant it again.
+- The warning about a very large biome counts its box, without the crowns that reach over it.
+- The New Biome window says of each layer whether it cannot grow without a missing ground paint or only grows less.
+- Creating a missing ground paint, from the Biome panel or the New Biome window, failed in every saved level with "Unreal cannot
+  save new files next to this level". The new paint is made now, as an asset next to the level.
+
+#### Known issues
+- Install the plugin into the engine, as the Kovati Hub does unless you choose a project. When it lies in the `Plugins` folder of a
+  project instead, a C++ project does not build, and a packaged game without C++ stops at the start. 0.1.0 has
+  the same limit in C++ projects.
 
 ### 0.1.0
 
