@@ -127,7 +127,7 @@ for the same rules in the editor's window.
 
 ## Skills
 
-The toolset brings eight agent skills. Each says when to load it.
+**TerrainForgeToolset** brings eight agent skills. Each says when to load it.
 
 | Skill | Load when |
 |---|---|
@@ -172,11 +172,16 @@ Material, and works on the same setup as the window. Update both together. The s
   in it.
 - River paint has no agent tool.
 
-## TerrainForge Biomes
+## The tools of TerrainForge Biomes [#terrainforge-biomes]
 
 `TerrainForgeBiomesToolset.TerrainForgeBiomesToolset`, in the plugin
 **TerrainForgeBiomesToolset**. It is open source (Apache-2.0) and needs the paid plugin
-TerrainForge Biomes, 0.1.1 or later. TerrainForge itself is not needed.
+TerrainForge Biomes. TerrainForge itself is not needed. Update both together: the toolset
+does not work with the first release of Biomes, and when the two do not fit together, the
+tools stay off and Unreal's **Output Log** says so.
+
+It brings three agent skills: planting a biome, finding out why something does not grow,
+and changing what grows.
 
 | Group | Tools |
 |---|---|
@@ -192,6 +197,10 @@ TerrainForge Biomes, 0.1.1 or later. TerrainForge itself is not needed.
   empty one.
 - **Mark water before you make the biome.** A new biome gets its rules about the water by
   itself. For a biome that is there already, `KeepOutOfWater` sets them after the mark.
+- **Mark roads before too**, with `MarkActors`. A biome that is there already then needs a
+  rule `AwayFromRoads` on its layers, with `SetLayerRule`.
+- **Tropical Coast needs the height of the sea.** Set `Water` to `Level` and give
+  `WaterLevelM` in metres. The other templates use the marked water.
 - A change that reaches other biomes with the same recipe is refused until
   `bAlsoOtherBiomes` says that the person agreed. An area above 250 x 250 m needs
   `bLargeAreaConfirmed` in the same way.
@@ -199,3 +208,8 @@ TerrainForge Biomes, 0.1.1 or later. TerrainForge itself is not needed.
   did something else after it.
 - Nothing is saved. The result of `PlantBiome` lists every asset that waits to be saved, and
   the level. No tool deletes an asset, a level or a mesh.
+- `CreateGroundPaint` adds a missing paint. It starts empty, and no tool here paints it.
+- There is no tool for an empty biome, for a template of your own, or for the share of
+  each mesh in a layer. A person does that in the [Biome
+  panel](/docs/terrainforge/biomes/panel) and the
+  [Workshop](/docs/terrainforge/biomes/workshop).

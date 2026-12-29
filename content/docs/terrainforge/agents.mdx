@@ -18,7 +18,8 @@ change in the window, and you can go on by hand at any time.
 1. Install the toolsets, the small plugins that give an agent its tools:
    **TerrainForgeToolset** for the land, **TerrainForgeMaterialToolset** for the
    ground and **TerrainForgeBiomesToolset** for the plants. All three are free. The one
-   for the plants needs the paid plugin **TerrainForge Biomes**.
+   for the plants needs the paid plugin **TerrainForge Biomes**. Update a toolset together
+   with its plugin.
 2. [Connect your AI program to Unreal](/docs/automation-forge/agents#connect-an-agent).
    The steps are the same for every family. Where they say to turn on the toolset, turn
    on the ones you installed.
@@ -64,27 +65,38 @@ change anything yet."*
   yet."*
 - *"Make a forest of 150 m around the pond. Mark the pond as water first, so that no tree
   stands in it. Then plant it and tell me how many of each plant grew."*
+- *"Which of the five biome templates fits this landscape? Tell me which ground paints are
+  missing for it."*
+- *"Make a tropical coast of 150 m on this shore. The sea is at a height of 0 m. Plant it and
+  tell me which layers found no place."*
 - *"The flowers in this biome are missing. Find out why, and tell me before you change
   something."*
 - *"Fewer trees, more grass, and keep a square of 20 m free for a camp."*
 - *"Which of the meshes in /Game/Fab/Pines fit the layers of this biome? Show me the
   matches before you use them."*
 
-Most task pages have a box **With an AI agent**, with a sentence that fits the task.
+Plants in a new biome are simple placeholders until you
+[put your own meshes in their place](/docs/terrainforge/biomes/own-plants). What each
+template needs from your level is on [the five templates](/docs/terrainforge/biomes/templates).
+
+Most task pages about the land and the ground have a box **With an AI agent**, with a
+sentence that fits the task.
 
 ## What an agent cannot do [#what-an-agent-cannot-do]
 
 - **Delete something.** There is no tool that deletes a terrain, a build, a level, a
   picture or a material.
 - **Overwrite a level.** An import always makes a new one. In a level you have, the
-  tools change only the paint layers, the look of the water and the material of the
-  landscape.
+  tools change only the paint layers, the look of the water, the material of the
+  landscape, and the biomes with their plants and marks.
 - **Overwrite paint you made by hand** without asking. The tool refuses it until the
   agent says that you agreed.
 - **Draw a sketch.** The [Sketch](/docs/terrainforge/sketch) window has
   no tool, and **Show build recipe** has none either.
 - **Paint river banks.** [River paint](/docs/terrainforge/material/river-paint)
   is only in the window.
+- **Paint the ground for a biome.** The agent can add a ground paint that is missing. It
+  starts empty, and you paint it in Landscape mode.
 - **Delete a biome,** save one as a template, or start one without a template. You do
   that in the [Biome panel](/docs/terrainforge/biomes/panel) and the
   [Workshop](/docs/terrainforge/biomes/workshop).

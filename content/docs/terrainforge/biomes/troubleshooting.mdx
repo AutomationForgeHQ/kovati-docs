@@ -101,6 +101,14 @@ A layer has a rule for sun or shade. Add a **Directional Light** to the level an
 | "The biome's PCG graph was changed by hand" | The build put it back. Change the recipe instead. |
 | "A part of the plugin is missing" | Install the plugin again. |
 
+## My C++ project does not build, or my packaged game stops at the start [#installed-into-a-project]
+
+Look where the plugin is. When TerrainForge Biomes lies in the `Plugins` folder of your project, a C++ project does not build, and a packaged game without C++ stops at the start. This is a known limit. [Install it into the engine](/docs/terrainforge/install#biomes-into-the-engine) instead, and package again.
+
+## My AI agent finds no tools for biomes
+
+They come with a plugin of their own, **TerrainForgeBiomesToolset**. [Install it and turn it on](/docs/terrainforge/agents#connect-an-agent). If it is on already, update it together with TerrainForge Biomes: when the two do not fit together, the tools stay off and the **Output Log** says so.
+
 ## It is slow, or Unreal uses a lot of memory
 
 - Make the biome smaller. Up to about 150 m a side is comfortable. Split a larger one into biomes that touch.

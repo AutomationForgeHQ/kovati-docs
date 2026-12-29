@@ -29,6 +29,7 @@ Nothing is saved until you do it. The panel reminds you after planting: "Happy w
 
 - Plants are placed in the editor. Nothing is planted when a level opens or a game starts.
 - Keep the plugin turned on in the project you package. Two small runtime modules go into the game: the biome volume, and the PCG nodes its graphs use.
+- **Biomes has to be installed into the engine**, as the hub does unless you choose a project. This is a known limit. From the `Plugins` folder of your project, a C++ project does not build, and a packaged game without C++ stops at the start. [How to move it](/docs/terrainforge/install#biomes-into-the-engine).
 - Levels with a biome can be packaged for **Windows only**.
 - Before you package, open the panel and look at **Messages**. A biome without saved plants would be empty in the game, and the panel says so.
 
