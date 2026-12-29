@@ -43,6 +43,13 @@
       "href": "/docs/terrainforge/material/tile-size"
     },
     {
+      "id": "material-save",
+      "title": "TerrainForge Material: save and reuse",
+      "tool": "material",
+      "intro": "Keep your ground, go back, or take it off again.",
+      "href": "/docs/terrainforge/material/apply-and-restore"
+    },
+    {
       "id": "biomes-start",
       "title": "TerrainForge Biomes: get started",
       "tool": "biomes",
@@ -389,11 +396,28 @@
       "youtube": null
     },
     {
+      "id": "m2",
+      "title": "Put a Megascans surface on a layer",
+      "tool": "material",
+      "group": "material-start",
+      "order": 3,
+      "seconds": 122,
+      "summary": "Pick a scanned rock for one layer, look at its height map, and apply it.",
+      "page": "/docs/terrainforge/material/megascans",
+      "poster": "/shots/terrainforge/videos/m2.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258644050",
+        "hash": "a56f222288"
+      },
+      "youtube": null
+    },
+    {
       "id": "m4",
       "title": "The Landscape Material window",
       "tool": "material",
       "group": "material-start",
-      "order": 3,
+      "order": 4,
       "seconds": 138,
       "summary": "What each part of the window is for.",
       "page": "/docs/terrainforge/material/window",
@@ -440,12 +464,29 @@
       "youtube": null
     },
     {
+      "id": "m9",
+      "title": "Hide visible tiling",
+      "tool": "material",
+      "group": "material-look",
+      "order": 3,
+      "seconds": 129,
+      "summary": "Three settings that hide the grid you see from far away.",
+      "page": "/docs/terrainforge/material/tiling",
+      "poster": "/shots/terrainforge/videos/m9.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258644051",
+        "hash": "467a1a777d"
+      },
+      "youtube": null
+    },
+    {
       "id": "m10",
       "title": "Put rock on steep cliffs",
       "tool": "material",
       "group": "material-look",
-      "order": 3,
-      "seconds": 103,
+      "order": 4,
+      "seconds": 106,
       "summary": "Cover every steep place with rock, without painting.",
       "page": "/docs/terrainforge/material/steep-slopes",
       "poster": "/shots/terrainforge/videos/m10.jpg",
@@ -453,6 +494,23 @@
       "vimeo": {
         "id": "1258328894",
         "hash": "ef0ac48d40"
+      },
+      "youtube": null
+    },
+    {
+      "id": "m15",
+      "title": "Save your ground, or take it off again",
+      "tool": "material",
+      "group": "material-save",
+      "order": 1,
+      "seconds": 132,
+      "summary": "What the label in the window means, how to go back, and how to take everything off.",
+      "page": "/docs/terrainforge/material/apply-and-restore",
+      "poster": "/shots/terrainforge/videos/m15.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258644049",
+        "hash": "efd993b15a"
       },
       "youtube": null
     },
@@ -491,11 +549,28 @@
       "youtube": null
     },
     {
+      "id": "b3",
+      "title": "Use Megascans plants",
+      "tool": "biomes",
+      "group": "biomes-start",
+      "order": 3,
+      "seconds": 147,
+      "summary": "Choose the quality, check the list, and give the plants more space.",
+      "page": "/docs/terrainforge/biomes/megascans-plants",
+      "poster": "/shots/terrainforge/videos/b3.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258644564",
+        "hash": "3f073a57f1"
+      },
+      "youtube": null
+    },
+    {
       "id": "b4",
       "title": "The Biome panel and its words",
       "tool": "biomes",
       "group": "biomes-start",
-      "order": 3,
+      "order": 4,
       "seconds": 110,
       "summary": "Recipe, plant palette, layer and ground paint, and where to find each button.",
       "page": "/docs/terrainforge/biomes/panel",
@@ -572,6 +647,40 @@
       "vimeo": {
         "id": "1258329455",
         "hash": "2ffa5deed0"
+      },
+      "youtube": null
+    },
+    {
+      "id": "b15",
+      "title": "Only on flat ground, or only up high",
+      "tool": "biomes",
+      "group": "biomes-workshop",
+      "order": 3,
+      "seconds": 132,
+      "summary": "Give a plant a rule for the slope or the height, and see it on the ground.",
+      "page": "/docs/terrainforge/biomes/rules",
+      "poster": "/shots/terrainforge/videos/b15.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258644563",
+        "hash": "ec6706606a"
+      },
+      "youtube": null
+    },
+    {
+      "id": "b17",
+      "title": "Start an empty biome",
+      "tool": "biomes",
+      "group": "biomes-workshop",
+      "order": 4,
+      "seconds": 110,
+      "summary": "One layer, one mesh and one rule, placed in your level as a new biome.",
+      "page": "/docs/terrainforge/biomes/empty-biome",
+      "poster": "/shots/terrainforge/videos/b17.jpg",
+      "host": "vimeo",
+      "vimeo": {
+        "id": "1258644562",
+        "hash": "1463658445"
       },
       "youtube": null
     },
