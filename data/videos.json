@@ -406,7 +406,10 @@
       "page": "/docs/terrainforge/material/megascans",
       "poster": "/shots/terrainforge/videos/m2.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258644050",
+        "hash": "a56f222288"
+      },
       "youtube": null
     },
     {
@@ -471,7 +474,10 @@
       "page": "/docs/terrainforge/material/tiling",
       "poster": "/shots/terrainforge/videos/m9.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258644051",
+        "hash": "467a1a777d"
+      },
       "youtube": null
     },
     {
@@ -502,7 +508,10 @@
       "page": "/docs/terrainforge/material/apply-and-restore",
       "poster": "/shots/terrainforge/videos/m15.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258644049",
+        "hash": "efd993b15a"
+      },
       "youtube": null
     },
     {
@@ -550,7 +559,10 @@
       "page": "/docs/terrainforge/biomes/megascans-plants",
       "poster": "/shots/terrainforge/videos/b3.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258644564",
+        "hash": "3f073a57f1"
+      },
       "youtube": null
     },
     {
@@ -649,7 +661,10 @@
       "page": "/docs/terrainforge/biomes/rules",
       "poster": "/shots/terrainforge/videos/b15.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258644563",
+        "hash": "ec6706606a"
+      },
       "youtube": null
     },
     {
@@ -663,7 +678,10 @@
       "page": "/docs/terrainforge/biomes/empty-biome",
       "poster": "/shots/terrainforge/videos/b17.jpg",
       "host": "vimeo",
-      "vimeo": null,
+      "vimeo": {
+        "id": "1258644562",
+        "hash": "1463658445"
+      },
       "youtube": null
     },
     {
