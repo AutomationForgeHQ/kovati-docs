@@ -36,7 +36,7 @@ Click **Browse...**, choose the folder, and click **Add folder**. **Include subf
 
 ### Biome style
 
-Keep the style the biome uses. Give the new plant palette a name.
+Keep the style the biome uses. Each template has its own rows, so choose the one your biome was made from. Give the new plant palette a name.
 
 </Step>
 
@@ -77,6 +77,17 @@ Choose **Use it on ... and build it again now** and click **Create and use it**.
 | **No simple collision, so players walk through it** | Add a simple collision in the Static Mesh Editor if players should bump into it. |
 | **Turn on the plugin ...** | The material needs an Unreal plugin that is off, so the plant would be grey. Turn it on under **Edit > Plugins** and restart. |
 
+## Which plants it recognises [#which-plants-it-recognises]
+
+The plugin suggests a row for a mesh from its name and its size. It knows the kinds of all five templates:
+
+- **Trees**: spruce, larch, stone pine and other conifers, palms, screw pines, broadleaf trees of the coast, the rainforest and the desert, tree ferns, bamboo, column cactus, Joshua trees.
+- **Shrubs**: berry shrubs, alpine rose, plants with very large leaves such as banana, hibiscus and other flowering shrubs, willow thickets, dwarf birch, desert bushes, small cactus, agaves.
+- **Small plants**: ferns, grasses of meadow, dune, desert and tundra, cottongrass, flowers, creeping vines, seedlings, moss, lichen, fallen leaves, coconuts and palm fronds.
+- **Rocks, ice and deadwood**: boulders, stones, scree, ledges, ice blocks, snow drifts, fallen logs, stumps, driftwood.
+
+A clear English name such as `Bamboo` or `Driftwood` helps. A mesh it does not recognise is not lost: open the list of a row and choose it yourself.
+
 ## Finish the level [#finish-the-level]
 
 Your plants are in. The light is what is left.
@@ -89,7 +100,7 @@ A level made by TerrainForge has a sun and a Sky Light already. In another level
 
 ## Good to know
 
-- The rows are made for a mountain forest. For palms or cactus, [start an empty biome](/docs/terrainforge/biomes/empty-biome).
+- The rows are the layers of the style you chose. For a recipe of your own, choose **No template: I choose the layers myself**.
 - A layer uses static meshes or skinned plants, not both. Rocks and deadwood are static meshes only.
 - Skinned plants can move in the wind and cost more to draw.
 - One undo in the editor brings the old palette back.

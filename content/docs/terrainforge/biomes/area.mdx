@@ -22,9 +22,9 @@ Click it in the level, in the Outliner, or in the list **Biomes in this level**.
 
 <Step>
 
-### Move or scale the box
+### Move, turn or scale the box
 
-Use the normal move and scale tools of Unreal. Keep the box over the landscape.
+Use the normal tools of Unreal. Keep the box over the landscape.
 
 </Step>
 
@@ -32,7 +32,7 @@ Use the normal move and scale tools of Unreal. Keep the box over the landscape.
 
 ### Plant it again
 
-Press **Build & Generate**. Moving and scaling do not plant by themselves. The panel reminds you: "This biome was moved or resized since it was planted."
+Press **Build & Generate**. Moving, turning and scaling do not plant by themselves. The panel reminds you: "This biome was moved or resized since it was planted." Then the plants fill the box in its new place.
 
 </Step>
 
@@ -84,5 +84,11 @@ Place several biomes side by side. When two boxes touch, with a gap of at most 2
 - **Reroll** gives the edge and the clearings another shape too.
 - Only the loaded part of a World Partition level is planted.
 - To remove a biome, select it and press **Delete**. Its recipe and palette stay in the project.
+
+## If it does not work
+
+- **A biome you moved earlier still stands in its old place, or fills only a part of its box**: an older version of the plugin could do that. Press **Build & Generate** once more with the current one.
+- **Nothing grows after moving**: the box is not over the landscape, or the ground there has none of the paints the biome reads. See [Nothing grows](/docs/terrainforge/biomes/troubleshooting#nothing-grows).
+- **A tropical coast looks wrong in its new place**: its plants follow the height above the water. Move it along the shore, not up the hill, or change **Water height**.
 
 Next: [follow your ground paint](/docs/terrainforge/biomes/ground-paint).

@@ -1,0 +1,117 @@
+---
+title: The five templates, and what to set first
+description: What grows in each biome template, which ground paints it reads, and what to prepare in the level before you plant it.
+status: shipped
+plugins: [TerrainForgeBiomes]
+icon: LayoutTemplate
+---
+
+You will know which template fits your land, and what it needs from your level to look right.
+
+<TaskInfo need="A level with a landscape." get="The right template, with its paint, water and roads ready before you plant." />
+
+All plants, rocks and logs in the templates are simple placeholders at real size. They show you the shape of the biome. [Put your own meshes in their place](/docs/terrainforge/biomes/own-plants) when you like the result.
+
+## Choose one
+
+| Template | What it is | Layers | Looks |
+| --- | --- | --- | --- |
+| **Alpine Forest Meadow** | Conifer forest, meadow with flowers, stones and mountain pine | 16 | Realistic, Stylized |
+| **Tropical Coast** | Palm beach with a forest behind it | 16 | Realistic |
+| **Rainforest** | A closed roof of tall trees, with gaps, streams and bamboo | 15 | Realistic |
+| **Desert in Bloom** | Red rock desert after rain, with cactus, dry washes and flowers | 16 | Realistic |
+| **Tundra and Ice** | Low autumn heath, wet hollows, stone stripes, snow and ice | 13 | Realistic |
+
+## Before you plant, for every template
+
+1. **Paint.** Each template follows its own ground paints. The table on the page **Place** of the **New Biome** window shows which of them your landscape has, and **Create** adds a missing one. More in [Follow your ground paint](/docs/terrainforge/biomes/ground-paint).
+2. **Water and roads.** Mark them first. A new biome then keeps clear of them without another step. More in [Keep plants out of water, roads and buildings](/docs/terrainforge/biomes/water-and-roads).
+3. **No paint yet?** Choose **Natural mix of ...** or **Grow everywhere as ...** on the same page. What needs another paint does not grow then.
+
+If your paint has another name, the window also finds the names under **Also found as**, or you choose it in the list.
+
+## Alpine Forest Meadow [#alpine]
+
+Spruce, larch and stone pine, with ferns, berry shrubs and logs in the forest. Grass and flowers in the meadow, boulders and mountain pine on the stones.
+
+| Ground paint | Also found as | What grows there |
+| --- | --- | --- |
+| **Forest** | ForestFloor | Spruce, stone pine, ferns, berry shrubs, logs |
+| **Meadow** | Grass, Grassland | Meadow grass, tall grass, flowers, some larch |
+| **Scree** | Gravel, Talus | Mountain pine, stones, boulders, scree |
+| **Soil** | Dirt, Earth | Some meadow grass |
+
+**Set first:** nothing special. Paint Forest and Meadow, and Scree where the ground is stony.
+
+## Tropical Coast [#tropical-coast]
+
+The plants follow the height above the sea: wet sand, a line of driftwood, creeping vines, dune grass, screw pines and palms, then broadleaf trees with banana and hibiscus. Black lava rocks lie in groups.
+
+| Ground paint | Also found as | What grows there |
+| --- | --- | --- |
+| **Sand** | Beach, Shore | Palms, screw pines, dune grass, beach vines, driftwood, coast shrubs |
+| **Forest** | ForestFloor, Jungle, LeafLitter | Coast trees, banana, hibiscus, ferns, young palms, fallen leaves |
+| **Soil** | RedEarth, Dirt, Earth | Some coast trees, banana and ferns |
+| **Rock** | Lava, Basalt, Cliff | Lava rocks, stones and pebbles |
+
+**Set first:** the height of your sea. On the page **Place**, **Water** already stands on **One level**. Type the height of the water in your level there, in metres. With a wrong height the bands lie in the wrong place, or nothing grows.
+
+- Choose an area that starts at the water and rises to about 5 m above it or more. Driftwood lies between half a metre and one metre above the water, palms start at about 2 m, and the broadleaf trees at about 3.5 m. On flat land most of the bands are missing.
+- Paint Sand on the beach and Forest behind it, and let the two overlap a little.
+- You can change the height later: **Water height** in the Biome panel, under **Ground and water**. Then press **Build & Generate**.
+
+## Rainforest [#rainforest]
+
+A few giant trees stand above a closed roof of crowns. In the gaps grow tree ferns, plants with very large leaves, red flowers and young trees. Bamboo stands in patches, and mossy logs and fallen leaves cover the ground.
+
+| Ground paint | Also found as | What grows there |
+| --- | --- | --- |
+| **Forest** | ForestFloor, Jungle, LeafLitter | Nearly everything: the giants, the canopy, bamboo, ferns, logs, fallen leaves |
+| **Soil** | RedEarth, Dirt, Earth | Red heliconias, bamboo, big leaves, a few trees |
+| **Rock** | Cliff, Boulders | Mossy boulders and stones |
+
+**Set first:** your streams. Give each one the tag `Biome.Water` before you make the biome. Two layers, **Tree ferns by the water** and **Big leaves by the water**, grow only along marked water.
+
+- The giants keep about 25 m from each other. In a small biome you may get only one, or none.
+- The giant trees and the canopy stay off steep ground. Paint Rock there.
+
+## Desert in Bloom [#desert-in-bloom]
+
+Trees and shrubs line the dry washes, tall cactus stands on the gravel slopes, and Joshua trees on the flats. Bushes stand at an even distance, and flowers come in patches, as after rain. Rock breaks down from ledges to chips.
+
+| Ground paint | Also found as | What grows there |
+| --- | --- | --- |
+| **Gravel** | Scree, Pebbles | Giant cactus, cholla, agaves, red flowers, stones |
+| **Soil** | Dirt, Earth, DesertFloor, Flat | Joshua trees, creosote bushes, poppies, dry grass |
+| **Wash** | DryRiver, Riverbed, RiverChannel | Palo verde trees and shrubs along the edge, cobbles in the middle |
+| **Rock** | Sandstone, Cliff | Ledges, boulders, stones, agaves |
+
+**Set first:** the paint **Wash**. A wash is a dry river bed. Paint it with a **soft brush** where water runs after rain. The trees stand on the soft edge of the paint, and the middle stays free. With a hard brush there is hardly an edge, and few trees grow.
+
+- Without Wash paint there are no palo verde trees, no thickets and no cobbles. The rest grows.
+- Paint Gravel on the slopes and Soil on the flats. The cactus wants a slope, the Joshua trees want level ground.
+
+## Tundra and Ice [#tundra-and-ice]
+
+Red dwarf birch and gold willow fill the hollows, white cottongrass stands on wet ground, and pale lichen covers the dry ridges. On slopes the stones lie in stripes.
+
+| Ground paint | Also found as | What grows there |
+| --- | --- | --- |
+| **Tundra** | Heath, Meadow, Grass | Dwarf birch, tussock grass, berry heath, some willow |
+| **Bog** | Wetland, Marsh, Swamp | Cottongrass, moss, willow thickets |
+| **Gravel** | Scree, Ridge, Moraine | Lichen, boulders, stones, stone stripes |
+| **Snow** | SnowField, PackedSnow | Snow drifts, no plants |
+| **Ice** | Glacier, SeaIce | Ice blocks and a few drifts, no plants |
+
+**Set first:** the paints **Snow** and **Ice**, if you want them. The drifts and ice blocks appear only there. The white ground itself comes from your landscape material, not from Biomes.
+
+- Paint Bog in the hollows and Gravel on the ridges.
+- **Stone stripes** need a slope of about 6 to 24 degrees. On level ground there are none.
+
+## Good to know
+
+- You can change every layer and rule of your copy in the [Workshop](/docs/terrainforge/biomes/workshop). The template itself stays as it is.
+- To look at a template without touching your level, open **Window > Biome Workshop**, find it under **Included** and click **Open a copy**.
+- None of them fits? [Start an empty biome](/docs/terrainforge/biomes/empty-biome).
+
+Next: [the Biome panel and its words](/docs/terrainforge/biomes/panel).

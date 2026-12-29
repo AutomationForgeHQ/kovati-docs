@@ -1,6 +1,6 @@
 ---
 title: TerrainForge Biomes
-description: Plant any Unreal landscape with forest, meadow, rocks and ground cover that follow its paint. It works without any other Forge plugin.
+description: Plant any Unreal landscape with forest, meadow, beach, rainforest, desert or tundra that follows its paint. It works without any other Forge plugin.
 status: shipped
 plugins: [TerrainForgeBiomes]
 icon: Trees
@@ -13,6 +13,9 @@ Trees, shrubs, grass, rocks and deadwood follow the ground paint of the landscap
 <StartHere>
   <StartRow have="I have never used it" href="/docs/terrainforge/biomes/first-biome" go="Plant your first biome">
     From an empty hill to a forest with one window.
+  </StartRow>
+  <StartRow have="I want a beach, a jungle, a desert or a tundra" href="/docs/terrainforge/biomes/templates" go="The five templates, and what to set first">
+    What each one needs from your level.
   </StartRow>
   <StartRow have="I have a forest of placeholders" href="/docs/terrainforge/biomes/own-plants" go="Use your own plants">
     Swap the simple meshes for yours.
@@ -33,14 +36,16 @@ Trees, shrubs, grass, rocks and deadwood follow the ground paint of the landscap
 ## What it does
 
 - **It works on any landscape.** Landscapes made with TerrainForge are welcome, but not needed.
-- **It comes with one template**, alpine forest and meadow, in a realistic and a stylized look.
-- **It has 21 ready-made layers** to add, for example boulders, ferns, moss and fallen logs.
+- **It comes with five templates**: alpine forest and meadow, tropical coast, rainforest, desert in bloom, and tundra and ice. [What each one needs](/docs/terrainforge/biomes/templates).
+- **It has 22 ready-made layers** to add, for example boulders, ferns, moss, fallen logs and stone stripes.
 - **Its plants are placeholders**: simple meshes at real size. You replace them with your own.
+- **It keeps clear of your water and roads**, once you mark them in the level.
 - **You can start from nothing.** The Workshop makes a biome from one empty layer.
 
 ## What it does not do
 
-- It has one template. A desert, a marsh or a palm beach is yours to build in the Workshop.
+- It has no template for every kind of land. A marsh or a savanna is yours to build in the Workshop.
+- Only the alpine template has a stylized look. The other four have the realistic one.
 - It does not colour the ground. That is the job of your landscape material, for example the [TerrainForge Material](/docs/terrainforge/material).
 - It does not make rivers or roads. It keeps plants away from the ones you have.
 - It plants nothing while the game runs. The plants are saved with the level.

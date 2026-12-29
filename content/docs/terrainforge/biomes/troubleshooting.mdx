@@ -45,6 +45,18 @@ The landscape changed after planting. Press **Build & Generate**. If only one ki
 
 The water has no tag, or some layers have no water rule. Click **Keep plants out of rivers...**. In a lake only the shore stays free. See [water and buildings](/docs/terrainforge/biomes/water-and-roads).
 
+## Plants stand on the road
+
+The road needs the tag `Biome.Road`. A biome that you made before you marked the road also needs one click: **Keep plants off roads...** under **Ground and water**, and then **Build & Generate**. See [roads](/docs/terrainforge/biomes/water-and-roads#roads).
+
+## A biome I moved stands in its old place
+
+Press **Build & Generate**. An older version of the plugin could plant a moved, turned or resized biome in its old place, or only where the old and the new box overlap. The current one fills the new box.
+
+## The beach, the desert trees or the ice are missing
+
+Some templates need one thing from your level first: the coast needs the height of the sea, the desert needs the paint Wash, the tundra needs the paints Snow and Ice, and the stream plants of the rainforest need marked water. See [the five templates](/docs/terrainforge/biomes/templates).
+
 ## My plants are grey
 
 Their material needs an Unreal plugin that is off. Open **Use my own meshes...** again. The row of the plant names the plugin. Turn it on under **Edit > Plugins** and restart Unreal.
@@ -81,9 +93,10 @@ A layer has a rule for sun or shade. Add a **Directional Light** to the level an
 | "it looks for ..., which is switched off in this recipe" | Turn that layer on, or remove the rule. |
 | "only the first two of its ... ground paints count" | A layer reads two paints at most. Remove the others. |
 | "... marked as a road but ... no spline, so the plants do not see it" | Mark an actor with a spline along the road, or cover it with a box that has the tag `Biome.Exclude`. |
+| "... is marked as a road, and the plants of this biome do not keep off it." | Click **Keep plants off roads...**, and then **Build & Generate**. |
 | "No water was found over this biome" | Mark your water, or set the water height by hand. |
 | "The box around ... covers this whole biome" | Mark something smaller, or put a Trigger Volume over the area. |
-| "This recipe belongs to the plugin, so it cannot be planted itself." | Start a new biome from the template, or copy the recipe into your project. |
+| "This recipe belongs to the plugin, so it cannot be planted itself." | Start a new biome from a template, or copy the recipe into your project. |
 | "This recipe was built with another version of the plugin." | Press **Build now**. |
 | "The biome's PCG graph was changed by hand" | The build put it back. Change the recipe instead. |
 | "A part of the plugin is missing" | Install the plugin again. |
