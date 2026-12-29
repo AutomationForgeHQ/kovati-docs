@@ -197,8 +197,11 @@ and changing what grows.
   empty one.
 - **Mark water before you make the biome.** A new biome gets its rules about the water by
   itself. For a biome that is there already, `KeepOutOfWater` sets them after the mark.
-- **Mark roads before too**, with `MarkActors`. A biome that is there already then needs a
-  rule `AwayFromRoads` on its layers, with `SetLayerRule`.
+- **Mark roads before too**, with `MarkActors`. For a biome that is there already, press
+  **Keep plants off roads...** in the [Biome panel](/docs/terrainforge/biomes/panel). That
+  button has no tool. `SetLayerRule` can set a rule `AwayFromRoads`, but on such a biome it
+  measures to the box around the road. Beside a bent road, land inside that box can stay
+  empty.
 - **Tropical Coast needs the height of the sea.** Set `Water` to `Level` and give
   `WaterLevelM` in metres. The other templates use the marked water.
 - A change that reaches other biomes with the same recipe is refused until
@@ -207,7 +210,7 @@ and changing what grows.
 - Every change is one step of the editor's **Undo**. `UndoMyChanges` refuses when somebody
   did something else after it.
 - Nothing is saved. The result of `PlantBiome` lists every asset that waits to be saved, and
-  the level. No tool deletes an asset, a level or a mesh.
+  the level. No tool deletes a biome, an asset, a level or a mesh.
 - `CreateGroundPaint` adds a missing paint. It starts empty, and no tool here paints it.
 - There is no tool for an empty biome, for a template of your own, or for the share of
   each mesh in a layer. A person does that in the [Biome
