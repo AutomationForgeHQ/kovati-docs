@@ -38,7 +38,7 @@ One task, one page, one video where there is one. In this order:
    Say what the reader sees after a step when that is how they know it worked.
 6. **One picture** of the moment that is hard to describe. Two at most. None is better than a weak one.
 7. **If it does not work**: two to four lines, "what you see: what to do". The rest belongs in troubleshooting.
-8. `<AskAgent>`: TerrainForge and Material pages only, where an agent tool really does this task.
+8. `<AskAgent>`: only where an agent tool really does this task.
 9. One line with the next page, if the sidebar order does not already say it.
 
 Aim for 150 to 450 words. A reader must be able to finish the task from the text alone, because the video may not be there yet.
@@ -91,7 +91,7 @@ All of these are registered. No imports.
 | `<TaskInfo need="..." get="..." lite="..." />` | The box at the top of a task page. `lite` only when Lite and Full differ for this task. |
 | `<TaskInfo plugin="TerrainForgeBiomes" need="..." get="..." />` | The same on a first page that somebody opens without the install page: it adds that the plugin has to be turned on, with the link. |
 | `<PluginsNote line="terrainforge" />` | The sentence about the Unreal update that Biomes needs. It is written once, in `data/lines.json`. |
-| `<AskAgent>Make me a ...</AskAgent>` | The same task as a sentence to an agent. Not on Biomes pages: there are no agent tools for Biomes. |
+| `<AskAgent>Make me a ...</AskAgent>` | The same task as a sentence to an agent. Only where an agent tool does this task. |
 | `<StartHere>` with `<StartRow have="..." href="..." go="..." />` | "I have this: go there" rows. The overview and the start pages of Material and Biomes. |
 | `<Shot src width height alt caption />` | A picture. `width` and `height` are the file's real pixels. |
 | `<Steps>`, `<Step>`, `<Callout>`, `<Cards>`, `<Card title href description>` | From the site. |

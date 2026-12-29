@@ -56,7 +56,7 @@ Press **Build & Generate**. Painting does not plant by itself. The panel tells y
 
 <Shot src="/shots/terrainforge/biomes/ground-paint-table.png" width={1120} height={278} alt="The option Follow the ground paint on my landscape with a table. Forest, Meadow and Soil are painted. Scree is not on the landscape, and a note says that Scree and Mountain pine will not grow. A Create tick stands beside it." caption="The table says which plants stay away because their paint is missing." />
 
-## The paint names of the template
+## The paint names of the alpine template [#the-paint-names-of-the-template]
 
 | Ground paint | Also found as | What grows there |
 | --- | --- | --- |
@@ -65,12 +65,24 @@ Press **Build & Generate**. Painting does not plant by itself. The panel tells y
 | **Scree** | Gravel, Talus | Mountain pine, stones, boulders, scree |
 | **Soil** | Dirt, Earth | Some meadow grass |
 
-The names Rock and Snow are known too, but no plant of the template grows on them.
+The names Rock and Snow are known too, but no plant of this template grows on them.
+
+The other templates read other paints:
+
+| Template | Ground paints |
+| --- | --- |
+| **Tropical Coast** | Sand, Forest, Soil, Rock |
+| **Rainforest** | Forest, Soil, Rock |
+| **Desert in Bloom** | Gravel, Soil, Wash, Rock |
+| **Tundra and Ice** | Tundra, Bog, Gravel, Snow, Ice |
+
+[The five templates, and what to set first](/docs/terrainforge/biomes/templates) says what grows on each of them, and which other names are found.
 
 ## Good to know
 
 - **A landscape from TerrainForge**: press **Suggest bindings** before you [bring it into the level](/docs/terrainforge/import-level). Then the paint layers get names that biomes know.
-- **No paint at all**: let the biome grow everywhere as Forest, Meadow or Scree, or as a natural mix.
+- **No paint at all**: let the biome grow everywhere as one of its grounds, for example Forest, Meadow or Scree, or as a natural mix of the first two.
+- **Create** makes the new paint as an asset next to your level, so save the level in your project first.
 - A new paint is empty until you brush it. You see it once your landscape material uses its name.
 - The colour of the ground comes from the material, not from Biomes. See [Your first ground material](/docs/terrainforge/material/first-material).
 - A layer reads at most two paints.

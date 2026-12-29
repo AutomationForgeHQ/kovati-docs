@@ -8,7 +8,7 @@ icon: Droplets
 
 You will have rivers, buildings and roads with no trees standing in them.
 
-<TaskInfo need="A planted biome, and the river, building or road in your level." get="Actors that keep plants away, in every biome of the level." />
+<TaskInfo need="The river, building or road in your level. A planted biome, or a place for a new one." get="Actors that keep plants away." />
 
 <Shot src="/shots/terrainforge/biomes/water-and-roads-buttons.png" width={480} height={330} alt="The section Ground and water of the panel. It says that 76 water actors were found in this level, and has the buttons Paint the ground, Keep plants out of rivers and Keep an area free of plants." caption="The section Ground and water, near the end of the panel." />
 
@@ -35,7 +35,31 @@ Plants stay out of the whole box around the actor, in every biome. Meshes and vo
 
 ## Roads
 
-The plugin makes no roads. If your road is an actor with a spline, add the tag `Biome.Road` under **Actor > Tags** in the Details panel. Then give the layers the rule **Stay away from roads** in the [Workshop](/docs/terrainforge/biomes/rules). A layer without a road rule ignores the tag.
+The plugin makes no roads. It keeps plants off the ones you mark: select the road in the level and add the tag `Biome.Road` under **Actor > Tags** in the Details panel.
+
+**A new biome** keeps clear of marked roads by itself. The page **Place** of the **New Biome** window names the road it found.
+
+**A biome that is there already** stays as it is until you say so:
+
+1. Select the biome and open **Ground and water** in the panel. It says that the road is marked and that the plants do not keep off it.
+2. Click **Keep plants off roads...**. A window shows what will change in the recipe. Every biome with this recipe gets the change.
+3. Click **Keep plants off**, and then press **Build & Generate**. One undo takes the change back.
+
+In the templates, trees start 3 m from the edge of the road, and smaller plants and stones at the edge. To change a distance, open the layer in the [Workshop](/docs/terrainforge/biomes/rules) and drag its rule **Stay away from roads**.
+
+### With a spline, or without
+
+| Your road | What stays free |
+| --- | --- |
+| **Has a spline**, also a landscape spline | The road itself, measured along the line. The land inside a bend keeps its plants. |
+| **Has no spline**, for example a flat mesh | The whole box around the mesh, and the ground below it. For a bent road, use an actor with a spline. |
+
+- **The width** comes from the landscape spline or from the meshes along the spline. When the road does not say how wide it is, 6 m is taken. The tag `Biome.RoadWidthCm=800` on the same actor sets 8 m.
+- **Several roads with a spline** in one biome are all kept as free as the widest one.
+- **Do not mix the two kinds in one biome.** As soon as one road has a spline, roads without one are not seen. The window names them. Cover such a road with a box that has the tag `Biome.Exclude`.
+- **A box that covers the whole biome** is ignored, because nothing would grow. The **New Biome** window says so.
+- **Under a bridge without a spline** nothing grows either.
+- In the alpine template, the end of a fallen log can still reach over the edge of a road or a stream.
 
 ## What happens after a change
 
@@ -51,12 +75,14 @@ A biome with **Live** off waits for **Build & Generate** while it is open in the
 | `Biome.WaterWidthCm=800` | TerrainForge on imported rivers, or you | A second tag with the width of the river in cm. Without it, the widest river width of the spline is used. |
 | `Biome.Exclude` | The panel, or you | Nothing grows in the box around the actor. |
 | `Biome.Road` | You | Marks a road for the road rules. |
+| `Biome.RoadWidthCm=800` | You | A second tag with the width of the road in cm. It counts for roads with a spline. |
 
 To free an actor again, remove the tag under **Actor > Tags** in the Details panel.
 
 ## If it does not work
 
 - **Trees stand in the river**: the river has no tag, or a layer has no water rule. Click **Keep plants out of rivers...**.
+- **Plants stand on the road**: click **Keep plants off roads...** in the panel. When the button is not there, look whether the road has the tag `Biome.Road` and touches the box of the biome.
 - **"... an old spelling of a biome tag"**: click **Fix the tags** in the panel.
 - **Plants still stand under the house**: the box around the actor does not reach the ground.
 

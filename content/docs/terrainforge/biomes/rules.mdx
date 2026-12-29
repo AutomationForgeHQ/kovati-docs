@@ -74,6 +74,15 @@ Click **Plant in level**, and then **Plant it**.
 
 Rules for water and roads work in your level only with marked actors. See the [actor tags](/docs/terrainforge/biomes/water-and-roads#actor-tags).
 
+## Stripes that run down a slope [#stripes]
+
+On a hillside, frost and water sort stones into stripes. There are two ways to get them.
+
+- **Ready to use**: add the ready-made layer [Stone stripes](/docs/terrainforge/biomes/ready-made-layers). Look at it on the test ground **Hillside**. On level ground it grows nothing.
+- **For any other layer**: in the Biome panel, open **Tune** and click **Show all settings**. Open the layer under **Roles**, then **Spec** and **Patch**. Type a length in metres in **Stretch down the slope**, for example 40. Then press **Build & Generate**.
+
+The setting stretches the patches of the layer, so the layer needs patches: with **Patchiness** at 0 there is nothing to stretch. On level ground the patches stay round. 0 m is the start and means no stripes. The longest is 200 m.
+
 ## Why does it grow here, or not?
 
 Click the ground in the preview. A box tells you how well each rule suits that spot, and offers a button that changes it. **Where it can grow** shows the same as a map.

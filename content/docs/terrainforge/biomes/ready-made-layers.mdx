@@ -66,7 +66,7 @@ Choose **File > Save All**.
 
 <Shot src="/shots/terrainforge/biomes/ready-made-layers-menu.png" width={720} height={853} alt="The menu of + Add layer. Pictures of ready-made layers in groups: Larch, Spruce and Stone pine, Young conifers, Alpine rose, Dwarf berry shrubs and Mountain pine. Below are buttons for an empty layer." caption="Ready-made layers are at the top. Scroll for the rest. The buttons below start an empty layer." />
 
-## All 21 layers
+## All 22 layers [#all-21-layers]
 
 | Group | Layer | What it follows |
 | --- | --- | --- |
@@ -89,13 +89,15 @@ Choose **File > Save All**.
 | Rocks | **Rock field** | Three layers together: boulders, stones and scree |
 | Rocks | **Scree** | Scree, close around the stones |
 | Rocks | **Stones** | Scree and Forest, around the boulders |
+| Rocks | **Stone stripes** | Scree and a little Meadow. Stripes that run down a slope of about 6 to 24 degrees. None on level ground |
 | Deadwood | **Fallen logs** | Forest, not on steep slopes |
 | Deadwood | **Windthrow** | Forest. Trees blown over in one direction, with their root plates |
 
 ## Good to know
 
 - They come with placeholder meshes. [Put your own in their place](/docs/terrainforge/biomes/own-plants).
-- When your biome does not use the paint of a layer, that rule is left out and the layer grows on any paint. The same goes for a neighbour that is missing.
+- When your biome does not use the paint of a layer, that rule is left out and the layer grows on any paint. The same goes for a neighbour that is missing. This happens often in the coast, rainforest, desert and tundra templates, because the layers were made for the alpine one. Give the layer a rule **Ground paint** afterwards.
+- In those templates, add the layers in the Workshop. It brings the placeholder plants too. In the Biome panel you may have to choose the meshes yourself.
 - "It grows on fallen logs. Add that layer first." Do that, then add the moss.
 - You can also add them in the Biome panel: open **Author** and click **Add ready-made layers...**.
 

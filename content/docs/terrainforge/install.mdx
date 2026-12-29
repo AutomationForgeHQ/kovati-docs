@@ -18,6 +18,7 @@ their windows.
 | Plant trees, grass and rocks | **TerrainForgeBiomes** | Paid |
 | Let an AI agent help with the land | **TerrainForgeToolset** | Free, open source |
 | Let an AI agent help with the ground | **TerrainForgeMaterialToolset** | Free, open source |
+| Let an AI agent help with the plants | **TerrainForgeBiomesToolset**, with TerrainForgeBiomes | Free, open source |
 
 To try everything up to a level with real ground, you need only the free ones:
 TerrainForge Lite and TerrainForge Material.
@@ -36,6 +37,8 @@ do not need the rest of the family for them. Close Unreal before you install.
    - **TerrainForgeMaterial**: press **Add & install**. It is free.
    - **TerrainForgeBiomes**: to buy Biomes, press **Buy**. After that, press **Refresh** in
      the hub, and then **Install** in the same row. <PluginsNote line="terrainforge" />
+   - **An agent toolset**: press **Add & install** in its row. It is free, but it needs its
+     plugin: TerrainForgeBiomesToolset works only with TerrainForgeBiomes.
 3. [Turn it on in your project](#turn-on). Tick only the plugin you installed.
 
 For Material there is also a command:
@@ -43,6 +46,17 @@ For Material there is also a command:
 ```powershell
 forge install TerrainForgeMaterial
 ```
+
+## Install Biomes into the engine, not into a project [#biomes-into-the-engine]
+
+The hub installs into Unreal Engine unless you choose a project. Keep it that way for
+**TerrainForgeBiomes**. This is a known limit: from the `Plugins` folder of a project,
+
+- a C++ project does not build,
+- a packaged game without C++ stops at the start.
+
+Is it in your project already? Close Unreal, remove TerrainForgeBiomes from the project's
+`Plugins` folder, and install it again into the engine. Your biomes stay in the project.
 
 ## Where to find them
 
@@ -122,5 +136,7 @@ TerrainForge Biomes go into your packaged game, which has to be for Windows.
 
 - **TerrainForge is not in the Add menu.** It is not ticked in this project, or the
   editor was not restarted.
+- **Your C++ project does not build, or your packaged game stops at the start.** Look where
+  Biomes is installed: [into the engine, not into a project](#biomes-into-the-engine).
 - **Something else does not install or does not show up.** Look at
   [install and sign-in problems](/docs/automation-forge/troubleshooting).

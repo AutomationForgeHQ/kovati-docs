@@ -95,7 +95,7 @@ export function TaskInfo({
   )
 }
 
-/** The same task as a request to an AI agent. Not on Biomes pages: there are no tools. */
+/** The same task as a request to an AI agent. Only where an agent tool does this task. */
 export function AskAgent({
   children,
   howTo = true,
