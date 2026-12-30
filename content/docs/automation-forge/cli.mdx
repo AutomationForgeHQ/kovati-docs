@@ -33,6 +33,12 @@ forge migrate                     # move an older hub's engine installs to the M
 
 `forge licence` and `forge licence refresh` take `--json` for scripts.
 
+`forge update` leaves a plugin where it is when the newer version has to be bought
+first, and prints *Purchase to update* with a link. If you added the plugin to your
+account while it was free, `forge install` installs its last free version. See [when
+a free plugin becomes
+paid](/docs/automation-forge/accounts#when-a-free-plugin-becomes-paid).
+
 ## Exit codes
 
 Worth wiring into a script rather than parsing output:
